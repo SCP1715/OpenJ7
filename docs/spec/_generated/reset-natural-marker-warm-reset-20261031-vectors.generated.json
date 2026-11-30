@@ -1,0 +1,447 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-NATURAL-MARKER-WARM-RESET-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "RESET-NATURAL-MARKER-WARM-RESET-20261031",
+        "function_id": "MOD00_FNDF24",
+        "spec_item": "SPEC-reset-019",
+        "start": "reset",
+        "checkpoint_sequence": [
+          {
+            "id": "marker-published",
+            "breakpoint": "0x2105",
+            "actions_after_snapshot": {
+              "reset": true
+            }
+          },
+          {
+            "id": "after-reset-xram-enabled",
+            "breakpoint": "0x1935"
+          },
+          {
+            "id": "before-marker-read",
+            "breakpoint": "0x1951"
+          },
+          {
+            "id": "before-marker-branch",
+            "breakpoint": "0x1957"
+          },
+          {
+            "id": "marker-match-target",
+            "breakpoint": "0x1968"
+          },
+          {
+            "id": "before-indirect-store",
+            "breakpoint": "0x196F"
+          },
+          {
+            "id": "after-indirect-store",
+            "breakpoint": "0x1970"
+          }
+        ],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "ram": [
+            {
+              "space": "I",
+              "start": "0x00",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x2D",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0xAB",
+              "length": 1
+            },
+            {
+              "space": "X",
+              "start": "0xF8C2",
+              "length": 1
+            },
+            {
+              "space": "X",
+              "start": "0xF9C2",
+              "length": 1
+            }
+          ],
+          "sfr": [
+            "PSW",
+            "SP"
+          ]
+        },
+        "purpose": "Run the normal startup path until its marker publication, issue a commanded Keil RESET without debugger RAM writes, then observe retained marker and bank-0 R0 through the marker branch. This measures the Keil C509-L reset model and the reference-image software path; it does not identify a physical reset cause or establish fitted-board behavior."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\j7esa_v0.4.9_RESET-NATURAL-MARKER-WARM-RESET-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\j7esa_v0.4.9_RESET-NATURAL-MARKER-WARM-RESET-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196592,
+          "CYCLE": 1680499,
+          "I_0000": 128,
+          "I_002D": 0,
+          "I_00AB": 0,
+          "X_F8C2": 85,
+          "X_F9C2": 0,
+          "PSW": 128,
+          "SP": 195
+        },
+        "checkpoints": [
+          {
+            "id": "marker-published",
+            "values": {
+              "PC": 4278198533,
+              "CYCLE": 23735731,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 2,
+              "PSW": 64,
+              "SP": 195
+            }
+          },
+          {
+            "id": "after-reset-xram-enabled",
+            "values": {
+              "PC": 4278196533,
+              "CYCLE": 1626694,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 2,
+              "PSW": 0,
+              "SP": 195
+            }
+          },
+          {
+            "id": "before-marker-read",
+            "values": {
+              "PC": 4278196561,
+              "CYCLE": 1627026,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "before-marker-branch",
+            "values": {
+              "PC": 4278196567,
+              "CYCLE": 1627031,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "marker-match-target",
+            "values": {
+              "PC": 4278196584,
+              "CYCLE": 1627033,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "before-indirect-store",
+            "values": {
+              "PC": 4278196591,
+              "CYCLE": 1680498,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "after-indirect-store",
+            "values": {
+              "PC": 4278196592,
+              "CYCLE": 1680499,
+              "I_0000": 128,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "X_F9C2": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 7,
+        "observed_count": 7,
+        "checkpoints": [
+          {
+            "id": "marker-published",
+            "expected_pc": "0x2105",
+            "observed_pc": "0x2105",
+            "matches": true
+          },
+          {
+            "id": "after-reset-xram-enabled",
+            "expected_pc": "0x1935",
+            "observed_pc": "0x1935",
+            "matches": true
+          },
+          {
+            "id": "before-marker-read",
+            "expected_pc": "0x1951",
+            "observed_pc": "0x1951",
+            "matches": true
+          },
+          {
+            "id": "before-marker-branch",
+            "expected_pc": "0x1957",
+            "observed_pc": "0x1957",
+            "matches": true
+          },
+          {
+            "id": "marker-match-target",
+            "expected_pc": "0x1968",
+            "observed_pc": "0x1968",
+            "matches": true
+          },
+          {
+            "id": "before-indirect-store",
+            "expected_pc": "0x196F",
+            "observed_pc": "0x196F",
+            "matches": true
+          },
+          {
+            "id": "after-indirect-store",
+            "expected_pc": "0x1970",
+            "observed_pc": "0x1970",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [
+          {
+            "checkpoint": "marker-published",
+            "actions": {
+              "reset": true
+            }
+          }
+        ],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "marker-published",
+            "breakpoint": "0x2105",
+            "actions_after_snapshot": {
+              "reset": true
+            }
+          },
+          {
+            "id": "after-reset-xram-enabled",
+            "breakpoint": "0x1935"
+          },
+          {
+            "id": "before-marker-read",
+            "breakpoint": "0x1951"
+          },
+          {
+            "id": "before-marker-branch",
+            "breakpoint": "0x1957"
+          },
+          {
+            "id": "marker-match-target",
+            "breakpoint": "0x1968"
+          },
+          {
+            "id": "before-indirect-store",
+            "breakpoint": "0x196F"
+          },
+          {
+            "id": "after-indirect-store",
+            "breakpoint": "0x1970"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "marker-published",
+          "values": {
+            "PC": "0xFF002105",
+            "CYCLE": 23735731,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 2,
+            "PSW": 64,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "after-reset-xram-enabled",
+          "values": {
+            "PC": "0xFF001935",
+            "CYCLE": 1626694,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 2,
+            "PSW": 0,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "before-marker-read",
+          "values": {
+            "PC": "0xFF001951",
+            "CYCLE": 1627026,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "before-marker-branch",
+          "values": {
+            "PC": "0xFF001957",
+            "CYCLE": 1627031,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "marker-match-target",
+          "values": {
+            "PC": "0xFF001968",
+            "CYCLE": 1627033,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "before-indirect-store",
+          "values": {
+            "PC": "0xFF00196F",
+            "CYCLE": 1680498,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "after-indirect-store",
+          "values": {
+            "PC": "0xFF001970",
+            "CYCLE": 1680499,
+            "I_0000": 128,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "X_F9C2": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started simulator session matched all 7 PC checkpoints and performed 1 commanded reset(s).",
+        "The sequence tests the simulator's reset/data-memory model; it does not identify a physical reset source or qualify a fitted ECU.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "A commanded Keil RESET is not evidence of a particular physical reset cause or board power sequence; verify retention behavior against the C509-L manual and target hardware.",
+        "Keil STATES is approximate and is not converted to ECU wall time without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\j7esa_v0.4.9_RESET-NATURAL-MARKER-WARM-RESET-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\j7esa_v0.4.9_RESET-NATURAL-MARKER-WARM-RESET-20261031.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "ACC4994C4A69A9F7790C5568FAAC5A27349E0F01ABEE19EFB1ED6BC058C52BC0",
+        "log_sha256": "E6AD3C6260A85A833368977E6DEAC1577B9069F94C9A6B62723B7DF532B9E414",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\openj7_RESET-NATURAL-MARKER-WARM-RESET-20261031.uvproj",
+        "staged_project_sha256": "7B5B4DEC145E5F4833E72BDED3231CF133BE06D07501AB7F6A1F8B963A150645",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\reset-natural-marker-warm-reset-20261031\\openj7_RESET-NATURAL-MARKER-WARM-RESET-20261031.uvopt",
+        "staged_project_options_sha256": "3848D57F0EECDD7984A89C507320BC89B221408F1C0963492B8C62D8D8A3A794"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

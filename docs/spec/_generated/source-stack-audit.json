@@ -1,0 +1,4696 @@
+{
+  "schema": "openj7-source-stack-audit/v1",
+  "source_root": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\j7esa-v0.4.9-git\\source",
+  "asem_root": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\tools\\asem51",
+  "source_tree_sha256": "C0E6FBD7D277A5E3A9BBF411B381671630E04FE83B37DFBC51262C43C24A6935",
+  "source_tree_file_count": 24,
+  "candidate_image_sha256": "F7AC941767E57A7B8762F1D7DA69B69958CBF5825917068315EDFE2C7C515A67",
+  "candidate_image_size": 65536,
+  "assembler_inputs": {
+    "assembler_sha256": "E847C0B13DF55596C77119D340CF9C7E7AE766054415373459B9875F6EE80509",
+    "device_include_sha256": "D3C260F346934C5C86D5042435C421A2ECCB2C684D42EDBF07688B23DD19ED81",
+    "source_sha256": "C263B35CD8E4C8437A5E67756EB8F2078AC4385232B4D9B41298C8A023411024"
+  },
+  "vector_slots": [
+    {
+      "address": 0,
+      "name": "reset",
+      "target": 57124
+    },
+    {
+      "address": 3,
+      "name": "external-0",
+      "target": 2289
+    },
+    {
+      "address": 11,
+      "name": "timer-0",
+      "target": 11
+    },
+    {
+      "address": 19,
+      "name": "external-1",
+      "target": 47682
+    },
+    {
+      "address": 27,
+      "name": "timer-1",
+      "target": 1565
+    },
+    {
+      "address": 35,
+      "name": "serial-0",
+      "target": 51973
+    },
+    {
+      "address": 43,
+      "name": "timer-2",
+      "target": 43
+    },
+    {
+      "address": 67,
+      "name": "adc",
+      "target": 67
+    },
+    {
+      "address": 75,
+      "name": "external-2",
+      "target": 75
+    },
+    {
+      "address": 83,
+      "name": "external-3",
+      "target": 83
+    },
+    {
+      "address": 91,
+      "name": "external-4",
+      "target": 91
+    },
+    {
+      "address": 99,
+      "name": "external-5",
+      "target": 99
+    },
+    {
+      "address": 107,
+      "name": "external-6",
+      "target": 261
+    },
+    {
+      "address": 131,
+      "name": "serial-1",
+      "target": 131
+    },
+    {
+      "address": 147,
+      "name": "compare-0-7",
+      "target": 47527
+    },
+    {
+      "address": 155,
+      "name": "compare-timer-0",
+      "target": 155
+    },
+    {
+      "address": 163,
+      "name": "compare-set",
+      "target": 19052
+    },
+    {
+      "address": 171,
+      "name": "compare-clear",
+      "target": 171
+    },
+    {
+      "address": 211,
+      "name": "capture-10-17",
+      "target": 211
+    },
+    {
+      "address": 219,
+      "name": "compare-timer-1",
+      "target": 219
+    }
+  ],
+  "reachable_instruction_count": 17116,
+  "cfg_function_count": 198,
+  "stack_audit": {
+    "schema": "openj7-stack-audit/v2",
+    "method": "Longest known stack-growth path over direct CFG blocks; LCALL/ACALL contributes two bytes plus the callee's known peak; tail-call contributes no new return frame.",
+    "interpretation": "Maximum candidate among modeled direct-CFG paths. Branch feasibility and source-to-image identity are not proven; this is not a measured runtime maximum or target safety certificate.",
+    "instruction_count": 17116,
+    "function_count": 198,
+    "stack_pointer_write_sites": [
+      {
+        "pc": "0x18FB",
+        "operands": "0x81,#0xC3"
+      },
+      {
+        "pc": "0x197C",
+        "operands": "0x81,#0xC3"
+      },
+      {
+        "pc": "0xDF26",
+        "operands": "0x81,#0xC3"
+      }
+    ],
+    "stack_pointer_writes_are_literal_c3": true,
+    "reset_root_has_literal_sp_write": true,
+    "stack_pointer_profile_complete": true,
+    "recursive_functions": [],
+    "roots": [
+      {
+        "name": "reset",
+        "entry": "0xDF24",
+        "function": "MOD00_FNDF24",
+        "vector_frame_bytes": 0,
+        "direct_cfg_peak_candidate_bytes": 13,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNDF24",
+          "MOD00_FNCBFE",
+          "MOD00_FNCC84",
+          "MOD00_FNCE75",
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDF24",
+            "call_site": "0x45B2",
+            "target": "0xCBFE",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCBFE",
+            "call_site": "0xCC22",
+            "target": "0xCC84",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCC84",
+            "call_site": "0xCCC1",
+            "target": "0xCE75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCE75",
+            "call_site": "0xCE7D",
+            "target": "0xD11A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-0",
+        "entry": "0x08F1",
+        "function": "MOD00_FN08F1",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 13,
+        "peak_at": "0xE051",
+        "call_chain": [
+          "MOD00_FN08F1",
+          "MOD00_FNE02F",
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN08F1",
+            "call_site": "0x0B08",
+            "target": "0xE02F",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNE02F",
+            "call_site": "0xE051",
+            "target": "0xB00A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "timer-0",
+        "entry": "0x000B",
+        "function": "MOD00_FN000B",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN000B"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-1",
+        "entry": "0xBA42",
+        "function": "MOD00_FNBA42",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNBA42"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "timer-1",
+        "entry": "0x061D",
+        "function": "MOD00_FN061D",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 11,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FN061D",
+          "MOD00_FND8C9",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN061D",
+            "call_site": "0x06B6",
+            "target": "0xD8C9",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND8C9",
+            "call_site": "0xD8CF",
+            "target": "0xBFFA",
+            "kind": "tail-call",
+            "return_frame_bytes": 0
+          }
+        ],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "serial-0",
+        "entry": "0xCB05",
+        "function": "MOD00_FNCB05",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 8,
+        "peak_at": "0xCB3D",
+        "call_chain": [
+          "MOD00_FNCB05"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "timer-2",
+        "entry": "0x002B",
+        "function": "MOD00_FN002B",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN002B"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "adc",
+        "entry": "0x0043",
+        "function": "MOD00_FN0043",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0043"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-2",
+        "entry": "0x004B",
+        "function": "MOD00_FN004B",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN004B"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-3",
+        "entry": "0x0053",
+        "function": "MOD00_FN0053",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0053"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-4",
+        "entry": "0x005B",
+        "function": "MOD00_FN005B",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN005B"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-5",
+        "entry": "0x0063",
+        "function": "MOD00_FN0063",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0063"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "external-6",
+        "entry": "0x0105",
+        "function": "MOD00_FN0105",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 6,
+        "peak_at": "0x010E",
+        "call_chain": [
+          "MOD00_FN0105"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "serial-1",
+        "entry": "0x0083",
+        "function": "MOD00_FN0083",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0083"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "compare-0-7",
+        "entry": "0xB9A7",
+        "function": "MOD00_FNB9A7",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xB9AB",
+        "call_chain": [
+          "MOD00_FNB9A7"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "compare-timer-0",
+        "entry": "0x009B",
+        "function": "MOD00_FN009B",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN009B"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "compare-set",
+        "entry": "0x4A6C",
+        "function": "MOD00_FN4A6C",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 6,
+        "peak_at": "0x4A72",
+        "call_chain": [
+          "MOD00_FN4A6C"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "compare-clear",
+        "entry": "0x00AB",
+        "function": "MOD00_FN00AB",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00AB"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "capture-10-17",
+        "entry": "0x00D3",
+        "function": "MOD00_FN00D3",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00D3"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      },
+      {
+        "name": "compare-timer-1",
+        "entry": "0x00DB",
+        "function": "MOD00_FN00DB",
+        "vector_frame_bytes": 2,
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00DB"
+        ],
+        "call_edges": [],
+        "incomplete": false,
+        "unbounded_stack_cycle": false
+      }
+    ],
+    "priority_nesting_candidate": {
+      "profile": {
+        "IP1": "0x2C",
+        "IP0": "0x34"
+      },
+      "reset_root_max_bytes": 13,
+      "levels": [
+        {
+          "level": 0,
+          "roots": [
+            "external-0",
+            "timer-0",
+            "external-2",
+            "adc",
+            "serial-1"
+          ],
+          "max_root": "external-0",
+          "max_stack_bytes_including_vector_frame": 13
+        },
+        {
+          "level": 1,
+          "roots": [
+            "serial-0",
+            "compare-set",
+            "external-5"
+          ],
+          "max_root": "serial-0",
+          "max_stack_bytes_including_vector_frame": 8
+        },
+        {
+          "level": 2,
+          "roots": [
+            "timer-1",
+            "compare-timer-0",
+            "external-4",
+            "compare-timer-1"
+          ],
+          "max_root": "timer-1",
+          "max_stack_bytes_including_vector_frame": 11
+        },
+        {
+          "level": 3,
+          "roots": [
+            "external-1",
+            "compare-0-7",
+            "external-3",
+            "capture-10-17",
+            "timer-2",
+            "compare-clear",
+            "external-6"
+          ],
+          "max_root": "external-6",
+          "max_stack_bytes_including_vector_frame": 6
+        }
+      ],
+      "conservative_sum_candidate_bytes": 51,
+      "stack_window_from_SP_0xC3_bytes": 60,
+      "candidate_headroom_bytes": 9,
+      "missing_roots": [],
+      "unmapped_roots": [],
+      "incomplete_roots": [],
+      "stack_pointer_profile_supported": true,
+      "complete": true,
+      "note": "Сумма максимальных CFG-глубин по уровням; она допускает несовместимые ветви/EAL-окна. Полнота требует полного набора CFG-корней и только учтённых записей SP=0xC3; это кандидат модели для данного образа, не измеренный runtime high-water и не гарантия безопасности исходников/платы."
+    },
+    "functions": [
+      {
+        "id": "MOD00_FN000B",
+        "entry": "0x000B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN000B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN002B",
+        "entry": "0x002B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN002B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN0043",
+        "entry": "0x0043",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0043"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN004B",
+        "entry": "0x004B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN004B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN0053",
+        "entry": "0x0053",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0053"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN005B",
+        "entry": "0x005B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN005B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN0063",
+        "entry": "0x0063",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0063"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN0083",
+        "entry": "0x0083",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN0083"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN009B",
+        "entry": "0x009B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN009B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN00AB",
+        "entry": "0x00AB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00AB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN00D3",
+        "entry": "0x00D3",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00D3"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN00DB",
+        "entry": "0x00DB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN00DB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN0105",
+        "entry": "0x0105",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0x010E",
+        "call_chain": [
+          "MOD00_FN0105"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN061D",
+        "entry": "0x061D",
+        "direct_cfg_peak_candidate_bytes": 9,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FN061D",
+          "MOD00_FND8C9",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN061D",
+            "call_site": "0x06B6",
+            "target": "0xD8C9",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND8C9",
+            "call_site": "0xD8CF",
+            "target": "0xBFFA",
+            "kind": "tail-call",
+            "return_frame_bytes": 0
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN08F1",
+        "entry": "0x08F1",
+        "direct_cfg_peak_candidate_bytes": 11,
+        "peak_at": "0xE051",
+        "call_chain": [
+          "MOD00_FN08F1",
+          "MOD00_FNE02F",
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN08F1",
+            "call_site": "0x0B08",
+            "target": "0xE02F",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNE02F",
+            "call_site": "0xE051",
+            "target": "0xB00A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN4666",
+        "entry": "0x4666",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0x477D",
+        "call_chain": [
+          "MOD00_FN4666",
+          "MOD00_FN4735",
+          "MOD00_FNDFBD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN4666",
+            "call_site": "0x4670",
+            "target": "0x4735",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FN4735",
+            "call_site": "0x477D",
+            "target": "0xDFBD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN4735",
+        "entry": "0x4735",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0x477D",
+        "call_chain": [
+          "MOD00_FN4735",
+          "MOD00_FNDFBD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN4735",
+            "call_site": "0x477D",
+            "target": "0xDFBD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN479D",
+        "entry": "0x479D",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN479D"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN47CE",
+        "entry": "0x47CE",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FN47CE"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN4825",
+        "entry": "0x4825",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0x485A",
+        "call_chain": [
+          "MOD00_FN4825",
+          "MOD00_FNAF7A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN4825",
+            "call_site": "0x485A",
+            "target": "0xAF7A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN4882",
+        "entry": "0x4882",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0x4960",
+        "call_chain": [
+          "MOD00_FN4882",
+          "MOD00_FNAFCD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN4882",
+            "call_site": "0x4960",
+            "target": "0xAFCD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN49D1",
+        "entry": "0x49D1",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0x49D6",
+        "call_chain": [
+          "MOD00_FN49D1",
+          "MOD00_FNB06C"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN49D1",
+            "call_site": "0x49D6",
+            "target": "0xB06C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN49DC",
+        "entry": "0x49DC",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0x4A0D",
+        "call_chain": [
+          "MOD00_FN49DC",
+          "MOD00_FNB06C"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FN49DC",
+            "call_site": "0x4A0D",
+            "target": "0xB06C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FN4A6C",
+        "entry": "0x4A6C",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0x4A72",
+        "call_chain": [
+          "MOD00_FN4A6C"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNA5B6",
+        "entry": "0xA5B6",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xA5FA",
+        "call_chain": [
+          "MOD00_FNA5B6",
+          "MOD00_FNAFCD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNA5B6",
+            "call_site": "0xA5FA",
+            "target": "0xAFCD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNA817",
+        "entry": "0xA817",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0xE782",
+        "call_chain": [
+          "MOD00_FNA817",
+          "MOD00_FNE778",
+          "MOD00_FNAFCD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNA817",
+            "call_site": "0xA931",
+            "target": "0xE778",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNE778",
+            "call_site": "0xE782",
+            "target": "0xAFCD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAAC9",
+        "entry": "0xAAC9",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0xACDB",
+        "call_chain": [
+          "MOD00_FNAAC9",
+          "MOD00_FNACCE",
+          "MOD00_FNAECA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNAAC9",
+            "call_site": "0xAB71",
+            "target": "0xACCE",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNACCE",
+            "call_site": "0xACDB",
+            "target": "0xAECA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAC05",
+        "entry": "0xAC05",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAC05"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAC11",
+        "entry": "0xAC11",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xAC25",
+        "call_chain": [
+          "MOD00_FNAC11",
+          "MOD00_FNB0AA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNAC11",
+            "call_site": "0xAC25",
+            "target": "0xB0AA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAC7E",
+        "entry": "0xAC7E",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xAC83",
+        "call_chain": [
+          "MOD00_FNAC7E",
+          "MOD00_FNAFE2"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNAC7E",
+            "call_site": "0xAC83",
+            "target": "0xAFE2",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNACCE",
+        "entry": "0xACCE",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xACDB",
+        "call_chain": [
+          "MOD00_FNACCE",
+          "MOD00_FNAECA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNACCE",
+            "call_site": "0xACDB",
+            "target": "0xAECA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAD09",
+        "entry": "0xAD09",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xAD4F",
+        "call_chain": [
+          "MOD00_FNAD09",
+          "MOD00_FNAE83"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNAD09",
+            "call_site": "0xAD4F",
+            "target": "0xAE83",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNADAB",
+        "entry": "0xADAB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNADAB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNADD4",
+        "entry": "0xADD4",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNADD4"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAE05",
+        "entry": "0xAE05",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAE05"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAE83",
+        "entry": "0xAE83",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAE83"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAE94",
+        "entry": "0xAE94",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAE94"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAEA0",
+        "entry": "0xAEA0",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAEA0"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAEB4",
+        "entry": "0xAEB4",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAEB4"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAECA",
+        "entry": "0xAECA",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAECA"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAEDB",
+        "entry": "0xAEDB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAEDB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAEF0",
+        "entry": "0xAEF0",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAEF0"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAEFC",
+        "entry": "0xAEFC",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAEFC"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF08",
+        "entry": "0xAF08",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF08"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF1A",
+        "entry": "0xAF1A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF1A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF37",
+        "entry": "0xAF37",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF37"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF3F",
+        "entry": "0xAF3F",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF3F"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF4D",
+        "entry": "0xAF4D",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF4D"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF5B",
+        "entry": "0xAF5B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF5B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF69",
+        "entry": "0xAF69",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF69"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF7A",
+        "entry": "0xAF7A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF7A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF82",
+        "entry": "0xAF82",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF82"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF8C",
+        "entry": "0xAF8C",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF8C"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF91",
+        "entry": "0xAF91",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF91"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAF9D",
+        "entry": "0xAF9D",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAF9D"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAFA4",
+        "entry": "0xAFA4",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAFA4"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAFAC",
+        "entry": "0xAFAC",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAFAC"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAFB6",
+        "entry": "0xAFB6",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAFB6"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAFCD",
+        "entry": "0xAFCD",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAFCD"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNAFE2",
+        "entry": "0xAFE2",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNAFE2"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB00A",
+        "entry": "0xB00A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB06C",
+        "entry": "0xB06C",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB06C"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB07B",
+        "entry": "0xB07B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB07B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB08E",
+        "entry": "0xB08E",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB08E"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB0AA",
+        "entry": "0xB0AA",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB0AA"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB116",
+        "entry": "0xB116",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB116"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB123",
+        "entry": "0xB123",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB123"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB148",
+        "entry": "0xB148",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB148"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB16A",
+        "entry": "0xB16A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB16A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB1A4",
+        "entry": "0xB1A4",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB1A4"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB1CF",
+        "entry": "0xB1CF",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB1CF"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB238",
+        "entry": "0xB238",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB238"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB247",
+        "entry": "0xB247",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB247"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB255",
+        "entry": "0xB255",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB25A",
+        "call_chain": [
+          "MOD00_FNB255",
+          "MOD00_FNB247"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB255",
+            "call_site": "0xB25A",
+            "target": "0xB247",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB284",
+        "entry": "0xB284",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB284"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB2CB",
+        "entry": "0xB2CB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB2CB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB497",
+        "entry": "0xB497",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB497",
+        "call_chain": [
+          "MOD00_FNB497",
+          "MOD00_FNB4F6"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB497",
+            "call_site": "0xB497",
+            "target": "0xB4F6",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB4C6",
+        "entry": "0xB4C6",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB4C6"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB4F6",
+        "entry": "0xB4F6",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB4F6"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB507",
+        "entry": "0xB507",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB507"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB516",
+        "entry": "0xB516",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB516"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB63A",
+        "entry": "0xB63A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB63A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB6F4",
+        "entry": "0xB6F4",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB72B",
+        "call_chain": [
+          "MOD00_FNB6F4",
+          "MOD00_FNAFA4"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB6F4",
+            "call_site": "0xB72B",
+            "target": "0xAFA4",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB765",
+        "entry": "0xB765",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB765"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB7D1",
+        "entry": "0xB7D1",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB7D1"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB7ED",
+        "entry": "0xB7ED",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB7FD",
+        "call_chain": [
+          "MOD00_FNB7ED",
+          "MOD00_FNAF08"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB7ED",
+            "call_site": "0xB7FD",
+            "target": "0xAF08",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB862",
+        "entry": "0xB862",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB8BB",
+        "call_chain": [
+          "MOD00_FNB862",
+          "MOD00_FNAF08"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB862",
+            "call_site": "0xB8BB",
+            "target": "0xAF08",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB940",
+        "entry": "0xB940",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xB967",
+        "call_chain": [
+          "MOD00_FNB940",
+          "MOD00_FNAF7A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNB940",
+            "call_site": "0xB967",
+            "target": "0xAF7A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB987",
+        "entry": "0xB987",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB987"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB993",
+        "entry": "0xB993",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNB993"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNB9A7",
+        "entry": "0xB9A7",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xB9AB",
+        "call_chain": [
+          "MOD00_FNB9A7"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNBA42",
+        "entry": "0xBA42",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNBA42"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNBFD6",
+        "entry": "0xBFD6",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FNBFD6",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNBFD6",
+            "call_site": "0xBFE9",
+            "target": "0xBFFA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNBFFA",
+        "entry": "0xBFFA",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC008",
+        "entry": "0xC008",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNC008"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC019",
+        "entry": "0xC019",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC019",
+        "call_chain": [
+          "MOD00_FNC019"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC045",
+        "entry": "0xC045",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC045"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC049",
+        "entry": "0xC049",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNC049"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC05C",
+        "entry": "0xC05C",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC05C"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC069",
+        "entry": "0xC069",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC070",
+        "call_chain": [
+          "MOD00_FNC069"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC07E",
+        "entry": "0xC07E",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC089",
+        "call_chain": [
+          "MOD00_FNC07E"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC097",
+        "entry": "0xC097",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC0A6",
+        "call_chain": [
+          "MOD00_FNC097"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC0C2",
+        "entry": "0xC0C2",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xC0CF",
+        "call_chain": [
+          "MOD00_FNC0C2"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC0E6",
+        "entry": "0xC0E6",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC0E6"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC0EF",
+        "entry": "0xC0EF",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC0EF"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC100",
+        "entry": "0xC100",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC100"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNC156",
+        "entry": "0xC156",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNC156"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCB05",
+        "entry": "0xCB05",
+        "direct_cfg_peak_candidate_bytes": 6,
+        "peak_at": "0xCB3D",
+        "call_chain": [
+          "MOD00_FNCB05"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCBBC",
+        "entry": "0xCBBC",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNCBBC"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCBFE",
+        "entry": "0xCBFE",
+        "direct_cfg_peak_candidate_bytes": 11,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNCBFE",
+          "MOD00_FNCC84",
+          "MOD00_FNCE75",
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCBFE",
+            "call_site": "0xCC22",
+            "target": "0xCC84",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCC84",
+            "call_site": "0xCCC1",
+            "target": "0xCE75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCE75",
+            "call_site": "0xCE7D",
+            "target": "0xD11A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCC26",
+        "entry": "0xCC26",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FNCC26",
+          "MOD00_FNCC75",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCC26",
+            "call_site": "0xCC71",
+            "target": "0xCC75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCC75",
+            "call_site": "0xCC7A",
+            "target": "0xBFFA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCC75",
+        "entry": "0xCC75",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FNCC75",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCC75",
+            "call_site": "0xCC7A",
+            "target": "0xBFFA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCC84",
+        "entry": "0xCC84",
+        "direct_cfg_peak_candidate_bytes": 9,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNCC84",
+          "MOD00_FNCE75",
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCC84",
+            "call_site": "0xCCC1",
+            "target": "0xCE75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCE75",
+            "call_site": "0xCE7D",
+            "target": "0xD11A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCD10",
+        "entry": "0xCD10",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FNCD10",
+          "MOD00_FNCC75",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCD10",
+            "call_site": "0xCD23",
+            "target": "0xCC75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCC75",
+            "call_site": "0xCC7A",
+            "target": "0xBFFA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCD27",
+        "entry": "0xCD27",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCD27",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCD27",
+            "call_site": "0xCD27",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCD4B",
+        "entry": "0xCD4B",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCD4B",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCD4B",
+            "call_site": "0xCD4B",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCDA1",
+        "entry": "0xCDA1",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCDA1",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCDA1",
+            "call_site": "0xCDA1",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCDC9",
+        "entry": "0xCDC9",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCDC9",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCDC9",
+            "call_site": "0xCDC9",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCDE8",
+        "entry": "0xCDE8",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0xD0F2",
+        "call_chain": [
+          "MOD00_FNCDE8",
+          "MOD00_FND04E",
+          "MOD00_FND0FF"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCDE8",
+            "call_site": "0xCE04",
+            "target": "0xD04E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND04E",
+            "call_site": "0xD0F2",
+            "target": "0xD0FF",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCE33",
+        "entry": "0xCE33",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xD248",
+        "call_chain": [
+          "MOD00_FNCE33",
+          "MOD00_FND20C",
+          "MOD00_FNC05C"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCE33",
+            "call_site": "0xCE5D",
+            "target": "0xD20C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND20C",
+            "call_site": "0xD248",
+            "target": "0xC05C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCE75",
+        "entry": "0xCE75",
+        "direct_cfg_peak_candidate_bytes": 7,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNCE75",
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCE75",
+            "call_site": "0xCE7D",
+            "target": "0xD11A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCE8C",
+        "entry": "0xCE8C",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xC089",
+        "call_chain": [
+          "MOD00_FNCE8C",
+          "MOD00_FND28B",
+          "MOD00_FNC07E"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCE8C",
+            "call_site": "0xCEA6",
+            "target": "0xD28B",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND28B",
+            "call_site": "0xD2B1",
+            "target": "0xC07E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCEFB",
+        "entry": "0xCEFB",
+        "direct_cfg_peak_candidate_bytes": 6,
+        "peak_at": "0xDCD3",
+        "call_chain": [
+          "MOD00_FNCEFB",
+          "MOD00_FNDADE",
+          "MOD00_FNDCAC",
+          "MOD00_FND1FB"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCEFB",
+            "call_site": "0xCFB5",
+            "target": "0xDADE",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNDADE",
+            "call_site": "0xDB5B",
+            "target": "0xDCAC",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNDCAC",
+            "call_site": "0xDCD3",
+            "target": "0xD1FB",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCFC4",
+        "entry": "0xCFC4",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCFC4",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCFC4",
+            "call_site": "0xCFC4",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNCFEF",
+        "entry": "0xCFEF",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FNCFEF",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNCFEF",
+            "call_site": "0xD001",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND01D",
+        "entry": "0xD01D",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FND01D",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND01D",
+            "call_site": "0xD01D",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND04E",
+        "entry": "0xD04E",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xD0F2",
+        "call_chain": [
+          "MOD00_FND04E",
+          "MOD00_FND0FF"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND04E",
+            "call_site": "0xD0F2",
+            "target": "0xD0FF",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND0FF",
+        "entry": "0xD0FF",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND0FF"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND11A",
+        "entry": "0xD11A",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND1E1",
+        "entry": "0xD1E1",
+        "direct_cfg_peak_candidate_bytes": 5,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FND1E1",
+          "MOD00_FND251",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND1E1",
+            "call_site": "0xD1F7",
+            "target": "0xD251",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND251",
+            "call_site": "0xD254",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND1FB",
+        "entry": "0xD1FB",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND1FB"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND20C",
+        "entry": "0xD20C",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xD248",
+        "call_chain": [
+          "MOD00_FND20C",
+          "MOD00_FNC05C"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND20C",
+            "call_site": "0xD248",
+            "target": "0xC05C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND251",
+        "entry": "0xD251",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FND251",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND251",
+            "call_site": "0xD254",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND28B",
+        "entry": "0xD28B",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC089",
+        "call_chain": [
+          "MOD00_FND28B",
+          "MOD00_FNC07E"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND28B",
+            "call_site": "0xD2B1",
+            "target": "0xC07E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND2D6",
+        "entry": "0xD2D6",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC089",
+        "call_chain": [
+          "MOD00_FND2D6",
+          "MOD00_FNC07E"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND2D6",
+            "call_site": "0xD2FC",
+            "target": "0xC07E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND321",
+        "entry": "0xD321",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC089",
+        "call_chain": [
+          "MOD00_FND321",
+          "MOD00_FNC07E"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND321",
+            "call_site": "0xD347",
+            "target": "0xC07E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND365",
+        "entry": "0xD365",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC0CF",
+        "call_chain": [
+          "MOD00_FND365",
+          "MOD00_FNC0C2"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND365",
+            "call_site": "0xD38B",
+            "target": "0xC0C2",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND3A2",
+        "entry": "0xD3A2",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND3A2",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND3A2",
+            "call_site": "0xD3C6",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND3CD",
+        "entry": "0xD3CD",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND3CD",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND3CD",
+            "call_site": "0xD3F1",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND3F8",
+        "entry": "0xD3F8",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND3F8",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND3F8",
+            "call_site": "0xD41C",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND423",
+        "entry": "0xD423",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND44E",
+        "entry": "0xD44E",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FND44E",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND44E",
+            "call_site": "0xD472",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND49E",
+        "entry": "0xD49E",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND49E"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND5C6",
+        "entry": "0xD5C6",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND5C6"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND61E",
+        "entry": "0xD61E",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND61E"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND676",
+        "entry": "0xD676",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND676"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND6B9",
+        "entry": "0xD6B9",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND6B9"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND6FC",
+        "entry": "0xD6FC",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND6FC"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND73B",
+        "entry": "0xD73B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND73B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND77E",
+        "entry": "0xD77E",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xD787",
+        "call_chain": [
+          "MOD00_FND77E",
+          "MOD00_FNC045"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND77E",
+            "call_site": "0xD787",
+            "target": "0xC045",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND7C5",
+        "entry": "0xD7C5",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND7C5"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND7F8",
+        "entry": "0xD7F8",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND7F8"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND82D",
+        "entry": "0xD82D",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xD836",
+        "call_chain": [
+          "MOD00_FND82D",
+          "MOD00_FNC045"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND82D",
+            "call_site": "0xD836",
+            "target": "0xC045",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND881",
+        "entry": "0xD881",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND881"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND8C9",
+        "entry": "0xD8C9",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xBFFD",
+        "call_chain": [
+          "MOD00_FND8C9",
+          "MOD00_FNBFFA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND8C9",
+            "call_site": "0xD8CF",
+            "target": "0xBFFA",
+            "kind": "tail-call",
+            "return_frame_bytes": 0
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND8E0",
+        "entry": "0xD8E0",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FND8E0",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND8E0",
+            "call_site": "0xD8E0",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND967",
+        "entry": "0xD967",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xC00E",
+        "call_chain": [
+          "MOD00_FND967",
+          "MOD00_FNC008"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FND967",
+            "call_site": "0xD967",
+            "target": "0xC008",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FND9FE",
+        "entry": "0xD9FE",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FND9FE"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDA2D",
+        "entry": "0xDA2D",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xDA2D",
+        "call_chain": [
+          "MOD00_FNDA2D"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDA50",
+        "entry": "0xDA50",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xDA2D",
+        "call_chain": [
+          "MOD00_FNDA50",
+          "MOD00_FNDA2D"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDA50",
+            "call_site": "0xDA55",
+            "target": "0xDA2D",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDADE",
+        "entry": "0xDADE",
+        "direct_cfg_peak_candidate_bytes": 4,
+        "peak_at": "0xDCD3",
+        "call_chain": [
+          "MOD00_FNDADE",
+          "MOD00_FNDCAC",
+          "MOD00_FND1FB"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDADE",
+            "call_site": "0xDB5B",
+            "target": "0xDCAC",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNDCAC",
+            "call_site": "0xDCD3",
+            "target": "0xD1FB",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDB5F",
+        "entry": "0xDB5F",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDB5F"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDB94",
+        "entry": "0xDB94",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDB94"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDBC1",
+        "entry": "0xDBC1",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDBC1"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDBEE",
+        "entry": "0xDBEE",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDBEE"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDC20",
+        "entry": "0xDC20",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDC20"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDC52",
+        "entry": "0xDC52",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDC52"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDC7F",
+        "entry": "0xDC7F",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDC7F"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDCAC",
+        "entry": "0xDCAC",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xDCD3",
+        "call_chain": [
+          "MOD00_FNDCAC",
+          "MOD00_FND1FB"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDCAC",
+            "call_site": "0xDCD3",
+            "target": "0xD1FB",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDCD7",
+        "entry": "0xDCD7",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xDCEA",
+        "call_chain": [
+          "MOD00_FNDCD7"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDCF9",
+        "entry": "0xDCF9",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xDD03",
+        "call_chain": [
+          "MOD00_FNDCF9"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDD48",
+        "entry": "0xDD48",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xDD64",
+        "call_chain": [
+          "MOD00_FNDD48"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDD7B",
+        "entry": "0xDD7B",
+        "direct_cfg_peak_candidate_bytes": 1,
+        "peak_at": "0xDD98",
+        "call_chain": [
+          "MOD00_FNDD7B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDDC2",
+        "entry": "0xDDC2",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xDD03",
+        "call_chain": [
+          "MOD00_FNDDC2",
+          "MOD00_FNDCF9"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDDC2",
+            "call_site": "0xDDC2",
+            "target": "0xDCF9",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDDF4",
+        "entry": "0xDDF4",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xDDFC",
+        "call_chain": [
+          "MOD00_FNDDF4",
+          "MOD00_FNAE83"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDDF4",
+            "call_site": "0xDDFC",
+            "target": "0xAE83",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDE49",
+        "entry": "0xDE49",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDE49"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDE58",
+        "entry": "0xDE58",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xDE72",
+        "call_chain": [
+          "MOD00_FNDE58",
+          "MOD00_FNB0AA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDE58",
+            "call_site": "0xDE72",
+            "target": "0xB0AA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDE9E",
+        "entry": "0xDE9E",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xDEB8",
+        "call_chain": [
+          "MOD00_FNDE9E",
+          "MOD00_FNB0AA"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDE9E",
+            "call_site": "0xDEB8",
+            "target": "0xB0AA",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDEFC",
+        "entry": "0xDEFC",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xDF13",
+        "call_chain": [
+          "MOD00_FNDEFC",
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDEFC",
+            "call_site": "0xDF13",
+            "target": "0xB00A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDF24",
+        "entry": "0xDF24",
+        "direct_cfg_peak_candidate_bytes": 13,
+        "peak_at": "0xC04D",
+        "call_chain": [
+          "MOD00_FNDF24",
+          "MOD00_FNCBFE",
+          "MOD00_FNCC84",
+          "MOD00_FNCE75",
+          "MOD00_FND11A",
+          "MOD00_FND423",
+          "MOD00_FNC049"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNDF24",
+            "call_site": "0x45B2",
+            "target": "0xCBFE",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCBFE",
+            "call_site": "0xCC22",
+            "target": "0xCC84",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCC84",
+            "call_site": "0xCCC1",
+            "target": "0xCE75",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FNCE75",
+            "call_site": "0xCE7D",
+            "target": "0xD11A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND11A",
+            "call_site": "0xD174",
+            "target": "0xD423",
+            "kind": "call",
+            "return_frame_bytes": 2
+          },
+          {
+            "caller": "MOD00_FND423",
+            "call_site": "0xD447",
+            "target": "0xC049",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDFBD",
+        "entry": "0xDFBD",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDFBD"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNDFC9",
+        "entry": "0xDFC9",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNDFC9"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE02F",
+        "entry": "0xE02F",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xE051",
+        "call_chain": [
+          "MOD00_FNE02F",
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE02F",
+            "call_site": "0xE051",
+            "target": "0xB00A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE156",
+        "entry": "0xE156",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE208",
+        "call_chain": [
+          "MOD00_FNE156",
+          "MOD00_FNAFA4"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE156",
+            "call_site": "0xE208",
+            "target": "0xAFA4",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE164",
+        "entry": "0xE164",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE176",
+        "call_chain": [
+          "MOD00_FNE164",
+          "MOD00_FNB00A"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE164",
+            "call_site": "0xE176",
+            "target": "0xB00A",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE290",
+        "entry": "0xE290",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE29D",
+        "call_chain": [
+          "MOD00_FNE290",
+          "MOD00_FNB08E"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE290",
+            "call_site": "0xE29D",
+            "target": "0xB08E",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE2A5",
+        "entry": "0xE2A5",
+        "direct_cfg_peak_candidate_bytes": 3,
+        "peak_at": "0xE363",
+        "call_chain": [
+          "MOD00_FNE2A5",
+          "MOD00_FNADD4"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE2A5",
+            "call_site": "0xE363",
+            "target": "0xADD4",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE49B",
+        "entry": "0xE49B",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE4E4",
+        "call_chain": [
+          "MOD00_FNE49B",
+          "MOD00_FNAF08"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE49B",
+            "call_site": "0xE4E4",
+            "target": "0xAF08",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE57B",
+        "entry": "0xE57B",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE57B"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE5B9",
+        "entry": "0xE5B9",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE602",
+        "call_chain": [
+          "MOD00_FNE5B9",
+          "MOD00_FNAF8C"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE5B9",
+            "call_site": "0xE602",
+            "target": "0xAF8C",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE727",
+        "entry": "0xE727",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE727"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE72E",
+        "entry": "0xE72E",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE72E"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE74A",
+        "entry": "0xE74A",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE74A"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE778",
+        "entry": "0xE778",
+        "direct_cfg_peak_candidate_bytes": 2,
+        "peak_at": "0xE782",
+        "call_chain": [
+          "MOD00_FNE778",
+          "MOD00_FNAFCD"
+        ],
+        "call_edges": [
+          {
+            "caller": "MOD00_FNE778",
+            "call_site": "0xE782",
+            "target": "0xAFCD",
+            "kind": "call",
+            "return_frame_bytes": 2
+          }
+        ],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE7C5",
+        "entry": "0xE7C5",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE7C5"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE80F",
+        "entry": "0xE80F",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE80F"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE815",
+        "entry": "0xE815",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE815"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      },
+      {
+        "id": "MOD00_FNE853",
+        "entry": "0xE853",
+        "direct_cfg_peak_candidate_bytes": 0,
+        "peak_at": null,
+        "call_chain": [
+          "MOD00_FNE853"
+        ],
+        "call_edges": [],
+        "unresolved_tail_calls": [],
+        "unresolved_instructions": [],
+        "recursive": false,
+        "unbounded_stack_cycle": false,
+        "incomplete": false,
+        "notes": []
+      }
+    ],
+    "limits": [
+      "The priority sum assumes one active ISR per configured level and combines independent maxima; exact EAL windows, live data aliases and source-to-image identity are not composed.",
+      "The priority candidate fails closed for missing decoded instructions, unresolved call/tail-call targets, computed control flow, recursion, positive-SP cycles, or an unsupported SP-write profile.",
+      "SP writes are inventoried; only the pinned image's literal SP=0xC3 writes are classified, not generalized as arbitrary stack resets.",
+      "The input CFG is inferred from the pinned disassembly and is not a proof of source-to-image identity.",
+      "A profile marked complete covers only its decoded direct CFG; it is not proof of natural runtime reachability."
+    ]
+  },
+  "interpretation": "Кандидат максимальной глубины по прямому CFG собранного pinned ASM; это не динамический high-water и не измерение физического ЭБУ.",
+  "reference_comparison": {
+    "reference_stack_audit_sha256": "80934A05B3855055432E1B1842CCAA9E7D5242C03248EC79EA89B94FDEF7FBB7",
+    "reference_binary_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "source_cfg_complete": true,
+    "reference_cfg_complete": true,
+    "source_function_count": 198,
+    "reference_function_count": 198,
+    "source_root_count": 20,
+    "reference_root_count": 20,
+    "function_id_overlap_count": 197,
+    "source_only_function_ids": [
+      "MOD00_FNBA42"
+    ],
+    "reference_only_function_ids": [
+      "MOD00_FN0013"
+    ],
+    "common_function_peak_differences": [],
+    "common_function_peaks_equal": true,
+    "root_names_equal": true,
+    "root_entry_differences": [
+      {
+        "name": "external-1",
+        "source_entry": "0xBA42",
+        "reference_entry": "0x0013"
+      }
+    ],
+    "root_peak_differences": [],
+    "common_root_peaks_equal": true,
+    "source_priority_candidate_bytes": 51,
+    "reference_priority_candidate_bytes": 51,
+    "priority_candidates_equal": true,
+    "source_candidate_headroom_bytes": 9,
+    "reference_candidate_headroom_bytes": 9,
+    "source_candidate_fits_window": true,
+    "reference_candidate_fits_window": true,
+    "comparison_passed": true,
+    "reference_stack_audit_path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\stack-audit.json"
+  }
+}

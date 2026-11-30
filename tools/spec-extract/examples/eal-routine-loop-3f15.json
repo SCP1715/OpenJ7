@@ -1,0 +1,53 @@
+{
+  "id": "RESET-EAL-ROUTINE-3F15-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "stimulus": {
+    "description": "Проверить естественный reset-started цикл с четырьмя окнами SETB EAL в прямой таблице и выходом из неё без debugger-записи RAM/SFR.",
+    "debugger_data_writes": "none"
+  },
+  "checkpoint_sequence": [
+    {
+      "id": "eal-enable",
+      "breakpoint": "0x3F15",
+      "repeat": 4,
+      "expected_snapshots": [
+        { "PC": 4278206229, "SP": 195, "IEN0": 29, "IP0": 52, "IP1": 44, "I_0000": 131 },
+        { "PC": 4278206229, "SP": 195, "IEN0": 29, "IP0": 52, "IP1": 44, "I_0000": 135 },
+        { "PC": 4278206229, "SP": 195, "IEN0": 29, "IP0": 52, "IP1": 44, "I_0000": 139 },
+        { "PC": 4278206229, "SP": 195, "IEN0": 29, "IP0": 52, "IP1": 44, "I_0000": 143 }
+      ]
+    },
+    {
+      "id": "loop-exit",
+      "breakpoint": "0x3F20",
+      "expected_snapshot": {
+        "PC": 4278206240,
+        "SP": 195,
+        "IEN0": 157,
+        "IP0": 52,
+        "IP1": 44,
+        "I_0000": 144,
+        "I_0080": 45,
+        "I_0081": 203,
+        "I_0082": 47,
+        "I_0083": 245,
+        "I_008C": 15,
+        "I_008D": 203,
+        "I_008E": 17,
+        "I_008F": 245
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "IEN0", "IP0", "IP1", "PSW"],
+    "ram": [
+      { "space": "I", "start": "0x00", "length": 8 },
+      { "space": "I", "start": "0x80", "length": 16 }
+    ]
+  }
+}

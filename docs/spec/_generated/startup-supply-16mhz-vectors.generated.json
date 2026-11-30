@@ -1,0 +1,581 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-SUPPLY-RAW-3C-16MHZ-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "C509-L simulator analog inputs before reset-started startup at the family nominal 16 MHz clock.",
+        "expected_snapshot": {
+          "X:0xF80D": "0x3C",
+          "X:0xF951": "0x3C",
+          "X:0xF978": "0x55",
+          "I:0x50": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 24867728,
+          "X_F80D": 60,
+          "X_F950": 0,
+          "X_F951": 60,
+          "X_F978": 85,
+          "I_0050": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "X:0xF80D": {
+            "expected": [
+              60
+            ],
+            "observed": [
+              60
+            ],
+            "matches": true
+          },
+          "X:0xF951": {
+            "expected": [
+              60
+            ],
+            "observed": [
+              60
+            ],
+            "matches": true
+          },
+          "X:0xF978": {
+            "expected": [
+              85
+            ],
+            "observed": [
+              85
+            ],
+            "matches": true
+          },
+          "I:0x50": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 1.18
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 24867728,
+            "X_F80D": 60,
+            "X_F950": 0,
+            "X_F951": 60,
+            "X_F978": 85,
+            "I_0050": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7FFBA25A013FAE1DC8F631510FDDA55950F1AAF9417FBCCCD043E6B69C8D8637",
+        "log_sha256": "C8252D7BBBA77F0674AE11B754A013BE07B8C695D4D9052C732B817BD1A15C0E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.uvproj",
+        "staged_project_sha256": "AD29FA2BE6EA15D976C3EE3417A25F5F1B21FF247CAA21AE07E8AEE7C6CEA27C",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-3C-16MHZ-20261031.uvopt",
+        "staged_project_options_sha256": "F73357AB9DE9DF924E31CCF95F42F75A4B0A0F22D9B4BBE24493B2FD23559C6C"
+      }
+    },
+    {
+      "id": "STARTUP-SUPPLY-RAW-3D-16MHZ-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "C509-L simulator analog inputs before reset-started startup at the family nominal 16 MHz clock.",
+        "expected_snapshot": {
+          "X:0xF80D": "0x3D",
+          "X:0xF951": "0x3D",
+          "X:0xF978": "0x07",
+          "I:0x50": "0xFF"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 24867735,
+          "X_F80D": 61,
+          "X_F950": 0,
+          "X_F951": 61,
+          "X_F978": 7,
+          "I_0050": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "X:0xF80D": {
+            "expected": [
+              61
+            ],
+            "observed": [
+              61
+            ],
+            "matches": true
+          },
+          "X:0xF951": {
+            "expected": [
+              61
+            ],
+            "observed": [
+              61
+            ],
+            "matches": true
+          },
+          "X:0xF978": {
+            "expected": [
+              7
+            ],
+            "observed": [
+              7
+            ],
+            "matches": true
+          },
+          "I:0x50": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 1.2
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 24867735,
+            "X_F80D": 61,
+            "X_F950": 0,
+            "X_F951": 61,
+            "X_F978": 7,
+            "I_0050": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "E14A7C6C5F30EF5F5EADE9CCB0366A27C034A0FC9D1ACC2266F5FDA1908FCB07",
+        "log_sha256": "73FC24FD59A72DE80006A59082F81B64E1FAE2F79148271D531503967DC048B4",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.uvproj",
+        "staged_project_sha256": "2DBEAB9FAA0F5FE6527922A13BD35CA9BF79D7194CCA4A5823FD1094B77975EF",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-3D-16MHZ-20261031.uvopt",
+        "staged_project_options_sha256": "0A7861540A1B424A7046D5A6F0825B33A8A2F827F983AE9AB4913B95D07E08E8"
+      }
+    },
+    {
+      "id": "STARTUP-SUPPLY-RAW-AD-16MHZ-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "C509-L simulator analog inputs before reset-started startup at the family nominal 16 MHz clock.",
+        "expected_snapshot": {
+          "X:0xF80D": "0xAD",
+          "X:0xF951": "0xAD",
+          "X:0xF978": "0xD4",
+          "I:0x50": "0x24"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 24867735,
+          "X_F80D": 173,
+          "X_F950": 0,
+          "X_F951": 173,
+          "X_F978": 212,
+          "I_0050": 36
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "X:0xF80D": {
+            "expected": [
+              173
+            ],
+            "observed": [
+              173
+            ],
+            "matches": true
+          },
+          "X:0xF951": {
+            "expected": [
+              173
+            ],
+            "observed": [
+              173
+            ],
+            "matches": true
+          },
+          "X:0xF978": {
+            "expected": [
+              212
+            ],
+            "observed": [
+              212
+            ],
+            "matches": true
+          },
+          "I:0x50": {
+            "expected": [
+              36
+            ],
+            "observed": [
+              36
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 3.4
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 24867735,
+            "X_F80D": 173,
+            "X_F950": 0,
+            "X_F951": 173,
+            "X_F978": 212,
+            "I_0050": 36
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "6DF15F596EF44C9437D01B2DDBC3076DA9D1B65E8478659CDCC9B180728DC5B3",
+        "log_sha256": "74BF4B2C177E99760211FC2D37318630A48CE4DDABC27FA44DE571393B7349E1",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.uvproj",
+        "staged_project_sha256": "6FFB7748C03DE1F8C7049F7BE661756B06C46FDADB2BE1003A86E5AEDE0B6427",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-AD-16MHZ-20261031.uvopt",
+        "staged_project_options_sha256": "0C1151DE48E0B02D61BB86A4E2B852636C454805C6AA2B55C12A348EA09F58B0"
+      }
+    },
+    {
+      "id": "STARTUP-SUPPLY-RAW-AE-16MHZ-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "C509-L simulator analog inputs before reset-started startup at the family nominal 16 MHz clock.",
+        "expected_snapshot": {
+          "X:0xF80D": "0xAE",
+          "X:0xF951": "0xAE",
+          "X:0xF978": "0x55",
+          "I:0x50": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 24867738,
+          "X_F80D": 174,
+          "X_F950": 0,
+          "X_F951": 174,
+          "X_F978": 85,
+          "I_0050": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "X:0xF80D": {
+            "expected": [
+              174
+            ],
+            "observed": [
+              174
+            ],
+            "matches": true
+          },
+          "X:0xF951": {
+            "expected": [
+              174
+            ],
+            "observed": [
+              174
+            ],
+            "matches": true
+          },
+          "X:0xF978": {
+            "expected": [
+              85
+            ],
+            "observed": [
+              85
+            ],
+            "matches": true
+          },
+          "I:0x50": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 3.42
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 24867738,
+            "X_F80D": 174,
+            "X_F950": 0,
+            "X_F951": 174,
+            "X_F978": 85,
+            "I_0050": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\j7esa_v0.4.9_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "18CD38239ED5AD989185960B385BA1A1B0D3FC44E35FC1E50BC59B5CF93C825B",
+        "log_sha256": "9D866292BCF2C1494639CF5A5F5308092A3D2FD521794DA0186D4DE871CE672B",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.uvproj",
+        "staged_project_sha256": "8B469158F35CF5257F67F02980F2B56893B2938D3EC25341A257D8ADBFC7F594",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-supply-16mhz-20261031\\openj7_STARTUP-SUPPLY-RAW-AE-16MHZ-20261031.uvopt",
+        "staged_project_options_sha256": "A8223336B726CD2F746AA15457ACE1D12552EC48DFD084FB48E1C4D773A0EDDB"
+      }
+    }
+  ],
+  "count": 4,
+  "status": "measured"
+}

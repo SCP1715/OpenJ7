@@ -1,0 +1,3491 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FNDF24-BB_18E4-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_18E4->0x18EE",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x18E8",
+        "instruction": "JNB bit 0xE6,0x18EE",
+        "selected_outcome": "taken",
+        "branch_successor": "0x18EE",
+        "fallthrough_successor": "0x18EB",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196462,
+          "CYCLE": 2,
+          "D_00E0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x18EE",
+        "observed_pc": "0x18EE",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x18E8",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x18EE"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0018EE",
+            "CYCLE": 2,
+            "D_00E0": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x18EE; simulator snapshot observed 0x18EE.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7A033B7B65EB9E1D1A8E5F539CF8037A1B3511C18FBB7BE050832089130F0C5B",
+        "log_sha256": "D585939133D524D8F6BA30068628C9C6444A84CC4890BDE8D5640F2CE6EA2B9F",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_18E4-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_18E4->0x18EB",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x18E8",
+        "instruction": "JNB bit 0xE6,0x18EE",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x18EE",
+        "fallthrough_successor": "0x18EB",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                64
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196459,
+          "CYCLE": 2,
+          "D_00E0": 64,
+          "ACC": 64,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x18EB",
+        "observed_pc": "0x18EB",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x18E8",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                64
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x18EB"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0018EB",
+            "CYCLE": 2,
+            "D_00E0": 64,
+            "ACC": 64,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x18EB; simulator snapshot observed 0x18EB.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18E4-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5090A5EC7CD09257F5840CE59D87B9A6A827EDC464A4764B5BFD6D6279716EBE",
+        "log_sha256": "C10BA4AA25EE918682B6DDA6AFE530FFF6E1FDCA145DFA1BFA262E3B7A8CBA76",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_18EE-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_18EE->0x1929",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1918",
+        "instruction": "JNB bit 0xE2,0x1929",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1929",
+        "fallthrough_successor": "0x191B",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196521,
+          "CYCLE": 2,
+          "D_00E0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1929",
+        "observed_pc": "0x1929",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1918",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1929"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001929",
+            "CYCLE": 2,
+            "D_00E0": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1929; simulator snapshot observed 0x1929.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "979B9F2D599C85FAC0C617261A5AB04E92C4900DAEE5D556D870DF44ADFDB08E",
+        "log_sha256": "7FBC0D68A30D4A9659A1B8E31C064190A6D68A057F018619F0277FB83EF074DA",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_18EE-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_18EE->0x191B",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1918",
+        "instruction": "JNB bit 0xE2,0x1929",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1929",
+        "fallthrough_successor": "0x191B",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                4
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196507,
+          "CYCLE": 2,
+          "D_00E0": 4,
+          "ACC": 4,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x191B",
+        "observed_pc": "0x191B",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1918",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                4
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x191B"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00191B",
+            "CYCLE": 2,
+            "D_00E0": 4,
+            "ACC": 4,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x191B; simulator snapshot observed 0x191B.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_18EE-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "C2C1BAA624C307925582E1DABD8CF51CB2D1A7A9C0478000E29A1C285B453676",
+        "log_sha256": "460C085B1A1BFA66A1CB19BFEFB2DCA2D3D8A942A4E47769899CF8D08E70FDEA",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_193D-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_193D->0x1968",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1957",
+        "instruction": "JZ 0x1968",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1968",
+        "fallthrough_successor": "0x1959",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196584,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1968",
+        "observed_pc": "0x1968",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1957",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1968"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001968",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1968; simulator snapshot observed 0x1968.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "171B321D3C8B711E14DFEBF3E56794212BA7FF44371F3AD0CD39E2EAA1704EBC",
+        "log_sha256": "7E52C8C686A94FD5F2D1E1DFFC7BF36230BC4AEACB7FFF59C34A64F7032E521C",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_193D-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_193D->0x1959",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1957",
+        "instruction": "JZ 0x1968",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1968",
+        "fallthrough_successor": "0x1959",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196569,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1959",
+        "observed_pc": "0x1959",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1957",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1959"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001959",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1959; simulator snapshot observed 0x1959.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_193D-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "BF7DC58ACF0871B0FC192F9FAFA9D05ACD0B951CC6186C03FEA808488186EBE0",
+        "log_sha256": "5AC29D83FFD77740BB66A160AA48819B0B35677E53334C0F665F70999580E1D6",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1959-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1959->0x1961",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x195C",
+        "instruction": "CJNE A,#0xA5,0x1961",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1961",
+        "fallthrough_successor": "0x195F",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0xA6"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196577,
+          "CYCLE": 2,
+          "ACC": 166,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1961",
+        "observed_pc": "0x1961",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x195C",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0xA6"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1961"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001961",
+            "CYCLE": 2,
+            "ACC": 166,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1961; simulator snapshot observed 0x1961.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "39278AC952C3D1A91E90FD5560CB536D68B6C9D301050460A96BE25D94611C00",
+        "log_sha256": "1C616E10605FFB786B5078829B4AC3A65A4611C399E734207EC23310244315E7",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1959-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1959->0x195F",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x195C",
+        "instruction": "CJNE A,#0xA5,0x1961",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1961",
+        "fallthrough_successor": "0x195F",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196575,
+          "CYCLE": 2,
+          "ACC": 165,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x195F",
+        "observed_pc": "0x195F",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x195C",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x195F"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00195F",
+            "CYCLE": 2,
+            "ACC": 165,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x195F; simulator snapshot observed 0x195F.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1959-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "338D4CCEB3B2E427AEC200E1028D9F61CD05154E157D255911E543B533FA7B77",
+        "log_sha256": "D034BB674CFB0AD33D0E884F81CA7383C829DC78A6DFF0DA800C33910927A988",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1993-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1993->0x1993",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1995",
+        "instruction": "DJNZ R0,0x1993",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1993",
+        "fallthrough_successor": "0x1997",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196627,
+          "CYCLE": 2,
+          "D_0000": 1,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1993",
+        "observed_pc": "0x1993",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1995",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1993"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001993",
+            "CYCLE": 2,
+            "D_0000": 1,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1993; simulator snapshot observed 0x1993.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "ACEC0F062A21B620954CBFD55BFBBBFD56900CE89D5446FEA949EEC433C90760",
+        "log_sha256": "7181670E67BAE85CAF254C4ACC1C94BD2535D53DC2A8E99534AA4A64D2582E3E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1993-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1993->0x1997",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1995",
+        "instruction": "DJNZ R0,0x1993",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1993",
+        "fallthrough_successor": "0x1997",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196631,
+          "CYCLE": 2,
+          "D_0000": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1997",
+        "observed_pc": "0x1997",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1995",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1997"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001997",
+            "CYCLE": 2,
+            "D_0000": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1997; simulator snapshot observed 0x1997.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1993-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "64B52FB02B97DE7F276136DEA02E7D859B8E978B91378A05DC56FE1D48FEB084",
+        "log_sha256": "26C84FBE440D36D09BF264DC4411D35D7EC8C13868C8E24664EADD90383667B6",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1999-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1999->0x1999",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x199D",
+        "instruction": "JNZ 0x1999",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1999",
+        "fallthrough_successor": "0x199F",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196633,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1999",
+        "observed_pc": "0x1999",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x199D",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1999"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001999",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1999; simulator snapshot observed 0x1999.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "8256244F509ADE272D789D53A9CB91B36DF0E6E96A35C3EA17ADBECA74903603",
+        "log_sha256": "9C567E42D114E36B7DD102DA0296FC4D503AFA689818458844CF554CF1EF759F",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1999-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1999->0x199F",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x199D",
+        "instruction": "JNZ 0x1999",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1999",
+        "fallthrough_successor": "0x199F",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196639,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x199F",
+        "observed_pc": "0x199F",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x199D",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x199F"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00199F",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x199F; simulator snapshot observed 0x199F.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1999-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "3C559019502CD8F3A42CBC5D6D5D66FB335B04E7A359B32243802DF077468B2D",
+        "log_sha256": "F69F40EAA109FFA728FDCE41625962A91178FC0E4671B6B5FD1F9C35C0B3250A",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_199F-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_199F->0x1A6E",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A62",
+        "instruction": "JZ 0x1A6E",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1A6E",
+        "fallthrough_successor": "0x1A64",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196846,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A6E",
+        "observed_pc": "0x1A6E",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A62",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A6E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A6E",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A6E; simulator snapshot observed 0x1A6E.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "A90E0E7CCEF43EB3B86CF1B3A419EAF477DDF09D8375162C373925030D087258",
+        "log_sha256": "5EAB8740B14132E98CA69011F85769D99A4A2C41D09C95B258E91ABA8345FF01",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_199F-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_199F->0x1A64",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A62",
+        "instruction": "JZ 0x1A6E",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1A6E",
+        "fallthrough_successor": "0x1A64",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196836,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A64",
+        "observed_pc": "0x1A64",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A62",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A64"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A64",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A64; simulator snapshot observed 0x1A64.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_199F-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "00F032BFDE60D8FAD5A1C4D0953927CE73B210C3853B262F3F41C9E5679C54D9",
+        "log_sha256": "D92B48256BF564CCB97E888205333920361D0FA9646141B797908F9595F938DF",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A64-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A64->0x1A6E",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A6A",
+        "instruction": "JZ 0x1A6E",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1A6E",
+        "fallthrough_successor": "0x1A6C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196846,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A6E",
+        "observed_pc": "0x1A6E",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A6A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A6E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A6E",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A6E; simulator snapshot observed 0x1A6E.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1A1C2C56B71A803174920C048372D7037C296C326D31B52A077BED3AEE4365B0",
+        "log_sha256": "73999E81E424173910773B60FE7D3F72D76CC86C4FDCB60CE92B5B54D016FF58",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A64-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A64->0x1A6C",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A6A",
+        "instruction": "JZ 0x1A6E",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1A6E",
+        "fallthrough_successor": "0x1A6C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196844,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A6C",
+        "observed_pc": "0x1A6C",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A6A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A6C"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A6C",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A6C; simulator snapshot observed 0x1A6C.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A64-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "09893C83E053D08826C6195995822D3C8894279F1342DCD9B1EEA836BE2D4EB0",
+        "log_sha256": "B49F4A68EFB6C54BA5F2AE1F0F5CFF08FDB7D5407F0B60C5CD6EB7FD9043AA0D",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A77-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A77->0x1A81",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A7B",
+        "instruction": "CJNE A,#0x55,0x1A81",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1A81",
+        "fallthrough_successor": "0x1A7E",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x56"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196865,
+          "CYCLE": 2,
+          "ACC": 86,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A81",
+        "observed_pc": "0x1A81",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A7B",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x56"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A81"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A81",
+            "CYCLE": 2,
+            "ACC": 86,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A81; simulator snapshot observed 0x1A81.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7DE6193D876127A1446942DA65446A1AA89C2D99FE2FDAD5BCC63B9F22F35996",
+        "log_sha256": "371D454B7784D3600BBAE70A5D358348BF75B7E664935165CEF0289D932FF84B",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A77-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A77->0x1A7E",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A7B",
+        "instruction": "CJNE A,#0x55,0x1A81",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1A81",
+        "fallthrough_successor": "0x1A7E",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196862,
+          "CYCLE": 2,
+          "ACC": 85,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A7E",
+        "observed_pc": "0x1A7E",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A7B",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A7E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A7E",
+            "CYCLE": 2,
+            "ACC": 85,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A7E; simulator snapshot observed 0x1A7E.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A77-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "A4026697B56B455997D731207F817603BB82D8B99FF68BB68E57F6D926BE5188",
+        "log_sha256": "8BD021E51C5119D4D964ECD65248F33D6D9974419BAF7DE3AB3560C4D9F9738C",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A81-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A81->0x1AC1",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A85",
+        "instruction": "JB bit 0xE1,0x1AC1",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1AC1",
+        "fallthrough_successor": "0x1A88",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196929,
+          "CYCLE": 2,
+          "D_00E0": 2,
+          "ACC": 2,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AC1",
+        "observed_pc": "0x1AC1",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A85",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AC1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AC1",
+            "CYCLE": 2,
+            "D_00E0": 2,
+            "ACC": 2,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AC1; simulator snapshot observed 0x1AC1.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "4A3C85114FA9CFC2E244B71AAB525A42E1A15C02F542D434726858C0C8BE0C45",
+        "log_sha256": "466A782F7F72BC851182F4462DF5B9AAA61D8A428C6F8D281F9313252CD02EC6",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A81-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A81->0x1A88",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A85",
+        "instruction": "JB bit 0xE1,0x1AC1",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1AC1",
+        "fallthrough_successor": "0x1A88",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196872,
+          "CYCLE": 2,
+          "D_00E0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A88",
+        "observed_pc": "0x1A88",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A85",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A88"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A88",
+            "CYCLE": 2,
+            "D_00E0": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A88; simulator snapshot observed 0x1A88.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A81-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "FF431F4C5EC9FD6455492EADCC069ED90644AC16E1B04AA205A8E40126047FF2",
+        "log_sha256": "66E1B5375AAF65A3765FD887733A0B3F36FB0B4FA6E75BD1FD66AA67E9C8BD7E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A8F-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A8F->0x1A8F",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A9A",
+        "instruction": "CJNE A,#0xFF,0x1A8F",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1A8F",
+        "fallthrough_successor": "0x1A9D",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196879,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A8F",
+        "observed_pc": "0x1A8F",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A9A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A8F"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A8F",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A8F; simulator snapshot observed 0x1A8F.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1983F735384064C00A6BAB6E4C240DD5F63DEB1911EA1A4244BC0C1A8929B513",
+        "log_sha256": "93F974976A10C58C87AB8E8B46CD615B44ED26FCE53AED6D17A50E1A2409470D",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1A8F-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1A8F->0x1A9D",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1A9A",
+        "instruction": "CJNE A,#0xFF,0x1A8F",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1A8F",
+        "fallthrough_successor": "0x1A9D",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0xFF"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196893,
+          "CYCLE": 2,
+          "ACC": 255,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1A9D",
+        "observed_pc": "0x1A9D",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1A9A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0xFF"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1A9D"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001A9D",
+            "CYCLE": 2,
+            "ACC": 255,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1A9D; simulator snapshot observed 0x1A9D.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1A8F-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "798CCC18DD6C21BA949B102E8686BD693ED3E867A6A3C55F63846AC446DB4711",
+        "log_sha256": "71E9816DBCEA69666BD573D2D93285B8C031FE7D9A421E853A3A330DFCC4B771",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AA2-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AA2->0x1AA2",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1AAB",
+        "instruction": "DJNZ R2,0x1AA2",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1AA2",
+        "fallthrough_successor": "0x1AAD",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196898,
+          "CYCLE": 2,
+          "D_0002": 1,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AA2",
+        "observed_pc": "0x1AA2",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1AAB",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AA2"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AA2",
+            "CYCLE": 2,
+            "D_0002": 1,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AA2; simulator snapshot observed 0x1AA2.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5DD7C243AFE10C89F719681A16928D4E5FF14481FC122E2CA7D470592A040B00",
+        "log_sha256": "CD59906D4FCE321EBF0FB6428F56B498364EC683C96A17FE0FAB33EAD8D375C1",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AA2-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AA2->0x1AAD",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1AAB",
+        "instruction": "DJNZ R2,0x1AA2",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1AA2",
+        "fallthrough_successor": "0x1AAD",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196909,
+          "CYCLE": 2,
+          "D_0002": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AAD",
+        "observed_pc": "0x1AAD",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1AAB",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AAD"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AAD",
+            "CYCLE": 2,
+            "D_0002": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AAD; simulator snapshot observed 0x1AAD.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AA2-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9DE69A759437FC90A85C61A16D2200914E243EEB39FB1D9D5F0C102677D49B3C",
+        "log_sha256": "D7915739BD4D81278EABD44717A03EE8B897B559C98A4FFAECA064679E48805A",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AB9-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AB9->0x1AC1",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1ABB",
+        "instruction": "JZ 0x1AC1",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1AC1",
+        "fallthrough_successor": "0x1ABD",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196929,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AC1",
+        "observed_pc": "0x1AC1",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1ABB",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AC1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AC1",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AC1; simulator snapshot observed 0x1AC1.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "179D032C4872E42F870EB81B2B95F100F16A10F6403CDADA4C2257FA874F483E",
+        "log_sha256": "F24AC2DEEF66BFCD4941840E4DCBADED0A4A51819FCB5D2596FA4D2E1989834F",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AB9-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AB9->0x1ABD",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1ABB",
+        "instruction": "JZ 0x1AC1",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1AC1",
+        "fallthrough_successor": "0x1ABD",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196925,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1ABD",
+        "observed_pc": "0x1ABD",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1ABB",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1ABD"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001ABD",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1ABD; simulator snapshot observed 0x1ABD.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AB9-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "898FDD191DF4576D58B278D77209DA1A4D603D14724F078AFBDCFF7F75F5DD1A",
+        "log_sha256": "AE591FDDBF1FADBB42A90C80999F788536A089995BE33FA0086755B90EC29AA3",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1ACA-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1ACA->0x1ACA",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1ACC",
+        "instruction": "DJNZ 0xF0,0x1ACA",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1ACA",
+        "fallthrough_successor": "0x1ACF",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196938,
+          "CYCLE": 2,
+          "D_00F0": 1,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1ACA",
+        "observed_pc": "0x1ACA",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1ACC",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1ACA"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001ACA",
+            "CYCLE": 2,
+            "D_00F0": 1,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1ACA; simulator snapshot observed 0x1ACA.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "F3774D6E71878A64946086246E8925A5AA25C5932F48832E47DFE0CEC0237EC6",
+        "log_sha256": "344AF99FAD8036EADE289E30EB7A8D7EBFA2CE00491486CD4D75A7910345C0CF",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1ACA-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1ACA->0x1ACF",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1ACC",
+        "instruction": "DJNZ 0xF0,0x1ACA",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1ACA",
+        "fallthrough_successor": "0x1ACF",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196943,
+          "CYCLE": 2,
+          "D_00F0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1ACF",
+        "observed_pc": "0x1ACF",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1ACC",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                1
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1ACF"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001ACF",
+            "CYCLE": 2,
+            "D_00F0": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1ACF; simulator snapshot observed 0x1ACF.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1ACA-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EFF3DAAF5A0840866C3F66E9837FA7B999C7F8A579B387052F9410222F20585B",
+        "log_sha256": "E17519251AA071E7306D0C195C59A6AEACB62026B4F872B9D73CE9C2239EA7D5",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AD2-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AD2->0x1AD2",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1AD7",
+        "instruction": "JNZ 0x1AD2",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1AD2",
+        "fallthrough_successor": "0x1AD9",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196946,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AD2",
+        "observed_pc": "0x1AD2",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1AD7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AD2"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AD2",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AD2; simulator snapshot observed 0x1AD2.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7259EDA8A86446CB79BA3097CAC9B9794CE83B0C375EF283045DFEED54CFB8F9",
+        "log_sha256": "08FC6F3A17C05DE70E0469B4D69E5D06C7BDF985679A23DF71922AF7374A565E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1AD2-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1AD2->0x1AD9",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1AD7",
+        "instruction": "JNZ 0x1AD2",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1AD2",
+        "fallthrough_successor": "0x1AD9",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196953,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1AD9",
+        "observed_pc": "0x1AD9",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1AD7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1AD9"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001AD9",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1AD9; simulator snapshot observed 0x1AD9.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1AD2-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "41EAB3779AD30C1FDFD8284D8CE34335538026C1DE071C1E5EFB6A3D19161F91",
+        "log_sha256": "E21DDD07D0A17F4A24DCC7884CB9AF3F1D5806413DCBC5A6E72FE15AC6BF58C5",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1B7A-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1B7A->0x1B83",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1B7B",
+        "instruction": "JZ 0x1B83",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1B83",
+        "fallthrough_successor": "0x1B7D",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197123,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1B83",
+        "observed_pc": "0x1B83",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1B7B",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1B83"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001B83",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1B83; simulator snapshot observed 0x1B83.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "AED04259999DE1B4BBB58C314BF9AF9E7991B5E520033D4AC1052C9919EA6520",
+        "log_sha256": "5C470BFBF1A682F93C52BD7B45FB6ADA5258B741E8703B54653127C29F4724D8",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1B7A-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1B7A->0x1B7D",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1B7B",
+        "instruction": "JZ 0x1B83",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1B83",
+        "fallthrough_successor": "0x1B7D",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197117,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1B7D",
+        "observed_pc": "0x1B7D",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1B7B",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1B7D"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001B7D",
+            "CYCLE": 2,
+            "ACC": 1,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1B7D; simulator snapshot observed 0x1B7D.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B7A-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5EDF7CFFB586BE7129E8813CE4ABD5A18A31BC09EA48EC9702EDE31CA0DA92D3",
+        "log_sha256": "888ED6666F7FD33E979247FE426544DEFD5DCAA56D77A2FEF528F7E3FA8A7ACA",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1B8D-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1B8D->0x1BA4",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1B9F",
+        "instruction": "JB bit 0x47,0x1BA4",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1BA4",
+        "fallthrough_successor": "0x1BA2",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197156,
+          "CYCLE": 2,
+          "D_0028": 128,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1BA4",
+        "observed_pc": "0x1BA4",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1B9F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1BA4"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001BA4",
+            "CYCLE": 2,
+            "D_0028": 128,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1BA4; simulator snapshot observed 0x1BA4.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "CFAFCA37732A1DFEF5E01EAD3BBB1F2D82B56724A133465EAD31A8E2EC995681",
+        "log_sha256": "7AABE70C44484065079B78708060E00F87665B95E87A0E0CFDC4838A0FC72BE4",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1B8D-FALLTHROUGH",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": "BB_1B8D->0x1BA2",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x1B9F",
+        "instruction": "JB bit 0x47,0x1BA4",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x1BA4",
+        "fallthrough_successor": "0x1BA2",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-FALLTHROUGH.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197154,
+          "CYCLE": 2,
+          "D_0028": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1BA2",
+        "observed_pc": "0x1BA2",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1B9F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1BA2"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001BA2",
+            "CYCLE": 2,
+            "D_0028": 0,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x1BA2; simulator snapshot observed 0x1BA2.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-FALLTHROUGH.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1B8D-FALLTHROUGH.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7E70216B52FA08077259B3A39B7A89BE12CE8B1BAD805485E3378E4F1CE795CD",
+        "log_sha256": "3D39452954748056DC5826999F05C87707B69B79F33E539D08D512104AC27F38",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 34,
+  "status": "measured"
+}

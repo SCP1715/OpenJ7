@@ -1,0 +1,196 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-RETAINED-MARKER-MATCH-SEED-20261031",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "Смоделировать сохранённый startup-marker после RESET; значения вводятся отладчиком перед запуском кода, поэтому это не проверка физического удержания XRAM.",
+        "sample": "Сравнить маркер на gate 0x20A6 и state/output после первого foreground boundary 0x2130"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\j7esa_v0.4.9_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\j7esa_v0.4.9_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 23735776,
+          "X_F8C2": 85,
+          "X_F9C2": 2,
+          "X_F845": 128,
+          "X_F846": 5,
+          "X_F80A": 215,
+          "I_0022": 0,
+          "I_0064": 88,
+          "I_0065": 88
+        },
+        "checkpoints": [
+          {
+            "id": "retained-marker-gate",
+            "values": {
+              "PC": 4278198438,
+              "CYCLE": 1689236,
+              "X_F8C2": 0,
+              "X_F9C2": 2,
+              "X_F845": 0,
+              "X_F846": 0,
+              "X_F80A": 0,
+              "I_0022": 0,
+              "I_0064": 0,
+              "I_0065": 0
+            }
+          },
+          {
+            "id": "first-foreground-boundary",
+            "values": {
+              "PC": 4278198576,
+              "CYCLE": 23735776,
+              "X_F8C2": 85,
+              "X_F9C2": 2,
+              "X_F845": 128,
+              "X_F846": 5,
+              "X_F80A": 215,
+              "I_0022": 0,
+              "I_0064": 88,
+              "I_0065": 88
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "checkpoints": [
+          {
+            "id": "retained-marker-gate",
+            "expected_pc": "0x20A6",
+            "observed_pc": "0x20A6",
+            "matches": true
+          },
+          {
+            "id": "first-foreground-boundary",
+            "expected_pc": "0x2130",
+            "observed_pc": "0x2130",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "X",
+              "address": "0xF8C2",
+              "bytes": [
+                85
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9C2",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [],
+        "run_cycles": 10000000,
+        "checkpoint_sequence": [
+          {
+            "id": "retained-marker-gate",
+            "breakpoint": "0x20A6"
+          },
+          {
+            "id": "first-foreground-boundary",
+            "breakpoint": "0x2130"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "retained-marker-gate",
+          "values": {
+            "PC": "0xFF0020A6",
+            "CYCLE": 1689236,
+            "X_F8C2": 0,
+            "X_F9C2": 2,
+            "X_F845": 0,
+            "X_F846": 0,
+            "X_F80A": 0,
+            "I_0022": 0,
+            "I_0064": 0,
+            "I_0065": 0
+          }
+        },
+        {
+          "checkpoint": "first-foreground-boundary",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 23735776,
+            "X_F8C2": 85,
+            "X_F9C2": 2,
+            "X_F845": 128,
+            "X_F846": 5,
+            "X_F80A": 215,
+            "I_0022": 0,
+            "I_0064": 88,
+            "I_0065": 88
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 2 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\j7esa_v0.4.9_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\j7esa_v0.4.9_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2E9B78DA024ECF0B5F93CC0F46E27C3BA5C8D0D5FC57A7940AFB5BD8FC73EAEA",
+        "log_sha256": "FF219903C1F9E9564C47A831A5B9FBC878D4FE84C750C6AD87DF784DD7E9FD21",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\openj7_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.uvproj",
+        "staged_project_sha256": "8D4BF4DD11AE8B51D0004A82542482F79FE2EF32919A59C898F99EE3E04ED0ED",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-retention-marker-run-20261031-0429\\openj7_STARTUP-RETAINED-MARKER-MATCH-SEED-20261031.uvopt",
+        "staged_project_options_sha256": "EB64DFB28DE4F96A479898FB2C976E092B649AF974A0EF3BB429D266CAE17CC0"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

@@ -1,0 +1,84 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-XDATA-CLEAR-16-LOOP-TAKEN-SEEDED",
+      "function_id": "MOD00_FNB987",
+      "spec_item": "SPEC-reset-062",
+      "branch": "BR-001",
+      "start": "reset",
+      "start_pc": "0xB990",
+      "single_step": 1,
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x01", "bytes": [2] }],
+      "stimulus": {
+        "selected_outcome": "taken",
+        "branch_successor": "0xB98D",
+        "fallthrough_successor": "0xB992",
+        "interpretation": "Изолированная проба DJNZ с ненулевым счётчиком после декремента.",
+        "expected_snapshot": { "PC": "0xFF00B98D", "D:0x01": 1 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "D", "start": "0x01", "length": 1 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-16-LOOP-FALLTHROUGH-SEEDED",
+      "function_id": "MOD00_FNB987",
+      "spec_item": "SPEC-reset-062",
+      "branch": "BR-001",
+      "start": "reset",
+      "start_pc": "0xB990",
+      "single_step": 1,
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x01", "bytes": [1] }],
+      "stimulus": {
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xB98D",
+        "fallthrough_successor": "0xB992",
+        "interpretation": "Изолированная проба DJNZ при достижении нулевого счётчика.",
+        "expected_snapshot": { "PC": "0xFF00B992", "D:0x01": 0 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "D", "start": "0x01", "length": 1 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-5-LOOP-TAKEN-SEEDED",
+      "function_id": "MOD00_FNAC05",
+      "spec_item": "SPEC-reset-063",
+      "branch": "BR-001",
+      "start": "reset",
+      "start_pc": "0xAC0E",
+      "single_step": 1,
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x01", "bytes": [2] }],
+      "stimulus": {
+        "selected_outcome": "taken",
+        "branch_successor": "0xAC0B",
+        "fallthrough_successor": "0xAC10",
+        "interpretation": "Изолированная проба повторной итерации очистки пяти XDATA-ячеек.",
+        "expected_snapshot": { "PC": "0xFF00AC0B", "D:0x01": 1 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "D", "start": "0x01", "length": 1 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-5-LOOP-FALLTHROUGH-SEEDED",
+      "function_id": "MOD00_FNAC05",
+      "spec_item": "SPEC-reset-063",
+      "branch": "BR-001",
+      "start": "reset",
+      "start_pc": "0xAC0E",
+      "single_step": 1,
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x01", "bytes": [1] }],
+      "stimulus": {
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xAC0B",
+        "fallthrough_successor": "0xAC10",
+        "interpretation": "Изолированная проба выхода из цикла при нулевом счётчике.",
+        "expected_snapshot": { "PC": "0xFF00AC10", "D:0x01": 0 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "D", "start": "0x01", "length": 1 }] }
+    }
+  ]
+}

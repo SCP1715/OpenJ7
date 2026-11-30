@@ -1,0 +1,53 @@
+{
+  "id": "RESET-EX6-PIN-DURING-UART-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "start_pc": "0xCB95",
+  "set_ram": [
+    {"space": "I", "address": "0x51", "bytes": [1]},
+    {"space": "I", "address": "0xC4", "bytes": [16, 1]}
+  ],
+  "set_sfr": [
+    {"name": "SP", "value": "0xC5"},
+    {"name": "IEN0", "value": "0x9D"},
+    {"name": "IEN1", "value": "0x60"},
+    {"name": "IP0", "value": "0x34"},
+    {"name": "IP1", "value": "0x2C"},
+    {"name": "DPSEL", "value": "0x05"},
+    {"name": "DPL", "value": "0x00"},
+    {"name": "DPH", "value": "0xF6"}
+  ],
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "inject_interrupt": [
+    {
+      "name": "EX6-P1.3-falling-edge",
+      "at_cycle": 1,
+      "signal_expr": "PORT1 = 0xF7; twatch(1); PORT1 = 0xFF;"
+    }
+  ],
+  "breakpoints": ["0x006B", "0x0110"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "IEN0", "IEN1", "IP0", "IP1", "IRCON", "DPSEL", "DPL", "DPH", "P1"],
+    "ram": [
+      {"space": "I", "start": "0x51", "length": 1},
+      {"space": "I", "start": "0xC4", "length": 8},
+      {"space": "I", "start": "0x20", "length": 16}
+    ]
+  },
+  "stimulus": {
+    "profile": "C509-L Keil simulator; debugger-seeded UART0 transmit prologue at reference PC 0xCB95 with a synthetic interrupt-return frame and configured EX6 enable/priority; external falling-edge stimulus on P1.3",
+    "purpose": "Check whether a P1.3 edge is admitted as EX6 while the reference BIN executes the UART0 transmit body, with state setup completed before the seeded PC begins.",
+    "expected_snapshot": {
+      "PC": "0xFF00006B",
+      "I:0x51": "0x01",
+      "SP": "0xC9",
+      "IRCON": "0x00"
+    },
+    "limitation": "The ISR entry, return frame and queue count are debugger-seeded; this is only a local preemption probe, not natural TX/HSP coincidence, a complete queue interleaving, physical pin timing or proof of queue collision."
+  }
+}

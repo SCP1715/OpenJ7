@@ -1,0 +1,30 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "id": "RESET-INT1-REFBIN-03-reset-started-p3-3-falling-edge",
+  "function_id": "MOD00_FN0013",
+  "function_ids": ["MOD00_FN0013"],
+  "spec_item": "SPEC-reset-001",
+  "spec_items": ["SPEC-reset-001", "SPEC-reset-006"],
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "inject_interrupt": [
+    {
+      "name": "INT1-P3.3-third-natural-falling-edge",
+      "at_cycle": 10000000,
+      "signal_expr": "PORT3 |= 0x08; twatch(1000); PORT3 &= ~0x08; twatch(1000); PORT3 |= 0x08;"
+    }
+  ],
+  "breakpoints": ["0x0013"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "IEN0", "TCON"],
+    "ports": ["P3", "P4"]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN run at 16 MHz; no debugger writes to PC, memory, SFR, or port latches.",
+    "purpose": "Obtain a third independent external P3.3/INT1 falling-edge observation on the primary 64-KiB reference BIN.",
+    "expected_snapshot": {"PC": "0xFF000013"},
+    "limitation": "Keil PORT3 VTREG pulses are simulator pin stimuli, not validation of ECU board wiring or physical timing."
+  }
+}

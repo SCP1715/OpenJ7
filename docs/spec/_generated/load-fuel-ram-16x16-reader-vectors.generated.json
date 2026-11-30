@@ -1,0 +1,1172 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "LOAD-RAM-16X16-EXACT-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Debugger-seeded exact XDATA cell at FE:00; synthetic affine surface z=10+3*x+5*y.",
+        "expected_snapshot": {
+          "PC": "0xFF00B0C5",
+          "ACC": "0x0A",
+          "DPL": "0x00",
+          "DPH": "0xFE",
+          "D:0x00": "0xA5",
+          "D:0x01": "0x5A",
+          "D:0x02": "0x00",
+          "D:0x03": "0x00",
+          "D:0x04": "0x00",
+          "X:0xFE00": "0x0A"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-EXACT-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-EXACT-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235333,
+          "CYCLE": 21,
+          "D_0000": 165,
+          "D_0001": 90,
+          "D_0002": 0,
+          "D_0003": 0,
+          "D_0004": 0,
+          "D_0005": 0,
+          "X_FE00": 10,
+          "ACC": 10,
+          "B": 0,
+          "PSW": 0,
+          "DPL": 0,
+          "DPH": 254,
+          "SYSCON": 161
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278235333
+            ],
+            "observed": [
+              4278235333
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              10
+            ],
+            "observed": [
+              10
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              254
+            ],
+            "observed": [
+              254
+            ],
+            "matches": true
+          },
+          "D:0x00": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "D:0x01": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "D:0x02": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "D:0x03": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "D:0x04": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xFE00": {
+            "expected": [
+              10
+            ],
+            "observed": [
+              10
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xFF00B0AA",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                165,
+                90,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE00",
+              "bytes": [
+                10
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "DPH",
+              "value": "0xFE"
+            },
+            {
+              "name": "SYSCON",
+              "value": "0xA1"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB0C5"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B0C5",
+            "CYCLE": 21,
+            "D_0000": 165,
+            "D_0001": 90,
+            "D_0002": 0,
+            "D_0003": 0,
+            "D_0004": 0,
+            "D_0005": 0,
+            "X_FE00": 10,
+            "ACC": 10,
+            "B": 0,
+            "PSW": 0,
+            "DPL": 0,
+            "DPH": 254,
+            "SYSCON": 161
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00B0C5 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-EXACT-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-EXACT-SEEDED-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "6F36E24E55E48B6CBCBBA23BC802DA36DFCAEA395092574D3E8BE07A690346DF",
+        "log_sha256": "E81616C37B421C5E7B100FB329D02D10DED2F89930823E8356187FD4BD345733",
+        "project_sha256": "B44D37F7A6A4713D3FD22AD996DE779654748A9AD70879DFDEF5F4C65E19B056",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvopt",
+        "project_options_sha256": "6E0A500ADCD0EB402BF41AA14FFEE026A35A9C9A2AA7A04BD070C04F43DBB7B2",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-EXACT-SEEDED-01.uvproj",
+        "staged_project_sha256": "09BA44D8240F971FFE5E8CCE828D7ADE76F3712BEBF0E22ACB2EADE0019A9F71",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-EXACT-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "0A4A82C902AEC3B3A7979D8A6A6B6126227E19076FA59583E7D22929BFFEADEE"
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-X-FRACTION-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "x index 3/fraction 8 and y index 0/fraction 0 on seeded affine cells; weighted result is 0x1480.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x14",
+          "DPL": "0x03",
+          "DPH": "0xFE",
+          "D:0x00": "0x80",
+          "D:0x01": "0x0B",
+          "D:0x02": "0x08",
+          "D:0x03": "0x10",
+          "D:0x04": "0x03",
+          "X:0xFE03": "0x13",
+          "X:0xFE04": "0x16",
+          "X:0xFE13": "0x18",
+          "X:0xFE14": "0x1B"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235413,
+          "CYCLE": 108,
+          "D_0000": 128,
+          "D_0001": 11,
+          "D_0002": 8,
+          "D_0003": 16,
+          "D_0004": 3,
+          "D_0005": 0,
+          "X_FE03": 19,
+          "X_FE04": 22,
+          "X_FE13": 24,
+          "X_FE14": 27,
+          "ACC": 20,
+          "B": 9,
+          "PSW": 64,
+          "DPL": 3,
+          "DPH": 254,
+          "SYSCON": 161
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278235413
+            ],
+            "observed": [
+              4278235413
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              20
+            ],
+            "observed": [
+              20
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              3
+            ],
+            "observed": [
+              3
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              254
+            ],
+            "observed": [
+              254
+            ],
+            "matches": true
+          },
+          "D:0x00": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          },
+          "D:0x01": {
+            "expected": [
+              11
+            ],
+            "observed": [
+              11
+            ],
+            "matches": true
+          },
+          "D:0x02": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          },
+          "D:0x03": {
+            "expected": [
+              16
+            ],
+            "observed": [
+              16
+            ],
+            "matches": true
+          },
+          "D:0x04": {
+            "expected": [
+              3
+            ],
+            "observed": [
+              3
+            ],
+            "matches": true
+          },
+          "X:0xFE03": {
+            "expected": [
+              19
+            ],
+            "observed": [
+              19
+            ],
+            "matches": true
+          },
+          "X:0xFE04": {
+            "expected": [
+              22
+            ],
+            "observed": [
+              22
+            ],
+            "matches": true
+          },
+          "X:0xFE13": {
+            "expected": [
+              24
+            ],
+            "observed": [
+              24
+            ],
+            "matches": true
+          },
+          "X:0xFE14": {
+            "expected": [
+              27
+            ],
+            "observed": [
+              27
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xFF00B0AA",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                0,
+                0,
+                56,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE03",
+              "bytes": [
+                19
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE04",
+              "bytes": [
+                22
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE13",
+              "bytes": [
+                24
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE14",
+              "bytes": [
+                27
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "DPH",
+              "value": "0xFE"
+            },
+            {
+              "name": "SYSCON",
+              "value": "0xA1"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB115"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B115",
+            "CYCLE": 108,
+            "D_0000": 128,
+            "D_0001": 11,
+            "D_0002": 8,
+            "D_0003": 16,
+            "D_0004": 3,
+            "D_0005": 0,
+            "X_FE03": 19,
+            "X_FE04": 22,
+            "X_FE13": 24,
+            "X_FE14": 27,
+            "ACC": 20,
+            "B": 9,
+            "PSW": 64,
+            "DPL": 3,
+            "DPH": 254,
+            "SYSCON": 161
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00B115 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "D6DFDA87854F2DE8DFE99313277E0EFE6439F98F6EE955721CDE5374D75D0D28",
+        "log_sha256": "984A1824BC23897BF42CA6F79C8D7A2CFE395EAC181407F2A4E59F5B1C2A3A62",
+        "project_sha256": "B44D37F7A6A4713D3FD22AD996DE779654748A9AD70879DFDEF5F4C65E19B056",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvopt",
+        "project_options_sha256": "6E0A500ADCD0EB402BF41AA14FFEE026A35A9C9A2AA7A04BD070C04F43DBB7B2",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.uvproj",
+        "staged_project_sha256": "2980D5AB4F03BC1D9B9ECECBD39D52478C32FE93B8F41BF6661EEF930843D36A",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-X-FRACTION-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "4E548561C105F3EDAA2D7F424B33D219745DDD67114DB2498D57A96AB89C5585"
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-Y-FRACTION-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "x index 0/fraction 0 and y index 4/fraction 8 on seeded affine cells; weighted result is 0x2080.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x20",
+          "DPL": "0x40",
+          "DPH": "0xFE",
+          "D:0x00": "0x80",
+          "D:0x01": "0x11",
+          "D:0x02": "0x00",
+          "D:0x03": "0x08",
+          "D:0x04": "0x40",
+          "X:0xFE40": "0x1E",
+          "X:0xFE41": "0x21",
+          "X:0xFE50": "0x23",
+          "X:0xFE51": "0x26"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235413,
+          "CYCLE": 108,
+          "D_0000": 128,
+          "D_0001": 17,
+          "D_0002": 0,
+          "D_0003": 8,
+          "D_0004": 64,
+          "D_0005": 0,
+          "X_FE40": 30,
+          "X_FE41": 33,
+          "X_FE50": 35,
+          "X_FE51": 38,
+          "ACC": 32,
+          "B": 15,
+          "PSW": 65,
+          "DPL": 64,
+          "DPH": 254,
+          "SYSCON": 161
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278235413
+            ],
+            "observed": [
+              4278235413
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              254
+            ],
+            "observed": [
+              254
+            ],
+            "matches": true
+          },
+          "D:0x00": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          },
+          "D:0x01": {
+            "expected": [
+              17
+            ],
+            "observed": [
+              17
+            ],
+            "matches": true
+          },
+          "D:0x02": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "D:0x03": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          },
+          "D:0x04": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          },
+          "X:0xFE40": {
+            "expected": [
+              30
+            ],
+            "observed": [
+              30
+            ],
+            "matches": true
+          },
+          "X:0xFE41": {
+            "expected": [
+              33
+            ],
+            "observed": [
+              33
+            ],
+            "matches": true
+          },
+          "X:0xFE50": {
+            "expected": [
+              35
+            ],
+            "observed": [
+              35
+            ],
+            "matches": true
+          },
+          "X:0xFE51": {
+            "expected": [
+              38
+            ],
+            "observed": [
+              38
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xFF00B0AA",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                0,
+                0,
+                0,
+                72,
+                0,
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE40",
+              "bytes": [
+                30
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE41",
+              "bytes": [
+                33
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE50",
+              "bytes": [
+                35
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE51",
+              "bytes": [
+                38
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "DPH",
+              "value": "0xFE"
+            },
+            {
+              "name": "SYSCON",
+              "value": "0xA1"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB115"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B115",
+            "CYCLE": 108,
+            "D_0000": 128,
+            "D_0001": 17,
+            "D_0002": 0,
+            "D_0003": 8,
+            "D_0004": 64,
+            "D_0005": 0,
+            "X_FE40": 30,
+            "X_FE41": 33,
+            "X_FE50": 35,
+            "X_FE51": 38,
+            "ACC": 32,
+            "B": 15,
+            "PSW": 65,
+            "DPL": 64,
+            "DPH": 254,
+            "SYSCON": 161
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00B115 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "E22D08951FEC92B91E86FFCBF975C9FBE594DBC6073349D5856150C0B24A4866",
+        "log_sha256": "99B63D69C4F0089845A7082E123B25CD8A0FF009390C41C8D41EC464CDD7F0B5",
+        "project_sha256": "B44D37F7A6A4713D3FD22AD996DE779654748A9AD70879DFDEF5F4C65E19B056",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvopt",
+        "project_options_sha256": "6E0A500ADCD0EB402BF41AA14FFEE026A35A9C9A2AA7A04BD070C04F43DBB7B2",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.uvproj",
+        "staged_project_sha256": "49813DA50A8446204C5D7E4C44535BFDAC789A572D8277F6DB66929E86F8C0B3",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-Y-FRACTION-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "1A3261800C36B7EE285729A2BBE88551392569F0D07A77C47638FEDEB6A197BC"
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-BILINEAR-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "x index 3/fraction 5 and y index 4/fraction 7 on seeded affine cells; weighted result is 0x2A20.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x2A",
+          "DPL": "0x43",
+          "DPH": "0xFE",
+          "D:0x00": "0x20",
+          "D:0x01": "0x1B",
+          "D:0x02": "0x05",
+          "D:0x03": "0x09",
+          "D:0x04": "0x43",
+          "X:0xFE43": "0x27",
+          "X:0xFE44": "0x2A",
+          "X:0xFE53": "0x2C",
+          "X:0xFE54": "0x2F"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-BILINEAR-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-BILINEAR-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235413,
+          "CYCLE": 108,
+          "D_0000": 32,
+          "D_0001": 27,
+          "D_0002": 5,
+          "D_0003": 9,
+          "D_0004": 67,
+          "D_0005": 0,
+          "X_FE43": 39,
+          "X_FE44": 42,
+          "X_FE53": 44,
+          "X_FE54": 47,
+          "ACC": 42,
+          "B": 15,
+          "PSW": 65,
+          "DPL": 67,
+          "DPH": 254,
+          "SYSCON": 161
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278235413
+            ],
+            "observed": [
+              4278235413
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              67
+            ],
+            "observed": [
+              67
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              254
+            ],
+            "observed": [
+              254
+            ],
+            "matches": true
+          },
+          "D:0x00": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "D:0x01": {
+            "expected": [
+              27
+            ],
+            "observed": [
+              27
+            ],
+            "matches": true
+          },
+          "D:0x02": {
+            "expected": [
+              5
+            ],
+            "observed": [
+              5
+            ],
+            "matches": true
+          },
+          "D:0x03": {
+            "expected": [
+              9
+            ],
+            "observed": [
+              9
+            ],
+            "matches": true
+          },
+          "D:0x04": {
+            "expected": [
+              67
+            ],
+            "observed": [
+              67
+            ],
+            "matches": true
+          },
+          "X:0xFE43": {
+            "expected": [
+              39
+            ],
+            "observed": [
+              39
+            ],
+            "matches": true
+          },
+          "X:0xFE44": {
+            "expected": [
+              42
+            ],
+            "observed": [
+              42
+            ],
+            "matches": true
+          },
+          "X:0xFE53": {
+            "expected": [
+              44
+            ],
+            "observed": [
+              44
+            ],
+            "matches": true
+          },
+          "X:0xFE54": {
+            "expected": [
+              47
+            ],
+            "observed": [
+              47
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xFF00B0AA",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x00",
+              "bytes": [
+                0,
+                0,
+                53,
+                71,
+                0,
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE43",
+              "bytes": [
+                39
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE44",
+              "bytes": [
+                42
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE53",
+              "bytes": [
+                44
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE54",
+              "bytes": [
+                47
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "DPH",
+              "value": "0xFE"
+            },
+            {
+              "name": "SYSCON",
+              "value": "0xA1"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB115"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B115",
+            "CYCLE": 108,
+            "D_0000": 32,
+            "D_0001": 27,
+            "D_0002": 5,
+            "D_0003": 9,
+            "D_0004": 67,
+            "D_0005": 0,
+            "X_FE43": 39,
+            "X_FE44": 42,
+            "X_FE53": 44,
+            "X_FE54": 47,
+            "ACC": 42,
+            "B": 15,
+            "PSW": 65,
+            "DPL": 67,
+            "DPH": 254,
+            "SYSCON": 161
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00B115 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-BILINEAR-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_LOAD-RAM-16X16-BILINEAR-SEEDED-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5A8B323B002E3D77D0B2B6B5153BB4EB973470284F697B3DF1741F96A7A29247",
+        "log_sha256": "AB89E34FB5A16A85A30E2662B6676C3DDF5242D0FDD6A9C43EBAD126EF3373B3",
+        "project_sha256": "B44D37F7A6A4713D3FD22AD996DE779654748A9AD70879DFDEF5F4C65E19B056",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\crank-helper-batch-20261102\\openj7_batch-522d89a21416.uvopt",
+        "project_options_sha256": "6E0A500ADCD0EB402BF41AA14FFEE026A35A9C9A2AA7A04BD070C04F43DBB7B2",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-BILINEAR-SEEDED-01.uvproj",
+        "staged_project_sha256": "7FD76180F818587057A743ED0F72D103C70B31B18D8D4DA6333916E3D5EE9232",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_LOAD-RAM-16X16-BILINEAR-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "98C900643E82CC3F068E379CA1464F7F4C865792C033B0C59CB2B3893FDBC473"
+      }
+    }
+  ],
+  "count": 4,
+  "status": "measured"
+}

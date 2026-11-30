@@ -1,0 +1,416 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": null,
+      "branch": "EX6-preempts-wideband-history-clear",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01",
+        "function_id": "MOD00_FN0105",
+        "spec_items": [
+          "SPEC-reset-044",
+          "SPEC-mixture-003"
+        ],
+        "branch": "EX6-preempts-wideband-history-clear",
+        "start": "reset",
+        "start_pc": "0x48B6",
+        "set_ram": [
+          {
+            "space": "I",
+            "address": "0x68",
+            "bytes": [
+              3
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x69",
+            "bytes": [
+              3
+            ]
+          },
+          {
+            "space": "X",
+            "address": "0xFA9B",
+            "bytes": [
+              128
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "SP",
+            "value": "0xC3"
+          },
+          {
+            "name": "PSW",
+            "value": "0x00"
+          },
+          {
+            "name": "IP0",
+            "value": "0x34"
+          },
+          {
+            "name": "IP1",
+            "value": "0x2C"
+          },
+          {
+            "name": "IEN0",
+            "value": "0x80"
+          },
+          {
+            "name": "IEN1",
+            "value": "0x40"
+          }
+        ],
+        "set_port": [
+          {
+            "name": "P1",
+            "value": "0xFF"
+          }
+        ],
+        "inject_interrupt": [
+          {
+            "name": "EX6-request-during-WBL-read-clear-window",
+            "at_cycle": 3,
+            "signal_expr": "PORT1 = 0xF7; twatch(1); PORT1 = 0xFF;"
+          }
+        ],
+        "checkpoint_sequence": [
+          {
+            "id": "ex6-entry",
+            "breakpoint": "0x0105"
+          },
+          {
+            "id": "wbl-before-clear-store",
+            "breakpoint": "0x48BE"
+          },
+          {
+            "id": "wbl-after-clear-store",
+            "breakpoint": "0x48BF"
+          }
+        ],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "SP",
+            "PSW",
+            "ACC",
+            "DPH",
+            "DPL",
+            "IP0",
+            "IP1",
+            "IEN0",
+            "IEN1"
+          ],
+          "ram": [
+            {
+              "space": "I",
+              "start": "0x68",
+              "length": 2
+            },
+            {
+              "space": "X",
+              "start": "0xFA9B",
+              "length": 1
+            }
+          ]
+        },
+        "notes": [
+          "Debugger-seeded instruction interleave: start_pc enters the wideband-history consumer; an explicit C509-L P1.3 signal attempts EX6 admission during its FA9B read/clear sequence.",
+          "Expected only if the interrupt lands after the consumer read: at 0x48BE, FA9B.0 has been set by EX6 while ACC still carries the stale pre-interrupt byte; the following consumer store may clear that newly set bit.",
+          "This does not establish natural reachability, event cadence, or a physical ignition/fuel-cut output."
+        ]
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\j7esa_v0.4.9_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\j7esa_v0.4.9_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278190341,
+          "CYCLE": 23735806,
+          "I_0068": 255,
+          "I_0069": 255,
+          "X_FA9B": 0,
+          "SP": 197,
+          "PSW": 64,
+          "ACC": 5,
+          "DPH": 248,
+          "DPL": 209,
+          "IP0": 52,
+          "IP1": 44,
+          "IEN0": 157,
+          "IEN1": 96
+        },
+        "checkpoints": [
+          {
+            "id": "ex6-entry",
+            "values": {
+              "PC": 4278208702,
+              "CYCLE": 6,
+              "I_0068": 3,
+              "I_0069": 3,
+              "X_FA9B": 128,
+              "SP": 195,
+              "PSW": 1,
+              "ACC": 128,
+              "DPH": 250,
+              "DPL": 155,
+              "IP0": 52,
+              "IP1": 44,
+              "IEN0": 128,
+              "IEN1": 64
+            }
+          },
+          {
+            "id": "wbl-before-clear-store",
+            "values": {
+              "PC": 4278208703,
+              "CYCLE": 8,
+              "I_0068": 3,
+              "I_0069": 3,
+              "X_FA9B": 128,
+              "SP": 195,
+              "PSW": 1,
+              "ACC": 128,
+              "DPH": 250,
+              "DPL": 155,
+              "IP0": 52,
+              "IP1": 44,
+              "IEN0": 128,
+              "IEN1": 64
+            }
+          },
+          {
+            "id": "wbl-after-clear-store",
+            "values": {
+              "PC": 4278190341,
+              "CYCLE": 23735806,
+              "I_0068": 255,
+              "I_0069": 255,
+              "X_FA9B": 0,
+              "SP": 197,
+              "PSW": 64,
+              "ACC": 5,
+              "DPH": 248,
+              "DPL": 209,
+              "IP0": 52,
+              "IP1": 44,
+              "IEN0": 157,
+              "IEN1": 96
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 3,
+        "observed_count": 3,
+        "checkpoints": [
+          {
+            "id": "ex6-entry",
+            "expected_pc": "0x0105",
+            "observed_pc": "0x48BE",
+            "matches": false
+          },
+          {
+            "id": "wbl-before-clear-store",
+            "expected_pc": "0x48BE",
+            "observed_pc": "0x48BF",
+            "matches": false
+          },
+          {
+            "id": "wbl-after-clear-store",
+            "expected_pc": "0x48BF",
+            "observed_pc": "0x0105",
+            "matches": false
+          }
+        ],
+        "matches": false
+      },
+      "oracle_status": "checkpoint-mismatch",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x48B6",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x68",
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x69",
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFA9B",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "IP0",
+              "value": "0x34"
+            },
+            {
+              "name": "IP1",
+              "value": "0x2C"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x80"
+            },
+            {
+              "name": "IEN1",
+              "value": "0x40"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P1",
+              "value": "0xFF"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "ex6-entry",
+            "breakpoint": "0x0105"
+          },
+          {
+            "id": "wbl-before-clear-store",
+            "breakpoint": "0x48BE"
+          },
+          {
+            "id": "wbl-after-clear-store",
+            "breakpoint": "0x48BF"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "ex6-entry",
+          "values": {
+            "PC": "0xFF0048BE",
+            "CYCLE": 6,
+            "I_0068": 3,
+            "I_0069": 3,
+            "X_FA9B": 128,
+            "SP": 195,
+            "PSW": 1,
+            "ACC": 128,
+            "DPH": 250,
+            "DPL": 155,
+            "IP0": 52,
+            "IP1": 44,
+            "IEN0": 128,
+            "IEN1": 64
+          }
+        },
+        {
+          "checkpoint": "wbl-before-clear-store",
+          "values": {
+            "PC": "0xFF0048BF",
+            "CYCLE": 8,
+            "I_0068": 3,
+            "I_0069": 3,
+            "X_FA9B": 128,
+            "SP": 195,
+            "PSW": 1,
+            "ACC": 128,
+            "DPH": 250,
+            "DPL": 155,
+            "IP0": 52,
+            "IP1": 44,
+            "IEN0": 128,
+            "IEN1": 64
+          }
+        },
+        {
+          "checkpoint": "wbl-after-clear-store",
+          "values": {
+            "PC": "0xFF000105",
+            "CYCLE": 23735806,
+            "I_0068": 255,
+            "I_0069": 255,
+            "X_FA9B": 0,
+            "SP": 197,
+            "PSW": 64,
+            "ACC": 5,
+            "DPH": 248,
+            "DPL": 209,
+            "IP0": 52,
+            "IP1": 44,
+            "IEN0": 157,
+            "IEN1": 96
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 3 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\j7esa_v0.4.9_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\j7esa_v0.4.9_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DAB0A577A0DDD7FAF8E0C713D87481E68AABF717128408D74ADFCBD5268D61F2",
+        "log_sha256": "FF62BA7BFC9E4620006B39591398C1E613EE170CACDFF6D10D0511FD248A6525",
+        "project_sha256": "12E5921CC75C2B5C1EA59C9D280D8523A1895D6B442B91FF8FA38E72D0D8C393",
+        "project_options": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.uvopt",
+        "project_options_sha256": "0C9035BC53BFBA879304C95C698AD4DED3356AF57B27D9FF711FE6C608ADEC92",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\openj7_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.uvproj",
+        "staged_project_sha256": "605684BD2B3202A9DE59954DA3A1003C748384BCB68A6967F1088AB4504F3886",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\fa9b-wbl-clear-trial-20261031\\openj7_RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "C823132241511CD36FBA3AF6AAD44683E7FBEE24C8928466818E518852816C96"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "incomplete"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-SUPPLY-AIN0-1P2V-20261030",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "STARTUP-SUPPLY-AIN0-1P2V-20261030",
+        "function_id": "MOD00_FNDF24",
+        "spec_item": "SPEC-reset-017",
+        "start": "reset",
+        "configured_clock_mhz": 12,
+        "set_vtreg": [
+          {
+            "name": "AIN0",
+            "value": 1.2
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "breakpoints": [
+          "0x2130"
+        ],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "ram": [
+            {
+              "space": "X",
+              "start": "0xF80D"
+            },
+            {
+              "space": "X",
+              "start": "0xF950",
+              "length": 2
+            },
+            {
+              "space": "X",
+              "start": "0xF978"
+            },
+            {
+              "space": "I",
+              "start": "0x50"
+            }
+          ],
+          "sfr": [],
+          "ports": []
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\j7esa_v0.4.9_STARTUP-SUPPLY-AIN0-1P2V-20261030.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\j7esa_v0.4.9_STARTUP-SUPPLY-AIN0-1P2V-20261030.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 4089455,
+          "X_F80D": 61,
+          "X_F950": 0,
+          "X_F951": 61,
+          "X_F978": 7,
+          "I_0050": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 1.2
+          },
+          {
+            "name": "AIN4",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 4089455,
+            "X_F80D": 61,
+            "X_F950": 0,
+            "X_F951": 61,
+            "X_F978": 7,
+            "I_0050": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\j7esa_v0.4.9_STARTUP-SUPPLY-AIN0-1P2V-20261030.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\j7esa_v0.4.9_STARTUP-SUPPLY-AIN0-1P2V-20261030.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7A959ECFF4AC54AE1200ED996DC53DB2D99B3062810A6BB880B3A37EA5CBE4EB",
+        "log_sha256": "709C36592607847167E36807B7380AE8D449F5BB933FB9A49ED4599371F5980C",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\openj7_STARTUP-SUPPLY-AIN0-1P2V-20261030.uvproj",
+        "staged_project_sha256": "5C03A1D6783E028C15AD49AABEE7196F436DE800BF4AFDEBD45B3FEA45619DDD",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\startup-supply-ain-20261030\\openj7_STARTUP-SUPPLY-AIN0-1P2V-20261030.uvopt",
+        "staged_project_options_sha256": "35F394BCA1A0243F85FEBCFAE9F5A5BA743CE44FA57C094E7EC8AE024DEA148A"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

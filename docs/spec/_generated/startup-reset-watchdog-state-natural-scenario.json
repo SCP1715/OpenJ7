@@ -1,0 +1,20 @@
+{
+  "id": "STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x1C3D"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute through initialization to common continuation 0x1C3D"],
+    "sample": "IEN0/IEN1 watchdog enable bits and reload value after early initialization"
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "WDTREL"],
+    "ram": []
+  }
+}

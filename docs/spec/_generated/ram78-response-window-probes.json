@@ -1,0 +1,58 @@
+[
+  {
+    "id": "RAM78-WINDOW-STABLE-32",
+    "function_id": "MOD00_FNDB94",
+    "spec_item": "OQ-RESET-008",
+    "start": "debugger-seeded",
+    "start_pc": "0xD1E1",
+    "set_ram": [
+      {"space": "I", "address": "0x78", "bytes": [50]}
+    ],
+    "breakpoints": ["0xD1EF"],
+    "snapshot": {
+      "ram": [{"space": "I", "start": "0x78", "length": 1}]
+    }
+  },
+  {
+    "id": "RAM78-WINDOW-STABLE-33",
+    "function_id": "MOD00_FNDB94",
+    "spec_item": "OQ-RESET-008",
+    "start": "debugger-seeded",
+    "start_pc": "0xD1E1",
+    "set_ram": [
+      {"space": "I", "address": "0x78", "bytes": [51]}
+    ],
+    "breakpoints": ["0xD1F7"],
+    "snapshot": {
+      "ram": [{"space": "I", "start": "0x78", "length": 1}]
+    }
+  },
+  {
+    "id": "RAM78-WINDOW-FORCED-32-TO-33",
+    "function_id": "MOD00_FNDB94",
+    "spec_item": "OQ-RESET-008",
+    "start": "debugger-seeded",
+    "start_pc": "0xD1E1",
+    "set_ram": [
+      {"space": "I", "address": "0x78", "bytes": [50]}
+    ],
+    "checkpoint_sequence": [
+      {
+        "id": "after-first-comparison-before-second-read",
+        "breakpoint": "0xD1E8",
+        "actions_after_snapshot": {
+          "set_ram": [
+            {"space": "I", "address": "0x78", "bytes": [51]}
+          ]
+        }
+      },
+      {
+        "id": "alternate-threshold-branch",
+        "breakpoint": "0xD1F7"
+      }
+    ],
+    "snapshot": {
+      "ram": [{"space": "I", "start": "0x78", "length": 1}]
+    }
+  }
+]

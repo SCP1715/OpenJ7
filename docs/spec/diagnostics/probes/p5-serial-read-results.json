@@ -1,0 +1,368 @@
+{
+  "schema": "openj7-measured-function-batch/v1",
+  "function_id": "MOD00_FNB247",
+  "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "matched": 3,
+  "vectors": [
+    {
+      "id": "DIAG-P5-SERIAL-READ-LOW-00",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xB247",
+        "stop_pc": "0xB255",
+        "selected_outcome": "8 iterations; sampled P5.5 low; loop taken seven times and falls through on final iteration",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235733,
+          "CYCLE": 67,
+          "I_00C4": 85,
+          "I_00C5": 178,
+          "SP": 195,
+          "PSW": 0,
+          "ACC": 0,
+          "P5": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xB255",
+        "CYCLE": "0x43",
+        "I_00C4": "0x55",
+        "I_00C5": "0xB2",
+        "SP": "0xC3",
+        "PSW": "0x0",
+        "ACC": "0x0",
+        "P5": "0x0"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00B255",
+        "observed_stop_pc": "0xFF00B255",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB247",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xB255"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\openj7_batch-dfb2de071c01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EBA7745490CD6282BD3135F43C9677047CF26AD0C11B106210AF462BD1BCC47C",
+        "log_sha256": "84C4FCFBB12A59722D0D33DA86A5BA35F194686451E93922B1950DC02F2DF944",
+        "project_sha256": "0516C479F3F7C32FBE28CF66C66DABA7015175D114DAA458C7E801D5750415E1"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:00:25.083284+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-P5-SERIAL-READ-HIGH-FF",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xB247",
+        "stop_pc": "0xB255",
+        "selected_outcome": "8 iterations; sampled P5.5 high; loop taken seven times and falls through on final iteration",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0xFF"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235733,
+          "CYCLE": 67,
+          "I_00C4": 85,
+          "I_00C5": 178,
+          "SP": 195,
+          "PSW": 128,
+          "ACC": 255,
+          "P5": 40
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xB255",
+        "CYCLE": "0x43",
+        "I_00C4": "0x55",
+        "I_00C5": "0xB2",
+        "SP": "0xC3",
+        "PSW": "0x80",
+        "ACC": "0xFF",
+        "P5": "0x28"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00B255",
+        "observed_stop_pc": "0xFF00B255",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB247",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0xFF"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xB255"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\openj7_batch-dfb2de071c01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EBA7745490CD6282BD3135F43C9677047CF26AD0C11B106210AF462BD1BCC47C",
+        "log_sha256": "84C4FCFBB12A59722D0D33DA86A5BA35F194686451E93922B1950DC02F2DF944",
+        "project_sha256": "0516C479F3F7C32FBE28CF66C66DABA7015175D114DAA458C7E801D5750415E1"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:00:25.084284+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-P5-SERIAL-READ-ALTERNATING-55",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xB247",
+        "stop_pc": "0xB255",
+        "selected_outcome": "8 iterations; sampled P5.5 low; carry-out from the initial ACC pattern drives P5.3",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235733,
+          "CYCLE": 67,
+          "I_00C4": 85,
+          "I_00C5": 178,
+          "SP": 195,
+          "PSW": 128,
+          "ACC": 0,
+          "P5": 8
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xB255",
+        "CYCLE": "0x43",
+        "I_00C4": "0x55",
+        "I_00C5": "0xB2",
+        "SP": "0xC3",
+        "PSW": "0x80",
+        "ACC": "0x0",
+        "P5": "0x8"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00B255",
+        "observed_stop_pc": "0xFF00B255",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB247",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                85,
+                178
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xB255"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\j7esa_v0.4.9_branch_batch_dfb2de071c01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\p5-serial-read-batch-20261103\\openj7_batch-dfb2de071c01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EBA7745490CD6282BD3135F43C9677047CF26AD0C11B106210AF462BD1BCC47C",
+        "log_sha256": "84C4FCFBB12A59722D0D33DA86A5BA35F194686451E93922B1950DC02F2DF944",
+        "project_sha256": "0516C479F3F7C32FBE28CF66C66DABA7015175D114DAA458C7E801D5750415E1"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:00:25.085283+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    }
+  ]
+}

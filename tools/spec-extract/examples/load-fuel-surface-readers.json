@@ -1,0 +1,312 @@
+{
+  "scenarios": [
+    {
+      "id": "LOAD-32X16-EXACT-REFERENCE-01",
+      "function_id": "MOD00_FNADD4",
+      "spec_item": "SPEC-load-011",
+      "start": "reset",
+      "start_pc": "0xFF00ADD4",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xF7" },
+        { "name": "DPH", "value": "0x7C" }
+      ],
+      "breakpoints": ["0xAE04"],
+      "stimulus": {
+        "interpretation": "Exact point in the reference 32x16 surface at CODE 0x7CF7; both packed-axis fractions are zero.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE04",
+          "ACC": "0x78",
+          "DPL": "0xF7",
+          "DPH": "0x7C",
+          "D:0x00": "0x5A",
+          "D:0x01": "0xA5",
+          "D:0x02": "0x00",
+          "D:0x03": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X16-X-FRACTION-REFERENCE-01",
+      "function_id": "MOD00_FNADD4",
+      "spec_item": "SPEC-load-011",
+      "start": "reset",
+      "start_pc": "0xFF00ADD4",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 1, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xF7" },
+        { "name": "DPH", "value": "0x7C" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Reference table; x fraction 2/16, y fraction 0/16; weighted sum 0x7880.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0x78",
+          "DPL": "0xF7",
+          "DPH": "0x7C",
+          "D:0x00": "0x80",
+          "D:0x02": "0x02",
+          "D:0x03": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X16-Y-FRACTION-REFERENCE-01",
+      "function_id": "MOD00_FNADD4",
+      "spec_item": "SPEC-load-011",
+      "start": "reset",
+      "start_pc": "0xFF00ADD4",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 0, 1] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xF7" },
+        { "name": "DPH", "value": "0x7C" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Reference table; x fraction 0/16, y fraction 1/16; weighted sum 0x77F0.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0x77",
+          "DPL": "0xF7",
+          "DPH": "0x7C",
+          "D:0x00": "0xF0",
+          "D:0x02": "0x00",
+          "D:0x03": "0x01"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X16-BILINEAR-REFERENCE-01",
+      "function_id": "MOD00_FNADD4",
+      "spec_item": "SPEC-load-011",
+      "start": "reset",
+      "start_pc": "0xFF00ADD4",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 23, 5] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xF7" },
+        { "name": "DPH", "value": "0x7C" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Reference table; x index 2/fraction 14, y index 0/fraction 5; four-corner weighted sum 0x7C96.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0x7C",
+          "DPL": "0xF9",
+          "DPH": "0x7C",
+          "D:0x00": "0x96",
+          "D:0x02": "0x0E",
+          "D:0x03": "0x05"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X32-EXACT-REFERENCE-01",
+      "function_id": "MOD00_FNAE05",
+      "spec_item": "SPEC-load-012",
+      "start": "reset",
+      "start_pc": "0xFF00AE05",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x94" },
+        { "name": "DPH", "value": "0x92" }
+      ],
+      "breakpoints": ["0xAE39"],
+      "stimulus": {
+        "interpretation": "Exact point in the reference 32x32 surface at CODE 0x9294; both packed-axis fractions are zero.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE39",
+          "ACC": "0x80",
+          "DPL": "0x94",
+          "DPH": "0x92",
+          "D:0x00": "0x5A",
+          "D:0x01": "0xA5",
+          "D:0x02": "0x00",
+          "D:0x03": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X32-CONSTANT-SURFACE-MIXED-01",
+      "function_id": "MOD00_FNAE05",
+      "spec_item": "SPEC-load-012",
+      "start": "reset",
+      "start_pc": "0xFF00AE05",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 23, 21] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x94" },
+        { "name": "DPH", "value": "0x92" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Actual reference table is 0x80 throughout its 1024-byte extent; mixed x/y fractions exercise the four-corner path without distinguishing the weights.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0x80",
+          "DPL": "0xD6",
+          "DPH": "0x92",
+          "D:0x00": "0x00",
+          "D:0x02": "0x0E",
+          "D:0x03": "0x0A"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X32-X-FRACTION-ROM-WINDOW-01",
+      "function_id": "MOD00_FNAE05",
+      "spec_item": "SPEC-load-012",
+      "start": "reset",
+      "start_pc": "0xFF00AE05",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 1, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x04" },
+        { "name": "DPH", "value": "0x61" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Debugger-seeded read-only CODE window 0x6104, not a calibration-table attribution; x fraction 2/16, y fraction 0/16; weighted sum 0xE560.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0xE5",
+          "DPL": "0x04",
+          "DPH": "0x61",
+          "D:0x00": "0x60",
+          "D:0x02": "0x02",
+          "D:0x03": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X32-Y-FRACTION-ROM-WINDOW-01",
+      "function_id": "MOD00_FNAE05",
+      "spec_item": "SPEC-load-012",
+      "start": "reset",
+      "start_pc": "0xFF00AE05",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 0, 1] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x04" },
+        { "name": "DPH", "value": "0x61" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Debugger-seeded read-only CODE window 0x6104, not a calibration-table attribution; x fraction 0/16, y fraction 2/16; weighted sum 0xCEE0.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0xCE",
+          "DPL": "0x04",
+          "DPH": "0x61",
+          "D:0x00": "0xE0",
+          "D:0x02": "0x00",
+          "D:0x03": "0x02"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    },
+    {
+      "id": "LOAD-32X32-BILINEAR-ROM-WINDOW-01",
+      "function_id": "MOD00_FNAE05",
+      "spec_item": "SPEC-load-012",
+      "start": "reset",
+      "start_pc": "0xFF00AE05",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [90, 165, 23, 21] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x04" },
+        { "name": "DPH", "value": "0x61" }
+      ],
+      "breakpoints": ["0xAE82"],
+      "stimulus": {
+        "interpretation": "Debugger-seeded read-only CODE window 0x6104, not a calibration-table attribution; x index 2/fraction 14, y index 2/fraction 10; weighted sum 0x2AF8.",
+        "expected_snapshot": {
+          "PC": "0xFF00AE82",
+          "ACC": "0x2A",
+          "DPL": "0x46",
+          "DPH": "0x61",
+          "D:0x00": "0xF8",
+          "D:0x02": "0x0E",
+          "D:0x03": "0x0A"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 4 }]
+      }
+    }
+  ]
+}

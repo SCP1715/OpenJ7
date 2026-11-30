@@ -1,0 +1,78 @@
+#ifndef OPENJ7_HAL_H
+#define OPENJ7_HAL_H
+
+#include "common.h"
+
+void HAL_Init(void);
+uint16_t HAL_ADC_Read(uint8_t channel);
+uint16_t HAL_ADC_Read_Request(uint8_t request);
+#if defined(OPENJ7_GENERIC_PIN_API)
+void HAL_Set_Pin(uint8_t port, uint8_t pin, uint8_t state);
+#endif
+#if defined(OPENJ7_GENERIC_PIN_API) \
+    || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
+uint8_t HAL_Get_Pin(uint8_t port, uint8_t pin);
+#endif
+#if defined(OPENJ7_GENERIC_PIN_API)
+void HAL_DA10_Set_Output(uint8_t output, uint8_t active);
+#endif
+void HAL_DA10_Set_LowBank_Mask(uint8_t mask, uint8_t active);
+void HAL_DA10_Set_HighBank_Mask(uint8_t mask, uint8_t active);
+void HAL_DA10_Stop_Engine_Outputs(void);
+void HAL_DA10_Apply_Engine_Stop_Output_State(void);
+void HAL_DA10_Read_Diagnostics(void);
+uint8_t HAL_Idle_Stepper_Fault_Inputs(void);
+uint8_t HAL_Idle_Stepper_Take_Diagnostic_Pending(void);
+void HAL_Idle_Stepper_Set_Enabled(uint8_t enabled);
+void HAL_Idle_Stepper_Advance(uint8_t phase_offset);
+void HAL_Timer_Start(void);
+uint8_t HAL_Take_20ms_Tick(void);
+void HAL_Main_Cycle_Complete(void);
+#if defined(OPENJ7_TEST_DTC_MASK)
+void HAL_Test_Set_20ms_Pending(uint8_t pending);
+void HAL_Test_Set_Reset_State(uint8_t cause, uint8_t marker);
+#endif
+#if defined(__SDCC)
+void HAL_Timer1_ISR(void) __interrupt (3);
+#elif defined(__C51__)
+void HAL_Timer1_ISR(void) interrupt 3;
+#endif
+uint16_t HAL_Timer2_Get(void);
+void HAL_Compare_Init(void);
+void HAL_DRT_Output_Pulse(uint8_t accumulator_high);
+#if defined(ROTARY_ENGINE)
+/* Каналы 0–3 — форсунки, 4–7 — катушки. */
+void HAL_Rotary_Schedule_Pulse(uint8_t channel, uint16_t end, uint16_t ticks);
+#else
+void HAL_Schedule_Events(void);
+#endif
+void HAL_Compare_Service(void);
+void HAL_Watchdog_Request_Reset(void);
+void HAL_Watchdog_Request_Clean_Reset(void);
+void HAL_Watchdog_Feed(void);
+extern OPENJ7_XDATA volatile uint8_t g_hal_saved_lambda_threshold_mode;
+void HAL_Powerdown_Store_Checksum(uint8_t run_seconds);
+void HAL_Powerdown_Delay_Sample_Interval(void);
+void HAL_Powerdown_Begin_Final_Wait(void);
+void HAL_Powerdown_Abort_To_Run(void);
+void HAL_Powerdown_Enter_Final(void);
+
+extern OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
+extern volatile OPENJ7_XDATA uint8_t g_hal_timer1_overrun;
+extern OPENJ7_XDATA uint8_t g_hal_main_cycle_overrun;
+/* Остаток выдержки 1612, в секундах; любой ненулевой остаток означает отказ. */
+extern OPENJ7_XDATA uint8_t g_hal_processor_reset;
+
+/* Отдельные дедлайны стендовых каналов; фаза пока общая, хранение раздельное. */
+extern OPENJ7_XDATA volatile uint16_t g_injector_compare_deadlines[4];
+extern OPENJ7_XDATA volatile uint16_t g_ignition_compare_deadlines[4];
+
+#if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
+    || defined(OPENJ7_DEBUG)
+void HAL_Smoke_Advance_Timer2(uint16_t ticks);
+uint8_t HAL_Smoke_Injector_Active(void);
+uint8_t HAL_Smoke_Coil_Active(void);
+uint8_t HAL_Smoke_Coil_Active_Mask(void);
+#endif
+
+#endif /* OPENJ7_HAL_H */

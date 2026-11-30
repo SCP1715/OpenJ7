@@ -1,0 +1,150 @@
+[
+  {
+    "id": "RESET-MARKER-SEED-CLEARANCE-R0-20261030",
+    "function_id": "MOD00_FNDF24",
+    "spec_item": "SPEC-reset-019",
+    "branch": null,
+    "start": "reset",
+    "set_ram": [
+      {
+        "space": "X",
+        "address": "0xF8C2",
+        "bytes": [85]
+      }
+    ],
+    "checkpoint_sequence": [
+      {
+        "id": "before-output-helper-and-marker-check",
+        "breakpoint": "0x1935",
+        "expected_snapshot": {
+          "PC": "0xFF001935",
+          "X:0xF8C2": "0x00"
+        }
+      },
+      {
+        "id": "after-output-helper-before-marker-read",
+        "breakpoint": "0x1951",
+        "expected_snapshot": {
+          "PC": "0xFF001951",
+          "X:0xF8C2": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "before-marker-branch",
+        "breakpoint": "0x1957",
+        "expected_snapshot": {
+          "PC": "0xFF001957",
+          "X:0xF8C2": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "before-indirect-store",
+        "breakpoint": "0x196F",
+        "expected_snapshot": {
+          "PC": "0xFF00196F",
+          "X:0xF8C2": "0x00",
+          "I:0x00": "0xAB",
+          "I:0xAB": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "after-indirect-store",
+        "breakpoint": "0x1970",
+        "expected_snapshot": {
+          "PC": "0xFF001970",
+          "X:0xF8C2": "0x00",
+          "I:0x00": "0xAB",
+          "I:0xAB": "0x00",
+          "PSW": "0x80"
+        }
+      }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        {
+          "space": "I",
+          "start": "0x00",
+          "length": 32
+        },
+        {
+          "space": "I",
+          "start": "0x2D",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0xAB",
+          "length": 1
+        },
+        {
+          "space": "X",
+          "start": "0xF8C2",
+          "length": 1
+        },
+        {
+          "space": "X",
+          "start": "0xF9C2",
+          "length": 1
+        }
+      ],
+      "sfr": [
+        "PSW",
+        "SP"
+      ]
+    },
+    "stimulus": {
+      "profile": "Reset-started cold Keil C509-L run with XDATA[F8C2] seeded to 0x55 after RESET.",
+      "purpose": "Observe whether the seed reaches the retained-marker comparison and measure the mismatch-path indirect store.",
+      "limitation": "The marker is 0 by PC 0xFF001935; this run does not exercise marker-match behavior or hardware XDATA retention."
+    }
+  },
+  {
+    "id": "RESET-MARKER-SEED-WRITE-20261030",
+    "function_id": "MOD00_FNDF24",
+    "spec_item": "SPEC-reset-019",
+    "branch": null,
+    "start": "reset",
+    "single_step": 1,
+    "set_ram": [
+      {
+        "space": "X",
+        "address": "0xF8C2",
+        "bytes": [85]
+      }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        {
+          "space": "X",
+          "start": "0xF8C2",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0x00",
+          "length": 1
+        }
+      ],
+      "sfr": [
+        "PSW",
+        "SP"
+      ]
+    },
+    "stimulus": {
+      "profile": "Reset and one simulator instruction, with debugger seed XDATA[F8C2]=0x55.",
+      "expected_snapshot": {
+        "PC": "0xFF00DF24",
+        "X:0xF8C2": "0x55",
+        "PSW": "0x00"
+      },
+      "purpose": "Control that the EVAL XDATA write is present immediately after reset; not a full reset-path vector."
+    }
+  }
+]

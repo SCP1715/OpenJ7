@@ -1,0 +1,547 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "ADC-READ-HELPER-AN1-LOW-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 0,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 0,
+          "ADDATL": 0,
+          "I:0x28": 0
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-LOW-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-LOW-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234771,
+          "CYCLE": 16,
+          "I_0028": 0,
+          "ACC": 0,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 0,
+          "ADDATL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "ACC": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON1": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADDATH": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "ADDATL": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x28": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xAE83",
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN1",
+            "value": 0.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xAE93"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00AE93",
+            "CYCLE": 16,
+            "I_0028": 0,
+            "ACC": 0,
+            "B": 1,
+            "ADCON0": 1,
+            "ADCON1": 1,
+            "ADDATH": 0,
+            "ADDATL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00AE93 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-LOW-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-LOW-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7-reset-correction-16MHz-20261031.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "470B024464F61DA7119CFF9E1DFC2DBFF8BEB2285E73D3D5DE80740655FA2F85",
+        "log_sha256": "F2A6EA780A4EEBC13C8EF1478E34718945F4D3440452FD5022DC62ED179B989A",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-LOW-20261031.uvproj",
+        "staged_project_sha256": "A50FF1D64EA45AE6C287FC37E2EAE6AA7E9E886AA9526D989C5593A19DEEF73B",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-LOW-20261031.uvopt",
+        "staged_project_options_sha256": "58668A345BBE5D8CB9C1C73810151B9B871C75E28DBEB2168D1942EBADB7D74A"
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-AN1-MID-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 127,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 127,
+          "ADDATL": 192,
+          "I:0x28": 0
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-MID-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-MID-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234771,
+          "CYCLE": 16,
+          "I_0028": 0,
+          "ACC": 127,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 127,
+          "ADDATL": 192
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "ACC": {
+            "expected": [
+              127
+            ],
+            "observed": [
+              127
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON1": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADDATH": {
+            "expected": [
+              127
+            ],
+            "observed": [
+              127
+            ],
+            "matches": true
+          },
+          "ADDATL": {
+            "expected": [
+              192
+            ],
+            "observed": [
+              192
+            ],
+            "matches": true
+          },
+          "I:0x28": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xAE83",
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN1",
+            "value": 2.5
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xAE93"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00AE93",
+            "CYCLE": 16,
+            "I_0028": 0,
+            "ACC": 127,
+            "B": 1,
+            "ADCON0": 1,
+            "ADCON1": 1,
+            "ADDATH": 127,
+            "ADDATL": 192
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00AE93 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-MID-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-MID-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7-reset-correction-16MHz-20261031.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5E42FB03B92A42BB010484C9C56C3F28A5783BC2AAE0E46C0E7D26FA417271D4",
+        "log_sha256": "135AA89B41845CEE7DCB8D6FAC6228EF2595234FA6FBE1A5069356FA630CF80A",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-MID-20261031.uvproj",
+        "staged_project_sha256": "3C184725945C4168FAB0BE111E71780632C2A11437B44621DDCB3DCDE2657701",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-MID-20261031.uvopt",
+        "staged_project_options_sha256": "680CDFF638F5990F2883C0034367960A0884196A5B78286465FEE2803FD36E23"
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-AN1-HIGH-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 255,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 255,
+          "ADDATL": 192,
+          "I:0x28": 0
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-HIGH-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-HIGH-20261031.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234771,
+          "CYCLE": 16,
+          "I_0028": 0,
+          "ACC": 255,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 255,
+          "ADDATL": 192
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "ACC": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADCON1": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ADDATH": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "ADDATL": {
+            "expected": [
+              192
+            ],
+            "observed": [
+              192
+            ],
+            "matches": true
+          },
+          "I:0x28": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xAE83",
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN1",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xAE93"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00AE93",
+            "CYCLE": 16,
+            "I_0028": 0,
+            "ACC": 255,
+            "B": 1,
+            "ADCON0": 1,
+            "ADCON1": 1,
+            "ADDATH": 255,
+            "ADDATL": 192
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00AE93 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-HIGH-20261031.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\j7esa_v0.4.9_ADC-READ-HELPER-AN1-HIGH-20261031.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7-reset-correction-16MHz-20261031.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "17FF379811B0D04B36505B722E32D138583C6CA2EE519F7FDD846F8C1DE75BC8",
+        "log_sha256": "0BF3A1FAF7D9481E479F85D5781C7F9BBAB3787000006A9B4442D89A270BDF8C",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-HIGH-20261031.uvproj",
+        "staged_project_sha256": "10D0C18EB8F7B3F3EB783E28AFC4CB2C87ED9309303D534009CB55E0A225F580",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-input-sweep-20261031\\openj7_ADC-READ-HELPER-AN1-HIGH-20261031.uvopt",
+        "staged_project_options_sha256": "C988A42803EC5A31A5B1EB273924684BC7C97FA484A7FEC68182BAD51552C039"
+      }
+    }
+  ],
+  "count": 3,
+  "status": "measured"
+}

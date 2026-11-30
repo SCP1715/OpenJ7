@@ -1,0 +1,44 @@
+{
+  "module": "MOD13",
+  "status": "draft",
+  "reference_bin_vectors": [],
+  "fixture_checks": [
+    {
+      "id": "MOD13-FIX-01",
+      "status": "checked",
+      "fixtures": ["j7esa_v0.4.1.j7", "j7esa_v0.4.1i.j7"],
+      "result": "All 501 ordered record names, levels and type codes match. Per-record payload length deltas are 6 bytes for type 1/2/3, 22 bytes for type 4/5, and 0 for type 0. This verifies profile-size deltas only."
+    },
+    {
+      "id": "MOD13-FIX-02",
+      "status": "checked",
+      "fixtures": ["15 local .j7 maps across ecusystems and CTP-3.21 FULL"],
+      "result": "The observed header and record framing consume each file exactly to EOF; record types 0 through 5 occur in the corpus. This is a framing scan, not an application open/save test."
+    },
+    {
+      "id": "MOD13-FIX-03",
+      "status": "not-run",
+      "fixtures": ["ordinary CTP map opened and re-saved by CTPro 3.21"],
+      "result": "Need an independently CTPro-produced save to validate new/modified ordinary records and checksum behavior."
+    }
+  ],
+  "source_oracles": [
+    {"id":"MOD13-SRC-01","contract":"SPEC-format-001","status":"unrun","case":"Reject every truncated boundary in header/name/record framing and declared payload; preserve a valid unknown record byte-for-byte."},
+    {"id":"MOD13-SRC-02","contract":"SPEC-format-002","status":"unrun","case":"Round-trip all supported record types and compare every known and opaque byte under both profiles without mutating the in-memory address values."},
+    {"id":"MOD13-SRC-03","contract":"SPEC-format-003","status":"unrun","case":"Confirm checksum algorithm/coverage from independently saved CTPro fixtures; until confirmed, modified/new ordinary records must be rejected."},
+    {"id":"MOD13-SRC-04","contract":"SPEC-format-004","status":"unrun","case":"Test conversion forward/inverse for zero, signed boundaries, invalid divisors, non-finite inputs and clamping for codes 0/1; do not decode codes 2..6 as cells."},
+    {"id":"MOD13-SRC-05","contract":"SPEC-format-005","status":"unrun","case":"Compare encoder output with the paired 3.1/1.0 fixtures and test all record-family length adjustments and opaque-tail preservation."},
+    {"id":"MOD13-SRC-06","contract":"SPEC-format-006","status":"unrun","case":"Reject ambiguous, duplicate or out-of-range descriptor-to-BIN bindings and mismatch in BIN size/hash/profile before cell access."},
+    {"id":"MOD13-SRC-07","contract":"SPEC-format-007","status":"unrun","case":"Build with neither, only -j7, only -a2l and both; verify separate outputs and byte-identical input BIN in every configuration."}
+  ],
+  "dynamic_acceptance": [
+    {"id":"MOD13-DYN-01","contract":"SPEC-format-001","stimulus":"Open valid ordinary and CTM 1.0 files plus malformed/truncated copies and a synthetic unknown-record extension.","observe":"Strict rejection boundaries, exact tree hierarchy, unknown record byte preservation, no partial document state.","status":"not-run"},
+    {"id":"MOD13-DYN-02","contract":"SPEC-format-002..005","stimulus":"Import/export the same immutable fixture unchanged, then edit one descriptor field in each record family.","observe":"Unchanged records serialize byte-exactly; changed ordinary records with unknown checksum fail closed; OpenOLT output uses only its explicit profile and documented length deltas.","status":"not-run"},
+    {"id":"MOD13-DYN-03","contract":"SPEC-format-004","stimulus":"Resolve known/unknown axis handles for a bound firmware profile and edit byte cells at signed/unsigned limits.","observe":"Only profile-known axes resolve; raw bytes and physical display stay separate; unsupported storage codes remain opaque.","status":"not-run"},
+    {"id":"MOD13-DYN-04","contract":"SPEC-format-006","stimulus":"Open descriptor sidecars against the right BIN, a same-size different-hash BIN and an ambiguous profile.","observe":"Only the exact supported binding loads cells; every mismatch is reported before edits or writes.","status":"not-run"},
+    {"id":"MOD13-DYN-05","contract":"SPEC-format-007","stimulus":"Generate each sidecar option independently and together from one validated manifest.","observe":"Only requested files are produced, outputs are independent, and BIN size/SHA remain unchanged.","status":"not-run"},
+    {"id":"MOD13-DYN-06","contract":"SPEC-format-003","stimulus":"Try export after an unchanged import, a metadata edit and a new ordinary record creation.","observe":"Unmodified original bytes may pass through; changed/new records are rejected until checksum and opaque initialization rules are verified.","status":"not-run"},
+    {"id":"MOD13-DYN-07","contract":"SPEC-format-001","stimulus":"Open a profile-7 map with an independent 35-byte extension fixture and then a truncated extension control.","observe":"Valid extension bytes survive unchanged and malformed extension fails; current repository corpus has no suitable valid fixture.","status":"not-run"}
+  ],
+  "scenario_status_changes": []
+}

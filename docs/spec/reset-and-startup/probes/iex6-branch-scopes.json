@@ -1,0 +1,63 @@
+{
+  "schema": "openj7-top-level-spec-scopes/v1",
+  "description": "Деление ISR IEX6 на адресные функциональные области; операции branch-probe используют register bank 3, установленный обработчиком.",
+  "functions": {
+    "MOD00_FN0105": [
+      {
+        "item_id": "SPEC-reset-038",
+        "title": "Захват CC3 и классификация интервала",
+        "start": "0x00E0",
+        "end_exclusive": "0x023B",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-039",
+        "title": "Состояние синхронизации и фазовая публикация",
+        "start": "0x023B",
+        "end_exclusive": "0x037B",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-040",
+        "title": "Выбор угловых точек и поправки Launch для зажигания",
+        "start": "0x037B",
+        "end_exclusive": "0x03EA",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-041",
+        "title": "Опрос детонации и compare-планирование первой пары каналов",
+        "start": "0x03EA",
+        "end_exclusive": "0x048B",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "excluded_branch_pcs": ["0x045E"],
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-042",
+        "title": "Compare-планирование второй пары каналов зажигания",
+        "start": "0x048B",
+        "end_exclusive": "0x055C",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-043",
+        "title": "Compare-планирование завершающих каналов и выход из EX6",
+        "start": "0x055C",
+        "end_exclusive": "0x061D",
+        "register_bank": 3,
+        "single_step_branches": true,
+        "tier": "A"
+      }
+    ]
+  }
+}

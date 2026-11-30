@@ -1,0 +1,98 @@
+{
+  "schema": "openj7-final-branch-scenarios/v1",
+  "function_id": "MOD00_FNACCE",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNACCE-BB_ACDE-TAKEN",
+      "function_id": "MOD00_FNACCE",
+      "spec_item": "SPEC-final-ACCE",
+      "branch": "BB_ACDE->0xACF3",
+      "start": "reset",
+      "start_pc": "0xACE9",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xACF3"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xACE9",
+        "instruction": "JNZ 0xACF3",
+        "selected_outcome": "taken",
+        "branch_successor": "0xACF3",
+        "fallthrough_successor": "0xACEB",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNACCE-BB_ACDE-FALLTHROUGH",
+      "function_id": "MOD00_FNACCE",
+      "spec_item": "SPEC-final-ACCE",
+      "branch": "BB_ACDE->0xACEB",
+      "start": "reset",
+      "start_pc": "0xACE9",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xACEB"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xACE9",
+        "instruction": "JNZ 0xACF3",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xACF3",
+        "fallthrough_successor": "0xACEB",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    }
+  ]
+}

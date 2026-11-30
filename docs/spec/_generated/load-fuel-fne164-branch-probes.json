@@ -1,0 +1,781 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNE164-BB_E164-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E164->0xE182",
+      "start": "reset",
+      "start_pc": "0xE168",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE168",
+        "instruction": "JNC 0xE182",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE182",
+        "fallthrough_successor": "0xE16A",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E164-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E164->0xE16A",
+      "start": "reset",
+      "start_pc": "0xE168",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE168",
+        "instruction": "JNC 0xE182",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE182",
+        "fallthrough_successor": "0xE16A",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E182-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E182->0xE187",
+      "start": "reset",
+      "start_pc": "0xE184",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE184",
+        "instruction": "JNZ 0xE187",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE187",
+        "fallthrough_successor": "0xE186",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E182-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E182->0xE186",
+      "start": "reset",
+      "start_pc": "0xE184",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE184",
+        "instruction": "JNZ 0xE187",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE187",
+        "fallthrough_successor": "0xE186",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E187-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E187->0xE1B7",
+      "start": "reset",
+      "start_pc": "0xE1B1",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE1B1",
+        "instruction": "JZ 0xE1B7",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE1B7",
+        "fallthrough_successor": "0xE1B3",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E187-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E187->0xE1B3",
+      "start": "reset",
+      "start_pc": "0xE1B1",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE1B1",
+        "instruction": "JZ 0xE1B7",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE1B7",
+        "fallthrough_successor": "0xE1B3",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E1B7-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E1B7->0xE1EB",
+      "start": "reset",
+      "start_pc": "0xE1E5",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE1E5",
+        "instruction": "JZ 0xE1EB",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE1EB",
+        "fallthrough_successor": "0xE1E7",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E1B7-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E1B7->0xE1E7",
+      "start": "reset",
+      "start_pc": "0xE1E5",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE1E5",
+        "instruction": "JZ 0xE1EB",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE1EB",
+        "fallthrough_successor": "0xE1E7",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E25D-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E25D->0xE278",
+      "start": "reset",
+      "start_pc": "0xE25E",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE25E",
+        "instruction": "JC 0xE278",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE278",
+        "fallthrough_successor": "0xE260",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E25D-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E25D->0xE260",
+      "start": "reset",
+      "start_pc": "0xE25E",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE25E",
+        "instruction": "JC 0xE278",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE278",
+        "fallthrough_successor": "0xE260",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E26D-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E26D->0xE276",
+      "start": "reset",
+      "start_pc": "0xE26E",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE26E",
+        "instruction": "JNZ 0xE276",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE276",
+        "fallthrough_successor": "0xE270",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E26D-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E26D->0xE270",
+      "start": "reset",
+      "start_pc": "0xE26E",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE26E",
+        "instruction": "JNZ 0xE276",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE276",
+        "fallthrough_successor": "0xE270",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E270-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E270->0xE274",
+      "start": "reset",
+      "start_pc": "0xE271",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0xEF"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE271",
+        "instruction": "CJNE A,#0xF0,0xE274",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE274",
+        "fallthrough_successor": "0xE274",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0xF1"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E270-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E270->0xE274",
+      "start": "reset",
+      "start_pc": "0xE271",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0xF0"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE271",
+        "instruction": "CJNE A,#0xF0,0xE274",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE274",
+        "fallthrough_successor": "0xE274",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0xF0"
+            }
+          ]
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E274-TAKEN",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E274->0xE278",
+      "start": "reset",
+      "start_pc": "0xE274",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE274",
+        "instruction": "JC 0xE278",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE278",
+        "fallthrough_successor": "0xE276",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE164-BB_E274-FALLTHROUGH",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "branch": "BB_E274->0xE276",
+      "start": "reset",
+      "start_pc": "0xE274",
+      "single_step": 1,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE274",
+        "instruction": "JC 0xE278",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE278",
+        "fallthrough_successor": "0xE276",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+      }
+    }
+  ]
+}

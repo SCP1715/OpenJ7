@@ -1,0 +1,175 @@
+{
+  "schema": "openj7-shared-runtime-entry-scenarios/v1",
+  "item_map": [
+    {
+      "function_id": "MOD00_FNAD09",
+      "item_id": "SPEC-shared-runtime-006"
+    },
+    {
+      "function_id": "MOD00_FNB16A",
+      "item_id": "SPEC-shared-runtime-007"
+    },
+    {
+      "function_id": "MOD00_FNB1A4",
+      "item_id": "SPEC-shared-runtime-008"
+    },
+    {
+      "function_id": "MOD00_FNB516",
+      "item_id": "SPEC-shared-runtime-009"
+    },
+    {
+      "function_id": "MOD00_FNB63A",
+      "item_id": "SPEC-shared-runtime-010"
+    },
+    {
+      "function_id": "MOD00_FNB862",
+      "item_id": "SPEC-shared-runtime-011"
+    },
+    {
+      "function_id": "MOD00_FNDE49",
+      "item_id": "SPEC-shared-runtime-012"
+    },
+    {
+      "function_id": "MOD00_FNDEFC",
+      "item_id": "SPEC-shared-runtime-013"
+    },
+    {
+      "function_id": "MOD00_FNDFC9",
+      "item_id": "SPEC-shared-runtime-014"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SHARED-MOD00_FNDE49-ENTRY-01",
+      "function_id": "MOD00_FNDE49",
+      "spec_item": "SPEC-shared-runtime-012",
+      "start": "reset",
+      "start_pc": "0xDE49",
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x01",
+          "bytes": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "set_sfr": [
+        {
+          "name": "PSW",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDE57"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x00",
+            "length": 8
+          }
+        ],
+        "sfr": [
+          "ACC",
+          "PSW",
+          "SP"
+        ]
+      },
+      "selected_outcome": "register-seed-01-return-checkpoint"
+    },
+    {
+      "id": "SHARED-MOD00_FNDE49-ENTRY-02",
+      "function_id": "MOD00_FNDE49",
+      "spec_item": "SPEC-shared-runtime-012",
+      "start": "reset",
+      "start_pc": "0xDE49",
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x01",
+          "bytes": [
+            255,
+            255,
+            1
+          ]
+        }
+      ],
+      "set_sfr": [
+        {
+          "name": "PSW",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDE57"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x00",
+            "length": 8
+          }
+        ],
+        "sfr": [
+          "ACC",
+          "PSW",
+          "SP"
+        ]
+      },
+      "selected_outcome": "register-seed-02-return-checkpoint"
+    },
+    {
+      "id": "SHARED-MOD00_FNDE49-ENTRY-03",
+      "function_id": "MOD00_FNDE49",
+      "spec_item": "SPEC-shared-runtime-012",
+      "start": "reset",
+      "start_pc": "0xDE49",
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x01",
+          "bytes": [
+            0,
+            1,
+            254
+          ]
+        }
+      ],
+      "set_sfr": [
+        {
+          "name": "PSW",
+          "value": "0x80"
+        }
+      ],
+      "breakpoints": [
+        "0xDE57"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x00",
+            "length": 8
+          }
+        ],
+        "sfr": [
+          "ACC",
+          "PSW",
+          "SP"
+        ]
+      },
+      "selected_outcome": "register-seed-03-return-checkpoint"
+    }
+  ]
+}

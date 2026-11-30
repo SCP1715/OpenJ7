@@ -1,0 +1,176 @@
+{
+  "schema": "openj7-load-fuel-probes/v1",
+  "scenarios": [
+    {
+      "id": "LOAD-DAD-GBC-MID-THROTTLE-32-01",
+      "function_id": "MOD00_FNE2A5",
+      "spec_item": "SPEC-load-017",
+      "start": "reset",
+      "start_pc": "0xE2A5",
+      "set_ram": [
+        { "space": "D", "address": "0x2B", "bytes": [0] },
+        { "space": "D", "address": "0x38", "bytes": [16, 1] },
+        { "space": "D", "address": "0x47", "bytes": [208, 7] },
+        { "space": "D", "address": "0x4E", "bytes": [32] },
+        { "space": "D", "address": "0x55", "bytes": [50] },
+        { "space": "D", "address": "0x57", "bytes": [50, 4] },
+        { "space": "D", "address": "0x65", "bytes": [16] },
+        { "space": "X", "address": "0xF87B", "bytes": [48] },
+        { "space": "X", "address": "0xF832", "bytes": [0] },
+        { "space": "X", "address": "0xF98C", "bytes": [32] },
+        { "space": "X", "address": "0xF887", "bytes": [32, 32] },
+        { "space": "X", "address": "0xF93B", "bytes": [96] },
+        { "space": "X", "address": "0xF89A", "bytes": [32] },
+        { "space": "X", "address": "0xF99B", "bytes": [32] },
+        { "space": "X", "address": "0xF99C", "bytes": [0, 0] },
+        { "space": "X", "address": "0xF82C", "bytes": [0, 0, 0, 0] },
+        { "space": "X", "address": "0xF945", "bytes": [165] },
+        { "space": "X", "address": "0xF8B9", "bytes": [165] },
+        { "space": "X", "address": "0xF869", "bytes": [165, 165] },
+        { "space": "X", "address": "0xF808", "bytes": [165, 165] },
+        { "space": "X", "address": "0xFF48", "bytes": [165] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "selected_outcome": "mid pressure and nonzero RPM",
+      "breakpoints": ["0xE49A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "MD0", "MD1", "MD2", "MD3", "MD4", "MD5"],
+        "ram": [
+          { "space": "D", "start": "0x0047", "length": 2 },
+          { "space": "D", "start": "0x0055", "length": 4 },
+          { "space": "D", "start": "0x0065", "length": 1 },
+          { "space": "X", "start": "0xF869", "length": 2 },
+          { "space": "X", "start": "0xF808", "length": 2 },
+          { "space": "X", "start": "0xF82C", "length": 4 },
+          { "space": "X", "start": "0xF87B", "length": 1 },
+        { "space": "X", "start": "0xF832", "length": 1 },
+        { "space": "X", "start": "0xF98C", "length": 1 },
+          { "space": "X", "start": "0xF945", "length": 1 },
+          { "space": "X", "start": "0xF979", "length": 1 },
+          { "space": "X", "start": "0xF99A", "length": 4 },
+          { "space": "X", "start": "0xF8B9", "length": 1 },
+          { "space": "X", "start": "0xFF48", "length": 1 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-DAD-GBC-HIGH-THROTTLE-80-01",
+      "function_id": "MOD00_FNE2A5",
+      "spec_item": "SPEC-load-017",
+      "start": "reset",
+      "start_pc": "0xE2A5",
+      "set_ram": [
+        { "space": "D", "address": "0x2B", "bytes": [2] },
+        { "space": "D", "address": "0x38", "bytes": [16, 1] },
+        { "space": "D", "address": "0x47", "bytes": [16, 39] },
+        { "space": "D", "address": "0x4E", "bytes": [96] },
+        { "space": "D", "address": "0x55", "bytes": [100] },
+        { "space": "D", "address": "0x57", "bytes": [80, 8] },
+        { "space": "D", "address": "0x65", "bytes": [32] },
+        { "space": "X", "address": "0xF87B", "bytes": [96] },
+        { "space": "X", "address": "0xF832", "bytes": [0] },
+        { "space": "X", "address": "0xF98C", "bytes": [80] },
+        { "space": "X", "address": "0xF887", "bytes": [96, 96] },
+        { "space": "X", "address": "0xF93B", "bytes": [144] },
+        { "space": "X", "address": "0xF89A", "bytes": [80] },
+        { "space": "X", "address": "0xF99B", "bytes": [100] },
+        { "space": "X", "address": "0xF99C", "bytes": [0, 0] },
+        { "space": "X", "address": "0xF82C", "bytes": [0, 0, 0, 0] },
+        { "space": "X", "address": "0xF945", "bytes": [165] },
+        { "space": "X", "address": "0xF8B9", "bytes": [165] },
+        { "space": "X", "address": "0xF869", "bytes": [165, 165] },
+        { "space": "X", "address": "0xF808", "bytes": [165, 165] },
+        { "space": "X", "address": "0xFF48", "bytes": [165] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "selected_outcome": "high pressure, idle filter coefficient, nonzero RPM",
+      "breakpoints": ["0xE49A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "MD0", "MD1", "MD2", "MD3", "MD4", "MD5"],
+        "ram": [
+          { "space": "D", "start": "0x0047", "length": 2 },
+          { "space": "D", "start": "0x0055", "length": 4 },
+          { "space": "D", "start": "0x0065", "length": 1 },
+          { "space": "X", "start": "0xF869", "length": 2 },
+          { "space": "X", "start": "0xF808", "length": 2 },
+          { "space": "X", "start": "0xF82C", "length": 4 },
+          { "space": "X", "start": "0xF87B", "length": 1 },
+        { "space": "X", "start": "0xF832", "length": 1 },
+        { "space": "X", "start": "0xF98C", "length": 1 },
+          { "space": "X", "start": "0xF945", "length": 1 },
+          { "space": "X", "start": "0xF979", "length": 1 },
+          { "space": "X", "start": "0xF99A", "length": 4 },
+          { "space": "X", "start": "0xF8B9", "length": 1 },
+          { "space": "X", "start": "0xFF48", "length": 1 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-DAD-GBC-ZERO-RPM-THROTTLE-16-01",
+      "function_id": "MOD00_FNE2A5",
+      "spec_item": "SPEC-load-017",
+      "start": "reset",
+      "start_pc": "0xE2A5",
+      "set_ram": [
+        { "space": "D", "address": "0x2B", "bytes": [0] },
+        { "space": "D", "address": "0x38", "bytes": [16, 1] },
+        { "space": "D", "address": "0x47", "bytes": [232, 3] },
+        { "space": "D", "address": "0x4E", "bytes": [16] },
+        { "space": "D", "address": "0x55", "bytes": [0] },
+        { "space": "D", "address": "0x57", "bytes": [16, 1] },
+        { "space": "D", "address": "0x65", "bytes": [8] },
+        { "space": "X", "address": "0xF87B", "bytes": [16] },
+        { "space": "X", "address": "0xF832", "bytes": [0] },
+        { "space": "X", "address": "0xF98C", "bytes": [16] },
+        { "space": "X", "address": "0xF887", "bytes": [16, 16] },
+        { "space": "X", "address": "0xF93B", "bytes": [32] },
+        { "space": "X", "address": "0xF89A", "bytes": [16] },
+        { "space": "X", "address": "0xF99B", "bytes": [200] },
+        { "space": "X", "address": "0xF99C", "bytes": [0, 0] },
+        { "space": "X", "address": "0xF82C", "bytes": [0, 0, 0, 0] },
+        { "space": "X", "address": "0xF945", "bytes": [165] },
+        { "space": "X", "address": "0xF8B9", "bytes": [165] },
+        { "space": "X", "address": "0xF869", "bytes": [165, 165] },
+        { "space": "X", "address": "0xF808", "bytes": [165, 165] },
+        { "space": "X", "address": "0xFF48", "bytes": [165] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "selected_outcome": "zero RPM and low pressure",
+      "breakpoints": ["0xE49A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "MD0", "MD1", "MD2", "MD3", "MD4", "MD5"],
+        "ram": [
+          { "space": "D", "start": "0x0047", "length": 2 },
+          { "space": "D", "start": "0x0055", "length": 4 },
+          { "space": "D", "start": "0x0065", "length": 1 },
+          { "space": "X", "start": "0xF869", "length": 2 },
+          { "space": "X", "start": "0xF808", "length": 2 },
+          { "space": "X", "start": "0xF82C", "length": 4 },
+          { "space": "X", "start": "0xF87B", "length": 1 },
+        { "space": "X", "start": "0xF832", "length": 1 },
+        { "space": "X", "start": "0xF98C", "length": 1 },
+          { "space": "X", "start": "0xF945", "length": 1 },
+          { "space": "X", "start": "0xF979", "length": 1 },
+          { "space": "X", "start": "0xF99A", "length": 4 },
+          { "space": "X", "start": "0xF8B9", "length": 1 },
+          { "space": "X", "start": "0xFF48", "length": 1 }
+        ]
+      }
+    }
+  ]
+}

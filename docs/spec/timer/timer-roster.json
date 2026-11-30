@@ -1,0 +1,32 @@
+{
+  "schema": "openj7-module-roster/v1",
+  "module": "timer",
+  "cfg_sha256": "6DA1EF2B5EDDB1E1DF1D4F2A9FF2ADAFD59FFF5CACBFDFDB59400928D4E474EC",
+  "function_count": 13,
+  "counts": {
+    "A-core": 13,
+    "A-helper": 0,
+    "B": 0,
+    "C": 0
+  },
+  "scope_basis": [
+    "Все CFG-функции timer/compare/capture vector roots.",
+    "Все CFG-функции, которые напрямую читают/пишут TCON, TMOD, TL0/TH0, TL1/TH1, T2CON, TL2/TH2 или PRSC.",
+    "Все вызовы из Timer-1 ISR, включая S0RELL reload и последующую очередь буфера."
+  ],
+  "functions": [
+    {"function_id": "MOD00_FN000B", "entry": "0x000B", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root timer-0 0x000B", "SPEC-reset-and-startup-119"]},
+    {"function_id": "MOD00_FN061D", "entry": "0x061D", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root timer-1 0x001B", "SPEC-reset-005", "SPEC-reset-010..015"]},
+    {"function_id": "MOD00_FN002B", "entry": "0x002B", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root timer-2 0x002B", "SPEC-reset-and-startup-120"]},
+    {"function_id": "MOD00_FNB9A7", "entry": "0xB9A7", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root compare-0-7 0x0093", "SPEC-reset-037"]},
+    {"function_id": "MOD00_FN009B", "entry": "0x009B", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root compare-timer-0 0x009B", "SPEC-reset-and-startup-127"]},
+    {"function_id": "MOD00_FN4A6C", "entry": "0x4A6C", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root compare-set 0x00A3", "SPEC-reset-036"]},
+    {"function_id": "MOD00_FN00AB", "entry": "0x00AB", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root compare-clear 0x00AB", "SPEC-reset-and-startup-128"]},
+    {"function_id": "MOD00_FN00D3", "entry": "0x00D3", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root capture-10-17 0x00D3", "SPEC-reset-and-startup-129"]},
+    {"function_id": "MOD00_FN00DB", "entry": "0x00DB", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["CFG vector root compare-timer-1 0x00DB", "SPEC-reset-035"]},
+    {"function_id": "MOD00_FN0105", "entry": "0x0105", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["SFR owners TCON/TL0/TH0", "SPEC-reset-038..044"]},
+    {"function_id": "MOD00_FNDF24", "entry": "0xDF24", "module": "timer", "category": "A-core", "status": "locked", "evidence": ["SFR owners TCON/TMOD/TL0/TH0/TL1/TH1/T2CON/TL2/TH2/PRSC", "SPEC-reset-002..032"]},
+    {"function_id": "MOD00_FND8C9", "entry": "0xD8C9", "module": "timer", "category": "A-core", "status": "reviewed", "evidence": ["Timer-1 ISR call-graph descendant MOD00_FN061D", "writes S0RELL then tail-calls MOD00_FNBFFA", "SPEC-timer-001; 3 measured entry-seeded vectors"]},
+    {"function_id": "MOD00_FNBFFA", "entry": "0xBFFA", "module": "timer", "category": "A-core", "status": "reviewed", "evidence": ["Timer-1 ISR call-graph descendant via MOD00_FND8C9", "clears shared queue count and selects DPTR buffer", "SPEC-timer-002; 4 measured entry-seeded vectors"]}
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EX6-P1.3-TIMER1-NEST-50M-02",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN run at 16 MHz with AIN0=5.0 V, P1 initialized to 0xFF, and one simulated P1.3 low-high pulse scheduled from the prior measured twatch-to-cycle offset to overlap the first Timer-1 handler sample with EX6 enabled.",
+        "purpose": "Test whether the P1.3 pulse is accepted as level-3 EX6 while the reset-started level-2 Timer-1 handler is active; the saved return PC and SP at EX6 vector entry distinguish nested admission from foreground admission.",
+        "limitation": "The twatch schedule is an emulator calibration, not physical-time synchronization. P1 is initialized through the debugger, and the simulated pulse does not establish crank-signal cadence, board pin mapping, physical behavior, or a global stack bound."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-TIMER1-NEST-50M-02.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-TIMER1-NEST-50M-02.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278190187,
+          "CYCLE": 23735790,
+          "I_00C0": 0,
+          "I_00C1": 0,
+          "I_00C2": 0,
+          "I_00C3": 0,
+          "I_00C4": 48,
+          "I_00C5": 33,
+          "I_00C6": 202,
+          "I_00C7": 173,
+          "I_00C8": 65,
+          "I_00C9": 88,
+          "I_00CA": 3,
+          "I_00CB": 161,
+          "I_00CC": 106,
+          "I_00CD": 0,
+          "I_00CE": 0,
+          "I_00CF": 0,
+          "I_00D0": 0,
+          "I_00D1": 0,
+          "I_00D2": 0,
+          "I_00D3": 0,
+          "I_00D4": 0,
+          "I_00D5": 0,
+          "I_00D6": 0,
+          "I_00D7": 0,
+          "I_00D8": 0,
+          "I_00D9": 0,
+          "I_00DA": 0,
+          "I_00DB": 0,
+          "I_00DC": 0,
+          "I_00DD": 0,
+          "I_00DE": 0,
+          "I_00DF": 0,
+          "I_00E0": 0,
+          "I_00E1": 0,
+          "I_00E2": 0,
+          "I_00E3": 0,
+          "I_00E4": 0,
+          "I_00E5": 0,
+          "I_00E6": 0,
+          "I_00E7": 0,
+          "I_00E8": 0,
+          "I_00E9": 0,
+          "I_00EA": 0,
+          "I_00EB": 0,
+          "I_00EC": 0,
+          "I_00ED": 0,
+          "I_00EE": 0,
+          "I_00EF": 0,
+          "SP": 197,
+          "PSW": 64,
+          "IEN0": 157,
+          "IEN1": 96,
+          "IRCON": 65,
+          "P1": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [
+            {
+              "name": "P1",
+              "value": "0xFF"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x006B"
+        ],
+        "run_cycles": 50000000,
+        "tracepoints": [
+          {
+            "id": "timer1-vector",
+            "address": "0x001B",
+            "snapshot": {
+              "sfr": [
+                "SP",
+                "IEN0",
+                "IEN1",
+                "IRCON"
+              ]
+            }
+          },
+          {
+            "id": "timer1-deep-handler",
+            "address": "0x062C",
+            "snapshot": {
+              "sfr": [
+                "SP",
+                "IEN0",
+                "IEN1",
+                "IRCON"
+              ]
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00006B",
+            "CYCLE": 23735790,
+            "I_00C0": 0,
+            "I_00C1": 0,
+            "I_00C2": 0,
+            "I_00C3": 0,
+            "I_00C4": 48,
+            "I_00C5": 33,
+            "I_00C6": 202,
+            "I_00C7": 173,
+            "I_00C8": 65,
+            "I_00C9": 88,
+            "I_00CA": 3,
+            "I_00CB": 161,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "I_00CF": 0,
+            "I_00D0": 0,
+            "I_00D1": 0,
+            "I_00D2": 0,
+            "I_00D3": 0,
+            "I_00D4": 0,
+            "I_00D5": 0,
+            "I_00D6": 0,
+            "I_00D7": 0,
+            "I_00D8": 0,
+            "I_00D9": 0,
+            "I_00DA": 0,
+            "I_00DB": 0,
+            "I_00DC": 0,
+            "I_00DD": 0,
+            "I_00DE": 0,
+            "I_00DF": 0,
+            "I_00E0": 0,
+            "I_00E1": 0,
+            "I_00E2": 0,
+            "I_00E3": 0,
+            "I_00E4": 0,
+            "I_00E5": 0,
+            "I_00E6": 0,
+            "I_00E7": 0,
+            "I_00E8": 0,
+            "I_00E9": 0,
+            "I_00EA": 0,
+            "I_00EB": 0,
+            "I_00EC": 0,
+            "I_00ED": 0,
+            "I_00EE": 0,
+            "I_00EF": 0,
+            "SP": 197,
+            "PSW": 64,
+            "IEN0": 157,
+            "IEN1": 96,
+            "IRCON": 65,
+            "P1": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00006B for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "tracepoint_observation_summary": {
+        "count": 3938,
+        "unique_tracepoint_ids": 2,
+        "event_counts": {
+          "timer1-deep-handler": 1969,
+          "timer1-vector": 1969
+        },
+        "numeric_extrema": {
+          "PC": {
+            "minimum": {
+              "value": 4278190107,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            },
+            "maximum": {
+              "value": 4278191660,
+              "tracepoint_id": "timer1-deep-handler",
+              "PC": 4278191660,
+              "STATES": 18469124
+            }
+          },
+          "STATES": {
+            "minimum": {
+              "value": 18469108,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            },
+            "maximum": {
+              "value": 23735493,
+              "tracepoint_id": "timer1-deep-handler",
+              "PC": 4278191660,
+              "STATES": 23735493
+            }
+          },
+          "SP": {
+            "minimum": {
+              "value": 199,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            },
+            "maximum": {
+              "value": 205,
+              "tracepoint_id": "timer1-deep-handler",
+              "PC": 4278191660,
+              "STATES": 18469124
+            }
+          },
+          "IEN0": {
+            "minimum": {
+              "value": 157,
+              "tracepoint_id": "timer1-deep-handler",
+              "PC": 4278191660,
+              "STATES": 18469124
+            },
+            "maximum": {
+              "value": 221,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            }
+          },
+          "IEN1": {
+            "minimum": {
+              "value": 64,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            },
+            "maximum": {
+              "value": 64,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            }
+          },
+          "IRCON": {
+            "minimum": {
+              "value": 97,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            },
+            "maximum": {
+              "value": 97,
+              "tracepoint_id": "timer1-vector",
+              "PC": 4278190107,
+              "STATES": 18469108
+            }
+          }
+        },
+        "raw_log": {
+          "path": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-TIMER1-NEST-50M-02.log",
+          "sha256": "88FCEDD1A4327C188F91E54553C4D47D17BC4686AE88213ADBA22D6C0C4DCF17"
+        }
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-TIMER1-NEST-50M-02.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-TIMER1-NEST-50M-02.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DCAB1CA8C8D22063721A3B9AF6172EAB37763CBCD27702C973A64514634EFA3C",
+        "log_sha256": "88FCEDD1A4327C188F91E54553C4D47D17BC4686AE88213ADBA22D6C0C4DCF17",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-TIMER1-NEST-50M-02.uvproj",
+        "staged_project_sha256": "DAF5B4997FC05368BE515D5B956F3275439E1122AAF64C9DB0152FA2B9FC5C18",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-TIMER1-NEST-50M-02.uvopt",
+        "staged_project_options_sha256": "C041CDDC40454D22B46577CF755639147CCED8D8D58527B8ECB394F6BAD626D7"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

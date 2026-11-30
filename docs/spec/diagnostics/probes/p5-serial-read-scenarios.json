@@ -1,0 +1,88 @@
+{
+  "schema": "openj7-function-probe-scenarios/v1",
+  "function_id": "MOD00_FNB247",
+  "spec_item": "SPEC-diagnostics-012",
+  "scenarios": [
+    {
+      "id": "DIAG-P5-SERIAL-READ-LOW-00",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "selected_outcome": "8 iterations; sampled P5.5 low; loop taken seven times and falls through on final iteration",
+      "start": "reset",
+      "start_pc": "0xB247",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [85, 178]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0x00"}
+      ],
+      "set_port": [
+        {"name": "P5", "value": "0x00"}
+      ],
+      "breakpoints": ["0xB255"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "ACC"],
+        "ports": ["P5"]
+      }
+    },
+    {
+      "id": "DIAG-P5-SERIAL-READ-HIGH-FF",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "selected_outcome": "8 iterations; sampled P5.5 high; loop taken seven times and falls through on final iteration",
+      "start": "reset",
+      "start_pc": "0xB247",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [85, 178]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0xFF"}
+      ],
+      "set_port": [
+        {"name": "P5", "value": "0x20"}
+      ],
+      "breakpoints": ["0xB255"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "ACC"],
+        "ports": ["P5"]
+      }
+    },
+    {
+      "id": "DIAG-P5-SERIAL-READ-ALTERNATING-55",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "selected_outcome": "8 iterations; sampled P5.5 low; carry-out from the initial ACC pattern drives P5.3",
+      "start": "reset",
+      "start_pc": "0xB247",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [85, 178]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0x55"}
+      ],
+      "set_port": [
+        {"name": "P5", "value": "0x00"}
+      ],
+      "breakpoints": ["0xB255"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "ACC"],
+        "ports": ["P5"]
+      }
+    }
+  ]
+}

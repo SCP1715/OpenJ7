@@ -1,0 +1,340 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution with CLOCK(16000000) and no RAM, SFR, port, or analog debugger writes.",
+        "purpose": "Capture the first naturally reached foreground publication of IDATA[0x44..0x45] and adjacent compare/output state before and after its two consecutive byte stores.",
+        "limitation": "This records the default simulator profile only. It does not establish natural Timer-2 compare coincidence in the publication window, calibrated ECU timing, dwell units, or a physical output effect; Keil STATES are not elapsed wall time."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "spec_items": [
+        "SPEC-reset-036",
+        "SPEC-reset-037"
+      ],
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278205985,
+          "CYCLE": 23737516,
+          "I_0000": 166,
+          "I_0001": 3,
+          "I_0044": 166,
+          "I_0045": 3,
+          "I_0067": 15,
+          "I_0068": 255,
+          "SP": 195,
+          "PSW": 132,
+          "IEN0": 157,
+          "IEN2": 0,
+          "IRCON1": 0,
+          "CML4": 0,
+          "CMH4": 0,
+          "CMEN": 0,
+          "P4": 255
+        },
+        "checkpoints": [
+          {
+            "id": "before-first-interval-byte-store",
+            "values": {
+              "PC": 4278205981,
+              "CYCLE": 23737512,
+              "I_0000": 166,
+              "I_0001": 3,
+              "I_0044": 0,
+              "I_0045": 0,
+              "I_0067": 15,
+              "I_0068": 255,
+              "SP": 195,
+              "PSW": 132,
+              "IEN0": 157,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "CML4": 0,
+              "CMH4": 0,
+              "CMEN": 0,
+              "P4": 255
+            }
+          },
+          {
+            "id": "after-both-interval-bytes-stored",
+            "values": {
+              "PC": 4278205985,
+              "CYCLE": 23737516,
+              "I_0000": 166,
+              "I_0001": 3,
+              "I_0044": 166,
+              "I_0045": 3,
+              "I_0067": 15,
+              "I_0068": 255,
+              "SP": 195,
+              "PSW": 132,
+              "IEN0": 157,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "CML4": 0,
+              "CMH4": 0,
+              "CMEN": 0,
+              "P4": 255
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "checkpoints": [
+          {
+            "id": "before-first-interval-byte-store",
+            "expected_pc": "0x3E1D",
+            "observed_pc": "0x3E1D",
+            "matches": true
+          },
+          {
+            "id": "after-both-interval-bytes-stored",
+            "expected_pc": "0x3E21",
+            "observed_pc": "0x3E21",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "before-first-interval-byte-store": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278205981
+                ],
+                "observed": [
+                  4278205981
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  166
+                ],
+                "observed": [
+                  166
+                ],
+                "matches": true
+              },
+              "I:0x01": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "I:0x44": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x45": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "after-both-interval-bytes-stored": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278205985
+                ],
+                "observed": [
+                  4278205985
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  166
+                ],
+                "observed": [
+                  166
+                ],
+                "matches": true
+              },
+              "I:0x01": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "I:0x44": {
+                "expected": [
+                  166
+                ],
+                "observed": [
+                  166
+                ],
+                "matches": true
+              },
+              "I:0x45": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "before-first-interval-byte-store",
+            "breakpoint": "0x3E1D",
+            "expected_snapshot": {
+              "PC": "0xFF003E1D",
+              "I:0x00": "0xA6",
+              "I:0x01": "0x03",
+              "I:0x44": "0x00",
+              "I:0x45": "0x00"
+            }
+          },
+          {
+            "id": "after-both-interval-bytes-stored",
+            "breakpoint": "0x3E21",
+            "expected_snapshot": {
+              "PC": "0xFF003E21",
+              "I:0x00": "0xA6",
+              "I:0x01": "0x03",
+              "I:0x44": "0xA6",
+              "I:0x45": "0x03"
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "before-first-interval-byte-store",
+          "values": {
+            "PC": "0xFF003E1D",
+            "CYCLE": 23737512,
+            "I_0000": 166,
+            "I_0001": 3,
+            "I_0044": 0,
+            "I_0045": 0,
+            "I_0067": 15,
+            "I_0068": 255,
+            "SP": 195,
+            "PSW": 132,
+            "IEN0": 157,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "CML4": 0,
+            "CMH4": 0,
+            "CMEN": 0,
+            "P4": 255
+          }
+        },
+        {
+          "checkpoint": "after-both-interval-bytes-stored",
+          "values": {
+            "PC": "0xFF003E21",
+            "CYCLE": 23737516,
+            "I_0000": 166,
+            "I_0001": 3,
+            "I_0044": 166,
+            "I_0045": 3,
+            "I_0067": 15,
+            "I_0068": 255,
+            "SP": 195,
+            "PSW": 132,
+            "IEN0": 157,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "CML4": 0,
+            "CMH4": 0,
+            "CMEN": 0,
+            "P4": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 2 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7F91B6EC25A99E9B56DA1FF34A619189BD5F76962F10B49B06ED8997E670AF2D",
+        "log_sha256": "095AB50CFB6C83319460D47EFFC76EC87B5BFB381A92F6F5879CA910B392B5DE",
+        "project_sha256": "F27C89BAC5BF26A309B297684AF68CEFA174018A15487051288D1F9EFD02F782",
+        "project_options": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvopt",
+        "project_options_sha256": "4C71F62AD97D052210451D1825617A9728BF46B751E2304F3CC3A94647777852",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\openj7_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.uvproj",
+        "staged_project_sha256": "53E825776146F52696893877473D0FA55C86A3A2D5BAAF5030B4F6799F439BFC",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\natural-interval-publication-20261031\\openj7_RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01.uvopt",
+        "staged_project_options_sha256": "760FFD1027FF4EEB478EA8583D2EB518477B40C5525983F8E7F54D72EA4FC746"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

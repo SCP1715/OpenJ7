@@ -1,0 +1,100 @@
+{
+  "schema": "openj7-reset-oq-batch/v1",
+  "batch_id": "MM1-DIAG-002-existing-reset-stimuli",
+  "scenarios": [
+    {
+      "id": "OQ-DIAG-002-INVALID-CHECKSUM-RESET-01",
+      "oq_ids": ["OQ-DIAG-002"],
+      "scenario": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "set_vtreg": [{"name": "AIN0", "value": 5.0}],
+        "serial0_input": {
+          "initial_delay": 18525950,
+          "bytes": ["0x84", "0x10", "0xF1", "0x81", "0x00", "0x00", "0x00", "0x07"],
+          "gaps_after": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        },
+        "tracepoints": [
+          {"id": "rx-session-dispatch", "address": "0xCC84"},
+          {"id": "rx-session-check", "address": "0xCD0F"}
+        ],
+        "run_cycles": 30000000,
+        "snapshot": {"pc": true, "cycle": true, "ram": [{"space": "I", "start": "0x2F"}, {"space": "I", "start": "0x51"}, {"space": "I", "start": "0xAA"}]}
+      },
+      "expect_tracepoints": [],
+      "expect_absent": ["rx-session-dispatch", "rx-session-check"],
+      "expect_final": {"I_002F": "0x01", "I_0051": "0x00", "I_00AA": "0x81"}
+    },
+    {
+      "id": "OQ-DIAG-002-INVALID-HEADER-RESET-01",
+      "oq_ids": ["OQ-DIAG-002"],
+      "scenario": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "set_vtreg": [{"name": "AIN0", "value": 5.0}],
+        "serial0_input": {
+          "initial_delay": 18525950,
+          "bytes": ["0x85", "0x10", "0xF1", "0x81", "0x00", "0x00", "0x00", "0x07"],
+          "gaps_after": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        },
+        "tracepoints": [
+          {"id": "rx-session-dispatch", "address": "0xCC84"},
+          {"id": "rx-session-check", "address": "0xCD0F"}
+        ],
+        "run_cycles": 30000000,
+        "snapshot": {"pc": true, "cycle": true, "ram": [{"space": "I", "start": "0x2F"}, {"space": "I", "start": "0x51"}, {"space": "I", "start": "0xAA"}]}
+      },
+      "expect_tracepoints": [],
+      "expect_absent": ["rx-session-dispatch", "rx-session-check"],
+      "expect_final": {"I_002F": "0x01", "I_0051": "0x00", "I_00AA": "0x81"}
+    },
+    {
+      "id": "OQ-DIAG-002-INVALID-ADDRESS-RESET-01",
+      "oq_ids": ["OQ-DIAG-002"],
+      "scenario": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "set_vtreg": [{"name": "AIN0", "value": 5.0}],
+        "serial0_input": {
+          "initial_delay": 18525950,
+          "bytes": ["0x84", "0x11", "0xF1", "0x81", "0x00", "0x00", "0x00", "0x07"],
+          "gaps_after": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        },
+        "tracepoints": [
+          {"id": "rx-session-dispatch", "address": "0xCC84"},
+          {"id": "rx-session-check", "address": "0xCD0F"}
+        ],
+        "run_cycles": 30000000,
+        "snapshot": {"pc": true, "cycle": true, "ram": [{"space": "I", "start": "0x2F"}, {"space": "I", "start": "0x51"}, {"space": "I", "start": "0xAA"}]}
+      },
+      "expect_tracepoints": [],
+      "expect_absent": ["rx-session-dispatch", "rx-session-check"],
+      "expect_final": {"I_002F": "0x01", "I_0051": "0x00", "I_00AA": "0x81"}
+    },
+    {
+      "id": "OQ-DIAG-002-VALID-CHECKSUM-RESET-CONTROL-01",
+      "oq_ids": ["OQ-DIAG-002"],
+      "scenario": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "set_vtreg": [{"name": "AIN0", "value": 5.0}],
+        "serial0_input": {
+          "initial_delay": 18525950,
+          "bytes": ["0x84", "0x10", "0xF1", "0x81", "0x00", "0x00", "0x00", "0x06"],
+          "gaps_after": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        },
+        "tracepoints": [
+          {"id": "rx-session-dispatch", "address": "0xCC84"},
+          {"id": "rx-session-check", "address": "0xCD0F"}
+        ],
+        "run_cycles": 30000000,
+        "snapshot": {"pc": true, "cycle": true, "ram": [{"space": "I", "start": "0x2F"}, {"space": "I", "start": "0x51"}, {"space": "I", "start": "0xAA"}]}
+      },
+      "expect_tracepoints": [
+        {"id": "rx-session-dispatch", "values": {}},
+        {"id": "rx-session-check", "values": {}}
+      ],
+      "expect_final": {"I_002F": "0x01", "I_0051": "0x00", "I_00AA": "0x81"}
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "RESET-FA9B-WBL-CLEAR-EX6-INTERLEAVE-SEEDED-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-044",
+  "spec_items": ["SPEC-reset-044", "SPEC-mixture-003"],
+  "branch": "EX6-preempts-wideband-history-clear",
+  "start": "reset",
+  "start_pc": "0x48BC",
+  "set_ram": [
+    {"space": "I", "address": "0x68", "bytes": [3]},
+    {"space": "I", "address": "0x69", "bytes": [3]},
+    {"space": "X", "address": "0xFA9B", "bytes": [128]}
+  ],
+  "set_sfr": [
+    {"name": "SP", "value": "0xC3"},
+    {"name": "PSW", "value": "0x00"},
+    {"name": "ACC", "value": "0x80"},
+    {"name": "DPH", "value": "0xFA"},
+    {"name": "DPL", "value": "0x9B"},
+    {"name": "IP0", "value": "0x34"},
+    {"name": "IP1", "value": "0x2C"},
+    {"name": "IEN0", "value": "0x80"},
+    {"name": "IEN1", "value": "0x40"},
+    {"name": "IRCON", "value": "0x20"}
+  ],
+  "set_port": [{"name": "P1", "value": "0xFF"}],
+  "checkpoint_sequence": [
+    {"id": "wbl-after-clear-store", "breakpoint": "0x48BF"},
+    {"id": "ex6-entry", "breakpoint": "0x0105"}
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "ACC", "DPH", "DPL", "IP0", "IP1", "IEN0", "IEN1"],
+    "ram": [
+      {"space": "I", "start": "0x68", "length": 2},
+      {"space": "X", "start": "0xFA9B", "length": 1}
+    ]
+  },
+  "notes": [
+    "Debugger-seeded pending request: start_pc enters the wideband-history consumer after its FA9B read; IRCON.5 is seeded to request the real EX6 vector, not to write the PC.",
+    "The observed checkpoint order is consumer clear-store at 0x48BF, then EX6 entry at 0x0105; this setup did not produce an interrupt between the consumer read and write.",
+    "This does not establish natural event cadence, hardware timing, or a physical ignition/fuel-cut output."
+  ]
+}

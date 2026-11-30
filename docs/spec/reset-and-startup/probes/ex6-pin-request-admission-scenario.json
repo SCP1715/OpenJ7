@@ -1,0 +1,28 @@
+{
+  "id": "RESET-EX6-P1.3-REQUEST-ADMISSION-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "inject_interrupt": [
+    {
+      "name": "EX6-P1.3-low-high-pulse-near-first-foreground-entry",
+      "at_cycle": 3521353,
+      "signal_expr": "PORT1 = 0xF7; twatch(1); PORT1 = 0xFF;"
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "IRCON", "P1"],
+    "ram": []
+  },
+  "breakpoints": ["0x006B", "0x2130"],
+  "stimulus": {
+    "profile": "Reset-started C509-L Keil simulation; the pin pulse uses a twatch(3521353) delay aligned from a prior trace, not a physical-time measurement.",
+    "purpose": "Check whether a near-entry simulated P1.3 pulse is admitted by the reset-started EX6 setup.",
+    "limitation": "The pulse timing is aligned to a prior simulator trace, not a physical ECU time measurement; this probe does not establish recurring cadence, HSP path selection, or UART queue interleaving."
+  }
+}

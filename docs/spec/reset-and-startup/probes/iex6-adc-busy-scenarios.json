@@ -1,0 +1,60 @@
+{
+  "schema": "openj7-reference-bin-scenarios/v1",
+  "reference_function": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-041",
+  "description": "Проверка аппаратно управляемого BSY через исходную последовательность настройки ADC; прямой debugger write в BSY не используется.",
+  "scenarios": [
+    {
+      "id": "IEX6-ADC-BSY-WAIT-TAKEN",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-041",
+      "branch": "BB_045E->0x045E",
+      "start": "reset",
+      "start_pc": "0x0458",
+      "single_step": 3,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"}
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW", "ADCON0", "ADCON1", "ADDATL", "ADDATH"],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "Keil C509-L ADC peripheral setup and one busy-poll decision",
+        "instruction_sequence": ["0x0458 MOV ADCON1,#0x07", "0x045B MOV ADDATL,#0", "0x045E JB BSY,0x045E"],
+        "expected_snapshot": {"PC": "0xFF00045E", "ADCON0": "0x17", "ADCON1": "0x07"},
+        "interpretation": "The peripheral asserts BSY during conversion and the poll takes its self-loop; this is not a debugger write to the read-only busy state."
+      }
+    },
+    {
+      "id": "IEX6-ADC-BSY-WAIT-FALLTHROUGH",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-041",
+      "branch": "BB_045E->0x0461",
+      "start": "reset",
+      "start_pc": "0x0458",
+      "single_step": 6,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"}
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW", "ADCON0", "ADCON1", "ADDATL", "ADDATH"],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "Keil C509-L ADC peripheral setup and completion poll",
+        "instruction_sequence": ["0x0458 MOV ADCON1,#0x07", "0x045B MOV ADDATL,#0", "0x045E JB BSY,0x045E (repeated while busy)"],
+        "expected_snapshot": {"PC": "0xFF000461", "ADCON0": "0x07", "ADCON1": "0x07"},
+        "interpretation": "The peripheral clears BSY after conversion and the poll falls through; the snapshot does not validate the converted analog result."
+      }
+    }
+  ]
+}

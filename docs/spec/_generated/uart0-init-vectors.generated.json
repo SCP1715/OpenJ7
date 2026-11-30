@@ -1,0 +1,2134 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-UART0-INIT-DPSEL0-01",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check the ordered UART0 initialization, DPTR6/DPTR7 setup, queue-counter reset, and preservation of a different incoming DPSEL.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL0-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL0-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278239225,
+          "CYCLE": 47,
+          "I_002F": 1,
+          "I_0051": 0,
+          "I_007E": 0,
+          "I_0092": 0,
+          "I_0093": 0,
+          "I_00A8": 208,
+          "SP": 195,
+          "DPSEL": 0,
+          "DPH": 0,
+          "DPL": 0,
+          "ACC": 0,
+          "S0CON": 80,
+          "PCON": 128,
+          "ADCON0": 192,
+          "S0RELL": 208,
+          "S0RELH": 3,
+          "IEN0": 16
+        },
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "values": {
+              "PC": 4278239237,
+              "CYCLE": 22,
+              "I_002F": 0,
+              "I_0051": 238,
+              "I_007E": 0,
+              "I_0092": 250,
+              "I_0093": 204,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "values": {
+              "PC": 4278239254,
+              "CYCLE": 38,
+              "I_002F": 0,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 204,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "values": {
+              "PC": 4278239225,
+              "CYCLE": 47,
+              "I_002F": 1,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 0,
+              "I_00A8": 208,
+              "SP": 195,
+              "DPSEL": 0,
+              "DPH": 0,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 3,
+        "observed_count": 3,
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "expected_pc": "0xC005",
+            "observed_pc": "0xC005",
+            "matches": true
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "expected_pc": "0xC016",
+            "observed_pc": "0xC016",
+            "matches": true
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "expected_pc": "0xBFF9",
+            "observed_pc": "0xBFF9",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "pointer-six-loaded": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239237
+                ],
+                "observed": [
+                  4278239237
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  6
+                ],
+                "observed": [
+                  6
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  247
+                ],
+                "observed": [
+                  247
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "pointer-seven-loaded-and-length-cleared": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239254
+                ],
+                "observed": [
+                  4278239254
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  7
+                ],
+                "observed": [
+                  7
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  246
+                ],
+                "observed": [
+                  246
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "uart-and-queue-state-initialized": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239225
+                ],
+                "observed": [
+                  4278239225
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "S0CON": {
+                "expected": [
+                  80
+                ],
+                "observed": [
+                  80
+                ],
+                "matches": true
+              },
+              "PCON": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "ADCON0": {
+                "expected": [
+                  192
+                ],
+                "observed": [
+                  192
+                ],
+                "matches": true
+              },
+              "S0RELL": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              },
+              "S0RELH": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  16
+                ],
+                "observed": [
+                  16
+                ],
+                "matches": true
+              },
+              "I:0x2F": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x7E": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x93": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0xA8": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xBFD6",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x2F",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x51",
+              "bytes": [
+                238
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x7E",
+              "bytes": [
+                170
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x92",
+              "bytes": [
+                250
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x93",
+              "bytes": [
+                204
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xA8",
+              "bytes": [
+                171
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x00"
+            },
+            {
+              "name": "DPH",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0CON",
+              "value": "0x00"
+            },
+            {
+              "name": "PCON",
+              "value": "0x00"
+            },
+            {
+              "name": "ADCON0",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELH",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "pointer-six-loaded",
+            "breakpoint": "0xC005",
+            "expected_snapshot": {
+              "PC": "0xFF00C005",
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "breakpoint": "0xC016",
+            "expected_snapshot": {
+              "PC": "0xFF00C016",
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "I:0x51": 0,
+              "I:0x92": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "breakpoint": "0xBFF9",
+            "expected_snapshot": {
+              "PC": "0xFF00BFF9",
+              "SP": 195,
+              "DPSEL": 0,
+              "DPH": 0,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16,
+              "I:0x2F": 1,
+              "I:0x51": 0,
+              "I:0x7E": 0,
+              "I:0x92": 0,
+              "I:0x93": 0,
+              "I:0xA8": 208
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "pointer-six-loaded",
+          "values": {
+            "PC": "0xFF00C005",
+            "CYCLE": 22,
+            "I_002F": 0,
+            "I_0051": 238,
+            "I_007E": 0,
+            "I_0092": 250,
+            "I_0093": 204,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 6,
+            "DPH": 247,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "pointer-seven-loaded-and-length-cleared",
+          "values": {
+            "PC": "0xFF00C016",
+            "CYCLE": 38,
+            "I_002F": 0,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 204,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 7,
+            "DPH": 246,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "uart-and-queue-state-initialized",
+          "values": {
+            "PC": "0xFF00BFF9",
+            "CYCLE": 47,
+            "I_002F": 1,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 0,
+            "I_00A8": 208,
+            "SP": 195,
+            "DPSEL": 0,
+            "DPH": 0,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 80,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 16
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 3 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL0-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL0-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "A5B1DB2073BA939D7B731931CB1C4A808A600C8B3AF6C7E3744891760E711F9F",
+        "log_sha256": "CCE9B7FCA4113FDACA5AC71137B1E47DF7F2B2AEC7F053DE428D3F8F143A874C",
+        "project_sha256": "7433273CDA58733E084A03A1C2B40B7031FE395C7E8741997EC0F6750F168300",
+        "project_options": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvopt",
+        "project_options_sha256": "63A9CDAEEBCD12962A896E233B7598CD4D4B1A83978E3A722AB4DC54CFC70476",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL0-01.uvproj",
+        "staged_project_sha256": "C82845A85618B3C6A098ED50F541B5C5603710595B6E9FCBFC5C5C56783AFFB8",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL0-01.uvopt",
+        "staged_project_options_sha256": "9E81E954AAC2295624E33A71F3937427C1273BCC8A488C2C813808F62A3AD7BA"
+      }
+    },
+    {
+      "id": "RESET-UART0-INIT-DPSEL5-01",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check that UART0 setup returns to the original DPTR selection while other pending/transmit state is reinitialized.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL5-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL5-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278239225,
+          "CYCLE": 47,
+          "I_002F": 1,
+          "I_0051": 0,
+          "I_007E": 0,
+          "I_0092": 0,
+          "I_0093": 0,
+          "I_00A8": 208,
+          "SP": 195,
+          "DPSEL": 5,
+          "DPH": 0,
+          "DPL": 0,
+          "ACC": 0,
+          "S0CON": 80,
+          "PCON": 128,
+          "ADCON0": 192,
+          "S0RELL": 208,
+          "S0RELH": 3,
+          "IEN0": 16
+        },
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "values": {
+              "PC": 4278239237,
+              "CYCLE": 22,
+              "I_002F": 0,
+              "I_0051": 17,
+              "I_007E": 0,
+              "I_0092": 51,
+              "I_0093": 68,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "values": {
+              "PC": 4278239254,
+              "CYCLE": 38,
+              "I_002F": 0,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 68,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "values": {
+              "PC": 4278239225,
+              "CYCLE": 47,
+              "I_002F": 1,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 0,
+              "I_00A8": 208,
+              "SP": 195,
+              "DPSEL": 5,
+              "DPH": 0,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 3,
+        "observed_count": 3,
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "expected_pc": "0xC005",
+            "observed_pc": "0xC005",
+            "matches": true
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "expected_pc": "0xC016",
+            "observed_pc": "0xC016",
+            "matches": true
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "expected_pc": "0xBFF9",
+            "observed_pc": "0xBFF9",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "pointer-six-loaded": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239237
+                ],
+                "observed": [
+                  4278239237
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  6
+                ],
+                "observed": [
+                  6
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  247
+                ],
+                "observed": [
+                  247
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "pointer-seven-loaded-and-length-cleared": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239254
+                ],
+                "observed": [
+                  4278239254
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  7
+                ],
+                "observed": [
+                  7
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  246
+                ],
+                "observed": [
+                  246
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "uart-and-queue-state-initialized": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239225
+                ],
+                "observed": [
+                  4278239225
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  5
+                ],
+                "observed": [
+                  5
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "S0CON": {
+                "expected": [
+                  80
+                ],
+                "observed": [
+                  80
+                ],
+                "matches": true
+              },
+              "PCON": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "ADCON0": {
+                "expected": [
+                  192
+                ],
+                "observed": [
+                  192
+                ],
+                "matches": true
+              },
+              "S0RELL": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              },
+              "S0RELH": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  16
+                ],
+                "observed": [
+                  16
+                ],
+                "matches": true
+              },
+              "I:0x2F": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x7E": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x93": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0xA8": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xBFD6",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x2F",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x51",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x7E",
+              "bytes": [
+                34
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x92",
+              "bytes": [
+                51
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x93",
+              "bytes": [
+                68
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xA8",
+              "bytes": [
+                85
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x05"
+            },
+            {
+              "name": "DPH",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0CON",
+              "value": "0x00"
+            },
+            {
+              "name": "PCON",
+              "value": "0x00"
+            },
+            {
+              "name": "ADCON0",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELH",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "pointer-six-loaded",
+            "breakpoint": "0xC005",
+            "expected_snapshot": {
+              "PC": "0xFF00C005",
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "breakpoint": "0xC016",
+            "expected_snapshot": {
+              "PC": "0xFF00C016",
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "I:0x51": 0,
+              "I:0x92": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "breakpoint": "0xBFF9",
+            "expected_snapshot": {
+              "PC": "0xFF00BFF9",
+              "SP": 195,
+              "DPSEL": 5,
+              "DPH": 0,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16,
+              "I:0x2F": 1,
+              "I:0x51": 0,
+              "I:0x7E": 0,
+              "I:0x92": 0,
+              "I:0x93": 0,
+              "I:0xA8": 208
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "pointer-six-loaded",
+          "values": {
+            "PC": "0xFF00C005",
+            "CYCLE": 22,
+            "I_002F": 0,
+            "I_0051": 17,
+            "I_007E": 0,
+            "I_0092": 51,
+            "I_0093": 68,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 6,
+            "DPH": 247,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "pointer-seven-loaded-and-length-cleared",
+          "values": {
+            "PC": "0xFF00C016",
+            "CYCLE": 38,
+            "I_002F": 0,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 68,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 7,
+            "DPH": 246,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "uart-and-queue-state-initialized",
+          "values": {
+            "PC": "0xFF00BFF9",
+            "CYCLE": 47,
+            "I_002F": 1,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 0,
+            "I_00A8": 208,
+            "SP": 195,
+            "DPSEL": 5,
+            "DPH": 0,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 80,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 16
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 3 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL5-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL5-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EFB55ADAA8B5AF67CB7C56FB566E868B29369B1FDA298428B0D879D750086183",
+        "log_sha256": "4B631C25DC930293F10059482B560422F9EB9CDC979751CD17B3780644CC5A2F",
+        "project_sha256": "7433273CDA58733E084A03A1C2B40B7031FE395C7E8741997EC0F6750F168300",
+        "project_options": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvopt",
+        "project_options_sha256": "63A9CDAEEBCD12962A896E233B7598CD4D4B1A83978E3A722AB4DC54CFC70476",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL5-01.uvproj",
+        "staged_project_sha256": "413BA72732A50AC2BA1EBEF2B938593595858D41EE2EFB0230AB4CFF2CB6C1E7",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL5-01.uvopt",
+        "staged_project_options_sha256": "14FD24A8BBCE7C58C24FB1A9ABC503788D8823134240AF8DD40BC7786BC2C144"
+      }
+    },
+    {
+      "id": "RESET-UART0-INIT-DPSEL7-01",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check that UART0 initialization also preserves the incoming DPSEL value when it is already 7.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL7-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL7-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278239225,
+          "CYCLE": 47,
+          "I_002F": 1,
+          "I_0051": 0,
+          "I_007E": 0,
+          "I_0092": 0,
+          "I_0093": 0,
+          "I_00A8": 208,
+          "SP": 195,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 0,
+          "ACC": 0,
+          "S0CON": 80,
+          "PCON": 128,
+          "ADCON0": 192,
+          "S0RELL": 208,
+          "S0RELH": 3,
+          "IEN0": 16
+        },
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "values": {
+              "PC": 4278239237,
+              "CYCLE": 22,
+              "I_002F": 0,
+              "I_0051": 255,
+              "I_007E": 0,
+              "I_0092": 153,
+              "I_0093": 136,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "values": {
+              "PC": 4278239254,
+              "CYCLE": 38,
+              "I_002F": 0,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 136,
+              "I_00A8": 208,
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 64,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "values": {
+              "PC": 4278239225,
+              "CYCLE": 47,
+              "I_002F": 1,
+              "I_0051": 0,
+              "I_007E": 0,
+              "I_0092": 0,
+              "I_0093": 0,
+              "I_00A8": 208,
+              "SP": 195,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 3,
+        "observed_count": 3,
+        "checkpoints": [
+          {
+            "id": "pointer-six-loaded",
+            "expected_pc": "0xC005",
+            "observed_pc": "0xC005",
+            "matches": true
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "expected_pc": "0xC016",
+            "observed_pc": "0xC016",
+            "matches": true
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "expected_pc": "0xBFF9",
+            "observed_pc": "0xBFF9",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "pointer-six-loaded": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239237
+                ],
+                "observed": [
+                  4278239237
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  6
+                ],
+                "observed": [
+                  6
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  247
+                ],
+                "observed": [
+                  247
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "pointer-seven-loaded-and-length-cleared": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239254
+                ],
+                "observed": [
+                  4278239254
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  198
+                ],
+                "observed": [
+                  198
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  7
+                ],
+                "observed": [
+                  7
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  246
+                ],
+                "observed": [
+                  246
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "uart-and-queue-state-initialized": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278239225
+                ],
+                "observed": [
+                  4278239225
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "DPSEL": {
+                "expected": [
+                  7
+                ],
+                "observed": [
+                  7
+                ],
+                "matches": true
+              },
+              "DPH": {
+                "expected": [
+                  246
+                ],
+                "observed": [
+                  246
+                ],
+                "matches": true
+              },
+              "DPL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "S0CON": {
+                "expected": [
+                  80
+                ],
+                "observed": [
+                  80
+                ],
+                "matches": true
+              },
+              "PCON": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "ADCON0": {
+                "expected": [
+                  192
+                ],
+                "observed": [
+                  192
+                ],
+                "matches": true
+              },
+              "S0RELL": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              },
+              "S0RELH": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  16
+                ],
+                "observed": [
+                  16
+                ],
+                "matches": true
+              },
+              "I:0x2F": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x51": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x7E": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x92": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x93": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0xA8": {
+                "expected": [
+                  208
+                ],
+                "observed": [
+                  208
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xBFD6",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x2F",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x51",
+              "bytes": [
+                255
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x7E",
+              "bytes": [
+                102
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x92",
+              "bytes": [
+                153
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x93",
+              "bytes": [
+                136
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xA8",
+              "bytes": [
+                119
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            },
+            {
+              "name": "DPH",
+              "value": "0x00"
+            },
+            {
+              "name": "DPL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0CON",
+              "value": "0x00"
+            },
+            {
+              "name": "PCON",
+              "value": "0x00"
+            },
+            {
+              "name": "ADCON0",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELL",
+              "value": "0x00"
+            },
+            {
+              "name": "S0RELH",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "pointer-six-loaded",
+            "breakpoint": "0xC005",
+            "expected_snapshot": {
+              "PC": "0xFF00C005",
+              "SP": 198,
+              "DPSEL": 6,
+              "DPH": 247,
+              "DPL": 0,
+              "ACC": 0
+            }
+          },
+          {
+            "id": "pointer-seven-loaded-and-length-cleared",
+            "breakpoint": "0xC016",
+            "expected_snapshot": {
+              "PC": "0xFF00C016",
+              "SP": 198,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "I:0x51": 0,
+              "I:0x92": 0
+            }
+          },
+          {
+            "id": "uart-and-queue-state-initialized",
+            "breakpoint": "0xBFF9",
+            "expected_snapshot": {
+              "PC": "0xFF00BFF9",
+              "SP": 195,
+              "DPSEL": 7,
+              "DPH": 246,
+              "DPL": 0,
+              "ACC": 0,
+              "S0CON": 80,
+              "PCON": 128,
+              "ADCON0": 192,
+              "S0RELL": 208,
+              "S0RELH": 3,
+              "IEN0": 16,
+              "I:0x2F": 1,
+              "I:0x51": 0,
+              "I:0x7E": 0,
+              "I:0x92": 0,
+              "I:0x93": 0,
+              "I:0xA8": 208
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "pointer-six-loaded",
+          "values": {
+            "PC": "0xFF00C005",
+            "CYCLE": 22,
+            "I_002F": 0,
+            "I_0051": 255,
+            "I_007E": 0,
+            "I_0092": 153,
+            "I_0093": 136,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 6,
+            "DPH": 247,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "pointer-seven-loaded-and-length-cleared",
+          "values": {
+            "PC": "0xFF00C016",
+            "CYCLE": 38,
+            "I_002F": 0,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 136,
+            "I_00A8": 208,
+            "SP": 198,
+            "DPSEL": 7,
+            "DPH": 246,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 64,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 0
+          }
+        },
+        {
+          "checkpoint": "uart-and-queue-state-initialized",
+          "values": {
+            "PC": "0xFF00BFF9",
+            "CYCLE": 47,
+            "I_002F": 1,
+            "I_0051": 0,
+            "I_007E": 0,
+            "I_0092": 0,
+            "I_0093": 0,
+            "I_00A8": 208,
+            "SP": 195,
+            "DPSEL": 7,
+            "DPH": 246,
+            "DPL": 0,
+            "ACC": 0,
+            "S0CON": 80,
+            "PCON": 128,
+            "ADCON0": 192,
+            "S0RELL": 208,
+            "S0RELH": 3,
+            "IEN0": 16
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 3 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL7-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\j7esa_v0.4.9_RESET-UART0-INIT-DPSEL7-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "50F1A28C24618A5FDFDD56191A88FA390B4F8FA3A6B1C6252D25A74163B477CC",
+        "log_sha256": "E7652677851E0E50579643FB88A12140B59622C9D4DD3E0C959717BECF5A5C1C",
+        "project_sha256": "7433273CDA58733E084A03A1C2B40B7031FE395C7E8741997EC0F6750F168300",
+        "project_options": "C:\\OpenJ7RefSimProbe\\j7esa_reference_c509.uvopt",
+        "project_options_sha256": "63A9CDAEEBCD12962A896E233B7598CD4D4B1A83978E3A722AB4DC54CFC70476",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL7-01.uvproj",
+        "staged_project_sha256": "8AF55B4E500991B227BF3EB5036E2967E9F599FB00D342ACFA628BCFA0919ADF",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\uart0-init-20261101\\openj7_RESET-UART0-INIT-DPSEL7-01.uvopt",
+        "staged_project_options_sha256": "3B3699BE6D798E61E1B3A70C04BE2EE1B52E2CB1207212325BC88605C17376EC"
+      }
+    }
+  ],
+  "count": 3,
+  "status": "measured"
+}

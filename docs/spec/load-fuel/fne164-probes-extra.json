@@ -1,0 +1,41 @@
+{
+  "schema": "openj7-load-fuel-probes/v1",
+  "scenarios": [
+    {
+      "id": "LOAD-DAD-VALUE-PRESSURE-FILTER-NEGATIVE-DELTA-01",
+      "function_id": "MOD00_FNE164",
+      "spec_item": "SPEC-load-016",
+      "start": "reset",
+      "start_pc": "0xE164",
+      "set_ram": [
+        { "space": "D", "address": "0x23", "bytes": [0] },
+        { "space": "D", "address": "0x24", "bytes": [0] },
+        { "space": "D", "address": "0x33", "bytes": [1] },
+        { "space": "D", "address": "0x34", "bytes": [0] },
+        { "space": "D", "address": "0x35", "bytes": [0] },
+        { "space": "D", "address": "0x7F", "bytes": [0] },
+        { "space": "X", "address": "0xF876", "bytes": [165, 165] },
+        { "space": "X", "address": "0xF896", "bytes": [100, 0] },
+        { "space": "X", "address": "0xF89A", "bytes": [165] },
+        { "space": "X", "address": "0xF88D", "bytes": [165] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "breakpoints": ["0xE28F"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "MD0", "MD1", "MD2", "MD3", "MD4", "MD5"],
+        "ram": [
+          { "space": "D", "start": "0x0047", "length": 2 },
+          { "space": "X", "start": "0xF876", "length": 2 },
+          { "space": "X", "start": "0xF896", "length": 2 },
+          { "space": "X", "start": "0xF89A", "length": 1 },
+          { "space": "X", "start": "0xF88D", "length": 1 }
+        ]
+      }
+    }
+  ]
+}

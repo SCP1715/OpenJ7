@@ -1,0 +1,30 @@
+{
+  "id": "STARTUP-WATCHDOG-RESET-SEQUENCE-RESET-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": ["RESET; stop before and after both source watchdog refresh pairs, then continue through early initialization"],
+    "sample": "ordered natural reset checkpoints for WDTREL, IEN0, and IEN1"
+  },
+  "checkpoint_sequence": [
+    {"id": "WDT_EARLY_PRELOAD", "breakpoint": "0x18F1"},
+    {"id": "WDT_EARLY_RELOAD", "breakpoint": "0x18F4"},
+    {"id": "WDT_EARLY_REFRESH_SET", "breakpoint": "0x18F6"},
+    {"id": "WDT_EARLY_START_SET", "breakpoint": "0x18F8"},
+    {"id": "WDT_COMMON_PRELOAD", "breakpoint": "0x1973"},
+    {"id": "WDT_COMMON_RELOAD", "breakpoint": "0x1976"},
+    {"id": "WDT_COMMON_REFRESH_SET", "breakpoint": "0x1978"},
+    {"id": "WDT_COMMON_START_SET", "breakpoint": "0x197A"},
+    {"id": "WDT_INIT_CONTINUATION", "breakpoint": "0x1C3D"}
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "WDTREL"],
+    "ram": []
+  }
+}

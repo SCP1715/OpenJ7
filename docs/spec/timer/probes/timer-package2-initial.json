@@ -1,0 +1,138 @@
+{
+  "schema": "openj7-timer-entry-probes/v1",
+  "scenarios": [
+    {
+      "id": "TIMER-RELOAD-D8C9-DPSEL-00",
+      "function_id": "MOD00_FND8C9",
+      "function_ids": ["MOD00_FND8C9"],
+      "spec_item": "SPEC-timer-001",
+      "spec_items": ["SPEC-timer-001"],
+      "start": "reset",
+      "start_pc": "0xD8C9",
+      "set_sfr": [{"name": "DPSEL", "value": "0x00"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [17]}],
+      "breakpoints": ["0xD8CF"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "S0RELL"],
+        "ram": [{"space": "I", "start": "0xA8", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated reload helper entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-RELOAD-D8C9-DPSEL-03",
+      "function_id": "MOD00_FND8C9",
+      "function_ids": ["MOD00_FND8C9"],
+      "spec_item": "SPEC-timer-001",
+      "spec_items": ["SPEC-timer-001"],
+      "start": "reset",
+      "start_pc": "0xD8C9",
+      "set_sfr": [{"name": "DPSEL", "value": "0x03"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [90]}],
+      "breakpoints": ["0xD8CF"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "S0RELL"],
+        "ram": [{"space": "I", "start": "0xA8", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated reload helper entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-RELOAD-D8C9-DPSEL-0F",
+      "function_id": "MOD00_FND8C9",
+      "function_ids": ["MOD00_FND8C9"],
+      "spec_item": "SPEC-timer-001",
+      "spec_items": ["SPEC-timer-001"],
+      "start": "reset",
+      "start_pc": "0xD8C9",
+      "set_sfr": [{"name": "DPSEL", "value": "0x0F"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [255]}],
+      "breakpoints": ["0xD8CF"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "S0RELL"],
+        "ram": [{"space": "I", "start": "0xA8", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated reload helper entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-QUEUE-INIT-BFFA-RESTORE-00",
+      "function_id": "MOD00_FNBFFA",
+      "function_ids": ["MOD00_FNBFFA"],
+      "spec_item": "SPEC-timer-002",
+      "spec_items": ["SPEC-timer-002"],
+      "start": "reset",
+      "start_pc": "0xBFFA",
+      "set_sfr": [{"name": "DPSEL", "value": "0x00"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [17]}],
+      "breakpoints": ["0xC007"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "SP", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x7E", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated shared buffer initializer entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-QUEUE-INIT-BFFA-RESTORE-03",
+      "function_id": "MOD00_FNBFFA",
+      "function_ids": ["MOD00_FNBFFA"],
+      "spec_item": "SPEC-timer-002",
+      "spec_items": ["SPEC-timer-002"],
+      "start": "reset",
+      "start_pc": "0xBFFA",
+      "set_sfr": [{"name": "DPSEL", "value": "0x03"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [90]}],
+      "breakpoints": ["0xC007"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "SP", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x7E", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated shared buffer initializer entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-QUEUE-INIT-BFFA-RESTORE-0F",
+      "function_id": "MOD00_FNBFFA",
+      "function_ids": ["MOD00_FNBFFA"],
+      "spec_item": "SPEC-timer-002",
+      "spec_items": ["SPEC-timer-002"],
+      "start": "reset",
+      "start_pc": "0xBFFA",
+      "set_sfr": [{"name": "DPSEL", "value": "0x0F"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [255]}],
+      "breakpoints": ["0xC007"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "SP", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x7E", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated shared buffer initializer entry; debugger seeds DPSEL and RAM_7E"}
+    },
+    {
+      "id": "TIMER-QUEUE-INIT-BFFA-DPTR6-F700",
+      "function_id": "MOD00_FNBFFA",
+      "function_ids": ["MOD00_FNBFFA"],
+      "spec_item": "SPEC-timer-002",
+      "spec_items": ["SPEC-timer-002"],
+      "start": "reset",
+      "start_pc": "0xBFFA",
+      "set_sfr": [{"name": "DPSEL", "value": "0x03"}],
+      "set_ram": [{"space": "I", "address": "0x7E", "bytes": [165]}],
+      "breakpoints": ["0xC005"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["DPSEL", "SP", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x7E", "length": 1}]
+      },
+      "stimulus": {"profile": "isolated shared buffer initializer entry; observes selected DPTR bank before DPSEL restore"}
+    }
+  ]
+}

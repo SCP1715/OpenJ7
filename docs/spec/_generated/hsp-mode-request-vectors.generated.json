@@ -1,0 +1,1099 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-HSP-MODE-DISPATCH-SELECTOR-72-01",
+      "function_id": "MOD00_FNDADE",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN internal dispatcher PC 0xDB46",
+        "purpose": "Execute the R4=0x72 parent branch, actual LCALL to the HSP helper, and carry-clear return path with R3=1.",
+        "limitation": "The dispatcher entry and input registers are seeded. The outer request/frame parser, response completion and UART wire are not executed."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278246224,
+          "CYCLE": 19,
+          "I_0003": 1,
+          "I_0004": 114,
+          "I_0091": 165,
+          "PSW": 0,
+          "ACC": 165,
+          "SP": 195
+        },
+        "checkpoints": [
+          {
+            "id": "selector-72-accepted-at-parent-continuation",
+            "values": {
+              "PC": 4278246224,
+              "CYCLE": 19,
+              "I_0003": 1,
+              "I_0004": 114,
+              "I_0091": 165,
+              "PSW": 0,
+              "ACC": 165,
+              "SP": 195
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "checkpoints": [
+          {
+            "id": "selector-72-accepted-at-parent-continuation",
+            "expected_pc": "0xDB50",
+            "observed_pc": "0xDB50",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "selector-72-accepted-at-parent-continuation": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278246224
+                ],
+                "observed": [
+                  4278246224
+                ],
+                "matches": true
+              },
+              "I:0x03": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x04": {
+                "expected": [
+                  114
+                ],
+                "observed": [
+                  114
+                ],
+                "matches": true
+              },
+              "I:0x91": {
+                "expected": [
+                  165
+                ],
+                "observed": [
+                  165
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  165
+                ],
+                "observed": [
+                  165
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xDB46",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                114
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x91",
+              "bytes": [
+                37
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "selector-72-accepted-at-parent-continuation",
+            "breakpoint": "0xDB50",
+            "expected_snapshot": {
+              "PC": "0xFF00DB50",
+              "I:0x03": 1,
+              "I:0x04": 114,
+              "I:0x91": 165,
+              "ACC": 165,
+              "PSW": 0,
+              "SP": 195
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "selector-72-accepted-at-parent-continuation",
+          "values": {
+            "PC": "0xFF00DB50",
+            "CYCLE": 19,
+            "I_0003": 1,
+            "I_0004": 114,
+            "I_0091": 165,
+            "PSW": 0,
+            "ACC": 165,
+            "SP": 195
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 1 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5C0514E67AE21FFF6B133B70072D1BEEACF48BDFBDCBD58D7EB426B391235302",
+        "log_sha256": "F665A8ADBA183B943ABED3ECFFBCB6206CF8CE193EF64BC63DDC9574603D6831",
+        "project_sha256": "22D530F1C015816607B7E661025266205D2985961BFA632EB1F5D8D1BFFC5123",
+        "project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvopt",
+        "project_options_sha256": "1AD5F014DAC633D557343087F98582B5CE8A6E049D7187BBEEE498F04268EA47",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.uvproj",
+        "staged_project_sha256": "5B39D21C6F50065EBF09C018E438A01A5BADB1482FF6BF958587FC91F8CA5585",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-DISPATCH-SELECTOR-72-01.uvopt",
+        "staged_project_options_sha256": "87BADB9D72E16DF838A1DF99D464D0CD6C52C88F97FEF96BC7BAE28BB081E5D0"
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01",
+      "function_id": "MOD00_FNDADE",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN internal dispatcher PC 0xDB46",
+        "purpose": "Execute the R4=0x72 parent branch and actual helper call with R3=0; verify carry routes to the error path without changing IDATA[0x91].",
+        "limitation": "The dispatcher entry and input registers are seeded. This is not an end-to-end diagnostic request or a transport test."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278246227,
+          "CYCLE": 15,
+          "I_0003": 0,
+          "I_0004": 114,
+          "I_0091": 37,
+          "PSW": 129,
+          "ACC": 1,
+          "SP": 195
+        },
+        "checkpoints": [
+          {
+            "id": "selector-72-rejected-at-parent-error-path",
+            "values": {
+              "PC": 4278246227,
+              "CYCLE": 15,
+              "I_0003": 0,
+              "I_0004": 114,
+              "I_0091": 37,
+              "PSW": 129,
+              "ACC": 1,
+              "SP": 195
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "checkpoints": [
+          {
+            "id": "selector-72-rejected-at-parent-error-path",
+            "expected_pc": "0xDB53",
+            "observed_pc": "0xDB53",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "selector-72-rejected-at-parent-error-path": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278246227
+                ],
+                "observed": [
+                  4278246227
+                ],
+                "matches": true
+              },
+              "I:0x03": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x04": {
+                "expected": [
+                  114
+                ],
+                "observed": [
+                  114
+                ],
+                "matches": true
+              },
+              "I:0x91": {
+                "expected": [
+                  37
+                ],
+                "observed": [
+                  37
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  129
+                ],
+                "observed": [
+                  129
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xDB46",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                114
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x91",
+              "bytes": [
+                37
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "selector-72-rejected-at-parent-error-path",
+            "breakpoint": "0xDB53",
+            "expected_snapshot": {
+              "PC": "0xFF00DB53",
+              "I:0x03": 0,
+              "I:0x04": 114,
+              "I:0x91": 37,
+              "ACC": 1,
+              "PSW": 129,
+              "SP": 195
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "selector-72-rejected-at-parent-error-path",
+          "values": {
+            "PC": "0xFF00DB53",
+            "CYCLE": 15,
+            "I_0003": 0,
+            "I_0004": 114,
+            "I_0091": 37,
+            "PSW": 129,
+            "ACC": 1,
+            "SP": 195
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 1 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "49DCD316335DC480FAD1CB509582232B9480D02647F99AEE1A90DB0C7C584542",
+        "log_sha256": "AD99C4665DA4B3CA40089544966DD4FFBE8D93DDF803432DA49F5C31C67FE23F",
+        "project_sha256": "22D530F1C015816607B7E661025266205D2985961BFA632EB1F5D8D1BFFC5123",
+        "project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvopt",
+        "project_options_sha256": "1AD5F014DAC633D557343087F98582B5CE8A6E049D7187BBEEE498F04268EA47",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.uvproj",
+        "staged_project_sha256": "89E178A7FC2E2B242858DA979981520C369B40B1FF09691F213B7E6A0E1C6B09",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01.uvopt",
+        "staged_project_options_sha256": "854BD3D462FA7392DC1E317AD778FD144947503E5842537D16490D1ED5DDA61C"
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG1-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check that R3=1 ORs bit 7 into the existing IDATA[0x91] byte and returns carry clear.",
+        "limitation": "The helper entry and R3 value are debugger-seeded. This does not test outer command dispatch, frame validation, response completion, foreground request consumption, or physical transport."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG1-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG1-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249567,
+          "CYCLE": 9,
+          "I_0003": 1,
+          "I_0091": 165,
+          "PSW": 0,
+          "ACC": 165
+        },
+        "checkpoints": [
+          {
+            "id": "accepted-argument-sets-request-bit",
+            "values": {
+              "PC": 4278249567,
+              "CYCLE": 9,
+              "I_0003": 1,
+              "I_0091": 165,
+              "PSW": 0,
+              "ACC": 165
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "checkpoints": [
+          {
+            "id": "accepted-argument-sets-request-bit",
+            "expected_pc": "0xE85F",
+            "observed_pc": "0xE85F",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "accepted-argument-sets-request-bit": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278249567
+                ],
+                "observed": [
+                  4278249567
+                ],
+                "matches": true
+              },
+              "I:0x03": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x91": {
+                "expected": [
+                  165
+                ],
+                "observed": [
+                  165
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  165
+                ],
+                "observed": [
+                  165
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE853",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x91",
+              "bytes": [
+                37
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "accepted-argument-sets-request-bit",
+            "breakpoint": "0xE85F",
+            "expected_snapshot": {
+              "PC": "0xFF00E85F",
+              "I:0x03": 1,
+              "I:0x91": 165,
+              "ACC": 165,
+              "PSW": 0
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "accepted-argument-sets-request-bit",
+          "values": {
+            "PC": "0xFF00E85F",
+            "CYCLE": 9,
+            "I_0003": 1,
+            "I_0091": 165,
+            "PSW": 0,
+            "ACC": 165
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 1 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG1-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG1-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "123DEC14D6AE7AF0F3E7CD37A39F64C5DC736A68541CB707125200705E75919D",
+        "log_sha256": "9EB63FB1CCA4CEC6F54D1E69BAD00C456D87DA5A0B59A18AAB682409BF899475",
+        "project_sha256": "22D530F1C015816607B7E661025266205D2985961BFA632EB1F5D8D1BFFC5123",
+        "project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvopt",
+        "project_options_sha256": "1AD5F014DAC633D557343087F98582B5CE8A6E049D7187BBEEE498F04268EA47",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG1-01.uvproj",
+        "staged_project_sha256": "CF1A7A65199B355F61CBD5EBB30620ED46E3FE9E1D25B193B18D2B81B2FFC4FB",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG1-01.uvopt",
+        "staged_project_options_sha256": "D65E22E393BB728F44ED19744352B8E923CE22E897FF0C8EBFF937D3DFCB1010"
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check the R3=0 reject path: preserve IDATA[0x91] and set carry.",
+        "limitation": "The helper entry and R3 value are debugger-seeded; no caller or protocol transaction is exercised."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249569,
+          "CYCLE": 5,
+          "I_0003": 0,
+          "I_0091": 37,
+          "PSW": 129,
+          "ACC": 1
+        },
+        "checkpoints": [
+          {
+            "id": "zero-argument-rejected",
+            "values": {
+              "PC": 4278249569,
+              "CYCLE": 5,
+              "I_0003": 0,
+              "I_0091": 37,
+              "PSW": 129,
+              "ACC": 1
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "checkpoints": [
+          {
+            "id": "zero-argument-rejected",
+            "expected_pc": "0xE861",
+            "observed_pc": "0xE861",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "zero-argument-rejected": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278249569
+                ],
+                "observed": [
+                  4278249569
+                ],
+                "matches": true
+              },
+              "I:0x03": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x91": {
+                "expected": [
+                  37
+                ],
+                "observed": [
+                  37
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  129
+                ],
+                "observed": [
+                  129
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE853",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x91",
+              "bytes": [
+                37
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "zero-argument-rejected",
+            "breakpoint": "0xE861",
+            "expected_snapshot": {
+              "PC": "0xFF00E861",
+              "I:0x03": 0,
+              "I:0x91": 37,
+              "ACC": 1,
+              "PSW": 129
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "zero-argument-rejected",
+          "values": {
+            "PC": "0xFF00E861",
+            "CYCLE": 5,
+            "I_0003": 0,
+            "I_0091": 37,
+            "PSW": 129,
+            "ACC": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 1 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DCF37A3845857343373B2D5E4F141315941907CF5F3DB24D07834A87C4D47FBA",
+        "log_sha256": "655175AE3794D7C1E121E480FC0937DB9F031348582CC55D4C7D73E0FE172BC8",
+        "project_sha256": "22D530F1C015816607B7E661025266205D2985961BFA632EB1F5D8D1BFFC5123",
+        "project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvopt",
+        "project_options_sha256": "1AD5F014DAC633D557343087F98582B5CE8A6E049D7187BBEEE498F04268EA47",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.uvproj",
+        "staged_project_sha256": "A5BE7DC0FF5DDC54853DC7DD8DCD363A6300083C113AFF3D765F01D5988C0578",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01.uvopt",
+        "staged_project_options_sha256": "8A4E02B71556F4FC17E4AA9DD8713B7EEA3692D458BD9752C154B0DFA00DAABA"
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check that a non-one R3 value also preserves IDATA[0x91] and sets carry.",
+        "limitation": "The helper entry and R3 value are debugger-seeded; this checks the helper's local predicate only."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249569,
+          "CYCLE": 5,
+          "I_0003": 2,
+          "I_0091": 37,
+          "PSW": 128,
+          "ACC": 3
+        },
+        "checkpoints": [
+          {
+            "id": "non-one-argument-rejected",
+            "values": {
+              "PC": 4278249569,
+              "CYCLE": 5,
+              "I_0003": 2,
+              "I_0091": 37,
+              "PSW": 128,
+              "ACC": 3
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "checkpoints": [
+          {
+            "id": "non-one-argument-rejected",
+            "expected_pc": "0xE861",
+            "observed_pc": "0xE861",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "non-one-argument-rejected": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278249569
+                ],
+                "observed": [
+                  4278249569
+                ],
+                "matches": true
+              },
+              "I:0x03": {
+                "expected": [
+                  2
+                ],
+                "observed": [
+                  2
+                ],
+                "matches": true
+              },
+              "I:0x91": {
+                "expected": [
+                  37
+                ],
+                "observed": [
+                  37
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  3
+                ],
+                "observed": [
+                  3
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE853",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x91",
+              "bytes": [
+                37
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "non-one-argument-rejected",
+            "breakpoint": "0xE861",
+            "expected_snapshot": {
+              "PC": "0xFF00E861",
+              "I:0x03": 2,
+              "I:0x91": 37,
+              "ACC": 3,
+              "PSW": 128
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "non-one-argument-rejected",
+          "values": {
+            "PC": "0xFF00E861",
+            "CYCLE": 5,
+            "I_0003": 2,
+            "I_0091": 37,
+            "PSW": 128,
+            "ACC": 3
+          }
+        }
+      ],
+      "coverage": [
+        "Run matched all 1 requested PC checkpoints with debugger-seeded initial state.",
+        "The seeded state does not establish the unseeded reset path or natural subsystem reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "116A02A85A775A2A0D0EA74AAC3223CC6949D8A7EC7B1D5E358A22CC5E5E2616",
+        "log_sha256": "238C4E731E4B662E26CD3047F13FD8455E3A30AAB5AE7A833E105C045007ACE9",
+        "project_sha256": "22D530F1C015816607B7E661025266205D2985961BFA632EB1F5D8D1BFFC5123",
+        "project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-PIN-DURING-UART-01.uvopt",
+        "project_options_sha256": "1AD5F014DAC633D557343087F98582B5CE8A6E049D7187BBEEE498F04268EA47",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.uvproj",
+        "staged_project_sha256": "60CB94847E0FC7DD0062AFD7EC25F4203A69E5DF7EAD42822C0BE25D824D819B",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01.uvopt",
+        "staged_project_options_sha256": "D2DE068AE4158287A8AB839911A000A7904801778CAAE6822FEB8E86DE5D20CB"
+      }
+    }
+  ],
+  "count": 5,
+  "status": "measured"
+}

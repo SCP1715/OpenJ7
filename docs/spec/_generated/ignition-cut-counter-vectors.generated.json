@@ -1,0 +1,801 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-044",
+      "branch": "counter-below-threshold",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded entry at the EX6 counter block; increment remains below threshold 3.",
+        "expected_snapshot": {
+          "PC": "0xFF0003B4",
+          "SP": "0xC3",
+          "PSW": "0x18",
+          "ACC": "0x00",
+          "I:0x68": "0x01",
+          "I:0x69": "0x03",
+          "X:0xFA9B": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278191028,
+          "CYCLE": 13,
+          "I_0068": 1,
+          "I_0069": 3,
+          "X_FA9B": 128,
+          "SP": 195,
+          "PSW": 24,
+          "ACC": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278191028
+            ],
+            "observed": [
+              4278191028
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              24
+            ],
+            "observed": [
+              24
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x68": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "I:0x69": {
+            "expected": [
+              3
+            ],
+            "observed": [
+              3
+            ],
+            "matches": true
+          },
+          "X:0xFA9B": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0397",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x68",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x69",
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFA9B",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x18"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x03B4"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0003B4",
+            "CYCLE": 13,
+            "I_0068": 1,
+            "I_0069": 3,
+            "X_FA9B": 128,
+            "SP": 195,
+            "PSW": 24,
+            "ACC": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF0003B4 for requested CFG successor counter-below-threshold.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "14336F621FC826B6E9D5A5B9E543290A4DACAE3E770550C67B76BEAE99713060",
+        "log_sha256": "2D0933F3EADF9F02919003DEF71CC770E4B71826BF7C1ACE5670A77373CD292B",
+        "project_sha256": "C1218AE8E37DB6605210CA6BFB49B67841D54A24595AD775E19D78B1F54EFB2B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvopt",
+        "project_options_sha256": "65902BEA02F4DA162A35BA54CB4355BDB72FE6CFD02F77C00DCC1070274E5ACF",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.uvproj",
+        "staged_project_sha256": "2CC835D5BF2F535960CC1A5F9A071F17302C28E580F0D91E2729775C1314AAC8",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "7E102F684FC39CEF70A409F043F2A1D232ACD6DFA1CEBB60A6ADDE17810525F3"
+      }
+    },
+    {
+      "id": "RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-044",
+      "branch": "counter-exceeds-threshold-3",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded entry at the EX6 counter block; increment crosses threshold 3 and the rearm path applies.",
+        "expected_snapshot": {
+          "PC": "0xFF0003B4",
+          "SP": "0xC3",
+          "PSW": "0x18",
+          "ACC": "0x00",
+          "I:0x68": "0x01",
+          "I:0x69": "0x03",
+          "X:0xFA9B": "0x81"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278191028,
+          "CYCLE": 22,
+          "I_0068": 1,
+          "I_0069": 3,
+          "X_FA9B": 129,
+          "SP": 195,
+          "PSW": 24,
+          "ACC": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278191028
+            ],
+            "observed": [
+              4278191028
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              24
+            ],
+            "observed": [
+              24
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x68": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "I:0x69": {
+            "expected": [
+              3
+            ],
+            "observed": [
+              3
+            ],
+            "matches": true
+          },
+          "X:0xFA9B": {
+            "expected": [
+              129
+            ],
+            "observed": [
+              129
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0397",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x68",
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x69",
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFA9B",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x18"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x03B4"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0003B4",
+            "CYCLE": 22,
+            "I_0068": 1,
+            "I_0069": 3,
+            "X_FA9B": 129,
+            "SP": 195,
+            "PSW": 24,
+            "ACC": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF0003B4 for requested CFG successor counter-exceeds-threshold-3.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "78B678ECA8FE11D167D8467CFB2838A9E62B55157ACA61AEF9BBFED9B30CD72C",
+        "log_sha256": "B6470E5AC9C5A5E8E68AD8F0257ED9A11B390C2B2105A309D96E343FDE192B6A",
+        "project_sha256": "C1218AE8E37DB6605210CA6BFB49B67841D54A24595AD775E19D78B1F54EFB2B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvopt",
+        "project_options_sha256": "65902BEA02F4DA162A35BA54CB4355BDB72FE6CFD02F77C00DCC1070274E5ACF",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.uvproj",
+        "staged_project_sha256": "12E5921CC75C2B5C1EA59C9D280D8523A1895D6B442B91FF8FA38E72D0D8C393",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "0C9035BC53BFBA879304C95C698AD4DED3356AF57B27D9FF711FE6C608ADEC92"
+      }
+    },
+    {
+      "id": "RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-044",
+      "branch": "counter-exceeds-low-threshold-2",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded entry at the EX6 counter block; increment crosses threshold 2, below the rearm boundary.",
+        "expected_snapshot": {
+          "PC": "0xFF0003B4",
+          "SP": "0xC3",
+          "PSW": "0xD8",
+          "ACC": "0xFF",
+          "I:0x68": "0x00",
+          "I:0x69": "0x02",
+          "X:0xFA9B": "0xA1"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278191028,
+          "CYCLE": 20,
+          "I_0068": 0,
+          "I_0069": 2,
+          "X_FA9B": 161,
+          "SP": 195,
+          "PSW": 216,
+          "ACC": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278191028
+            ],
+            "observed": [
+              4278191028
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              216
+            ],
+            "observed": [
+              216
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "I:0x68": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x69": {
+            "expected": [
+              2
+            ],
+            "observed": [
+              2
+            ],
+            "matches": true
+          },
+          "X:0xFA9B": {
+            "expected": [
+              161
+            ],
+            "observed": [
+              161
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0397",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x68",
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x69",
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFA9B",
+              "bytes": [
+                160
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x18"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x03B4"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0003B4",
+            "CYCLE": 20,
+            "I_0068": 0,
+            "I_0069": 2,
+            "X_FA9B": 161,
+            "SP": 195,
+            "PSW": 216,
+            "ACC": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF0003B4 for requested CFG successor counter-exceeds-low-threshold-2.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "BB4B63E38F63FDF5C9E8542936A3B45955AC0CD6489BD82E40CF19E704A69FB2",
+        "log_sha256": "08B1D349A82235446AA96F2E85809CED296CFF376AD738A53AC4DF724DF4C965",
+        "project_sha256": "C1218AE8E37DB6605210CA6BFB49B67841D54A24595AD775E19D78B1F54EFB2B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvopt",
+        "project_options_sha256": "65902BEA02F4DA162A35BA54CB4355BDB72FE6CFD02F77C00DCC1070274E5ACF",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.uvproj",
+        "staged_project_sha256": "B0CE04D8BA0F05670F3C7631D890DBF71E890C7A20DE11D5A603E0533FAE00FF",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "C5FE3C2C4DA56CDE088E928B53FE4712A54E936F6863F1934C4B69A12522B9FE"
+      }
+    },
+    {
+      "id": "RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-044",
+      "branch": "startup-sentinel-ff-wrap",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded entry with the reset sentinel 0xFF in both counter and threshold bytes.",
+        "expected_snapshot": {
+          "PC": "0xFF0003B4",
+          "SP": "0xC3",
+          "PSW": "0x18",
+          "ACC": "0xFC",
+          "I:0x68": "0x01",
+          "I:0x69": "0xFF",
+          "X:0xFA9B": "0x40"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278191028,
+          "CYCLE": 13,
+          "I_0068": 1,
+          "I_0069": 255,
+          "X_FA9B": 64,
+          "SP": 195,
+          "PSW": 24,
+          "ACC": 252
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278191028
+            ],
+            "observed": [
+              4278191028
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              24
+            ],
+            "observed": [
+              24
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              252
+            ],
+            "observed": [
+              252
+            ],
+            "matches": true
+          },
+          "I:0x68": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "I:0x69": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "X:0xFA9B": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0397",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x68",
+              "bytes": [
+                255
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x69",
+              "bytes": [
+                255
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFA9B",
+              "bytes": [
+                64
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x18"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x03B4"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF0003B4",
+            "CYCLE": 13,
+            "I_0068": 1,
+            "I_0069": 255,
+            "X_FA9B": 64,
+            "SP": 195,
+            "PSW": 24,
+            "ACC": 252
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF0003B4 for requested CFG successor startup-sentinel-ff-wrap.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\j7esa_v0.4.9_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7CB646B1275F8BC7B42291680A9DF4CB4C82AC30DA6C60F28758CD828E6AF768",
+        "log_sha256": "A9595D03DF43F0C27FB60B9E9D056D05BF2450F4C10B3015C89369D87398AE75",
+        "project_sha256": "C1218AE8E37DB6605210CA6BFB49B67841D54A24595AD775E19D78B1F54EFB2B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvopt",
+        "project_options_sha256": "65902BEA02F4DA162A35BA54CB4355BDB72FE6CFD02F77C00DCC1070274E5ACF",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.uvproj",
+        "staged_project_sha256": "84951062F7781D3196959EE95356B022675163720CD0E9C6E859DDD00918762A",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ignition-cut-counter-20261031\\openj7_RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "3446FCAE00FA4F6F3D836DECAC4483909B44146EDA2CBF511DF9CAE11725C93D"
+      }
+    }
+  ],
+  "count": 4,
+  "status": "measured"
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "RESET-CM-ISR-CHANNEL-4-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "channel-4-update",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x1F"},
+      {"name": "CML4", "value": "0xF0"}, {"name": "CMH4", "value": "0x12"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x00"}],
+    "stimulus": {
+      "profile": "Debugger-forced compare-match handler entry; services pending CM4 when P4.4 is low.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML4": "0x20", "CMH4": "0x15",
+        "CMEN": "0x15", "P4": "0x10", "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML4", "CMH4", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  },
+  {
+    "id": "RESET-CM-ISR-CHANNEL-5-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "channel-5-update",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x2F"},
+      {"name": "CML5", "value": "0xF0"}, {"name": "CMH5", "value": "0x22"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x00"}],
+    "stimulus": {
+      "profile": "Debugger-forced compare-match handler entry; services pending CM5 when no earlier channel is pending.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML5": "0x20", "CMH5": "0x25",
+        "CMEN": "0x25", "P4": "0x20", "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML5", "CMH5", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  },
+  {
+    "id": "RESET-CM-ISR-CHANNEL-6-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "channel-6-update",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x4F"},
+      {"name": "CML6", "value": "0xF0"}, {"name": "CMH6", "value": "0x32"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x00"}],
+    "stimulus": {
+      "profile": "Debugger-forced compare-match handler entry; services pending CM6 when channels 4 and 5 are not pending.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML6": "0x20", "CMH6": "0x35",
+        "CMEN": "0x45", "P4": "0x40", "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML6", "CMH6", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  },
+  {
+    "id": "RESET-CM-ISR-CHANNEL-7-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "channel-7-update",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x8F"},
+      {"name": "CML7", "value": "0xF0"}, {"name": "CMH7", "value": "0x42"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x00"}],
+    "stimulus": {
+      "profile": "Debugger-forced compare-match handler entry; services pending CM7 when channels 4 through 6 are not pending.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML7": "0x20", "CMH7": "0x45",
+        "CMEN": "0x85", "P4": "0x80", "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML7", "CMH7", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  },
+  {
+    "id": "RESET-CM-ISR-PRIORITY-AND-GUARD-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "channel-4-guard-then-channel-5",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x3F"},
+      {"name": "CML4", "value": "0xF0"}, {"name": "CMH4", "value": "0x12"},
+      {"name": "CML5", "value": "0xF0"}, {"name": "CMH5", "value": "0x22"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x10"}],
+    "stimulus": {
+      "profile": "Debugger-forced simultaneous CM4/CM5 pending flags; CM4 output high blocks its rearm and CM5 is serviced next.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML4": "0xF0", "CMH4": "0x12",
+        "CML5": "0x20", "CMH5": "0x25", "CMEN": "0x25", "P4": "0x30",
+        "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML4", "CMH4", "CML5", "CMH5", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  },
+  {
+    "id": "RESET-CM-ISR-OUTPUT-GUARD-01",
+    "function_id": "MOD00_FNB9A7",
+    "spec_item": "SPEC-reset-037",
+    "branch": "pending-channel-already-high",
+    "start": "reset",
+    "start_pc": "0xB9A7",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x44", "bytes": [48]},
+      {"space": "I", "address": "0x45", "bytes": [2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"}, {"name": "IRCON1", "value": "0x1F"},
+      {"name": "CML4", "value": "0xF0"}, {"name": "CMH4", "value": "0x12"},
+      {"name": "CMEN", "value": "0x05"}, {"name": "PSW", "value": "0x5A"},
+      {"name": "ACC", "value": "0xA5"}, {"name": "B", "value": "0x33"}
+    ],
+    "set_port": [{"name": "P4", "value": "0x10"}],
+    "stimulus": {
+      "profile": "Debugger-forced CM4 pending flag with P4.4 already high; acknowledges the flag but does not change CM4 or CMEN.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "IRCON1": "0x00", "CML4": "0xF0", "CMH4": "0x12",
+        "CMEN": "0x05", "P4": "0x10", "PSW": "0x5A", "ACC": "0xA5", "B": "0x33"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "IRCON1", "CML4", "CMH4", "CMEN", "PSW", "ACC", "B"],
+      "ports": ["P4"], "ram": []
+    }
+  }
+]

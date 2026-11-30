@@ -1,0 +1,140 @@
+{
+  "schema": "openj7-reset-helper-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "RESET-MIX-CORRECTION-CAP-NOT-DUE-01",
+      "function_id": "MOD00_FNB1CF",
+      "spec_item": "SPEC-reset-052",
+      "start": "reset",
+      "start_pc": "0xB1CF",
+      "set_ram": [
+        { "space": "I", "address": "0x4E", "bytes": [20] },
+        { "space": "X", "address": "0xF834", "bytes": [0] },
+        { "space": "X", "address": "0xF835", "bytes": [160] }
+      ],
+      "breakpoints": ["0xB237"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x4E", "length": 1 },
+          { "space": "X", "start": "0xF834", "length": 2 }
+        ]
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "X:0xF834..0xF835": [1, 128]
+        }
+      }
+    },
+    {
+      "id": "RESET-MIX-CORRECTION-BELOW-CAP-NOT-DUE-01",
+      "function_id": "MOD00_FNB1CF",
+      "spec_item": "SPEC-reset-052",
+      "start": "reset",
+      "start_pc": "0xB1CF",
+      "set_ram": [
+        { "space": "I", "address": "0x4E", "bytes": [20] },
+        { "space": "X", "address": "0xF834", "bytes": [0] },
+        { "space": "X", "address": "0xF835", "bytes": [32] }
+      ],
+      "breakpoints": ["0xB237"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x4E", "length": 1 },
+          { "space": "X", "start": "0xF834", "length": 2 }
+        ]
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "X:0xF834..0xF835": [1, 32]
+        }
+      }
+    },
+    {
+      "id": "RESET-MIX-CORRECTION-PERIOD-DECREMENT-01",
+      "function_id": "MOD00_FNB1CF",
+      "spec_item": "SPEC-reset-052",
+      "start": "reset",
+      "start_pc": "0xB1CF",
+      "set_ram": [
+        { "space": "I", "address": "0x4E", "bytes": [20] },
+        { "space": "X", "address": "0xF834", "bytes": [194] },
+        { "space": "X", "address": "0xF835", "bytes": [160] }
+      ],
+      "breakpoints": ["0xB237"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x4E", "length": 1 },
+          { "space": "X", "start": "0xF834", "length": 2 }
+        ]
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "X:0xF834..0xF835": [0, 127]
+        }
+      }
+    },
+    {
+      "id": "RESET-MIX-CORRECTION-PERIOD-HOLD-01",
+      "function_id": "MOD00_FNB1CF",
+      "spec_item": "SPEC-reset-052",
+      "start": "reset",
+      "start_pc": "0xB1CF",
+      "set_ram": [
+        { "space": "I", "address": "0x4E", "bytes": [20] },
+        { "space": "X", "address": "0xF834", "bytes": [194] },
+        { "space": "X", "address": "0xF835", "bytes": [32] }
+      ],
+      "breakpoints": ["0xB237"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x4E", "length": 1 },
+          { "space": "X", "start": "0xF834", "length": 2 }
+        ]
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "X:0xF834..0xF835": [0, 32]
+        }
+      }
+    },
+    {
+      "id": "RESET-MIX-CORRECTION-ZERO-WRAP-01",
+      "function_id": "MOD00_FNB1CF",
+      "spec_item": "SPEC-reset-052",
+      "start": "reset",
+      "start_pc": "0xB1CF",
+      "set_ram": [
+        { "space": "I", "address": "0x4E", "bytes": [20] },
+        { "space": "X", "address": "0xF834", "bytes": [194] },
+        { "space": "X", "address": "0xF835", "bytes": [0] }
+      ],
+      "breakpoints": ["0xB237"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x4E", "length": 1 },
+          { "space": "X", "start": "0xF834", "length": 2 }
+        ]
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "X:0xF834..0xF835": [0, 255]
+        }
+      }
+    }
+  ]
+}

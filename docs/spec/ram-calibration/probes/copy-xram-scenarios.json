@@ -1,0 +1,118 @@
+{
+  "schema": "openj7-function-probe-scenarios/v1",
+  "function_id": "MOD00_FNC05C",
+  "spec_item": "SPEC-ram-008",
+  "scenarios": [
+    {
+      "id": "RAM-COPY-XRAM-ONE-BYTE",
+      "function_id": "MOD00_FNC05C",
+      "spec_item": "SPEC-ram-008",
+      "selected_outcome": "copy one byte from DPTR bank 3 to DPTR bank 4; DJNZ falls through",
+      "start": "reset",
+      "start_pc": "0xC05C",
+      "set_ram": [
+        {"space": "I", "address": "0x02", "bytes": [1]},
+        {"space": "I", "address": "0xC4", "bytes": [105, 192]},
+        {"space": "X", "address": "0xF100", "bytes": [17, 165]},
+        {"space": "X", "address": "0xF200", "bytes": [0, 0]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x03"},
+        {"name": "DPH", "value": "0xF1"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x04"},
+        {"name": "DPH", "value": "0xF2"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0x5A"}
+      ],
+      "breakpoints": ["0xC069"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0x02", "length": 1},
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "X", "start": "0xF100", "length": 2},
+          {"space": "X", "start": "0xF200", "length": 2}
+        ],
+        "sfr": ["DPSEL", "DPH", "DPL", "SP", "PSW", "ACC"],
+        "ports": []
+      }
+    },
+    {
+      "id": "RAM-COPY-XRAM-TWO-BYTES",
+      "function_id": "MOD00_FNC05C",
+      "spec_item": "SPEC-ram-008",
+      "selected_outcome": "copy two bytes from DPTR bank 3 to DPTR bank 4; DJNZ taken then falls through",
+      "start": "reset",
+      "start_pc": "0xC05C",
+      "set_ram": [
+        {"space": "I", "address": "0x02", "bytes": [2]},
+        {"space": "I", "address": "0xC4", "bytes": [105, 192]},
+        {"space": "X", "address": "0xF100", "bytes": [17, 165]},
+        {"space": "X", "address": "0xF200", "bytes": [0, 0]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x03"},
+        {"name": "DPH", "value": "0xF1"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x04"},
+        {"name": "DPH", "value": "0xF2"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0x5A"}
+      ],
+      "breakpoints": ["0xC069"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0x02", "length": 1},
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "X", "start": "0xF100", "length": 2},
+          {"space": "X", "start": "0xF200", "length": 2}
+        ],
+        "sfr": ["DPSEL", "DPH", "DPL", "SP", "PSW", "ACC"],
+        "ports": []
+      }
+    },
+    {
+      "id": "RAM-COPY-XRAM-THREE-BYTES",
+      "function_id": "MOD00_FNC05C",
+      "spec_item": "SPEC-ram-008",
+      "selected_outcome": "copy three bytes from DPTR bank 3 to DPTR bank 4; DJNZ taken twice then falls through",
+      "start": "reset",
+      "start_pc": "0xC05C",
+      "set_ram": [
+        {"space": "I", "address": "0x02", "bytes": [3]},
+        {"space": "I", "address": "0xC4", "bytes": [105, 192]},
+        {"space": "X", "address": "0xF100", "bytes": [17, 165, 90]},
+        {"space": "X", "address": "0xF200", "bytes": [0, 0, 0]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x03"},
+        {"name": "DPH", "value": "0xF1"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x04"},
+        {"name": "DPH", "value": "0xF2"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "ACC", "value": "0x5A"}
+      ],
+      "breakpoints": ["0xC069"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0x02", "length": 1},
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "X", "start": "0xF100", "length": 3},
+          {"space": "X", "start": "0xF200", "length": 3}
+        ],
+        "sfr": ["DPSEL", "DPH", "DPL", "SP", "PSW", "ACC"],
+        "ports": []
+      }
+    }
+  ]
+}

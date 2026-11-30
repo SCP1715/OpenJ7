@@ -1,0 +1,64 @@
+{
+  "schema": "openj7-final-entry-scenarios/v1",
+  "module": "load-fuel",
+  "scenarios": [
+    {
+      "id": "FINAL-MOD00_FNB06C-ENTRY-01",
+      "function_id": "MOD00_FNB06C",
+      "spec_item": "SPEC-final-B06C",
+      "start": "reset",
+      "start_pc": "0xB06C",
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x02",
+          "bytes": [
+            90,
+            105,
+            120
+          ]
+        }
+      ],
+      "set_sfr": [
+        {
+          "name": "PSW",
+          "value": "0x00"
+        },
+        {
+          "name": "ACC",
+          "value": "0x58"
+        },
+        {
+          "name": "B",
+          "value": "0x4C"
+        }
+      ],
+      "breakpoints": [
+        "0xB08E"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x00",
+            "length": 8
+          },
+          {
+            "space": "I",
+            "start": "0xA9",
+            "length": 2
+          }
+        ],
+        "sfr": [
+          "ACC",
+          "B",
+          "PSW",
+          "SP"
+        ]
+      },
+      "selected_outcome": "seeded-entry-checkpoint-01"
+    }
+  ]
+}

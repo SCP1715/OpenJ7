@@ -1,0 +1,30 @@
+{
+  "id": "FOREGROUND-SELECT-NATURAL-ENTRY-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-005",
+  "start": "reset",
+  "breakpoints": ["0x4282"],
+  "stimulus": {
+    "interpretation": "reset-started default-input simulator run with no debugger RAM/SFR/port writes; breakpoint identifies natural entry to the sampled-counter selector",
+    "expected_snapshot": {
+      "D:0x00..0x01": ["0xFF", "0xFF"],
+      "I:0x27": "0x80",
+      "I:0xC0..0xC2": ["0x00", "0x00", "0x00"],
+      "X:0xF8AD..0xF8AE": ["0x00", "0x00"],
+      "PSW": "0x00",
+      "P3": "0x39",
+      "PC": "0xFF004282"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["PSW", "P3"],
+    "ram": [
+      { "space": "D", "start": "0x00", "length": 2 },
+      { "space": "I", "start": "0x27", "length": 1 },
+      { "space": "I", "start": "0xC0", "length": 3 },
+      { "space": "X", "start": "0xF8AD", "length": 2 }
+    ]
+  }
+}

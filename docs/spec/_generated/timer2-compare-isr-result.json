@@ -1,0 +1,1623 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-CM-ISR-CHANNEL-4-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "channel-4-update",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced compare-match handler entry; services pending CM4 when P4.4 is low.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML4": "0x20",
+          "CMH4": "0x15",
+          "CMEN": "0x15",
+          "P4": "0x10",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 41,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML4": 32,
+          "CMH4": 21,
+          "CMEN": 21,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 16
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML4": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "CMH4": {
+            "expected": [
+              21
+            ],
+            "observed": [
+              21
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              21
+            ],
+            "observed": [
+              21
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              16
+            ],
+            "observed": [
+              16
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x1F"
+            },
+            {
+              "name": "CML4",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH4",
+              "value": "0x12"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x00"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 41,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML4": 32,
+            "CMH4": 21,
+            "CMEN": 21,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 16
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor channel-4-update.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    },
+    {
+      "id": "RESET-CM-ISR-CHANNEL-5-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "channel-5-update",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced compare-match handler entry; services pending CM5 when no earlier channel is pending.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML5": "0x20",
+          "CMH5": "0x25",
+          "CMEN": "0x25",
+          "P4": "0x20",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 43,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML5": 32,
+          "CMH5": 37,
+          "CMEN": 37,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 32
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML5": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "CMH5": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x2F"
+            },
+            {
+              "name": "CML5",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH5",
+              "value": "0x22"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x00"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 43,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML5": 32,
+            "CMH5": 37,
+            "CMEN": 37,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 32
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor channel-5-update.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    },
+    {
+      "id": "RESET-CM-ISR-CHANNEL-6-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "channel-6-update",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced compare-match handler entry; services pending CM6 when channels 4 and 5 are not pending.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML6": "0x20",
+          "CMH6": "0x35",
+          "CMEN": "0x45",
+          "P4": "0x40",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 45,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML6": 32,
+          "CMH6": 53,
+          "CMEN": 69,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 64
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML6": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "CMH6": {
+            "expected": [
+              53
+            ],
+            "observed": [
+              53
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              69
+            ],
+            "observed": [
+              69
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x4F"
+            },
+            {
+              "name": "CML6",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH6",
+              "value": "0x32"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x00"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 45,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML6": 32,
+            "CMH6": 53,
+            "CMEN": 69,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 64
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor channel-6-update.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    },
+    {
+      "id": "RESET-CM-ISR-CHANNEL-7-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "channel-7-update",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced compare-match handler entry; services pending CM7 when channels 4 through 6 are not pending.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML7": "0x20",
+          "CMH7": "0x45",
+          "CMEN": "0x85",
+          "P4": "0x80",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 45,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML7": 32,
+          "CMH7": 69,
+          "CMEN": 133,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML7": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "CMH7": {
+            "expected": [
+              69
+            ],
+            "observed": [
+              69
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              133
+            ],
+            "observed": [
+              133
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x8F"
+            },
+            {
+              "name": "CML7",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH7",
+              "value": "0x42"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x00"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 45,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML7": 32,
+            "CMH7": 69,
+            "CMEN": 133,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor channel-7-update.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    },
+    {
+      "id": "RESET-CM-ISR-PRIORITY-AND-GUARD-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "channel-4-guard-then-channel-5",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced simultaneous CM4/CM5 pending flags; CM4 output high blocks its rearm and CM5 is serviced next.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML4": "0xF0",
+          "CMH4": "0x12",
+          "CML5": "0x20",
+          "CMH5": "0x25",
+          "CMEN": "0x25",
+          "P4": "0x30",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 47,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML4": 240,
+          "CMH4": 18,
+          "CML5": 32,
+          "CMH5": 37,
+          "CMEN": 37,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 48
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML4": {
+            "expected": [
+              240
+            ],
+            "observed": [
+              240
+            ],
+            "matches": true
+          },
+          "CMH4": {
+            "expected": [
+              18
+            ],
+            "observed": [
+              18
+            ],
+            "matches": true
+          },
+          "CML5": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "CMH5": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              37
+            ],
+            "observed": [
+              37
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              48
+            ],
+            "observed": [
+              48
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x3F"
+            },
+            {
+              "name": "CML4",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH4",
+              "value": "0x12"
+            },
+            {
+              "name": "CML5",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH5",
+              "value": "0x22"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x10"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 47,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML4": 240,
+            "CMH4": 18,
+            "CML5": 32,
+            "CMH5": 37,
+            "CMEN": 37,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 48
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor channel-4-guard-then-channel-5.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    },
+    {
+      "id": "RESET-CM-ISR-OUTPUT-GUARD-01",
+      "function_id": "MOD00_FNB9A7",
+      "spec_item": "SPEC-reset-037",
+      "branch": "pending-channel-already-high",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-forced CM4 pending flag with P4.4 already high; acknowledges the flag but does not change CM4 or CMEN.",
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3",
+          "IRCON1": "0x00",
+          "CML4": "0xF0",
+          "CMH4": "0x12",
+          "CMEN": "0x05",
+          "P4": "0x10",
+          "PSW": "0x5A",
+          "ACC": "0xA5",
+          "B": "0x33"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "batch_id": "bff71af2ed8a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 32,
+          "SP": 195,
+          "IRCON1": 0,
+          "CML4": 240,
+          "CMH4": 18,
+          "CMEN": 5,
+          "PSW": 90,
+          "ACC": 165,
+          "B": 51,
+          "P4": 16
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "IRCON1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CML4": {
+            "expected": [
+              240
+            ],
+            "observed": [
+              240
+            ],
+            "matches": true
+          },
+          "CMH4": {
+            "expected": [
+              18
+            ],
+            "observed": [
+              18
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              5
+            ],
+            "observed": [
+              5
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              16
+            ],
+            "observed": [
+              16
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              90
+            ],
+            "observed": [
+              90
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "B": {
+            "expected": [
+              51
+            ],
+            "observed": [
+              51
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB9A7",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x44",
+              "bytes": [
+                48
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x45",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "IRCON1",
+              "value": "0x1F"
+            },
+            {
+              "name": "CML4",
+              "value": "0xF0"
+            },
+            {
+              "name": "CMH4",
+              "value": "0x12"
+            },
+            {
+              "name": "CMEN",
+              "value": "0x05"
+            },
+            {
+              "name": "PSW",
+              "value": "0x5A"
+            },
+            {
+              "name": "ACC",
+              "value": "0xA5"
+            },
+            {
+              "name": "B",
+              "value": "0x33"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x10"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x1234"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 32,
+            "SP": 195,
+            "IRCON1": 0,
+            "CML4": 240,
+            "CMH4": 18,
+            "CMEN": 5,
+            "PSW": 90,
+            "ACC": 165,
+            "B": 51,
+            "P4": 16
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor pending-channel-already-high.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\j7esa_v0.4.9_branch_batch_bff71af2ed8a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2FEC3EF9F2BC0792CFC26BFA44FE4FC2EDE91D6A709B85D00EF35FA2FF44B59E",
+        "log_sha256": "8EF86B35EAD9C226666C33A97AEA815E15772B47A183A27E9DF184DEE5DEFCBE",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvproj",
+        "staged_project_sha256": "2B2DF3A233271F24E6300306168B06E39073487F65311D6A3908544767465351",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\timer2-compare-isr-merge-20261030\\openj7_batch-bff71af2ed8a.uvopt",
+        "staged_project_options_sha256": "916FAE16E9973E66A5CD7298940ED91CE0793C94A8349DB2CB00235CF7CE9E40"
+      }
+    }
+  ],
+  "count": 6,
+  "status": "measured"
+}

@@ -1,0 +1,40 @@
+#ifndef OPENJ7_START_H
+#define OPENJ7_START_H
+
+#include "common.h"
+
+typedef enum {
+    OPENJ7_START_OFF = 0u,
+    OPENJ7_START_CRANKING = 1u,
+    OPENJ7_START_RUN = 2u,
+    OPENJ7_START_WARMUP = 3u,
+    OPENJ7_START_NORMAL = 4u
+} OpenJ7_Start_State;
+
+void Start_Init(void);
+void Start_Set_Inputs(uint16_t rpm,
+    uint8_t coolant_index, uint8_t rpm_index);
+extern OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
+extern OPENJ7_XDATA uint8_t g_start_run_elapsed_seconds;
+void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms);
+void Start_Notify_Power_Recovery(void);
+void Start_Calculate(void);
+uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate);
+uint8_t Start_Is_Active(void);
+uint8_t Start_Is_Cranking(void);
+uint8_t Start_Is_Idle_Override(void);
+uint8_t Start_Uses_Warmup_Correction(void);
+uint8_t Start_Get_Warmup_Correction_Q7(void);
+uint8_t Start_Get_Coolant_Fallback_Index(void);
+#define Start_Is_DRT_Warmup_Expired() (g_start_drt_warmup_expired)
+void Start_Apply_Idle_Position(uint8_t normal_steps);
+
+extern OPENJ7_BIT volatile g_start_starter_active;
+extern OPENJ7_XDATA volatile uint8_t g_start_fuel_request;
+extern OPENJ7_XDATA volatile uint8_t g_start_idle_position;
+extern OPENJ7_XDATA volatile int8_t g_start_ignition_raw;
+extern OPENJ7_BIT volatile g_start_drt_warmup_expired;
+extern OPENJ7_XDATA OpenJ7_Start_State start_state;
+#define Start_Get_State() (start_state)
+
+#endif /* OPENJ7_START_H */

@@ -1,0 +1,881 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-004",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "debugger_state_writes": "none; reset and execution breakpoints only",
+        "steps": [
+          "Repeat the natural reset watchdog sequence and assert each ordered checkpoint."
+        ],
+        "sample": "PC, approximate simulator cycle count, IEN0, IEN1, and WDTREL at each checkpoint"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197309,
+          "CYCLE": 872061,
+          "IEN0": 16,
+          "IEN1": 64,
+          "WDTREL": 226
+        },
+        "checkpoints": [
+          {
+            "id": "WDT_EARLY_PRELOAD",
+            "values": {
+              "PC": 4278196465,
+              "CYCLE": 814124,
+              "IEN0": 0,
+              "IEN1": 64,
+              "WDTREL": 0
+            }
+          },
+          {
+            "id": "WDT_EARLY_RELOAD",
+            "values": {
+              "PC": 4278196468,
+              "CYCLE": 814126,
+              "IEN0": 0,
+              "IEN1": 64,
+              "WDTREL": 128
+            }
+          },
+          {
+            "id": "WDT_EARLY_REFRESH_SET",
+            "values": {
+              "PC": 4278196470,
+              "CYCLE": 814127,
+              "IEN0": 64,
+              "IEN1": 64,
+              "WDTREL": 128
+            }
+          },
+          {
+            "id": "WDT_EARLY_START_SET",
+            "values": {
+              "PC": 4278196472,
+              "CYCLE": 814128,
+              "IEN0": 64,
+              "IEN1": 64,
+              "WDTREL": 128
+            }
+          },
+          {
+            "id": "WDT_COMMON_PRELOAD",
+            "values": {
+              "PC": 4278196595,
+              "CYCLE": 868004,
+              "IEN0": 0,
+              "IEN1": 64,
+              "WDTREL": 128
+            }
+          },
+          {
+            "id": "WDT_COMMON_RELOAD",
+            "values": {
+              "PC": 4278196598,
+              "CYCLE": 868006,
+              "IEN0": 0,
+              "IEN1": 64,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "WDT_COMMON_REFRESH_SET",
+            "values": {
+              "PC": 4278196600,
+              "CYCLE": 868007,
+              "IEN0": 64,
+              "IEN1": 64,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "WDT_COMMON_START_SET",
+            "values": {
+              "PC": 4278196602,
+              "CYCLE": 868008,
+              "IEN0": 64,
+              "IEN1": 64,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "WDT_INIT_CONTINUATION",
+            "values": {
+              "PC": 4278197309,
+              "CYCLE": 872061,
+              "IEN0": 16,
+              "IEN1": 64,
+              "WDTREL": 226
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 9,
+        "observed_count": 9,
+        "checkpoints": [
+          {
+            "id": "WDT_EARLY_PRELOAD",
+            "expected_pc": "0x18F1",
+            "observed_pc": "0x18F1",
+            "matches": true
+          },
+          {
+            "id": "WDT_EARLY_RELOAD",
+            "expected_pc": "0x18F4",
+            "observed_pc": "0x18F4",
+            "matches": true
+          },
+          {
+            "id": "WDT_EARLY_REFRESH_SET",
+            "expected_pc": "0x18F6",
+            "observed_pc": "0x18F6",
+            "matches": true
+          },
+          {
+            "id": "WDT_EARLY_START_SET",
+            "expected_pc": "0x18F8",
+            "observed_pc": "0x18F8",
+            "matches": true
+          },
+          {
+            "id": "WDT_COMMON_PRELOAD",
+            "expected_pc": "0x1973",
+            "observed_pc": "0x1973",
+            "matches": true
+          },
+          {
+            "id": "WDT_COMMON_RELOAD",
+            "expected_pc": "0x1976",
+            "observed_pc": "0x1976",
+            "matches": true
+          },
+          {
+            "id": "WDT_COMMON_REFRESH_SET",
+            "expected_pc": "0x1978",
+            "observed_pc": "0x1978",
+            "matches": true
+          },
+          {
+            "id": "WDT_COMMON_START_SET",
+            "expected_pc": "0x197A",
+            "observed_pc": "0x197A",
+            "matches": true
+          },
+          {
+            "id": "WDT_INIT_CONTINUATION",
+            "expected_pc": "0x1C3D",
+            "observed_pc": "0x1C3D",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "WDT_EARLY_PRELOAD": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196465
+                ],
+                "observed": [
+                  4278196465
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  814124
+                ],
+                "observed": [
+                  814124
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_EARLY_RELOAD": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196468
+                ],
+                "observed": [
+                  4278196468
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  814126
+                ],
+                "observed": [
+                  814126
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_EARLY_REFRESH_SET": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196470
+                ],
+                "observed": [
+                  4278196470
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  814127
+                ],
+                "observed": [
+                  814127
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_EARLY_START_SET": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196472
+                ],
+                "observed": [
+                  4278196472
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  814128
+                ],
+                "observed": [
+                  814128
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_COMMON_PRELOAD": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196595
+                ],
+                "observed": [
+                  4278196595
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  868004
+                ],
+                "observed": [
+                  868004
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_COMMON_RELOAD": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196598
+                ],
+                "observed": [
+                  4278196598
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  868006
+                ],
+                "observed": [
+                  868006
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  226
+                ],
+                "observed": [
+                  226
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_COMMON_REFRESH_SET": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196600
+                ],
+                "observed": [
+                  4278196600
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  868007
+                ],
+                "observed": [
+                  868007
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  226
+                ],
+                "observed": [
+                  226
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_COMMON_START_SET": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196602
+                ],
+                "observed": [
+                  4278196602
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  868008
+                ],
+                "observed": [
+                  868008
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  226
+                ],
+                "observed": [
+                  226
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "WDT_INIT_CONTINUATION": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278197309
+                ],
+                "observed": [
+                  4278197309
+                ],
+                "matches": true
+              },
+              "CYCLE": {
+                "expected": [
+                  872061
+                ],
+                "observed": [
+                  872061
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  16
+                ],
+                "observed": [
+                  16
+                ],
+                "matches": true
+              },
+              "IEN1": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "WDTREL": {
+                "expected": [
+                  226
+                ],
+                "observed": [
+                  226
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [],
+        "run_cycles": 10000000,
+        "checkpoint_sequence": [
+          {
+            "id": "WDT_EARLY_PRELOAD",
+            "breakpoint": "0x18F1",
+            "expected_snapshot": {
+              "PC": "0xFF0018F1",
+              "CYCLE": 814124,
+              "IEN0": "0x00",
+              "IEN1": "0x40",
+              "WDTREL": "0x00"
+            }
+          },
+          {
+            "id": "WDT_EARLY_RELOAD",
+            "breakpoint": "0x18F4",
+            "expected_snapshot": {
+              "PC": "0xFF0018F4",
+              "CYCLE": 814126,
+              "IEN0": "0x00",
+              "IEN1": "0x40",
+              "WDTREL": "0x80"
+            }
+          },
+          {
+            "id": "WDT_EARLY_REFRESH_SET",
+            "breakpoint": "0x18F6",
+            "expected_snapshot": {
+              "PC": "0xFF0018F6",
+              "CYCLE": 814127,
+              "IEN0": "0x40",
+              "IEN1": "0x40",
+              "WDTREL": "0x80"
+            }
+          },
+          {
+            "id": "WDT_EARLY_START_SET",
+            "breakpoint": "0x18F8",
+            "expected_snapshot": {
+              "PC": "0xFF0018F8",
+              "CYCLE": 814128,
+              "IEN0": "0x40",
+              "IEN1": "0x40",
+              "WDTREL": "0x80"
+            }
+          },
+          {
+            "id": "WDT_COMMON_PRELOAD",
+            "breakpoint": "0x1973",
+            "expected_snapshot": {
+              "PC": "0xFF001973",
+              "CYCLE": 868004,
+              "IEN0": "0x00",
+              "IEN1": "0x40",
+              "WDTREL": "0x80"
+            }
+          },
+          {
+            "id": "WDT_COMMON_RELOAD",
+            "breakpoint": "0x1976",
+            "expected_snapshot": {
+              "PC": "0xFF001976",
+              "CYCLE": 868006,
+              "IEN0": "0x00",
+              "IEN1": "0x40",
+              "WDTREL": "0xE2"
+            }
+          },
+          {
+            "id": "WDT_COMMON_REFRESH_SET",
+            "breakpoint": "0x1978",
+            "expected_snapshot": {
+              "PC": "0xFF001978",
+              "CYCLE": 868007,
+              "IEN0": "0x40",
+              "IEN1": "0x40",
+              "WDTREL": "0xE2"
+            }
+          },
+          {
+            "id": "WDT_COMMON_START_SET",
+            "breakpoint": "0x197A",
+            "expected_snapshot": {
+              "PC": "0xFF00197A",
+              "CYCLE": 868008,
+              "IEN0": "0x40",
+              "IEN1": "0x40",
+              "WDTREL": "0xE2"
+            }
+          },
+          {
+            "id": "WDT_INIT_CONTINUATION",
+            "breakpoint": "0x1C3D",
+            "expected_snapshot": {
+              "PC": "0xFF001C3D",
+              "CYCLE": 872061,
+              "IEN0": "0x10",
+              "IEN1": "0x40",
+              "WDTREL": "0xE2"
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "WDT_EARLY_PRELOAD",
+          "values": {
+            "PC": "0xFF0018F1",
+            "CYCLE": 814124,
+            "IEN0": 0,
+            "IEN1": 64,
+            "WDTREL": 0
+          }
+        },
+        {
+          "checkpoint": "WDT_EARLY_RELOAD",
+          "values": {
+            "PC": "0xFF0018F4",
+            "CYCLE": 814126,
+            "IEN0": 0,
+            "IEN1": 64,
+            "WDTREL": 128
+          }
+        },
+        {
+          "checkpoint": "WDT_EARLY_REFRESH_SET",
+          "values": {
+            "PC": "0xFF0018F6",
+            "CYCLE": 814127,
+            "IEN0": 64,
+            "IEN1": 64,
+            "WDTREL": 128
+          }
+        },
+        {
+          "checkpoint": "WDT_EARLY_START_SET",
+          "values": {
+            "PC": "0xFF0018F8",
+            "CYCLE": 814128,
+            "IEN0": 64,
+            "IEN1": 64,
+            "WDTREL": 128
+          }
+        },
+        {
+          "checkpoint": "WDT_COMMON_PRELOAD",
+          "values": {
+            "PC": "0xFF001973",
+            "CYCLE": 868004,
+            "IEN0": 0,
+            "IEN1": 64,
+            "WDTREL": 128
+          }
+        },
+        {
+          "checkpoint": "WDT_COMMON_RELOAD",
+          "values": {
+            "PC": "0xFF001976",
+            "CYCLE": 868006,
+            "IEN0": 0,
+            "IEN1": 64,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "WDT_COMMON_REFRESH_SET",
+          "values": {
+            "PC": "0xFF001978",
+            "CYCLE": 868007,
+            "IEN0": 64,
+            "IEN1": 64,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "WDT_COMMON_START_SET",
+          "values": {
+            "PC": "0xFF00197A",
+            "CYCLE": 868008,
+            "IEN0": 64,
+            "IEN1": 64,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "WDT_INIT_CONTINUATION",
+          "values": {
+            "PC": "0xFF001C3D",
+            "CYCLE": 872061,
+            "IEN0": 16,
+            "IEN1": 64,
+            "WDTREL": 226
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 9 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2656E03F6314FE8D168E61E8F039426D05A4225BF495C4DAA5B507CC91CC391D",
+        "log_sha256": "BBA5AC8F7646646AB27F1372728BEC11A39CAAEF59B5C635BFE2F5A5D4FB100D",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

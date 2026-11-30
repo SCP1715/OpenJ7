@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "id": "EX0-KNOCK-PUBLISH-LATCH-SEEDED",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-sensors-007",
+      "start": "reset",
+      "start_pc": "0x0456",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [0] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка публикации RAM_28.3 в EX0 knock acquisition перед ADC channel 7",
+        "expected_snapshot": { "D:0x28": 8 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "EX0-THROTTLE-PUBLISH-LATCH-SEEDED",
+      "function_id": "MOD00_FNDDF4",
+      "spec_item": "SPEC-sensors-010",
+      "start": "reset",
+      "start_pc": "0xDE00",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [0] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка публикации RAM_28.3 в EX0 throttle event после общего ADC-helper",
+        "expected_snapshot": { "D:0x28": 8 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    }
+  ]
+}

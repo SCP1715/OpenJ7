@@ -1,0 +1,50 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "TIMER1-BRANCH-EQUAL-TO-07BF-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-005",
+      "branch": "BB_07B2->0x07BF",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "run_from_reset_then_set_pc": "0xFF0007BC",
+        "debugger_seed": {
+          "ACC": "0x01",
+          "D:0xF0": "0x01",
+          "PSW": "0x00"
+        },
+        "breakpoint": "0xFF0007BF",
+        "interpretation": "seeded instruction-level test; not a naturally reached Timer 1 branch"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\package2-timer1-equal-vecgen-20261030\\j7esa_v0.4.9_TIMER1-BRANCH-EQUAL-TO-07BF-SEEDED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\package2-timer1-equal-vecgen-20261030\\j7esa_v0.4.9_TIMER1-BRANCH-EQUAL-TO-07BF-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278192063,
+          "CYCLE": 2,
+          "D_00F0": 1,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured"
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

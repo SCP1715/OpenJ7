@@ -1,0 +1,123 @@
+{
+  "schema": "openj7-crank-sync-scope-audit/v1",
+  "date": "2026-11-02",
+  "status": "partial",
+  "scope_definition": "Conservative direct-owner inventory from the union of read/write CFG owners for the crank-sync SFR/bit resources in resources.md. It is a candidate set, not an exact module total: common interrupt/port registers over-include unrelated routines, while transitive callers that do not touch these resources may be absent.",
+  "source": "../_generated/sfr_map.json",
+  "resource_names": [
+    "PRSC", "T2CON", "CTCON", "TL2", "TH2", "CCL3", "CCH3",
+    "CCEN", "CC1EN", "CMEN", "IEN0", "IEN1", "IRCON0", "SYSCON",
+    "P1", "P4"
+  ],
+  "counts": {
+    "direct_owner_candidates": 22,
+    "confirmed_crank_specific_subset": 10,
+    "confirmed_new_a_core": 5,
+    "confirmed_crank_specific_locked": 7,
+    "confirmed_new_a_core_locked": 5,
+    "confirmed_crank_specific_full_contracts": 10,
+    "confirmed_overlap_with_reset_or_timer": 5,
+    "unclassified_direct_owner_candidates": 0,
+    "categorized_but_membership_unconfirmed": 0,
+    "candidate_crank_membership_excluded": 12,
+    "candidate_crank_membership_included": 3,
+    "candidate_crank_membership_unresolved": 0,
+    "candidate_new_a_core": 6,
+    "candidate_new_a_helper": 0,
+    "candidate_new_a_core_excluded": 6,
+    "candidate_only_new_a_core_remaining": 0,
+    "candidate_reset_overlap": 9,
+    "candidate_timer_overlap_subset": 2,
+    "candidate_sensors_overlap": 3,
+    "timer_only_overlap_in_direct_owner_set": 0,
+    "exact_crank_module_total": null
+  },
+  "confirmed_crank_specific_ids": [
+    "MOD00_FN0105", "MOD00_FN061D", "MOD00_FN08F1", "MOD00_FNDF24",
+    "MOD00_FNB4C6", "MOD00_FNB4F6", "MOD00_FNB9A7", "MOD00_FND49E",
+    "MOD00_FND5C6", "MOD00_FND61E"
+  ],
+  "confirmed_new_a_core_ids": [
+    "MOD00_FNB4C6", "MOD00_FNB4F6", "MOD00_FND49E",
+    "MOD00_FND5C6", "MOD00_FND61E"
+  ],
+  "confirmed_reset_timer_overlap_ids": [
+    "MOD00_FN0105", "MOD00_FN061D", "MOD00_FN08F1", "MOD00_FNB9A7",
+    "MOD00_FNDF24"
+  ],
+  "candidate_classification": {
+    "new_a_core_candidate_ids": [
+      "MOD00_FN47CE", "MOD00_FN49DC", "MOD00_FNADAB",
+      "MOD00_FNB284", "MOD00_FNE02F", "MOD00_FNE2A5"
+    ],
+    "new_a_helper_candidate_ids": [],
+    "reset_overlap_candidate_ids": [
+      "MOD00_FN061D", "MOD00_FN08F1", "MOD00_FNAAC9", "MOD00_FNAD09",
+      "MOD00_FNB516", "MOD00_FNB63A", "MOD00_FNB9A7", "MOD00_FNBFD6",
+      "MOD00_FNDD7B"
+    ],
+    "timer_overlap_subset_ids": ["MOD00_FN061D", "MOD00_FNB9A7"],
+    "sensors_overlap_ids": ["MOD00_FN061D", "MOD00_FNAD09", "MOD00_FNBFD6"],
+    "reset_callers_of_new_to_spec_candidates": {
+      "MOD00_FN47CE": ["MOD00_FN08F1", "MOD00_FNDF24"],
+      "MOD00_FN49DC": ["MOD00_FNDF24"],
+      "MOD00_FNADAB": ["MOD00_FNDF24"],
+      "MOD00_FNB284": ["MOD00_FNDF24"],
+      "MOD00_FNE02F": ["MOD00_FN08F1"],
+      "MOD00_FNE2A5": ["MOD00_FN08F1"]
+    },
+    "membership_status": "All 15 direct-owner candidates are now classified: three reset-overlap functions are confirmed shared owners of the crank module's CC1EN/CMEN/P4 compare resources and have complete linked contracts already counted in F; six other reset-overlap routines and all six new-to-spec A-core candidates are outside the crank-specific boundary. The two GBC/DAD helpers are called in IE0_0 but perform load-calculation work and own only IEN0 in this direct-resource inventory, so they are cross-module dependencies, not crank synchronizers. The direct-owner inventory therefore has 10 confirmed members (five new A-core and five reset/timer overlaps) and 12 excluded candidates. Exact module total remains unknown because indirect callers and 148 unassigned functions are not exhaustively mapped."
+  },
+  "candidate_callsite_triage": {
+    "evidence": "docs/spec/_generated/asem-candidate.lst symbols and LCALL PCs cross-checked against docs/spec/_generated/cfg.json caller edges; listing labels are source-derived names, not inferred semantic linkage for unrelated instructions",
+    "items": [
+      {"id": "MOD00_FN47CE", "symbol": "HIP9011_SPI_SEND_CMD_2", "source_file": "source/j7es_hip9011_f.asm", "entry": "0x47CE", "caller_ids": ["MOD00_FN08F1", "MOD00_FNDF24"], "callsite_pcs": ["0x091A", "0x0AC7", "0x0AD5", "0x0AE5", "0x1BB6", "0x1BCA", "0x1BDE", "0x1BF2", "0x1C08", "0x1C30"], "domain": "HIP9011 knock-sensor SPI helper", "crank_membership": "excluded", "reason": "The source module and call sites identify a knock-sensor SPI command path; P1 ownership is incidental to this protocol path."},
+      {"id": "MOD00_FN49DC", "symbol": "CALC_ETM_PWM_PARAM", "source_file": "source/j7es_etm.asm", "entry": "0x49DC", "caller_ids": ["MOD00_FNDF24"], "callsite_pcs": ["0x3C07"], "domain": "ETM/PWM parameter calculation", "crank_membership": "excluded", "reason": "The source module is ETM and the only listed call is from the foreground path; no crank synchronization behavior is present in this routine's established role."},
+      {"id": "MOD00_FNADAB", "symbol": "SET_START_PSM", "source_file": "source/j7es_idling.asm", "entry": "0xADAB", "caller_ids": ["MOD00_FNDF24"], "callsite_pcs": ["0x20A6"], "domain": "reset/startup positioning path", "crank_membership": "excluded", "reason": "The existing reset contract describes this conditional call as startup-position preparation."},
+      {"id": "MOD00_FNB284", "symbol": "DIAG_SSM", "source_file": "source/j7es.asm", "entry": "0xB284", "caller_ids": ["MOD00_FNDF24"], "callsite_pcs": ["0x43D1"], "domain": "diagnostic routine", "crank_membership": "excluded", "reason": "The source symbol names a diagnostic routine; IEN0 ownership alone is not evidence of crank synchronization."},
+      {"id": "MOD00_FNE02F", "symbol": "CALC_TABLE_GBC", "source_file": "source/j7es_table_gbc.asm", "entry": "0xE02F", "caller_ids": ["MOD00_FN08F1"], "callsite_pcs": ["0x0B08"], "direct_resources": ["IEN0"], "domain": "GBC table/load calculation called by the IE0_0 event path", "crank_membership": "excluded-cross-module-dependency", "reason": "The source routine reads throttle/RPM/load maps and publishes calculation results; it is event-triggered but does not own the compare/capture resources that define this module."},
+      {"id": "MOD00_FNE2A5", "symbol": "CALC_DAD_GBC", "source_file": "source/j7es_dad.asm", "entry": "0xE2A5", "caller_ids": ["MOD00_FN08F1"], "callsite_pcs": ["0x0B11"], "direct_resources": ["IEN0"], "domain": "DAD/GBC load calculation called by the IE0_0 event path", "crank_membership": "excluded-cross-module-dependency", "reason": "The source routine selects a DAD/RPM table and calculates a load correction; event-path invocation does not make it part of the compare/capture synchronization contract."}
+    ],
+    "counts": {"excluded_from_crank": 6, "cross_module_event_dependencies": 2, "unresolved_new_to_spec": 0, "new_to_spec": 6}
+  },
+  "reset_overlap_callsite_triage": {
+    "evidence": "source labels from the licensed source tree and vector-root/direct-caller data from docs/spec/_generated/cfg.json",
+    "items": [
+      {"id": "MOD00_FN061D", "symbol": "TF1_0", "vector_root": "0x001B", "domain": "Timer-1 interrupt root", "crank_membership": "confirmed-resource-member", "direct_resource_access": ["CC1EN@0xF6 R/W", "CMEN@0xF6 R/W", "P4@0xE8 R/W"], "full_contracts": ["SPEC-reset-005", "SPEC-reset-010", "SPEC-reset-011", "SPEC-reset-012", "SPEC-reset-013", "SPEC-reset-014", "SPEC-reset-015"], "already_counted_in_F": true},
+      {"id": "MOD00_FN08F1", "symbol": "IE0_0", "vector_root": "0x0003", "domain": "external interrupt 0 root", "crank_membership": "confirmed-resource-member", "direct_resource_access": ["CC1EN@0xF6 R/W", "CMEN@0xF6 R/W", "P4@0xE8 R/W"], "full_contracts": ["SPEC-reset-057", "SPEC-reset-058", "SPEC-reset-059", "SPEC-reset-060", "SPEC-reset-061"], "already_counted_in_F": true},
+      {"id": "MOD00_FNAAC9", "symbol": "ADAPT_SSM", "source_file": "source/j7es_idling.asm", "caller_ids": ["MOD00_FNDF24"], "domain": "idle adaptation", "crank_membership": "excluded"},
+      {"id": "MOD00_FNAD09", "symbol": "code_AC0E", "source_file": "source/j7es_idling.asm", "caller_ids": ["MOD00_FNDF24"], "domain": "idling module helper", "crank_membership": "excluded"},
+      {"id": "MOD00_FNB516", "symbol": "KNOCK_CORR_UOZ_AND_LEARN", "source_file": "source/j7es.asm", "caller_ids": ["MOD00_FNDF24"], "domain": "knock correction and learning", "crank_membership": "excluded"},
+      {"id": "MOD00_FNB63A", "symbol": "KNOCK_CORR_UOZ", "source_file": "source/j7es.asm", "caller_ids": ["MOD00_FNDF24"], "domain": "knock correction", "crank_membership": "excluded"},
+      {"id": "MOD00_FNB9A7", "symbol": "ICMP0_ICMP7_0", "vector_root": "0x0093", "domain": "C509 capture/compare interrupt root", "crank_membership": "confirmed-resource-member", "direct_resource_access": ["CC1EN@0xF6 R/W", "CMEN@0xF6 R/W", "P4@0xE8 R/W"], "full_contracts": ["SPEC-reset-037"], "already_counted_in_F": true},
+      {"id": "MOD00_FNBFD6", "symbol": "INIT_S0", "source_file": "source/j7es.asm", "caller_ids": ["MOD00_FNDF24"], "domain": "initialization routine", "crank_membership": "excluded"},
+      {"id": "MOD00_FNDD7B", "symbol": "ReadByteDS2401", "source_file": "source/j7es.asm", "caller_ids": ["MOD00_FNDDC2"], "domain": "DS2401 serial read helper", "crank_membership": "excluded"}
+    ],
+    "counts": {"excluded_from_crank": 6, "confirmed_resource_members": 3, "reset_overlap_total": 9}
+  },
+  "functions": {
+    "MOD00_FN0105": {"category": "A-core", "already_in": "reset", "also_in": ["timer"], "scope": "confirmed", "resources": ["CC1EN", "CCEN", "CCH3", "CCL3", "CMEN", "P1", "P4"]},
+    "MOD00_FN061D": {"category": "A-core", "already_in": "reset", "also_in": ["timer"], "scope": "confirmed", "resources": ["CC1EN", "CMEN", "IEN0", "P4"]},
+    "MOD00_FN08F1": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "confirmed", "resources": ["CC1EN", "CMEN", "IEN0", "P4"]},
+    "MOD00_FN47CE": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["P1"]},
+    "MOD00_FN49DC": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNAAC9": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNAD09": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0", "IEN1"]},
+    "MOD00_FNADAB": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["IEN0", "IEN1"]},
+    "MOD00_FNB284": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNB4C6": {"category": "A-core", "already_in": null, "also_in": [], "scope": "confirmed", "resources": ["IEN1"]},
+    "MOD00_FNB4F6": {"category": "A-core", "already_in": null, "also_in": [], "scope": "confirmed", "resources": ["CC1EN", "CMEN", "IEN1", "P4"]},
+    "MOD00_FNB516": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNB63A": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNB9A7": {"category": "A-core", "already_in": "reset", "also_in": ["timer"], "scope": "confirmed", "resources": ["CC1EN", "CMEN", "P4"]},
+    "MOD00_FNBFD6": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FND49E": {"category": "A-core", "already_in": null, "also_in": [], "scope": "confirmed", "resources": ["CC1EN", "CMEN", "P4"]},
+    "MOD00_FND5C6": {"category": "A-core", "already_in": null, "also_in": [], "scope": "confirmed", "resources": ["P4"]},
+    "MOD00_FND61E": {"category": "A-core", "already_in": null, "also_in": [], "scope": "confirmed", "resources": ["P4"]},
+    "MOD00_FNDD7B": {"category": "A-core", "already_in": "reset", "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNDF24": {"category": "A-core", "already_in": "reset", "also_in": ["timer"], "scope": "confirmed", "resources": ["CC1EN", "CCEN", "CCH3", "CCL3", "CMEN", "CTCON", "IEN0", "IEN1", "P1", "P4", "PRSC", "SYSCON", "T2CON", "TH2", "TL2"]},
+    "MOD00_FNE02F": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["IEN0"]},
+    "MOD00_FNE2A5": {"category": "A-core", "already_in": null, "also_in": [], "scope": "excluded", "resources": ["IEN0"]}
+  },
+  "next_audit": "All 15 direct-owner candidates are classified; exact crank module total remains open until indirect callers and the 148 unassigned CFG functions are exhaustively mapped."
+}

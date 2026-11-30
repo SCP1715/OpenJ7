@@ -1,0 +1,210 @@
+{
+  "schema": "openj7-measured-branch-batch/v1",
+  "function_id": "MOD00_FNACCE",
+  "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "matched": 2,
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FNACCE-BB_ACDE-TAKEN",
+      "function_id": "MOD00_FNACCE",
+      "spec_item": "SPEC-final-ACCE",
+      "branch": "BB_ACDE->0xACF3",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xACE9",
+        "instruction": "JNZ 0xACF3",
+        "selected_outcome": "taken",
+        "branch_successor": "0xACF3",
+        "fallthrough_successor": "0xACEB",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.log",
+        "batch_id": "5a7716f7742a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234355,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0xACF3",
+        "observed_pc": "0xACF3",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xACE9",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xACF3"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0xACF3",
+            "CYCLE": "0x2",
+            "ACC": "0x1",
+            "PSW": "0x1"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0xACF3; observed 0xACF3."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:37:48.239760+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\openj7_batch-5a7716f7742a.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "D4CD916010B636AD4940A20302645FABBE1C0EAB1E86472C6475F49AC092CD7B",
+        "log_sha256": "3C19B47043A547B65F901908288FA2A46D7B8132F4E9F06F7954D82A5EA785AB",
+        "project_sha256": "6B8242BFB66B503370DB87460D1F54B2F319473C4CA6DA3FABE3F16561613F2F"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNACCE-BB_ACDE-FALLTHROUGH",
+      "function_id": "MOD00_FNACCE",
+      "spec_item": "SPEC-final-ACCE",
+      "branch": "BB_ACDE->0xACEB",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xACE9",
+        "instruction": "JNZ 0xACF3",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xACF3",
+        "fallthrough_successor": "0xACEB",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.log",
+        "batch_id": "5a7716f7742a"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234347,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0xACEB",
+        "observed_pc": "0xACEB",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xACE9",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xACEB"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0xACEB",
+            "CYCLE": "0x2",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0xACEB; observed 0xACEB."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:37:48.240760+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\j7esa_v0.4.9_branch_batch_5a7716f7742a.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FNACCE\\openj7_batch-5a7716f7742a.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "D4CD916010B636AD4940A20302645FABBE1C0EAB1E86472C6475F49AC092CD7B",
+        "log_sha256": "3C19B47043A547B65F901908288FA2A46D7B8132F4E9F06F7954D82A5EA785AB",
+        "project_sha256": "6B8242BFB66B503370DB87460D1F54B2F319473C4CA6DA3FABE3F16561613F2F"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "RESET-MARKER-MATCH-INJECTED-20261030",
+    "function_id": "MOD00_FNDF24",
+    "spec_item": "SPEC-reset-019",
+    "branch": null,
+    "start": "reset",
+    "checkpoint_sequence": [
+      {
+        "id": "before-marker-read",
+        "breakpoint": "0x1951",
+        "expected_snapshot": {
+          "PC": "0xFF001951",
+          "X:0xF8C2": "0x00",
+          "I:0x00": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        },
+        "actions_after_snapshot": {
+          "set_ram": [
+            {
+              "space": "X",
+              "address": "0xF8C2",
+              "bytes": [85]
+            }
+          ]
+        }
+      },
+      {
+        "id": "before-marker-branch",
+        "breakpoint": "0x1957",
+        "expected_snapshot": {
+          "PC": "0xFF001957",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "marker-match-target",
+        "breakpoint": "0x1968",
+        "expected_snapshot": {
+          "PC": "0xFF001968",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "before-indirect-clear",
+        "breakpoint": "0x196F",
+        "expected_snapshot": {
+          "PC": "0xFF00196F",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x00",
+          "I:0x2D": "0x00",
+          "I:0xAB": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "after-indirect-clear",
+        "breakpoint": "0x1970",
+        "expected_snapshot": {
+          "PC": "0xFF001970",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x00",
+          "I:0x2D": "0x00",
+          "I:0xAB": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        {
+          "space": "I",
+          "start": "0x00",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0x2D",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0xAB",
+          "length": 1
+        },
+        {
+          "space": "X",
+          "start": "0xF8C2",
+          "length": 1
+        },
+        {
+          "space": "X",
+          "start": "0xF9C2",
+          "length": 1
+        }
+      ],
+      "sfr": [
+        "ACC",
+        "PSW",
+        "SP"
+      ]
+    },
+    "stimulus": {
+      "profile": "Reset-started Keil C509-L session; inject XDATA[0xF8C2]=0x55 after the 0x1951 snapshot and before the marker read.",
+      "purpose": "Measure the marker-match branch and indirect-clear target in a debugger-forced simulator path.",
+      "limitation": "The checkpoint action forces the marker value; this is not evidence of natural warm-reset retention or hardware reset behavior."
+    }
+  }
+]

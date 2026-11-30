@@ -1,0 +1,121 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNAFCD-BB_AFCD-TAKEN",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "branch": "BB_AFCD->0xAFD2",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xE0",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xAFD2"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xE0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xAFCD",
+        "instruction": "JNB bit 0xE7,0xAFD2",
+        "selected_outcome": "taken",
+        "branch_successor": "0xAFD2",
+        "fallthrough_successor": "0xAFD0",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNAFCD-BB_AFCD-FALLTHROUGH",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "branch": "BB_AFCD->0xAFD0",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xE0",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xAFD0"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xE0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xAFCD",
+        "instruction": "JNB bit 0xE7,0xAFD2",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xAFD2",
+        "fallthrough_successor": "0xAFD0",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xE0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-POWER-QUAL-NATURAL-50M-CAP-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-004",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+        "purpose": "Capture the natural reset power-qualification retry counters at the 50-million-state endpoint used by the stack probe.",
+        "limitation": "A single default-input simulator endpoint does not prove external voltage, ADC calibration, physical reset threshold, or wall time."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-POWER-QUAL-NATURAL-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-POWER-QUAL-NATURAL-50M-CAP-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278201903,
+          "CYCLE": 50000000,
+          "I_0000": 26,
+          "I_0001": 128,
+          "I_0002": 0,
+          "I_0003": 19,
+          "I_0004": 100,
+          "I_0064": 88,
+          "I_0065": 88,
+          "X_F804": 36,
+          "X_F87C": 4,
+          "SP": 195,
+          "PSW": 130,
+          "DPL": 4,
+          "DPH": 248,
+          "IEN0": 29,
+          "IEN1": 64,
+          "IEN2": 0,
+          "IEN3": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "run_cycles": 50000000
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002E2F",
+            "CYCLE": 50000000,
+            "I_0000": 26,
+            "I_0001": 128,
+            "I_0002": 0,
+            "I_0003": 19,
+            "I_0004": 100,
+            "I_0064": 88,
+            "I_0065": 88,
+            "X_F804": 36,
+            "X_F87C": 4,
+            "SP": 195,
+            "PSW": 130,
+            "DPL": 4,
+            "DPH": 248,
+            "IEN0": 29,
+            "IEN1": 64,
+            "IEN2": 0,
+            "IEN3": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002E2F.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-POWER-QUAL-NATURAL-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-POWER-QUAL-NATURAL-50M-CAP-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "F39DAEAD908B2E2B6B12E5ADA77E146025F420AB9C1317A5096AD40FD7BACF51",
+        "log_sha256": "560AE5D40BB5072F158893553FE4B4F169AD147DA387610246FBE1DD0286460D",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-POWER-QUAL-NATURAL-50M-CAP-01.uvproj",
+        "staged_project_sha256": "9CCFD61AE988E2F46223CB1E31E6182947157C28EA0D040C5AD46C2E9F338FF5",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-POWER-QUAL-NATURAL-50M-CAP-01.uvopt",
+        "staged_project_options_sha256": "570D38261BDA8D09983CE442BED268BA1A65CC8AF59F4F1519375C904F379474"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

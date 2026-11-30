@@ -1,0 +1,28 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "id": "RESET-INT0-NATURAL-RESET-PROBE-01",
+  "function_id": "MOD00_FN08F1",
+  "spec_item": "SPEC-cut-001",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "run_cycles": 10000000,
+  "inject_interrupt": [
+    {
+      "name": "INT0-P3.2-falling-edge",
+      "at_cycle": 2000000,
+      "signal_expr": "PORT3 |= 0x04; twatch(1000); PORT3 &= ~0x04; twatch(1000); PORT3 |= 0x04;"
+    }
+  ],
+  "breakpoints": ["0x0003"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "IEN0", "TCON"],
+    "ports": ["P3"]
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L reference BIN at 16 MHz; three external P3.2 pulse events; no debugger PC, RAM, or SFR writes.",
+    "purpose": "Measure whether one physical-model INT0 pulse naturally admits the reference-BIN vector 0x0003 during reset-started execution.",
+    "limitation": "Keil port stimulus is not ECU board electrical validation; an absent tracepoint is limited to this simulator profile."
+  }
+}

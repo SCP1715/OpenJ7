@@ -1,0 +1,59 @@
+{
+  "id": "STARTUP-POSITION-SEQUENCE-20261030",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-017",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "checkpoint_sequence": [
+    {
+      "id": "position-gate-before-call",
+      "breakpoint": "0x20A6",
+      "expected_snapshot": {
+        "PC": "0xFF0020A6",
+        "X:0xF80A": "0x00",
+        "X:0xF8C2": "0x00",
+        "X:0xF9C2": "0x02",
+        "I:0x22": "0x00",
+        "I:0x64..0x65": ["0x00", "0x00"],
+        "SP": "0xC3",
+        "IEN0": "0x1D"
+      }
+    },
+    {
+      "id": "first-foreground-boundary",
+      "breakpoint": "0x2130",
+      "expected_snapshot": {
+        "PC": "0xFF002130",
+        "X:0xF80A": "0xD7",
+        "X:0xF8C2": "0x55",
+        "X:0xF9C1..0xF9C2": ["0x00", "0x02"],
+        "I:0x22": "0x00",
+        "I:0x64..0x65": ["0x58", "0x58"],
+        "SP": "0xC3",
+        "IEN0": "0x9D"
+      }
+    }
+  ],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": [
+      "RESET; sample the retained-position gate before the helper call",
+      "continue to the first foreground scheduler boundary"
+    ],
+    "purpose": "Resolve whether the final marker snapshot hides an earlier synchronization call in the same reset-started run.",
+    "limitation": "Keil default simulator state only; does not establish real ECU retention, electrical stepper movement or target-clock duration."
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      {"space": "X", "start": "0xF80A", "length": 1},
+      {"space": "X", "start": "0xF8C2", "length": 1},
+      {"space": "X", "start": "0xF9C1", "length": 2},
+      {"space": "I", "start": "0x22", "length": 1},
+      {"space": "I", "start": "0x64", "length": 2},
+      {"space": "I", "start": "0xAB", "length": 1}
+    ],
+    "sfr": ["ACC", "PSW", "SP", "IEN0"]
+  }
+}

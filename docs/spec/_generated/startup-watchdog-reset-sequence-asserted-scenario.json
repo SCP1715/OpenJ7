@@ -1,0 +1,25 @@
+{
+  "id": "STARTUP-WATCHDOG-RESET-SEQUENCE-ASSERTED-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-004",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": ["Repeat the natural reset watchdog sequence and assert each ordered checkpoint."],
+    "sample": "PC, approximate simulator cycle count, IEN0, IEN1, and WDTREL at each checkpoint"
+  },
+  "checkpoint_sequence": [
+    {"id": "WDT_EARLY_PRELOAD", "breakpoint": "0x18F1", "expected_snapshot": {"PC": "0xFF0018F1", "CYCLE": 814124, "IEN0": "0x00", "IEN1": "0x40", "WDTREL": "0x00"}},
+    {"id": "WDT_EARLY_RELOAD", "breakpoint": "0x18F4", "expected_snapshot": {"PC": "0xFF0018F4", "CYCLE": 814126, "IEN0": "0x00", "IEN1": "0x40", "WDTREL": "0x80"}},
+    {"id": "WDT_EARLY_REFRESH_SET", "breakpoint": "0x18F6", "expected_snapshot": {"PC": "0xFF0018F6", "CYCLE": 814127, "IEN0": "0x40", "IEN1": "0x40", "WDTREL": "0x80"}},
+    {"id": "WDT_EARLY_START_SET", "breakpoint": "0x18F8", "expected_snapshot": {"PC": "0xFF0018F8", "CYCLE": 814128, "IEN0": "0x40", "IEN1": "0x40", "WDTREL": "0x80"}},
+    {"id": "WDT_COMMON_PRELOAD", "breakpoint": "0x1973", "expected_snapshot": {"PC": "0xFF001973", "CYCLE": 868004, "IEN0": "0x00", "IEN1": "0x40", "WDTREL": "0x80"}},
+    {"id": "WDT_COMMON_RELOAD", "breakpoint": "0x1976", "expected_snapshot": {"PC": "0xFF001976", "CYCLE": 868006, "IEN0": "0x00", "IEN1": "0x40", "WDTREL": "0xE2"}},
+    {"id": "WDT_COMMON_REFRESH_SET", "breakpoint": "0x1978", "expected_snapshot": {"PC": "0xFF001978", "CYCLE": 868007, "IEN0": "0x40", "IEN1": "0x40", "WDTREL": "0xE2"}},
+    {"id": "WDT_COMMON_START_SET", "breakpoint": "0x197A", "expected_snapshot": {"PC": "0xFF00197A", "CYCLE": 868008, "IEN0": "0x40", "IEN1": "0x40", "WDTREL": "0xE2"}},
+    {"id": "WDT_INIT_CONTINUATION", "breakpoint": "0x1C3D", "expected_snapshot": {"PC": "0xFF001C3D", "CYCLE": 872061, "IEN0": "0x10", "IEN1": "0x40", "WDTREL": "0xE2"}}
+  ],
+  "snapshot": {"pc": true, "cycle": true, "sfr": ["IEN0", "IEN1", "WDTREL"], "ram": []}
+}

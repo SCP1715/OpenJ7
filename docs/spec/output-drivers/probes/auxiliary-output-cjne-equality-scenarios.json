@@ -1,0 +1,53 @@
+{
+  "schema": "openj7-branch-probes/v1",
+  "scenarios": [
+    {
+      "id": "OUTPIN-CJNE-EQUAL-CY0",
+      "function_id": "MOD00_FN4666",
+      "spec_item": "SPEC-output-007",
+      "start": "reset",
+      "start_pc": "0x46D2",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "ACC", "value": "0x45"},
+        {"name": "B", "value": "0x45"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "breakpoints": [],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": []},
+      "stimulus": {
+        "profile": "isolated C509-L instruction probe",
+        "instruction_pc": "0x46D2",
+        "instruction": "CJNE A,B,0x46D5",
+        "comparison": "A == B",
+        "seeded_carry": 0,
+        "interpretation": "observes carry after equal-operand CJNE only; not a full evaluator path"
+      }
+    },
+    {
+      "id": "OUTPIN-CJNE-EQUAL-CY1",
+      "function_id": "MOD00_FN4666",
+      "spec_item": "SPEC-output-007",
+      "start": "reset",
+      "start_pc": "0x46D2",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "ACC", "value": "0x45"},
+        {"name": "B", "value": "0x45"},
+        {"name": "PSW", "value": "0x80"}
+      ],
+      "breakpoints": [],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": []},
+      "stimulus": {
+        "profile": "isolated C509-L instruction probe",
+        "instruction_pc": "0x46D2",
+        "instruction": "CJNE A,B,0x46D5",
+        "comparison": "A == B",
+        "seeded_carry": 1,
+        "interpretation": "observes carry after equal-operand CJNE only; not a full evaluator path"
+      }
+    }
+  ]
+}

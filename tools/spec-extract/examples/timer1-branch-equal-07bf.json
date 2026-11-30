@@ -1,0 +1,28 @@
+{
+  "id": "TIMER1-BRANCH-EQUAL-TO-07BF-SEEDED",
+  "function_id": "MOD00_FN061D",
+  "spec_item": "SPEC-reset-005",
+  "branch": "BB_07B2->0x07BF",
+  "start": "reset",
+  "start_pc": "0xFF0007BC",
+  "set_ram": [
+    { "space": "D", "address": "0xF0", "bytes": [1] }
+  ],
+  "set_sfr": [
+    { "name": "ACC", "value": "0x01" },
+    { "name": "PSW", "value": "0x00" }
+  ],
+  "breakpoints": ["0xFF0007BF"],
+  "stimulus": {
+    "run_from_reset_then_set_pc": "0xFF0007BC",
+    "debugger_seed": { "ACC": "0x01", "D:0xF0": "0x01", "PSW": "0x00" },
+    "breakpoint": "0xFF0007BF",
+    "interpretation": "seeded instruction-level test; not a naturally reached Timer 1 branch"
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "PSW"],
+    "ram": [{ "space": "D", "start": "0xF0", "length": 1 }]
+  }
+}

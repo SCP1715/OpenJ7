@@ -1,0 +1,73 @@
+{
+  "schema": "openj7-load-fuel-roster/v1",
+  "date": "2026-11-02",
+  "status": "reviewed",
+  "scope_definition": "The 16 identified CFG functions form the reviewed load-fuel core. This package exit does not claim an exhaustive MOD05 module total; unresolved source-visible producers, indirect callers and consumers are carried as a Tier-B scope gap.",
+  "counts": {
+    "identified_cfg_functions": 16,
+    "A-core": 4,
+    "A-helper": 12,
+    "already_in_reset": 4,
+    "new_to_prior_module_rosters": 12,
+    "exact_module_total": null
+  },
+  "direct_call_graph_closure_ids": [
+    "MOD00_FNADD4",
+    "MOD00_FNAE05",
+    "MOD00_FNAF08",
+    "MOD00_FNAF1A",
+    "MOD00_FNAF3F",
+    "MOD00_FNAF9D",
+    "MOD00_FNAFA4",
+    "MOD00_FNB00A",
+    "MOD00_FNB07B",
+    "MOD00_FNB08E",
+    "MOD00_FNB0AA",
+    "MOD00_FNE02F",
+    "MOD00_FNE2A5"
+  ],
+  "direct_dispatch_target_ids": [
+    "MOD00_FNE164",
+    "MOD00_FNE2A5",
+    "MOD00_FNE49B"
+  ],
+  "functions": {
+    "MOD00_FN08F1": {"entry": "0x08F1", "category": "A-core", "status": "reviewed", "spec_status": "locked", "already_in": "reset", "role": "shared event dispatcher; load-related call sites and packed-coordinate path"},
+    "MOD00_FNADD4": {"entry": "0xADD4", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "32-by-16 ROM surface reader", "spec_items": ["SPEC-load-011"]},
+    "MOD00_FNAE05": {"entry": "0xAE05", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "32-by-32 ROM surface reader", "spec_items": ["SPEC-load-012"]},
+    "MOD00_FNAF08": {"entry": "0xAF08", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "unsigned 16-by-8 multiply helper", "spec_items": ["SPEC-load-007"]},
+    "MOD00_FNAF1A": {"entry": "0xAF1A", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "signed 16-by-8 multiply helper", "spec_items": ["SPEC-load-008"]},
+    "MOD00_FNAF3F": {"entry": "0xAF3F", "category": "A-helper", "status": "reviewed", "spec_status": "locked", "already_in": "reset", "role": "word doubling helper"},
+    "MOD00_FNAF9D": {"entry": "0xAF9D", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": "reset", "role": "16-bit addition helper"},
+    "MOD00_FNAFA4": {"entry": "0xAFA4", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": "reset", "role": "16-bit subtraction helper"},
+    "MOD00_FNB00A": {"entry": "0xB00A", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "16-by-16 surface lookup and interpolation", "spec_items": ["SPEC-load-013"]},
+    "MOD00_FNB07B": {"entry": "0xB07B", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "coordinate normalizer before linear interpolation", "spec_items": ["SPEC-load-010"]},
+    "MOD00_FNB08E": {"entry": "0xB08E", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "neighboring-byte linear interpolation helper", "spec_items": ["SPEC-load-009"]},
+    "MOD00_FNB0AA": {"entry": "0xB0AA", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "RAM-backed surface lookup helper", "spec_items": ["SPEC-load-014"]},
+    "MOD00_FNE02F": {"entry": "0xE02F", "category": "A-core", "status": "reviewed", "spec_status": "locked", "already_in": null, "role": "throttle/load table blend and intermediate publication", "spec_items": ["SPEC-load-006"]},
+    "MOD00_FNE164": {"entry": "0xE164", "category": "A-core", "status": "reviewed", "spec_status": "locked", "already_in": null, "role": "pressure source selection, filtering and pressure/RPM coordinate producer", "spec_items": ["SPEC-load-016"], "vectors": 22, "evidence": "source/listing/reference-BIN linkage exact for 168/168 PCs; six outcome probes and sixteen CFG edges measured"},
+    "MOD00_FNE2A5": {"entry": "0xE2A5", "category": "A-core", "status": "reviewed", "spec_status": "locked", "already_in": null, "role": "temperature correction, pressure/throttle fill surfaces, filtering and final RPM-dependent request", "spec_items": ["SPEC-load-017"], "vectors": 26, "evidence": "272/272 instruction bytes linked; 10/10 branch sites and 20/20 successor outcomes match; six direct function outcomes measured"},
+    "MOD00_FNE49B": {"entry": "0xE49B", "category": "A-helper", "status": "reviewed", "spec_status": "reviewed", "already_in": null, "role": "pressure-delta correction state", "spec_items": ["SPEC-load-015"], "vectors": 17, "evidence": "source/listing/reference-BIN crosswalk and measured vectors"}
+  },
+  "logical_item_to_cfg_owner": {
+    "MOD05_FN02": {"entry_pc": "0x0B08", "containing_function": "MOD00_FN08F1", "callee": "MOD00_FNE02F", "vector_ids": ["LOAD-THROTTLE-COORD-20-01", "LOAD-THROTTLE-COORD-21-01", "LOAD-THROTTLE-COORD-40-01", "LOAD-THROTTLE-TABLE-NEIGHBORS-PLUS1-01", "LOAD-THROTTLE-BASE-CELL-01", "LOAD-THROTTLE-BASE-CELL-PLUS1-01", "LOAD-THROTTLE-ADDITIVE-CELL-PLUS1-01", "LOAD-THROTTLE-MODIFIER-GATE-01"]},
+    "MOD05_FN03": {"entry_pc": "0xE3C0", "containing_function": "MOD00_FNE2A5", "status": "interior entry; not a separate CFG function"},
+    "MOD05_FN04": {"entry_pc": "0x11BD", "containing_function": "MOD00_FN08F1", "status": "interior entry; already covered by reset SPEC"},
+    "MOD05_FN05": {"entry_pc": "0xE2A5", "containing_function": "MOD00_FNE2A5", "status": "CFG function entry"}
+  },
+  "boundary_exclusions": [
+    {"function_id": "MOD00_FNE156", "entry": "0xE156", "reason": "stop-state pressure initialization, not the normal load-calculation contract"},
+    {"function_id": "MOD00_FNE57B", "entry": "0xE57B", "reason": "pressure-input diagnostic routine; owned by diagnostics"}
+  ],
+  "package_exit": {
+    "status": "reviewed",
+    "criterion": "All 16 identified CFG functions have reviewed/locked SPEC contracts.",
+    "gap_id": "OQ-LOAD-FUEL-001",
+    "tier_b_gap": "The exhaustive producer/indirect-consumer set and exact module total are not established; accepted as Tier B and does not block this package exit.",
+    "accepted_by": "user",
+    "accepted_via": "request X1 on 2026-11-02",
+    "not_closed_items": ["SPEC-load-001", "SPEC-load-002", "SPEC-load-003", "SPEC-load-004", "SPEC-load-005"],
+    "next_module": "diagnostics"
+  },
+  "next_audit": "Reconcile source-visible producers, indirect callers/consumers and exact .j7 table binding as a non-blocking follow-up; do not reopen package 2 without contradictory evidence."
+}

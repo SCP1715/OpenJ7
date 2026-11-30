@@ -1,0 +1,4453 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-STACK-ALL-GROWTH-10M-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+        "purpose": "Bound the reset-started default-input profile to ten million Keil CPU states, capture live stack/DPTR state, and test the static reset-root candidate at 0xC04D.",
+        "expected_snapshot": {
+          "PC": "0xFF00ADBD",
+          "CYCLE": 10000000,
+          "SP": "0xC5",
+          "DPL": "0x0A",
+          "DPH": "0xF8",
+          "I:0x64": 0,
+          "I:0x65": 127
+        },
+        "limitation": "The 0xC04D breakpoint was not reached before the bounded stop; the terminal PC is 0xADBD with SP=0xC5 and IDATA[0x64..0x65]=00 7F. This is one default-input profile, not proof that the static candidate is globally unreachable or a continuous stack high-water scan; interrupt overlap, physical timing, and source-to-image provenance remain unqualified."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\j7esa_v0.4.9_RESET-STACK-ALL-GROWTH-10M-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\j7esa_v0.4.9_RESET-STACK-ALL-GROWTH-10M-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234557,
+          "CYCLE": 10000000,
+          "I_0064": 0,
+          "I_0065": 127,
+          "I_00C8": 0,
+          "I_00C9": 0,
+          "I_00CA": 0,
+          "I_00CB": 0,
+          "I_00CC": 0,
+          "I_00CD": 0,
+          "I_00CE": 0,
+          "I_00CF": 0,
+          "SP": 197,
+          "PSW": 192,
+          "DPL": 10,
+          "DPH": 248,
+          "IEN0": 221,
+          "IEN1": 64,
+          "IEN2": 0,
+          "IEN3": 0
+        },
+        "checkpoints": [],
+        "tracepoints": [
+          {
+            "id": "sp_DF24",
+            "values": {
+              "PC": 4278247204,
+              "STATES": 2,
+              "SP": 7
+            }
+          },
+          {
+            "id": "sp_DF29",
+            "values": {
+              "PC": 4278247209,
+              "STATES": 5,
+              "SP": 195
+            }
+          },
+          {
+            "id": "sp_DDC2",
+            "values": {
+              "PC": 4278246850,
+              "STATES": 1625108,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_DCF9",
+            "values": {
+              "PC": 4278246649,
+              "STATES": 1625110,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_DD05",
+            "values": {
+              "PC": 4278246661,
+              "STATES": 1625119,
+              "SP": 200
+            }
+          },
+          {
+            "id": "sp_18FE",
+            "values": {
+              "PC": 4278196478,
+              "STATES": 1626661,
+              "SP": 195
+            }
+          },
+          {
+            "id": "sp_4735",
+            "values": {
+              "PC": 4278208309,
+              "STATES": 1626701,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_DFBD",
+            "values": {
+              "PC": 4278247357,
+              "STATES": 1626752,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_DFBD",
+            "values": {
+              "PC": 4278247357,
+              "STATES": 1626817,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_DFBD",
+            "values": {
+              "PC": 4278247357,
+              "STATES": 1626883,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_DFBD",
+            "values": {
+              "PC": 4278247357,
+              "STATES": 1626948,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_C0E6",
+            "values": {
+              "PC": 4278239462,
+              "STATES": 1627046,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_C0E6",
+            "values": {
+              "PC": 4278239462,
+              "STATES": 1653778,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_E80F",
+            "values": {
+              "PC": 4278249487,
+              "STATES": 1680512,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_197F",
+            "values": {
+              "PC": 4278196607,
+              "STATES": 1680540,
+              "SP": 195
+            }
+          },
+          {
+            "id": "sp_BFD6",
+            "values": {
+              "PC": 4278239190,
+              "STATES": 1681858,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_BFFA",
+            "values": {
+              "PC": 4278239226,
+              "STATES": 1681872,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_BFFD",
+            "values": {
+              "PC": 4278239229,
+              "STATES": 1681874,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_BFFF",
+            "values": {
+              "PC": 4278239231,
+              "STATES": 1681876,
+              "SP": 200
+            }
+          },
+          {
+            "id": "sp_C008",
+            "values": {
+              "PC": 4278239240,
+              "STATES": 1681886,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_C010",
+            "values": {
+              "PC": 4278239248,
+              "STATES": 1681892,
+              "SP": 200
+            }
+          },
+          {
+            "id": "sp_E7C5",
+            "values": {
+              "PC": 4278249413,
+              "STATES": 1684298,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AF08",
+            "values": {
+              "PC": 4278234888,
+              "STATES": 1684501,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AF91",
+            "values": {
+              "PC": 4278235025,
+              "STATES": 1684531,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AF7A",
+            "values": {
+              "PC": 4278235002,
+              "STATES": 1684559,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AEB4",
+            "values": {
+              "PC": 4278234804,
+              "STATES": 1685158,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AE94",
+            "values": {
+              "PC": 4278234772,
+              "STATES": 1685188,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_D0FF",
+            "values": {
+              "PC": 4278243583,
+              "STATES": 1687136,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_B507",
+            "values": {
+              "PC": 4278236423,
+              "STATES": 1688045,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AE83",
+            "values": {
+              "PC": 4278234755,
+              "STATES": 1688779,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_B08E",
+            "values": {
+              "PC": 4278235278,
+              "STATES": 1688816,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_E290",
+            "values": {
+              "PC": 4278248080,
+              "STATES": 1688925,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_B08E",
+            "values": {
+              "PC": 4278235278,
+              "STATES": 1688939,
+              "SP": 199
+            }
+          },
+          {
+            "id": "sp_AE83",
+            "values": {
+              "PC": 4278234755,
+              "STATES": 1688978,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AE83",
+            "values": {
+              "PC": 4278234755,
+              "STATES": 1689021,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_B148",
+            "values": {
+              "PC": 4278235464,
+              "STATES": 1689104,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_AE83",
+            "values": {
+              "PC": 4278234755,
+              "STATES": 1689164,
+              "SP": 197
+            }
+          },
+          {
+            "id": "sp_ADAB",
+            "values": {
+              "PC": 4278234539,
+              "STATES": 1689238,
+              "SP": 197
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "tracepoint_observations": [
+        {
+          "id": "sp_DF24",
+          "values": {
+            "PC": 4278247204,
+            "STATES": 2,
+            "SP": 7
+          }
+        },
+        {
+          "id": "sp_DF29",
+          "values": {
+            "PC": 4278247209,
+            "STATES": 5,
+            "SP": 195
+          }
+        },
+        {
+          "id": "sp_DDC2",
+          "values": {
+            "PC": 4278246850,
+            "STATES": 1625108,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_DCF9",
+          "values": {
+            "PC": 4278246649,
+            "STATES": 1625110,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_DD05",
+          "values": {
+            "PC": 4278246661,
+            "STATES": 1625119,
+            "SP": 200
+          }
+        },
+        {
+          "id": "sp_18FE",
+          "values": {
+            "PC": 4278196478,
+            "STATES": 1626661,
+            "SP": 195
+          }
+        },
+        {
+          "id": "sp_4735",
+          "values": {
+            "PC": 4278208309,
+            "STATES": 1626701,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_DFBD",
+          "values": {
+            "PC": 4278247357,
+            "STATES": 1626752,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_DFBD",
+          "values": {
+            "PC": 4278247357,
+            "STATES": 1626817,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_DFBD",
+          "values": {
+            "PC": 4278247357,
+            "STATES": 1626883,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_DFBD",
+          "values": {
+            "PC": 4278247357,
+            "STATES": 1626948,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_C0E6",
+          "values": {
+            "PC": 4278239462,
+            "STATES": 1627046,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_C0E6",
+          "values": {
+            "PC": 4278239462,
+            "STATES": 1653778,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_E80F",
+          "values": {
+            "PC": 4278249487,
+            "STATES": 1680512,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_197F",
+          "values": {
+            "PC": 4278196607,
+            "STATES": 1680540,
+            "SP": 195
+          }
+        },
+        {
+          "id": "sp_BFD6",
+          "values": {
+            "PC": 4278239190,
+            "STATES": 1681858,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_BFFA",
+          "values": {
+            "PC": 4278239226,
+            "STATES": 1681872,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_BFFD",
+          "values": {
+            "PC": 4278239229,
+            "STATES": 1681874,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_BFFF",
+          "values": {
+            "PC": 4278239231,
+            "STATES": 1681876,
+            "SP": 200
+          }
+        },
+        {
+          "id": "sp_C008",
+          "values": {
+            "PC": 4278239240,
+            "STATES": 1681886,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_C010",
+          "values": {
+            "PC": 4278239248,
+            "STATES": 1681892,
+            "SP": 200
+          }
+        },
+        {
+          "id": "sp_E7C5",
+          "values": {
+            "PC": 4278249413,
+            "STATES": 1684298,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AF08",
+          "values": {
+            "PC": 4278234888,
+            "STATES": 1684501,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AF91",
+          "values": {
+            "PC": 4278235025,
+            "STATES": 1684531,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AF7A",
+          "values": {
+            "PC": 4278235002,
+            "STATES": 1684559,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AEB4",
+          "values": {
+            "PC": 4278234804,
+            "STATES": 1685158,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AE94",
+          "values": {
+            "PC": 4278234772,
+            "STATES": 1685188,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_D0FF",
+          "values": {
+            "PC": 4278243583,
+            "STATES": 1687136,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_B507",
+          "values": {
+            "PC": 4278236423,
+            "STATES": 1688045,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AE83",
+          "values": {
+            "PC": 4278234755,
+            "STATES": 1688779,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_B08E",
+          "values": {
+            "PC": 4278235278,
+            "STATES": 1688816,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_E290",
+          "values": {
+            "PC": 4278248080,
+            "STATES": 1688925,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_B08E",
+          "values": {
+            "PC": 4278235278,
+            "STATES": 1688939,
+            "SP": 199
+          }
+        },
+        {
+          "id": "sp_AE83",
+          "values": {
+            "PC": 4278234755,
+            "STATES": 1688978,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AE83",
+          "values": {
+            "PC": 4278234755,
+            "STATES": 1689021,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_B148",
+          "values": {
+            "PC": 4278235464,
+            "STATES": 1689104,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_AE83",
+          "values": {
+            "PC": 4278234755,
+            "STATES": 1689164,
+            "SP": 197
+          }
+        },
+        {
+          "id": "sp_ADAB",
+          "values": {
+            "PC": 4278234539,
+            "STATES": 1689238,
+            "SP": 197
+          }
+        }
+      ],
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278234557
+            ],
+            "observed": [
+              4278234557
+            ],
+            "matches": true
+          },
+          "CYCLE": {
+            "expected": [
+              10000000
+            ],
+            "observed": [
+              10000000
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              197
+            ],
+            "observed": [
+              197
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              10
+            ],
+            "observed": [
+              10
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "I:0x64": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x65": {
+            "expected": [
+              127
+            ],
+            "observed": [
+              127
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "run_cycles": 10000000,
+        "tracepoints": [
+          {
+            "id": "sp_0000",
+            "address": "0x0000",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0003",
+            "address": "0x0003",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_000B",
+            "address": "0x000B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0013",
+            "address": "0x0013",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_001B",
+            "address": "0x001B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0023",
+            "address": "0x0023",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_002B",
+            "address": "0x002B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0043",
+            "address": "0x0043",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_004B",
+            "address": "0x004B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0053",
+            "address": "0x0053",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_005B",
+            "address": "0x005B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0063",
+            "address": "0x0063",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_006B",
+            "address": "0x006B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0083",
+            "address": "0x0083",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0093",
+            "address": "0x0093",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_009B",
+            "address": "0x009B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_00A3",
+            "address": "0x00A3",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_00AB",
+            "address": "0x00AB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_00D3",
+            "address": "0x00D3",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_00DB",
+            "address": "0x00DB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0105",
+            "address": "0x0105",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0107",
+            "address": "0x0107",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0109",
+            "address": "0x0109",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_010B",
+            "address": "0x010B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_010E",
+            "address": "0x010E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0110",
+            "address": "0x0110",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_061D",
+            "address": "0x061D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_061F",
+            "address": "0x061F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0621",
+            "address": "0x0621",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0623",
+            "address": "0x0623",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0625",
+            "address": "0x0625",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0627",
+            "address": "0x0627",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_062C",
+            "address": "0x062C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08F1",
+            "address": "0x08F1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08F3",
+            "address": "0x08F3",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08F5",
+            "address": "0x08F5",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08F7",
+            "address": "0x08F7",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08F9",
+            "address": "0x08F9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_08FE",
+            "address": "0x08FE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_0900",
+            "address": "0x0900",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_18FE",
+            "address": "0x18FE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_197F",
+            "address": "0x197F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_2EA4",
+            "address": "0x2EA4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4503",
+            "address": "0x4503",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4522",
+            "address": "0x4522",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4524",
+            "address": "0x4524",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4538",
+            "address": "0x4538",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4547",
+            "address": "0x4547",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4666",
+            "address": "0x4666",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_46C9",
+            "address": "0x46C9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4735",
+            "address": "0x4735",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_479D",
+            "address": "0x479D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_47CE",
+            "address": "0x47CE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4825",
+            "address": "0x4825",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4882",
+            "address": "0x4882",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_49D1",
+            "address": "0x49D1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_49DC",
+            "address": "0x49DC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A00",
+            "address": "0x4A00",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A0A",
+            "address": "0x4A0A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A6C",
+            "address": "0x4A6C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A6E",
+            "address": "0x4A6E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A70",
+            "address": "0x4A70",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A72",
+            "address": "0x4A72",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_4A74",
+            "address": "0x4A74",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_A5B6",
+            "address": "0xA5B6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_A817",
+            "address": "0xA817",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AA06",
+            "address": "0xAA06",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AAC9",
+            "address": "0xAAC9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AC05",
+            "address": "0xAC05",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AC11",
+            "address": "0xAC11",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AC7E",
+            "address": "0xAC7E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_ACCE",
+            "address": "0xACCE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AD09",
+            "address": "0xAD09",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_ADAB",
+            "address": "0xADAB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_ADD4",
+            "address": "0xADD4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AE05",
+            "address": "0xAE05",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AE83",
+            "address": "0xAE83",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AE94",
+            "address": "0xAE94",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AEA0",
+            "address": "0xAEA0",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AEB4",
+            "address": "0xAEB4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AECA",
+            "address": "0xAECA",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AEDB",
+            "address": "0xAEDB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AEF0",
+            "address": "0xAEF0",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AEFC",
+            "address": "0xAEFC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF08",
+            "address": "0xAF08",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF1A",
+            "address": "0xAF1A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF37",
+            "address": "0xAF37",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF3F",
+            "address": "0xAF3F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF4D",
+            "address": "0xAF4D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF5B",
+            "address": "0xAF5B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF69",
+            "address": "0xAF69",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF7A",
+            "address": "0xAF7A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF82",
+            "address": "0xAF82",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF8C",
+            "address": "0xAF8C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF91",
+            "address": "0xAF91",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AF9D",
+            "address": "0xAF9D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AFA4",
+            "address": "0xAFA4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AFAC",
+            "address": "0xAFAC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AFB6",
+            "address": "0xAFB6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AFCD",
+            "address": "0xAFCD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_AFE2",
+            "address": "0xAFE2",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B00A",
+            "address": "0xB00A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B06C",
+            "address": "0xB06C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B07B",
+            "address": "0xB07B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B08E",
+            "address": "0xB08E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B0AA",
+            "address": "0xB0AA",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B116",
+            "address": "0xB116",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B123",
+            "address": "0xB123",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B148",
+            "address": "0xB148",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B16A",
+            "address": "0xB16A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B1A4",
+            "address": "0xB1A4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B1CF",
+            "address": "0xB1CF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B238",
+            "address": "0xB238",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B247",
+            "address": "0xB247",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B255",
+            "address": "0xB255",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B284",
+            "address": "0xB284",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B2CB",
+            "address": "0xB2CB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B497",
+            "address": "0xB497",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B4C6",
+            "address": "0xB4C6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B4F6",
+            "address": "0xB4F6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B507",
+            "address": "0xB507",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B516",
+            "address": "0xB516",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B63A",
+            "address": "0xB63A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B6F4",
+            "address": "0xB6F4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B765",
+            "address": "0xB765",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B7D1",
+            "address": "0xB7D1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B7ED",
+            "address": "0xB7ED",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B862",
+            "address": "0xB862",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B940",
+            "address": "0xB940",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B987",
+            "address": "0xB987",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B993",
+            "address": "0xB993",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B9A7",
+            "address": "0xB9A7",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B9A9",
+            "address": "0xB9A9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B9AB",
+            "address": "0xB9AB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_B9AD",
+            "address": "0xB9AD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_BFD6",
+            "address": "0xBFD6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_BFFA",
+            "address": "0xBFFA",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_BFFD",
+            "address": "0xBFFD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_BFFF",
+            "address": "0xBFFF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C008",
+            "address": "0xC008",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C010",
+            "address": "0xC010",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C019",
+            "address": "0xC019",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C01B",
+            "address": "0xC01B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C045",
+            "address": "0xC045",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C049",
+            "address": "0xC049",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C04D",
+            "address": "0xC04D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C04F",
+            "address": "0xC04F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C05C",
+            "address": "0xC05C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C069",
+            "address": "0xC069",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C072",
+            "address": "0xC072",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C07E",
+            "address": "0xC07E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C08B",
+            "address": "0xC08B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C097",
+            "address": "0xC097",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C0A8",
+            "address": "0xC0A8",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C0C2",
+            "address": "0xC0C2",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C0D1",
+            "address": "0xC0D1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C0E6",
+            "address": "0xC0E6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C0EF",
+            "address": "0xC0EF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C100",
+            "address": "0xC100",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_C156",
+            "address": "0xC156",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CACC",
+            "address": "0xCACC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CACE",
+            "address": "0xCACE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CAF1",
+            "address": "0xCAF1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB05",
+            "address": "0xCB05",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB12",
+            "address": "0xCB12",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB14",
+            "address": "0xCB14",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB16",
+            "address": "0xCB16",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB18",
+            "address": "0xCB18",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB3D",
+            "address": "0xCB3D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB3F",
+            "address": "0xCB3F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB97",
+            "address": "0xCB97",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB99",
+            "address": "0xCB99",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB9B",
+            "address": "0xCB9B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CB9D",
+            "address": "0xCB9D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CBBC",
+            "address": "0xCBBC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CBFE",
+            "address": "0xCBFE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CC26",
+            "address": "0xCC26",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CC75",
+            "address": "0xCC75",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CC84",
+            "address": "0xCC84",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CD10",
+            "address": "0xCD10",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CD27",
+            "address": "0xCD27",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CD4B",
+            "address": "0xCD4B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CDA1",
+            "address": "0xCDA1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CDC9",
+            "address": "0xCDC9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CDE8",
+            "address": "0xCDE8",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CE33",
+            "address": "0xCE33",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CE75",
+            "address": "0xCE75",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CE8C",
+            "address": "0xCE8C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CEFB",
+            "address": "0xCEFB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CFC4",
+            "address": "0xCFC4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_CFEF",
+            "address": "0xCFEF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D01D",
+            "address": "0xD01D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D04E",
+            "address": "0xD04E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D0FF",
+            "address": "0xD0FF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D11A",
+            "address": "0xD11A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D1E1",
+            "address": "0xD1E1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D1FB",
+            "address": "0xD1FB",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D20C",
+            "address": "0xD20C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D21B",
+            "address": "0xD21B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D251",
+            "address": "0xD251",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D28B",
+            "address": "0xD28B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D28D",
+            "address": "0xD28D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D2C9",
+            "address": "0xD2C9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D2D6",
+            "address": "0xD2D6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D2D8",
+            "address": "0xD2D8",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D314",
+            "address": "0xD314",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D321",
+            "address": "0xD321",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D323",
+            "address": "0xD323",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D358",
+            "address": "0xD358",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D365",
+            "address": "0xD365",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D367",
+            "address": "0xD367",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D395",
+            "address": "0xD395",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3A2",
+            "address": "0xD3A2",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3A4",
+            "address": "0xD3A4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3CD",
+            "address": "0xD3CD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3CF",
+            "address": "0xD3CF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3F8",
+            "address": "0xD3F8",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D3FA",
+            "address": "0xD3FA",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D423",
+            "address": "0xD423",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D425",
+            "address": "0xD425",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D44E",
+            "address": "0xD44E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D450",
+            "address": "0xD450",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D49E",
+            "address": "0xD49E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D5C6",
+            "address": "0xD5C6",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D61E",
+            "address": "0xD61E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D676",
+            "address": "0xD676",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D6B9",
+            "address": "0xD6B9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D6FC",
+            "address": "0xD6FC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D73B",
+            "address": "0xD73B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D77E",
+            "address": "0xD77E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D79C",
+            "address": "0xD79C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D7C5",
+            "address": "0xD7C5",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D7F8",
+            "address": "0xD7F8",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D82D",
+            "address": "0xD82D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D83D",
+            "address": "0xD83D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D873",
+            "address": "0xD873",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D881",
+            "address": "0xD881",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D8C9",
+            "address": "0xD8C9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D8E0",
+            "address": "0xD8E0",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D909",
+            "address": "0xD909",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D967",
+            "address": "0xD967",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D99A",
+            "address": "0xD99A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_D9FE",
+            "address": "0xD9FE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DA2D",
+            "address": "0xDA2D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DA2F",
+            "address": "0xDA2F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DA50",
+            "address": "0xDA50",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DAD1",
+            "address": "0xDAD1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DADE",
+            "address": "0xDADE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DB5F",
+            "address": "0xDB5F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DB94",
+            "address": "0xDB94",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DBC1",
+            "address": "0xDBC1",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DBEE",
+            "address": "0xDBEE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DC20",
+            "address": "0xDC20",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DC52",
+            "address": "0xDC52",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DC7F",
+            "address": "0xDC7F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DCAC",
+            "address": "0xDCAC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DCAE",
+            "address": "0xDCAE",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DCD7",
+            "address": "0xDCD7",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DCEC",
+            "address": "0xDCEC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DCF9",
+            "address": "0xDCF9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD05",
+            "address": "0xDD05",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD3C",
+            "address": "0xDD3C",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD48",
+            "address": "0xDD48",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD66",
+            "address": "0xDD66",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD7B",
+            "address": "0xDD7B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DD9A",
+            "address": "0xDD9A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DDB7",
+            "address": "0xDDB7",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DDC2",
+            "address": "0xDDC2",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DDCD",
+            "address": "0xDDCD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DDCF",
+            "address": "0xDDCF",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DDF4",
+            "address": "0xDDF4",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DE49",
+            "address": "0xDE49",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DE58",
+            "address": "0xDE58",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DE9E",
+            "address": "0xDE9E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DEFC",
+            "address": "0xDEFC",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DF24",
+            "address": "0xDF24",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DF29",
+            "address": "0xDF29",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DFBD",
+            "address": "0xDFBD",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_DFC9",
+            "address": "0xDFC9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E02F",
+            "address": "0xE02F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E042",
+            "address": "0xE042",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E051",
+            "address": "0xE051",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E156",
+            "address": "0xE156",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E164",
+            "address": "0xE164",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E290",
+            "address": "0xE290",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E2A5",
+            "address": "0xE2A5",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E30D",
+            "address": "0xE30D",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E355",
+            "address": "0xE355",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E3C0",
+            "address": "0xE3C0",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E49B",
+            "address": "0xE49B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E57B",
+            "address": "0xE57B",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E5B9",
+            "address": "0xE5B9",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E727",
+            "address": "0xE727",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E72E",
+            "address": "0xE72E",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E74A",
+            "address": "0xE74A",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E778",
+            "address": "0xE778",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E7C5",
+            "address": "0xE7C5",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E80F",
+            "address": "0xE80F",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E815",
+            "address": "0xE815",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          },
+          {
+            "id": "sp_E853",
+            "address": "0xE853",
+            "snapshot": {
+              "sfr": [
+                "SP"
+              ]
+            }
+          }
+        ],
+        "stack_probe": {
+          "mode": "all-growth",
+          "method": "Trace every decoded CALL target and post-PUSH PC, plus vectors, root entries/peak candidates, and post-SP-write PCs.",
+          "disasm_sha256": "ECCD6938EE82ED29AD2FE8D2091E6B0BAA2E74F7D7147D1625FF22653651B8A2",
+          "binary_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+          "instruction_count": 17099,
+          "unique_call_targets": 178,
+          "push_sites": 88,
+          "sp_write_sites": 3,
+          "tracepoint_count": 300,
+          "tracepoint_roles": {
+            "0x0000": [
+              "vector:reset"
+            ],
+            "0x0003": [
+              "vector:external-0"
+            ],
+            "0x000B": [
+              "root-entry:timer-0",
+              "vector:timer-0"
+            ],
+            "0x0013": [
+              "root-entry:external-1",
+              "vector:external-1"
+            ],
+            "0x001B": [
+              "vector:timer-1"
+            ],
+            "0x0023": [
+              "vector:serial-0"
+            ],
+            "0x002B": [
+              "root-entry:timer-2",
+              "vector:timer-2"
+            ],
+            "0x0043": [
+              "root-entry:adc",
+              "vector:adc"
+            ],
+            "0x004B": [
+              "root-entry:external-2",
+              "vector:external-2"
+            ],
+            "0x0053": [
+              "root-entry:external-3",
+              "vector:external-3"
+            ],
+            "0x005B": [
+              "root-entry:external-4",
+              "vector:external-4"
+            ],
+            "0x0063": [
+              "root-entry:external-5",
+              "vector:external-5"
+            ],
+            "0x006B": [
+              "vector:external-6"
+            ],
+            "0x0083": [
+              "root-entry:serial-1",
+              "vector:serial-1"
+            ],
+            "0x0093": [
+              "vector:compare-0-7"
+            ],
+            "0x009B": [
+              "root-entry:compare-timer-0",
+              "vector:compare-timer-0"
+            ],
+            "0x00A3": [
+              "vector:compare-set"
+            ],
+            "0x00AB": [
+              "root-entry:compare-clear",
+              "vector:compare-clear"
+            ],
+            "0x00D3": [
+              "root-entry:capture-10-17",
+              "vector:capture-10-17"
+            ],
+            "0x00DB": [
+              "root-entry:compare-timer-1",
+              "vector:compare-timer-1"
+            ],
+            "0x0105": [
+              "root-entry:external-6"
+            ],
+            "0x0107": [
+              "after-push:0x0105"
+            ],
+            "0x0109": [
+              "after-push:0x0107"
+            ],
+            "0x010B": [
+              "after-push:0x0109"
+            ],
+            "0x010E": [
+              "root-candidate-peak:external-6"
+            ],
+            "0x0110": [
+              "after-push:0x010E"
+            ],
+            "0x061D": [
+              "root-entry:timer-1"
+            ],
+            "0x061F": [
+              "after-push:0x061D"
+            ],
+            "0x0621": [
+              "after-push:0x061F"
+            ],
+            "0x0623": [
+              "after-push:0x0621"
+            ],
+            "0x0625": [
+              "after-push:0x0623"
+            ],
+            "0x0627": [
+              "after-push:0x0625"
+            ],
+            "0x062C": [
+              "after-push:0x062A"
+            ],
+            "0x08F1": [
+              "root-entry:external-0"
+            ],
+            "0x08F3": [
+              "after-push:0x08F1"
+            ],
+            "0x08F5": [
+              "after-push:0x08F3"
+            ],
+            "0x08F7": [
+              "after-push:0x08F5"
+            ],
+            "0x08F9": [
+              "after-push:0x08F7"
+            ],
+            "0x08FE": [
+              "after-push:0x08FC"
+            ],
+            "0x0900": [
+              "after-push:0x08FE"
+            ],
+            "0x18FE": [
+              "after-sp-reset:0x18FB"
+            ],
+            "0x197F": [
+              "after-sp-reset:0x197C"
+            ],
+            "0x2EA4": [
+              "after-push:0x2EA2"
+            ],
+            "0x4503": [
+              "after-push:0x4501"
+            ],
+            "0x4522": [
+              "after-push:0x4520"
+            ],
+            "0x4524": [
+              "after-push:0x4522"
+            ],
+            "0x4538": [
+              "after-push:0x4536"
+            ],
+            "0x4547": [
+              "after-push:0x4545"
+            ],
+            "0x4666": [
+              "after-call-frame"
+            ],
+            "0x46C9": [
+              "after-push:0x46C7"
+            ],
+            "0x4735": [
+              "after-call-frame"
+            ],
+            "0x479D": [
+              "after-call-frame"
+            ],
+            "0x47CE": [
+              "after-call-frame"
+            ],
+            "0x4825": [
+              "after-call-frame"
+            ],
+            "0x4882": [
+              "after-call-frame"
+            ],
+            "0x49D1": [
+              "after-call-frame"
+            ],
+            "0x49DC": [
+              "after-call-frame"
+            ],
+            "0x4A00": [
+              "after-push:0x49FE"
+            ],
+            "0x4A0A": [
+              "after-push:0x4A08"
+            ],
+            "0x4A6C": [
+              "root-entry:compare-set"
+            ],
+            "0x4A6E": [
+              "after-push:0x4A6C"
+            ],
+            "0x4A70": [
+              "after-push:0x4A6E"
+            ],
+            "0x4A72": [
+              "after-push:0x4A70",
+              "root-candidate-peak:compare-set"
+            ],
+            "0x4A74": [
+              "after-push:0x4A72"
+            ],
+            "0xA5B6": [
+              "after-call-frame"
+            ],
+            "0xA817": [
+              "after-call-frame"
+            ],
+            "0xAA06": [
+              "after-push:0xAA04"
+            ],
+            "0xAAC9": [
+              "after-call-frame"
+            ],
+            "0xAC05": [
+              "after-call-frame"
+            ],
+            "0xAC11": [
+              "after-call-frame"
+            ],
+            "0xAC7E": [
+              "after-call-frame"
+            ],
+            "0xACCE": [
+              "after-call-frame"
+            ],
+            "0xAD09": [
+              "after-call-frame"
+            ],
+            "0xADAB": [
+              "after-call-frame"
+            ],
+            "0xADD4": [
+              "after-call-frame"
+            ],
+            "0xAE05": [
+              "after-call-frame"
+            ],
+            "0xAE83": [
+              "after-call-frame"
+            ],
+            "0xAE94": [
+              "after-call-frame"
+            ],
+            "0xAEA0": [
+              "after-call-frame"
+            ],
+            "0xAEB4": [
+              "after-call-frame"
+            ],
+            "0xAECA": [
+              "after-call-frame"
+            ],
+            "0xAEDB": [
+              "after-call-frame"
+            ],
+            "0xAEF0": [
+              "after-call-frame"
+            ],
+            "0xAEFC": [
+              "after-call-frame"
+            ],
+            "0xAF08": [
+              "after-call-frame"
+            ],
+            "0xAF1A": [
+              "after-call-frame"
+            ],
+            "0xAF37": [
+              "after-call-frame"
+            ],
+            "0xAF3F": [
+              "after-call-frame"
+            ],
+            "0xAF4D": [
+              "after-call-frame"
+            ],
+            "0xAF5B": [
+              "after-call-frame"
+            ],
+            "0xAF69": [
+              "after-call-frame"
+            ],
+            "0xAF7A": [
+              "after-call-frame"
+            ],
+            "0xAF82": [
+              "after-call-frame"
+            ],
+            "0xAF8C": [
+              "after-call-frame"
+            ],
+            "0xAF91": [
+              "after-call-frame"
+            ],
+            "0xAF9D": [
+              "after-call-frame"
+            ],
+            "0xAFA4": [
+              "after-call-frame"
+            ],
+            "0xAFAC": [
+              "after-call-frame"
+            ],
+            "0xAFB6": [
+              "after-call-frame"
+            ],
+            "0xAFCD": [
+              "after-call-frame"
+            ],
+            "0xAFE2": [
+              "after-call-frame"
+            ],
+            "0xB00A": [
+              "after-call-frame"
+            ],
+            "0xB06C": [
+              "after-call-frame"
+            ],
+            "0xB07B": [
+              "after-call-frame"
+            ],
+            "0xB08E": [
+              "after-call-frame"
+            ],
+            "0xB0AA": [
+              "after-call-frame"
+            ],
+            "0xB116": [
+              "after-call-frame"
+            ],
+            "0xB123": [
+              "after-call-frame"
+            ],
+            "0xB148": [
+              "after-call-frame"
+            ],
+            "0xB16A": [
+              "after-call-frame"
+            ],
+            "0xB1A4": [
+              "after-call-frame"
+            ],
+            "0xB1CF": [
+              "after-call-frame"
+            ],
+            "0xB238": [
+              "after-call-frame"
+            ],
+            "0xB247": [
+              "after-call-frame"
+            ],
+            "0xB255": [
+              "after-call-frame"
+            ],
+            "0xB284": [
+              "after-call-frame"
+            ],
+            "0xB2CB": [
+              "after-call-frame"
+            ],
+            "0xB497": [
+              "after-call-frame"
+            ],
+            "0xB4C6": [
+              "after-call-frame"
+            ],
+            "0xB4F6": [
+              "after-call-frame"
+            ],
+            "0xB507": [
+              "after-call-frame"
+            ],
+            "0xB516": [
+              "after-call-frame"
+            ],
+            "0xB63A": [
+              "after-call-frame"
+            ],
+            "0xB6F4": [
+              "after-call-frame"
+            ],
+            "0xB765": [
+              "after-call-frame"
+            ],
+            "0xB7D1": [
+              "after-call-frame"
+            ],
+            "0xB7ED": [
+              "after-call-frame"
+            ],
+            "0xB862": [
+              "after-call-frame"
+            ],
+            "0xB940": [
+              "after-call-frame"
+            ],
+            "0xB987": [
+              "after-call-frame"
+            ],
+            "0xB993": [
+              "after-call-frame"
+            ],
+            "0xB9A7": [
+              "root-entry:compare-0-7"
+            ],
+            "0xB9A9": [
+              "after-push:0xB9A7"
+            ],
+            "0xB9AB": [
+              "after-push:0xB9A9",
+              "root-candidate-peak:compare-0-7"
+            ],
+            "0xB9AD": [
+              "after-push:0xB9AB"
+            ],
+            "0xBFD6": [
+              "after-call-frame"
+            ],
+            "0xBFFA": [
+              "after-call-frame"
+            ],
+            "0xBFFD": [
+              "root-candidate-peak:timer-1"
+            ],
+            "0xBFFF": [
+              "after-push:0xBFFD"
+            ],
+            "0xC008": [
+              "after-call-frame"
+            ],
+            "0xC010": [
+              "after-push:0xC00E"
+            ],
+            "0xC019": [
+              "after-call-frame"
+            ],
+            "0xC01B": [
+              "after-push:0xC019"
+            ],
+            "0xC045": [
+              "after-call-frame"
+            ],
+            "0xC049": [
+              "after-call-frame"
+            ],
+            "0xC04D": [
+              "root-candidate-peak:reset"
+            ],
+            "0xC04F": [
+              "after-push:0xC04D"
+            ],
+            "0xC05C": [
+              "after-call-frame"
+            ],
+            "0xC069": [
+              "after-call-frame"
+            ],
+            "0xC072": [
+              "after-push:0xC070"
+            ],
+            "0xC07E": [
+              "after-call-frame"
+            ],
+            "0xC08B": [
+              "after-push:0xC089"
+            ],
+            "0xC097": [
+              "after-call-frame"
+            ],
+            "0xC0A8": [
+              "after-push:0xC0A6"
+            ],
+            "0xC0C2": [
+              "after-call-frame"
+            ],
+            "0xC0D1": [
+              "after-push:0xC0CF"
+            ],
+            "0xC0E6": [
+              "after-call-frame"
+            ],
+            "0xC0EF": [
+              "after-call-frame"
+            ],
+            "0xC100": [
+              "after-call-frame"
+            ],
+            "0xC156": [
+              "after-call-frame"
+            ],
+            "0xCACC": [
+              "after-push:0xCACA"
+            ],
+            "0xCACE": [
+              "after-push:0xCACC"
+            ],
+            "0xCAF1": [
+              "after-push:0xCAEF"
+            ],
+            "0xCB05": [
+              "root-entry:serial-0"
+            ],
+            "0xCB12": [
+              "after-push:0xCB10"
+            ],
+            "0xCB14": [
+              "after-push:0xCB12"
+            ],
+            "0xCB16": [
+              "after-push:0xCB14"
+            ],
+            "0xCB18": [
+              "after-push:0xCB16"
+            ],
+            "0xCB3D": [
+              "after-push:0xCB3B",
+              "root-candidate-peak:serial-0"
+            ],
+            "0xCB3F": [
+              "after-push:0xCB3D"
+            ],
+            "0xCB97": [
+              "after-push:0xCB95"
+            ],
+            "0xCB99": [
+              "after-push:0xCB97"
+            ],
+            "0xCB9B": [
+              "after-push:0xCB99"
+            ],
+            "0xCB9D": [
+              "after-push:0xCB9B"
+            ],
+            "0xCBBC": [
+              "after-call-frame"
+            ],
+            "0xCBFE": [
+              "after-call-frame"
+            ],
+            "0xCC26": [
+              "after-call-frame"
+            ],
+            "0xCC75": [
+              "after-call-frame"
+            ],
+            "0xCC84": [
+              "after-call-frame"
+            ],
+            "0xCD10": [
+              "after-call-frame"
+            ],
+            "0xCD27": [
+              "after-call-frame"
+            ],
+            "0xCD4B": [
+              "after-call-frame"
+            ],
+            "0xCDA1": [
+              "after-call-frame"
+            ],
+            "0xCDC9": [
+              "after-call-frame"
+            ],
+            "0xCDE8": [
+              "after-call-frame"
+            ],
+            "0xCE33": [
+              "after-call-frame"
+            ],
+            "0xCE75": [
+              "after-call-frame"
+            ],
+            "0xCE8C": [
+              "after-call-frame"
+            ],
+            "0xCEFB": [
+              "after-call-frame"
+            ],
+            "0xCFC4": [
+              "after-call-frame"
+            ],
+            "0xCFEF": [
+              "after-call-frame"
+            ],
+            "0xD01D": [
+              "after-call-frame"
+            ],
+            "0xD04E": [
+              "after-call-frame"
+            ],
+            "0xD0FF": [
+              "after-call-frame"
+            ],
+            "0xD11A": [
+              "after-call-frame"
+            ],
+            "0xD1E1": [
+              "after-call-frame"
+            ],
+            "0xD1FB": [
+              "after-call-frame"
+            ],
+            "0xD20C": [
+              "after-call-frame"
+            ],
+            "0xD21B": [
+              "after-push:0xD219"
+            ],
+            "0xD251": [
+              "after-call-frame"
+            ],
+            "0xD28B": [
+              "after-call-frame"
+            ],
+            "0xD28D": [
+              "after-push:0xD28B"
+            ],
+            "0xD2C9": [
+              "after-push:0xD2C7"
+            ],
+            "0xD2D6": [
+              "after-call-frame"
+            ],
+            "0xD2D8": [
+              "after-push:0xD2D6"
+            ],
+            "0xD314": [
+              "after-push:0xD312"
+            ],
+            "0xD321": [
+              "after-call-frame"
+            ],
+            "0xD323": [
+              "after-push:0xD321"
+            ],
+            "0xD358": [
+              "after-push:0xD356"
+            ],
+            "0xD365": [
+              "after-call-frame"
+            ],
+            "0xD367": [
+              "after-push:0xD365"
+            ],
+            "0xD395": [
+              "after-push:0xD393"
+            ],
+            "0xD3A2": [
+              "after-call-frame"
+            ],
+            "0xD3A4": [
+              "after-push:0xD3A2"
+            ],
+            "0xD3CD": [
+              "after-call-frame"
+            ],
+            "0xD3CF": [
+              "after-push:0xD3CD"
+            ],
+            "0xD3F8": [
+              "after-call-frame"
+            ],
+            "0xD3FA": [
+              "after-push:0xD3F8"
+            ],
+            "0xD423": [
+              "after-call-frame"
+            ],
+            "0xD425": [
+              "after-push:0xD423"
+            ],
+            "0xD44E": [
+              "after-call-frame"
+            ],
+            "0xD450": [
+              "after-push:0xD44E"
+            ],
+            "0xD49E": [
+              "after-call-frame"
+            ],
+            "0xD5C6": [
+              "after-call-frame"
+            ],
+            "0xD61E": [
+              "after-call-frame"
+            ],
+            "0xD676": [
+              "after-call-frame"
+            ],
+            "0xD6B9": [
+              "after-call-frame"
+            ],
+            "0xD6FC": [
+              "after-call-frame"
+            ],
+            "0xD73B": [
+              "after-call-frame"
+            ],
+            "0xD77E": [
+              "after-call-frame"
+            ],
+            "0xD79C": [
+              "after-push:0xD79A"
+            ],
+            "0xD7C5": [
+              "after-call-frame"
+            ],
+            "0xD7F8": [
+              "after-call-frame"
+            ],
+            "0xD82D": [
+              "after-call-frame"
+            ],
+            "0xD83D": [
+              "after-push:0xD83B"
+            ],
+            "0xD873": [
+              "after-push:0xD871"
+            ],
+            "0xD881": [
+              "after-call-frame"
+            ],
+            "0xD8C9": [
+              "after-call-frame"
+            ],
+            "0xD8E0": [
+              "after-call-frame"
+            ],
+            "0xD909": [
+              "after-push:0xD907"
+            ],
+            "0xD967": [
+              "after-call-frame"
+            ],
+            "0xD99A": [
+              "after-push:0xD998"
+            ],
+            "0xD9FE": [
+              "after-call-frame"
+            ],
+            "0xDA2D": [
+              "after-call-frame"
+            ],
+            "0xDA2F": [
+              "after-push:0xDA2D"
+            ],
+            "0xDA50": [
+              "after-call-frame"
+            ],
+            "0xDAD1": [
+              "after-push:0xDACF"
+            ],
+            "0xDADE": [
+              "after-call-frame"
+            ],
+            "0xDB5F": [
+              "after-call-frame"
+            ],
+            "0xDB94": [
+              "after-call-frame"
+            ],
+            "0xDBC1": [
+              "after-call-frame"
+            ],
+            "0xDBEE": [
+              "after-call-frame"
+            ],
+            "0xDC20": [
+              "after-call-frame"
+            ],
+            "0xDC52": [
+              "after-call-frame"
+            ],
+            "0xDC7F": [
+              "after-call-frame"
+            ],
+            "0xDCAC": [
+              "after-call-frame"
+            ],
+            "0xDCAE": [
+              "after-push:0xDCAC"
+            ],
+            "0xDCD7": [
+              "after-call-frame"
+            ],
+            "0xDCEC": [
+              "after-push:0xDCEA"
+            ],
+            "0xDCF9": [
+              "after-call-frame"
+            ],
+            "0xDD05": [
+              "after-push:0xDD03"
+            ],
+            "0xDD3C": [
+              "after-push:0xDD3A"
+            ],
+            "0xDD48": [
+              "after-call-frame"
+            ],
+            "0xDD66": [
+              "after-push:0xDD64"
+            ],
+            "0xDD7B": [
+              "after-call-frame"
+            ],
+            "0xDD9A": [
+              "after-push:0xDD98"
+            ],
+            "0xDDB7": [
+              "after-push:0xDDB5"
+            ],
+            "0xDDC2": [
+              "after-call-frame"
+            ],
+            "0xDDCD": [
+              "after-push:0xDDCB"
+            ],
+            "0xDDCF": [
+              "after-push:0xDDCD"
+            ],
+            "0xDDF4": [
+              "after-call-frame"
+            ],
+            "0xDE49": [
+              "after-call-frame"
+            ],
+            "0xDE58": [
+              "after-call-frame"
+            ],
+            "0xDE9E": [
+              "after-call-frame"
+            ],
+            "0xDEFC": [
+              "after-call-frame"
+            ],
+            "0xDF24": [
+              "root-entry:reset"
+            ],
+            "0xDF29": [
+              "after-sp-reset:0xDF26"
+            ],
+            "0xDFBD": [
+              "after-call-frame"
+            ],
+            "0xDFC9": [
+              "after-call-frame"
+            ],
+            "0xE02F": [
+              "after-call-frame"
+            ],
+            "0xE042": [
+              "after-push:0xE040"
+            ],
+            "0xE051": [
+              "root-candidate-peak:external-0"
+            ],
+            "0xE156": [
+              "after-call-frame"
+            ],
+            "0xE164": [
+              "after-call-frame"
+            ],
+            "0xE290": [
+              "after-call-frame"
+            ],
+            "0xE2A5": [
+              "after-call-frame"
+            ],
+            "0xE30D": [
+              "after-push:0xE30B"
+            ],
+            "0xE355": [
+              "after-push:0xE353"
+            ],
+            "0xE3C0": [
+              "after-push:0xE3BE"
+            ],
+            "0xE49B": [
+              "after-call-frame"
+            ],
+            "0xE57B": [
+              "after-call-frame"
+            ],
+            "0xE5B9": [
+              "after-call-frame"
+            ],
+            "0xE727": [
+              "after-call-frame"
+            ],
+            "0xE72E": [
+              "after-call-frame"
+            ],
+            "0xE74A": [
+              "after-call-frame"
+            ],
+            "0xE778": [
+              "after-call-frame"
+            ],
+            "0xE7C5": [
+              "after-call-frame"
+            ],
+            "0xE80F": [
+              "after-call-frame"
+            ],
+            "0xE815": [
+              "after-call-frame"
+            ],
+            "0xE853": [
+              "after-call-frame"
+            ]
+          },
+          "limitations": [
+            "Bounded simulator profile only; absence of a hit does not prove unreachability.",
+            "All decoded direct calls and PUSH instructions are traced in all-growth mode; candidate mode samples only analyzer-selected root peaks. Undecoded/computed control flow remains outside both modes.",
+            "Listed interrupt vectors and inventoried direct SP writes are included in both modes.",
+            "Tracepoint logging records stack-growth boundaries, not physical board timing or source-to-image provenance."
+          ]
+        }
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF00ADBD",
+            "CYCLE": 10000000,
+            "I_0064": 0,
+            "I_0065": 127,
+            "I_00C8": 0,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 0,
+            "I_00CC": 0,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "I_00CF": 0,
+            "SP": 197,
+            "PSW": 192,
+            "DPL": 10,
+            "DPH": 248,
+            "IEN0": 221,
+            "IEN1": 64,
+            "IEN2": 0,
+            "IEN3": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF00ADBD.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\j7esa_v0.4.9_RESET-STACK-ALL-GROWTH-10M-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\j7esa_v0.4.9_RESET-STACK-ALL-GROWTH-10M-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "0540AD49FFCA775CCF73F062862C14B0A550E16EF0C24EB7C8A34AC62554D7BD",
+        "log_sha256": "190F30B0A4545F0B080ADC089D7733A649AEECD70968F09AE81E8CE487E9A9BA",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\openj7_RESET-STACK-ALL-GROWTH-10M-01.uvproj",
+        "staged_project_sha256": "FD5F0132C49DEED38272EFAC667C1826D6306D86CDF4C1DE7C548EAC1C84212F",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\stack-probe-all-growth-vectors\\openj7_RESET-STACK-ALL-GROWTH-10M-01.uvopt",
+        "staged_project_options_sha256": "873A8A3BA1D69827BE5BE848EDD2199CB4CB4CEC80859361DEB9CD3F29DC6D48"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

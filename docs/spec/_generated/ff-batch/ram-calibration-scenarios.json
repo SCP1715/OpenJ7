@@ -1,0 +1,698 @@
+{
+  "schema": "openj7-ff-batch-scenarios/v1",
+  "module": "ram-calibration",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB5F-TAKEN",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB5F->0xDB67",
+      "start": "reset",
+      "start_pc": "0xDB60",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xDB67"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB60",
+        "instruction": "JNZ 0xDB67",
+        "selected_outcome": "taken",
+        "branch_successor": "0xDB67",
+        "fallthrough_successor": "0xDB62",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB5F-FALLTHROUGH",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB5F->0xDB62",
+      "start": "reset",
+      "start_pc": "0xDB60",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDB62"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB60",
+        "instruction": "JNZ 0xDB67",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xDB67",
+        "fallthrough_successor": "0xDB62",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB67-TAKEN",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB67->0xDB77",
+      "start": "reset",
+      "start_pc": "0xDB6A",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xDB77"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB6A",
+        "instruction": "JNZ 0xDB77",
+        "selected_outcome": "taken",
+        "branch_successor": "0xDB77",
+        "fallthrough_successor": "0xDB6C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB67-FALLTHROUGH",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB67->0xDB6C",
+      "start": "reset",
+      "start_pc": "0xDB6A",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDB6C"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB6A",
+        "instruction": "JNZ 0xDB77",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xDB77",
+        "fallthrough_successor": "0xDB6C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB77-TAKEN",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB77->0xDB92",
+      "start": "reset",
+      "start_pc": "0xDB7A",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xDB92"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB7A",
+        "instruction": "JNZ 0xDB92",
+        "selected_outcome": "taken",
+        "branch_successor": "0xDB92",
+        "fallthrough_successor": "0xDB7C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB77-FALLTHROUGH",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB77->0xDB7C",
+      "start": "reset",
+      "start_pc": "0xDB7A",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDB7C"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB7A",
+        "instruction": "JNZ 0xDB92",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xDB92",
+        "fallthrough_successor": "0xDB7C",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB7C-TAKEN",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB7C->0xDB83",
+      "start": "reset",
+      "start_pc": "0xDB7F",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x2F",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xDB83"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x2F",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB7F",
+        "instruction": "JNB bit 0x7F,0xDB83",
+        "selected_outcome": "taken",
+        "branch_successor": "0xDB83",
+        "fallthrough_successor": "0xDB82",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x2F",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB7C-FALLTHROUGH",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB7C->0xDB82",
+      "start": "reset",
+      "start_pc": "0xDB7F",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0x2F",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xDB82"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0x2F",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB7F",
+        "instruction": "JNB bit 0x7F,0xDB83",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xDB83",
+        "fallthrough_successor": "0xDB82",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x2F",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB83-TAKEN",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB83->0xDB88",
+      "start": "reset",
+      "start_pc": "0xDB84",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xDB88"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB84",
+        "instruction": "JZ 0xDB88",
+        "selected_outcome": "taken",
+        "branch_successor": "0xDB88",
+        "fallthrough_successor": "0xDB86",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDB5F-BB_DB83-FALLTHROUGH",
+      "function_id": "MOD00_FNDB5F",
+      "spec_item": "SPEC-ff-DB5F",
+      "branch": "BB_DB83->0xDB86",
+      "start": "reset",
+      "start_pc": "0xDB84",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xDB86"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xDB84",
+        "instruction": "JZ 0xDB88",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xDB88",
+        "fallthrough_successor": "0xDB86",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE72E-BB_E72E-TAKEN",
+      "function_id": "MOD00_FNE72E",
+      "spec_item": "SPEC-ff-E72E",
+      "branch": "BB_E72E->0xE742",
+      "start": "reset",
+      "start_pc": "0xE739",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            128
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xE742"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE739",
+        "instruction": "JC 0xE742",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE742",
+        "fallthrough_successor": "0xE73B",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE72E-BB_E72E-FALLTHROUGH",
+      "function_id": "MOD00_FNE72E",
+      "spec_item": "SPEC-ff-E72E",
+      "branch": "BB_E72E->0xE73B",
+      "start": "reset",
+      "start_pc": "0xE739",
+      "single_step": 0,
+      "set_ram": [
+        {
+          "space": "D",
+          "address": "0xD0",
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "set_sfr": [],
+      "breakpoints": [
+        "0xE73B"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD0",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE739",
+        "instruction": "JC 0xE742",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE742",
+        "fallthrough_successor": "0xE73B",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE74A-BB_E74A-TAKEN",
+      "function_id": "MOD00_FNE74A",
+      "spec_item": "SPEC-ff-E74A",
+      "branch": "BB_E74A->0xE75D",
+      "start": "reset",
+      "start_pc": "0xE756",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xE75D"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE756",
+        "instruction": "JNZ 0xE75D",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE75D",
+        "fallthrough_successor": "0xE758",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE74A-BB_E74A-FALLTHROUGH",
+      "function_id": "MOD00_FNE74A",
+      "spec_item": "SPEC-ff-E74A",
+      "branch": "BB_E74A->0xE758",
+      "start": "reset",
+      "start_pc": "0xE756",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xE758"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE756",
+        "instruction": "JNZ 0xE75D",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE75D",
+        "fallthrough_successor": "0xE758",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-I8-EXTEND-ZERO",
+      "function_id": "MOD00_FNAFAC",
+      "spec_item": "SPEC-auto-AFAC",
+      "start": "reset",
+      "start_pc": "0xAFAC",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0] }],
+      "breakpoints": ["0xAFB2"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 0] } }
+    },
+    {
+      "id": "RESET-I8-EXTEND-MAX-POSITIVE",
+      "function_id": "MOD00_FNAFAC",
+      "spec_item": "SPEC-auto-AFAC",
+      "start": "reset",
+      "start_pc": "0xAFAC",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [127] }],
+      "breakpoints": ["0xAFB2"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [127, 0] } }
+    },
+    {
+      "id": "RESET-I8-EXTEND-MIN-NEGATIVE",
+      "function_id": "MOD00_FNAFAC",
+      "spec_item": "SPEC-auto-AFAC",
+      "start": "reset",
+      "start_pc": "0xAFAC",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [128] }],
+      "breakpoints": ["0xAFB5"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [128, 255] } }
+    },
+    {
+      "id": "RESET-I8-EXTEND-MINUS-ONE",
+      "function_id": "MOD00_FNAFAC",
+      "spec_item": "SPEC-auto-AFAC",
+      "start": "reset",
+      "start_pc": "0xAFAC",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255] }],
+      "breakpoints": ["0xAFB5"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [255, 255] } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-ZERO",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0, 0] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 0 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-MAX-POSITIVE",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [127, 0] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 127 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-POSITIVE-OVERFLOW-LOW",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [128, 0] }],
+      "breakpoints": ["0xAFC2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 127 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-POSITIVE-OVERFLOW-HIGH",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0, 1] }],
+      "breakpoints": ["0xAFC2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 127 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-MIN-NEGATIVE",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [128, 255] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 128 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-NEGATIVE-OVERFLOW-LOW",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [127, 255] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 128 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-MINUS-ONE",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255, 255] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 255 } }
+    },
+    {
+      "id": "RESET-I16-TO-I8-NEGATIVE-OVERFLOW-HIGH",
+      "function_id": "MOD00_FNAFB6",
+      "spec_item": "SPEC-auto-AFB6",
+      "start": "reset",
+      "start_pc": "0xAFB6",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255, 254] }],
+      "breakpoints": ["0xAFCC"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 128 } }
+    },
+    {
+      "id": "RESET-I8-ABS-ZERO",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 0 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 0 } }
+    },
+    {
+      "id": "RESET-I8-ABS-ONE",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 1 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 1 } }
+    },
+    {
+      "id": "RESET-I8-ABS-MAX-POSITIVE",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 127 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 127 } }
+    },
+    {
+      "id": "RESET-I8-ABS-MIN-NEGATIVE",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 128 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 128 } }
+    },
+    {
+      "id": "RESET-I8-ABS-MIN-PLUS-ONE",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 129 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 127 } }
+    },
+    {
+      "id": "RESET-I8-ABS-MINUS-ONE",
+      "function_id": "MOD00_FNAFCD",
+      "spec_item": "SPEC-auto-AFCD",
+      "start": "reset",
+      "start_pc": "0xAFCD",
+      "set_sfr": [{ "name": "ACC", "value": 255 }],
+      "breakpoints": ["0xAFD2"],
+      "snapshot": { "sfr": ["ACC", "PSW"] },
+      "stimulus": { "expected_snapshot": { "ACC": 1 } }
+    }
+  ]
+}

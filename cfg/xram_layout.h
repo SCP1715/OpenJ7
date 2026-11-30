@@ -1,0 +1,22 @@
+#ifndef OPENJ7_XRAM_LAYOUT_H
+#define OPENJ7_XRAM_LAYOUT_H
+
+/* Внутренняя XRAM C509-L. Интервалы задаются правой исключённой границей. */
+#define OPENJ7_XRAM_BOOT_START 0xF400
+#define OPENJ7_XRAM_BOOT_SIZE 0x0773
+#define OPENJ7_XRAM_BOOT_END (OPENJ7_XRAM_BOOT_START + OPENJ7_XRAM_BOOT_SIZE)
+#define OPENJ7_XRAM_STAGING_START 0xFA10
+#define OPENJ7_XRAM_OLT_RX_START 0xFB80
+#define OPENJ7_XRAM_OLT_RX_SIZE 260
+#define OPENJ7_XRAM_OLT_TX_SIZE 261
+#define OPENJ7_XRAM_OLT_TX_START (OPENJ7_XRAM_OLT_RX_START + OPENJ7_XRAM_OLT_RX_SIZE)
+#define OPENJ7_XRAM_OLT_END (OPENJ7_XRAM_OLT_TX_START + OPENJ7_XRAM_OLT_TX_SIZE)
+#define OPENJ7_XRAM_BOOT_STATE 0xFFF0
+#define OPENJ7_XRAM_BOOT_TIMER (OPENJ7_XRAM_BOOT_STATE + 13)
+
+/* FE00 — окно карт OLT. Состояние приёмника находится выше него. */
+#if OPENJ7_XRAM_BOOT_END > OPENJ7_XRAM_OLT_RX_START || OPENJ7_XRAM_OLT_END > 0xFE00
+#error XRAM boot image, OLT transport and calibration window must be disjoint
+#endif
+
+#endif

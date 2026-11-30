@@ -1,0 +1,86 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "DIAG-FNB255-P9-00-EXIT-01",
+      "function_id": "MOD00_FNB255",
+      "spec_item": "SPEC-diagnostics-033",
+      "branch": "linear-entry-to-RET",
+      "start": "reset",
+      "start_pc": "0xB255",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "P9", "value": "0x00"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x07"}
+      ],
+      "breakpoints": ["0xB283"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["P9", "SP", "PSW", "DPSEL", "DPH", "DPL", "ACC"], "ram": [{"space": "X", "start": "0xF9CA", "length": 4}]},
+      "stimulus": {
+        "profile": "entry-seeded full linear routine to pre-RET checkpoint",
+        "expected_pc": "0xB283",
+        "selected_outcome": "taken",
+        "branch_successor": "0xB283",
+        "fallthrough_successor": "0xB283",
+        "debugger_seed": {"direct_bytes": [], "sfr": [{"name": "P9", "value": "0x00"}, {"name": "SP", "value": "0xC5"}, {"name": "PSW", "value": "0x00"}, {"name": "DPSEL", "value": "0x07"}]},
+        "interpretation": "Runs the branchless function and its four helper calls until the instruction before RET; the port seed is a simulator latch value, not an electrical-input measurement."
+      }
+    },
+    {
+      "id": "DIAG-FNB255-P9-7F-EXIT-01",
+      "function_id": "MOD00_FNB255",
+      "spec_item": "SPEC-diagnostics-033",
+      "branch": "linear-entry-to-RET",
+      "start": "reset",
+      "start_pc": "0xB255",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "P9", "value": "0x7F"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x07"}
+      ],
+      "breakpoints": ["0xB283"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["P9", "SP", "PSW", "DPSEL", "DPH", "DPL", "ACC"], "ram": [{"space": "X", "start": "0xF9CA", "length": 4}]},
+      "stimulus": {
+        "profile": "entry-seeded full linear routine to pre-RET checkpoint",
+        "expected_pc": "0xB283",
+        "selected_outcome": "taken",
+        "branch_successor": "0xB283",
+        "fallthrough_successor": "0xB283",
+        "debugger_seed": {"direct_bytes": [], "sfr": [{"name": "P9", "value": "0x7F"}, {"name": "SP", "value": "0xC5"}, {"name": "PSW", "value": "0x00"}, {"name": "DPSEL", "value": "0x07"}]},
+        "interpretation": "Runs the branchless function and its four helper calls until the instruction before RET; the port seed is a simulator latch value, not an electrical-input measurement."
+      }
+    },
+    {
+      "id": "DIAG-FNB255-P9-80-EXIT-01",
+      "function_id": "MOD00_FNB255",
+      "spec_item": "SPEC-diagnostics-033",
+      "branch": "linear-entry-to-RET",
+      "start": "reset",
+      "start_pc": "0xB255",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "P9", "value": "0x80"},
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x07"}
+      ],
+      "breakpoints": ["0xB283"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["P9", "SP", "PSW", "DPSEL", "DPH", "DPL", "ACC"], "ram": [{"space": "X", "start": "0xF9CA", "length": 4}]},
+      "stimulus": {
+        "profile": "entry-seeded full linear routine to pre-RET checkpoint",
+        "expected_pc": "0xB283",
+        "selected_outcome": "taken",
+        "branch_successor": "0xB283",
+        "fallthrough_successor": "0xB283",
+        "debugger_seed": {"direct_bytes": [], "sfr": [{"name": "P9", "value": "0x80"}, {"name": "SP", "value": "0xC5"}, {"name": "PSW", "value": "0x00"}, {"name": "DPSEL", "value": "0x07"}]},
+        "interpretation": "Runs the branchless function and its four helper calls until the instruction before RET; the port seed is a simulator latch value, not an electrical-input measurement."
+      }
+    }
+  ]
+}

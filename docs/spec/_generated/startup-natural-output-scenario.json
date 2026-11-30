@@ -1,0 +1,51 @@
+{
+  "id": "STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-017",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x2130"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute to the first foreground scheduler wait/release boundary"],
+    "sample": "PC, approximate Keil STATES, startup sensor bytes and selected timer/startup state",
+    "expected_snapshot": {
+      "I:0x49": "0xD7",
+      "I:0x50": "0x80",
+      "I:0x52": "0x00",
+      "I:0x60..0x61": ["0x62", "0x62"],
+      "X:0xF845..0xF846": ["0x80", "0x05"],
+      "X:0xF868": "0x00",
+      "X:0xF887..0xF888": ["0x24", "0x00"],
+      "X:0xF978": "0x55",
+      "X:0xF98C": "0x00",
+      "X:0xF99B": "0xD7",
+      "X:0xF9A5": "0x02",
+      "X:0xF9B1..0xF9B2": ["0x00", "0x00"],
+      "X:0xF9C7": "0xD7",
+      "X:0xFF4D..0xFF4E": ["0xF0", "0x0F"]
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      {"space": "I", "start": "0x20", "length": 16},
+      {"space": "I", "start": "0x46", "length": 13},
+      {"space": "I", "start": "0x5A", "length": 22},
+      {"space": "X", "start": "0xF80B", "length": 3},
+      {"space": "X", "start": "0xF827", "length": 1},
+      {"space": "X", "start": "0xF845", "length": 2},
+      {"space": "X", "start": "0xF868", "length": 1},
+      {"space": "X", "start": "0xF887", "length": 2},
+      {"space": "X", "start": "0xF978", "length": 1},
+      {"space": "X", "start": "0xF98C", "length": 1},
+      {"space": "X", "start": "0xF99B", "length": 1},
+      {"space": "X", "start": "0xF9A5", "length": 1},
+      {"space": "X", "start": "0xF9B1", "length": 2},
+      {"space": "X", "start": "0xF9C7", "length": 1},
+      {"space": "X", "start": "0xFF4D", "length": 2}
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "openj7-reference-interpolation-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "LOAD-2D-INTERP-ASC-ROUND-01",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "start": "reset",
+      "start_pc": "0xB08E",
+      "set_ram": [
+        {"space": "D", "address": "0x02", "bytes": [5]},
+        {"space": "D", "address": "0x03", "bytes": [128]},
+        {"space": "D", "address": "0x82", "bytes": [228]},
+        {"space": "D", "address": "0x83", "bytes": [135]}
+      ],
+      "breakpoints": ["0xB09F"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": [{"space": "D", "start": "0x02", "length": 2}]},
+      "stimulus": {"profile": "direct-entry reference-BIN probe; debugger-seeded table pointer and coordinate", "table_start": "0x87E4", "index": 5, "fraction": 128, "expected_snapshot": {"PC": "0xFF00B09F", "ACC": 113, "B": 2, "D:0x02": 110, "D:0x03": 128}}
+    },
+    {
+      "id": "LOAD-2D-INTERP-ASC-ROUND-02",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "start": "reset",
+      "start_pc": "0xB08E",
+      "set_ram": [
+        {"space": "D", "address": "0x02", "bytes": [10]},
+        {"space": "D", "address": "0x03", "bytes": [255]},
+        {"space": "D", "address": "0x82", "bytes": [228]},
+        {"space": "D", "address": "0x83", "bytes": [135]}
+      ],
+      "breakpoints": ["0xB09F"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": [{"space": "D", "start": "0x02", "length": 2}]},
+      "stimulus": {"profile": "direct-entry reference-BIN probe; debugger-seeded table pointer and coordinate", "table_start": "0x87E4", "index": 10, "fraction": 255, "expected_snapshot": {"PC": "0xFF00B09F", "ACC": 127, "B": 0, "D:0x02": 126, "D:0x03": 255}}
+    },
+    {
+      "id": "LOAD-2D-INTERP-DESC-01",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "start": "reset",
+      "start_pc": "0xB08E",
+      "set_ram": [
+        {"space": "D", "address": "0x02", "bytes": [0]},
+        {"space": "D", "address": "0x03", "bytes": [128]},
+        {"space": "D", "address": "0x82", "bytes": [4]},
+        {"space": "D", "address": "0x83", "bytes": [97]}
+      ],
+      "breakpoints": ["0xB0A9"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": [{"space": "D", "start": "0x02", "length": 2}]},
+      "stimulus": {"profile": "direct-entry reference-BIN probe; debugger-seeded table pointer and coordinate", "table_start": "0x6104", "index": 0, "fraction": 128, "expected_snapshot": {"PC": "0xFF00B0A9", "ACC": 213, "B": 22, "D:0x02": 235, "D:0x03": 128}}
+    },
+    {
+      "id": "LOAD-2D-INTERP-DESC-02",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "start": "reset",
+      "start_pc": "0xB08E",
+      "set_ram": [
+        {"space": "D", "address": "0x02", "bytes": [1]},
+        {"space": "D", "address": "0x03", "bytes": [255]},
+        {"space": "D", "address": "0x82", "bytes": [4]},
+        {"space": "D", "address": "0x83", "bytes": [97]}
+      ],
+      "breakpoints": ["0xB0A9"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "B", "PSW"], "ram": [{"space": "D", "start": "0x02", "length": 2}]},
+      "stimulus": {"profile": "direct-entry reference-BIN probe; debugger-seeded table pointer and coordinate", "table_start": "0x6104", "index": 1, "fraction": 255, "expected_snapshot": {"PC": "0xFF00B0A9", "ACC": 167, "B": 23, "D:0x02": 190, "D:0x03": 255}}
+    }
+  ]
+}

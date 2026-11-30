@@ -1,0 +1,31 @@
+{
+  "id": "RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "spec_items": ["SPEC-reset-036", "SPEC-reset-037"],
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "checkpoint_sequence": [
+    { "id": "first-pass-entry", "breakpoint": "0x3E1D" },
+    { "id": "first-pass-output", "breakpoint": "0x3E21" },
+    { "id": "second-pass-entry", "breakpoint": "0x3E1D" },
+    { "id": "second-pass-output", "breakpoint": "0x3E21" }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN2", "IRCON1", "T2CON", "CMEN", "P4"],
+    "ram": [
+      { "space": "I", "start": "0x44", "length": 2 },
+      { "space": "I", "start": "0x57", "length": 1 },
+      { "space": "X", "start": "0xF84D", "length": 1 },
+      { "space": "X", "start": "0xF978", "length": 1 },
+      { "space": "X", "start": "0xFF58", "length": 2 }
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN execution with CLOCK(16000000) and no RAM, SFR, port, or analog debugger writes.",
+    "purpose": "Capture the naturally selected producer input and the resulting IDATA/XDATA publication over two consecutive default-profile passes.",
+    "limitation": "This default no-crank simulator run does not establish compare-match admission, a calibrated dwell scale, ECU wall time, or physical output. Keil STATES is approximate."
+  }
+}

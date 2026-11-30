@@ -1,0 +1,301 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution with CLOCK(16000000) and no RAM, SFR, port, or analog debugger writes.",
+        "purpose": "Capture the naturally selected producer input and the resulting IDATA/XDATA publication over two consecutive default-profile passes.",
+        "limitation": "This default no-crank simulator run does not establish compare-match admission, a calibrated dwell scale, ECU wall time, or physical output. Keil STATES is approximate."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "spec_items": [
+        "SPEC-reset-036",
+        "SPEC-reset-037"
+      ],
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278205985,
+          "CYCLE": 23766711,
+          "I_0044": 166,
+          "I_0045": 3,
+          "I_0057": 0,
+          "X_F84D": 89,
+          "X_F978": 85,
+          "X_FF58": 166,
+          "X_FF59": 3,
+          "IEN2": 0,
+          "IRCON1": 0,
+          "T2CON": 133,
+          "CMEN": 0,
+          "P4": 255
+        },
+        "checkpoints": [
+          {
+            "id": "first-pass-entry",
+            "values": {
+              "PC": 4278205981,
+              "CYCLE": 23737512,
+              "I_0044": 0,
+              "I_0045": 0,
+              "I_0057": 0,
+              "X_F84D": 89,
+              "X_F978": 85,
+              "X_FF58": 0,
+              "X_FF59": 0,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "T2CON": 133,
+              "CMEN": 0,
+              "P4": 255
+            }
+          },
+          {
+            "id": "first-pass-output",
+            "values": {
+              "PC": 4278205985,
+              "CYCLE": 23737516,
+              "I_0044": 166,
+              "I_0045": 3,
+              "I_0057": 0,
+              "X_F84D": 89,
+              "X_F978": 85,
+              "X_FF58": 0,
+              "X_FF59": 0,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "T2CON": 133,
+              "CMEN": 0,
+              "P4": 255
+            }
+          },
+          {
+            "id": "second-pass-entry",
+            "values": {
+              "PC": 4278205981,
+              "CYCLE": 23766707,
+              "I_0044": 166,
+              "I_0045": 3,
+              "I_0057": 0,
+              "X_F84D": 89,
+              "X_F978": 85,
+              "X_FF58": 166,
+              "X_FF59": 3,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "T2CON": 133,
+              "CMEN": 0,
+              "P4": 255
+            }
+          },
+          {
+            "id": "second-pass-output",
+            "values": {
+              "PC": 4278205985,
+              "CYCLE": 23766711,
+              "I_0044": 166,
+              "I_0045": 3,
+              "I_0057": 0,
+              "X_F84D": 89,
+              "X_F978": 85,
+              "X_FF58": 166,
+              "X_FF59": 3,
+              "IEN2": 0,
+              "IRCON1": 0,
+              "T2CON": 133,
+              "CMEN": 0,
+              "P4": 255
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "checkpoints": [
+          {
+            "id": "first-pass-entry",
+            "expected_pc": "0x3E1D",
+            "observed_pc": "0x3E1D",
+            "matches": true
+          },
+          {
+            "id": "first-pass-output",
+            "expected_pc": "0x3E21",
+            "observed_pc": "0x3E21",
+            "matches": true
+          },
+          {
+            "id": "second-pass-entry",
+            "expected_pc": "0x3E1D",
+            "observed_pc": "0x3E1D",
+            "matches": true
+          },
+          {
+            "id": "second-pass-output",
+            "expected_pc": "0x3E21",
+            "observed_pc": "0x3E21",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "first-pass-entry",
+            "breakpoint": "0x3E1D"
+          },
+          {
+            "id": "first-pass-output",
+            "breakpoint": "0x3E21"
+          },
+          {
+            "id": "second-pass-entry",
+            "breakpoint": "0x3E1D"
+          },
+          {
+            "id": "second-pass-output",
+            "breakpoint": "0x3E21"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "first-pass-entry",
+          "values": {
+            "PC": "0xFF003E1D",
+            "CYCLE": 23737512,
+            "I_0044": 0,
+            "I_0045": 0,
+            "I_0057": 0,
+            "X_F84D": 89,
+            "X_F978": 85,
+            "X_FF58": 0,
+            "X_FF59": 0,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "T2CON": 133,
+            "CMEN": 0,
+            "P4": 255
+          }
+        },
+        {
+          "checkpoint": "first-pass-output",
+          "values": {
+            "PC": "0xFF003E21",
+            "CYCLE": 23737516,
+            "I_0044": 166,
+            "I_0045": 3,
+            "I_0057": 0,
+            "X_F84D": 89,
+            "X_F978": 85,
+            "X_FF58": 0,
+            "X_FF59": 0,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "T2CON": 133,
+            "CMEN": 0,
+            "P4": 255
+          }
+        },
+        {
+          "checkpoint": "second-pass-entry",
+          "values": {
+            "PC": "0xFF003E1D",
+            "CYCLE": 23766707,
+            "I_0044": 166,
+            "I_0045": 3,
+            "I_0057": 0,
+            "X_F84D": 89,
+            "X_F978": 85,
+            "X_FF58": 166,
+            "X_FF59": 3,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "T2CON": 133,
+            "CMEN": 0,
+            "P4": 255
+          }
+        },
+        {
+          "checkpoint": "second-pass-output",
+          "values": {
+            "PC": "0xFF003E21",
+            "CYCLE": 23766711,
+            "I_0044": 166,
+            "I_0045": 3,
+            "I_0057": 0,
+            "X_F84D": 89,
+            "X_F978": 85,
+            "X_FF58": 166,
+            "X_FF59": 3,
+            "IEN2": 0,
+            "IRCON1": 0,
+            "T2CON": 133,
+            "CMEN": 0,
+            "P4": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 4 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\j7esa_v0.4.9_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "ED597C945281AF2CDA4C6A082717DA20AE7B8CC1DBBABEB2D19002609C28EE3D",
+        "log_sha256": "3976C482AFF059AE0DF311F542277E5A0210172785BF9FE64A087FB5422A6442",
+        "project_sha256": "F27C89BAC5BF26A309B297684AF68CEFA174018A15487051288D1F9EFD02F782",
+        "project_options": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvopt",
+        "project_options_sha256": "4C71F62AD97D052210451D1825617A9728BF46B751E2304F3CC3A94647777852",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\openj7_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.uvproj",
+        "staged_project_sha256": "58892D1D63ABAB11D972035F02B094A911985BFC2AD34C70975208C0E96A114F",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\natural-interval-outputs-vecgen-20261031\\openj7_RESET-NATURAL-COMPARE-INTERVAL-OUTPUTS-01.uvopt",
+        "staged_project_options_sha256": "14534C2F142F06A60599BC9C1E9250452AE17AA2B5A28DFBA260257464F0996F"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

@@ -1,0 +1,290 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-RAM78-CT1-PENDING-SECOND-READ-01",
+      "function_id": "MOD00_FNDB94",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started candidate UART0 frame matching RESET-RAM78-SEND-RPL-COUNT-32-01; a simulator SIGNAL waits for PC 0xD1E6, after the first comparison and before its branch to the second read, then sets CT1F and ECT1.",
+        "purpose": "Test whether a simulator-forced pending CT1F is admitted before the second IDATA[0x78] read and can change the 0x32-to-0x33 threshold decision.",
+        "limitation": "The CT1 flag/gate are injected by a PC-synchronized Keil SIGNAL; this tests one simulator-forced interrupt-admission path, not natural overflow phase/frequency, physical timing, or event likelihood."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "spec_items": [
+        "SPEC-reset-007",
+        "SPEC-reset-035",
+        "OQ-RESET-008"
+      ],
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\j7esa_v0.4.9_RESET-RAM78-CT1-PENDING-SECOND-READ-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\j7esa_v0.4.9_RESET-RAM78-CT1-PENDING-SECOND-READ-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278243831,
+          "CYCLE": 23768778,
+          "I_0078": 51,
+          "I_002F": 57,
+          "SP": 197,
+          "IEN0": 157,
+          "IEN3": 8,
+          "CT1CON": 67
+        },
+        "checkpoints": [
+          {
+            "id": "send-rpl-after-first-comparison",
+            "values": {
+              "PC": 4278243814,
+              "CYCLE": 23768766,
+              "I_0078": 50,
+              "I_002F": 57,
+              "SP": 197,
+              "IEN0": 157,
+              "IEN3": 8,
+              "CT1CON": 75
+            }
+          },
+          {
+            "id": "ct1-pending-vector",
+            "values": {
+              "PC": 4278190299,
+              "CYCLE": 23768770,
+              "I_0078": 50,
+              "I_002F": 57,
+              "SP": 199,
+              "IEN0": 157,
+              "IEN3": 8,
+              "CT1CON": 67
+            }
+          },
+          {
+            "id": "ct1-after-counter-increment",
+            "values": {
+              "PC": 4278190301,
+              "CYCLE": 23768771,
+              "I_0078": 51,
+              "I_002F": 57,
+              "SP": 199,
+              "IEN0": 157,
+              "IEN3": 8,
+              "CT1CON": 67
+            }
+          },
+          {
+            "id": "send-rpl-alternate-threshold-branch",
+            "values": {
+              "PC": 4278243831,
+              "CYCLE": 23768778,
+              "I_0078": 51,
+              "I_002F": 57,
+              "SP": 197,
+              "IEN0": 157,
+              "IEN3": 8,
+              "CT1CON": 67
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "checkpoints": [
+          {
+            "id": "send-rpl-after-first-comparison",
+            "expected_pc": "0xD1E6",
+            "observed_pc": "0xD1E6",
+            "matches": true
+          },
+          {
+            "id": "ct1-pending-vector",
+            "expected_pc": "0x00DB",
+            "observed_pc": "0x00DB",
+            "matches": true
+          },
+          {
+            "id": "ct1-after-counter-increment",
+            "expected_pc": "0x00DD",
+            "observed_pc": "0x00DD",
+            "matches": true
+          },
+          {
+            "id": "send-rpl-alternate-threshold-branch",
+            "expected_pc": "0xD1F7",
+            "observed_pc": "0xD1F7",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "run_cycles": 30000000,
+        "serial0_input": {
+          "initial_delay": 18525950,
+          "bytes": [
+            "0x84",
+            "0x10",
+            "0xF1",
+            "0x81",
+            "0x00",
+            "0x00",
+            "0x00",
+            "0x06"
+          ],
+          "gaps_after": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ]
+        },
+        "checkpoint_sequence": [
+          {
+            "id": "send-rpl-after-first-comparison",
+            "breakpoint": "0xD1E6",
+            "actions_after_snapshot": {
+              "clear_current_breakpoint": true
+            }
+          },
+          {
+            "id": "ct1-pending-vector",
+            "breakpoint": "0x00DB",
+            "actions_after_snapshot": {
+              "clear_current_breakpoint": true
+            }
+          },
+          {
+            "id": "ct1-after-counter-increment",
+            "breakpoint": "0x00DD",
+            "actions_after_snapshot": {
+              "clear_current_breakpoint": true
+            }
+          },
+          {
+            "id": "send-rpl-alternate-threshold-branch",
+            "breakpoint": "0xD1F7"
+          }
+        ]
+      },
+      "function_ids": [
+        "MOD00_FNDF24",
+        "MOD00_FN00DB",
+        "MOD07_FN01"
+      ],
+      "observations": [
+        {
+          "checkpoint": "send-rpl-after-first-comparison",
+          "values": {
+            "PC": "0xFF00D1E6",
+            "CYCLE": 23768766,
+            "I_0078": 50,
+            "I_002F": 57,
+            "SP": 197,
+            "IEN0": 157,
+            "IEN3": 8,
+            "CT1CON": 75
+          }
+        },
+        {
+          "checkpoint": "ct1-pending-vector",
+          "values": {
+            "PC": "0xFF0000DB",
+            "CYCLE": 23768770,
+            "I_0078": 50,
+            "I_002F": 57,
+            "SP": 199,
+            "IEN0": 157,
+            "IEN3": 8,
+            "CT1CON": 67
+          }
+        },
+        {
+          "checkpoint": "ct1-after-counter-increment",
+          "values": {
+            "PC": "0xFF0000DD",
+            "CYCLE": 23768771,
+            "I_0078": 51,
+            "I_002F": 57,
+            "SP": 199,
+            "IEN0": 157,
+            "IEN3": 8,
+            "CT1CON": 67
+          }
+        },
+        {
+          "checkpoint": "send-rpl-alternate-threshold-branch",
+          "values": {
+            "PC": "0xFF00D1F7",
+            "CYCLE": 23768778,
+            "I_0078": 51,
+            "I_002F": 57,
+            "SP": 197,
+            "IEN0": 157,
+            "IEN3": 8,
+            "CT1CON": 67
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 4 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "Configured analog VTREG values are simulator stimuli, not calibrated sensor/battery voltages or identified board signals; the result does not qualify physical startup behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\j7esa_v0.4.9_RESET-RAM78-CT1-PENDING-SECOND-READ-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\j7esa_v0.4.9_RESET-RAM78-CT1-PENDING-SECOND-READ-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B7235B6DBF1C71C15935A2A489ECF613413F50640C516C83D6D8FD1B92207F18",
+        "log_sha256": "3790DA8B62789183C59ADC140F8BC054829212C5AD00FF0F52424D917DE60C8E",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\openj7_RESET-RAM78-CT1-PENDING-SECOND-READ-01.uvproj",
+        "staged_project_sha256": "F811B2BCFA0254C05E4C3D316BEBD1578EC4012F83E96503EC1316C9F4CB44BB",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ram78-ct1-pending-second-read-20261101-merged\\openj7_RESET-RAM78-CT1-PENDING-SECOND-READ-01.uvopt",
+        "staged_project_options_sha256": "282B6E68B5854FCB2F0E898AE3DCD4DCA77F1E54F55D1AE8382F363AD9A25B2F"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

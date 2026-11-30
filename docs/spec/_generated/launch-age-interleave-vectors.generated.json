@@ -1,0 +1,464 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": "timer1-preempts-after-zero-age-snapshot",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded foreground Launch-limit byte-read window with a forced Timer-1 overflow request after the zero value is loaded into ACC.",
+        "purpose": "Measure the source-permitted ordering between the foreground zero-to-one arm and Timer-1's saturating age increment.",
+        "limitation": "The start PC, state, and Timer-1 request are debugger-controlled. This demonstrates one allowed instruction interleave, not its natural frequency or vehicle behavior."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\j7esa_v0.4.9_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\j7esa_v0.4.9_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198639,
+          "CYCLE": 172,
+          "I_0046": 20,
+          "I_004A": 1,
+          "I_00C4": 104,
+          "I_00C5": 33,
+          "I_00C6": 1,
+          "I_00C7": 1,
+          "I_00C8": 0,
+          "I_00C9": 0,
+          "I_00CA": 0,
+          "I_00CB": 0,
+          "SP": 195,
+          "PSW": 0,
+          "ACC": 0,
+          "IEN0": 136,
+          "TCON": 64
+        },
+        "checkpoints": [
+          {
+            "id": "foreground-has-snapshotted-zero",
+            "values": {
+              "PC": 4278198631,
+              "CYCLE": 1,
+              "I_0046": 1,
+              "I_004A": 0,
+              "I_00C4": 0,
+              "I_00C5": 0,
+              "I_00C6": 0,
+              "I_00C7": 0,
+              "I_00C8": 0,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 0,
+              "SP": 195,
+              "PSW": 0,
+              "ACC": 0,
+              "IEN0": 136,
+              "TCON": 64
+            }
+          },
+          {
+            "id": "timer1-has-advanced-shared-byte",
+            "values": {
+              "PC": 4278191704,
+              "CYCLE": 41,
+              "I_0046": 20,
+              "I_004A": 0,
+              "I_00C4": 104,
+              "I_00C5": 33,
+              "I_00C6": 1,
+              "I_00C7": 1,
+              "I_00C8": 0,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 0,
+              "SP": 203,
+              "PSW": 0,
+              "ACC": 0,
+              "IEN0": 136,
+              "TCON": 64
+            }
+          },
+          {
+            "id": "foreground-arm-increments-again-from-stale-zero",
+            "values": {
+              "PC": 4278198639,
+              "CYCLE": 172,
+              "I_0046": 20,
+              "I_004A": 1,
+              "I_00C4": 104,
+              "I_00C5": 33,
+              "I_00C6": 1,
+              "I_00C7": 1,
+              "I_00C8": 0,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 0,
+              "SP": 195,
+              "PSW": 0,
+              "ACC": 0,
+              "IEN0": 136,
+              "TCON": 64
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 3,
+        "observed_count": 3,
+        "checkpoints": [
+          {
+            "id": "foreground-has-snapshotted-zero",
+            "expected_pc": "0x2167",
+            "observed_pc": "0x2167",
+            "matches": true
+          },
+          {
+            "id": "timer1-has-advanced-shared-byte",
+            "expected_pc": "0x0658",
+            "observed_pc": "0x0658",
+            "matches": true
+          },
+          {
+            "id": "foreground-arm-increments-again-from-stale-zero",
+            "expected_pc": "0x216F",
+            "observed_pc": "0x216F",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "foreground-has-snapshotted-zero": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278198631
+                ],
+                "observed": [
+                  4278198631
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x4A": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x46": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  64
+                ],
+                "observed": [
+                  64
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  136
+                ],
+                "observed": [
+                  136
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "timer1-has-advanced-shared-byte": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278191704
+                ],
+                "observed": [
+                  4278191704
+                ],
+                "matches": true
+              },
+              "I:0x4A": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x46": {
+                "expected": [
+                  20
+                ],
+                "observed": [
+                  20
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "foreground-arm-increments-again-from-stale-zero": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278198639
+                ],
+                "observed": [
+                  4278198639
+                ],
+                "matches": true
+              },
+              "I:0x4A": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2165",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x46",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x4A",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x88"
+            },
+            {
+              "name": "TCON",
+              "value": "0x40"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": [
+            {
+              "checkpoint": "foreground-has-snapshotted-zero",
+              "actions": {
+                "set_sfr": [
+                  {
+                    "name": "TCON",
+                    "value": "0xC0"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "foreground-has-snapshotted-zero",
+            "breakpoint": "0x2167",
+            "expected_snapshot": {
+              "PC": "0xFF002167",
+              "ACC": 0,
+              "I:0x4A": 0,
+              "I:0x46": 1,
+              "TCON": 64,
+              "IEN0": 136
+            },
+            "actions_after_snapshot": {
+              "set_sfr": [
+                {
+                  "name": "TCON",
+                  "value": "0xC0"
+                }
+              ]
+            }
+          },
+          {
+            "id": "timer1-has-advanced-shared-byte",
+            "breakpoint": "0x0658",
+            "expected_snapshot": {
+              "PC": "0xFF000658",
+              "I:0x4A": 0,
+              "I:0x46": 20
+            }
+          },
+          {
+            "id": "foreground-arm-increments-again-from-stale-zero",
+            "breakpoint": "0x216F",
+            "expected_snapshot": {
+              "PC": "0xFF00216F",
+              "I:0x4A": 1
+            }
+          }
+        ]
+      },
+      "function_ids": [
+        "MOD00_FNDF24",
+        "MOD00_FN061D"
+      ],
+      "observations": [
+        {
+          "checkpoint": "foreground-has-snapshotted-zero",
+          "values": {
+            "PC": "0xFF002167",
+            "CYCLE": 1,
+            "I_0046": 1,
+            "I_004A": 0,
+            "I_00C4": 0,
+            "I_00C5": 0,
+            "I_00C6": 0,
+            "I_00C7": 0,
+            "I_00C8": 0,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 0,
+            "SP": 195,
+            "PSW": 0,
+            "ACC": 0,
+            "IEN0": 136,
+            "TCON": 64
+          }
+        },
+        {
+          "checkpoint": "timer1-has-advanced-shared-byte",
+          "values": {
+            "PC": "0xFF000658",
+            "CYCLE": 41,
+            "I_0046": 20,
+            "I_004A": 0,
+            "I_00C4": 104,
+            "I_00C5": 33,
+            "I_00C6": 1,
+            "I_00C7": 1,
+            "I_00C8": 0,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 0,
+            "SP": 203,
+            "PSW": 0,
+            "ACC": 0,
+            "IEN0": 136,
+            "TCON": 64
+          }
+        },
+        {
+          "checkpoint": "foreground-arm-increments-again-from-stale-zero",
+          "values": {
+            "PC": "0xFF00216F",
+            "CYCLE": 172,
+            "I_0046": 20,
+            "I_004A": 1,
+            "I_00C4": 104,
+            "I_00C5": 33,
+            "I_00C6": 1,
+            "I_00C7": 1,
+            "I_00C8": 0,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 0,
+            "SP": 195,
+            "PSW": 0,
+            "ACC": 0,
+            "IEN0": 136,
+            "TCON": 64
+          }
+        }
+      ],
+      "coverage": [
+        "Session matched all 3 requested PC checkpoints; debugger actions were injected after 1 checkpoint(s).",
+        "Captured state after injection is debugger-seeded evidence and does not prove natural marker retention or branch reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "Checkpoint state was debugger-injected; later observations do not establish natural marker retention, branch reachability, or hardware reset behavior.",
+        "Keil STATES is approximate and is not converted to ECU wall time without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\j7esa_v0.4.9_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\j7esa_v0.4.9_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "3F43AC8667C1ACA8799069279E177A24512835384FAC0AE9AF4863AED5B2244C",
+        "log_sha256": "6942FF1D1C936BC00293F8CDBA792CDBD5B3969800187A57846061EE97A559BA",
+        "project_sha256": "F27C89BAC5BF26A309B297684AF68CEFA174018A15487051288D1F9EFD02F782",
+        "project_options": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\openj7_RESET-EAL-ROUTINE-3F15-01.uvopt",
+        "project_options_sha256": "4C71F62AD97D052210451D1825617A9728BF46B751E2304F3CC3A94647777852",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\openj7_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.uvproj",
+        "staged_project_sha256": "F8A37098DC8BAA5C6F6A0C4C4FDC9FDCE380D44597DF0FCD1F6A7A0D341B0847",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\eal3f15-16mhz-vecgen-20261031\\launch-counter-interleave\\openj7_RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01.uvopt",
+        "staged_project_options_sha256": "D561CB0756A76295F1E443F8B20D5DF9D139D258F74BDE0654C6A5556E49A6AA"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

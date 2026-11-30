@@ -1,0 +1,52 @@
+{
+  "schema": "openj7-output-roster/v1",
+  "module": "output-drivers",
+  "scope_basis": "CFG call-graph and direct SFR accesses to P0..P7, DIR0..DIR7, port compare/PWM routes, plus the three output publisher functions already referenced by the module contract",
+  "split": false,
+  "total_functions": 19,
+  "category_counts": {
+    "A-core": 19,
+    "A-helper": 0,
+    "B": 0,
+    "C": 0
+  },
+  "coverage_before_iteration": {
+    "reused_full_contracts": 13,
+    "new_candidates": 6
+  },
+  "exit_status": "reviewed",
+  "exit_date": "2026-11-03",
+  "exit_basis": "All 19 CFG functions have full function-level contracts; MOD00_FN47CE is covered by a bounded BIN-only contract because its source body is absent.",
+  "iteration_result": {
+    "newly_closed": 6,
+    "still_pending": 0,
+    "f_delta_from_output_roster": 6
+  },
+  "limitations": [
+    "P7/DIR7 was not present in the inspected REG509 header index; this roster does not infer that the physical port is absent.",
+    "Output ownership indicates software SFR access, not validated board pin, driver polarity, load response, or safe electrical state.",
+    "MOD00_FN47CE has no source-body or listing linkage; SPEC-output-013 records only the decoded reference-BIN behavior and does not claim caller semantics, protocol identity, pin-level waveform, or hardware acceptance.",
+    "MOD00_FNE80F and MOD00_FNE815 were measured with seeded direct-entry and branch-edge probes; natural caller and physical-output behavior remain unverified."
+  ],
+  "functions": [
+    {"function_id": "MOD00_FN0105", "category": "A-core", "already_in": ["crank-sync", "diagnostics", "reset-and-startup", "sensors", "timer"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FN061D", "category": "A-core", "already_in": ["crank-sync", "reset-and-startup", "sensors", "timer"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FN08F1", "category": "A-core", "already_in": ["crank-sync", "load-fuel", "protections", "reset-and-startup"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FN47CE", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "none", "status": "closed_SPEC-output-013_BIN-only"},
+    {"function_id": "MOD00_FN4A6C", "category": "A-core", "already_in": ["reset-and-startup", "timer"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FNB238", "category": "A-core", "already_in": ["crank-sync", "reset-and-startup", "sensors", "timer"], "coverage_before": "none", "status": "closed_SPEC-output-008"},
+    {"function_id": "MOD00_FNB247", "category": "A-core", "already_in": ["diagnostics"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FNB4F6", "category": "A-core", "already_in": ["crank-sync"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FNB9A7", "category": "A-core", "already_in": ["crank-sync", "reset-and-startup", "timer"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FND49E", "category": "A-core", "already_in": ["crank-sync"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FND5C6", "category": "A-core", "already_in": ["crank-sync"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FND61E", "category": "A-core", "already_in": ["crank-sync"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FNDF24", "category": "A-core", "already_in": ["crank-sync", "reset-and-startup", "sensors", "timer"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FNDFBD", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "none", "status": "closed_SPEC-output-009"},
+    {"function_id": "MOD00_FNE80F", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "none", "status": "closed_SPEC-output-011"},
+    {"function_id": "MOD00_FNE815", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "none", "status": "closed_SPEC-output-012"},
+    {"function_id": "MOD00_FN4666", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "full", "status": "reused_full"},
+    {"function_id": "MOD00_FN4735", "category": "A-core", "already_in": ["reset-and-startup"], "coverage_before": "none", "status": "closed_SPEC-output-010"},
+    {"function_id": "MOD00_FNB255", "category": "A-core", "already_in": ["diagnostics"], "coverage_before": "full", "status": "reused_full"}
+  ]
+}

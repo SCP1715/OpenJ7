@@ -1,0 +1,958 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\build-verification-current\\reference-analysis\\reference.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EAL-ROUTINE-EX0-NEST-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "description": "На reset-started достижении 0x3F15 отладчиком выставить только pending-флаг IE0 и измерить аппаратный кадр, пролог EX0 и возврат в следующий проход EAL-цикла.",
+        "debugger_data_writes": "TCON=0x47 at first 0x3F15 checkpoint; no PC/SP/IP0/IP1 writes"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\reference_RESET-EAL-ROUTINE-EX0-NEST-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\reference_RESET-EAL-ROUTINE-EX0-NEST-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278206229,
+          "CYCLE": 23737875,
+          "I_00C3": 0,
+          "I_00C4": 24,
+          "I_00C5": 63,
+          "I_00C6": 128,
+          "I_00C7": 45,
+          "I_00C8": 203,
+          "I_00C9": 0,
+          "I_00CA": 0,
+          "I_00CB": 248,
+          "I_00CC": 106,
+          "I_00CD": 0,
+          "I_00CE": 0,
+          "SP": 195,
+          "IEN0": 29,
+          "IP0": 52,
+          "IP1": 44,
+          "PSW": 192,
+          "TCON": 69
+        },
+        "checkpoints": [
+          {
+            "id": "mainline-eal-before-request",
+            "values": {
+              "PC": 4278206229,
+              "CYCLE": 23737726,
+              "I_00C3": 0,
+              "I_00C4": 110,
+              "I_00C5": 62,
+              "I_00C6": 0,
+              "I_00C7": 173,
+              "I_00C8": 65,
+              "I_00C9": 88,
+              "I_00CA": 3,
+              "I_00CB": 161,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 195,
+              "IEN0": 29,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "ex0-vector-entry",
+            "values": {
+              "PC": 4278190083,
+              "CYCLE": 23737730,
+              "I_00C3": 0,
+              "I_00C4": 24,
+              "I_00C5": 63,
+              "I_00C6": 0,
+              "I_00C7": 173,
+              "I_00C8": 65,
+              "I_00C9": 88,
+              "I_00CA": 3,
+              "I_00CB": 161,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 197,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "ex0-handler-entry",
+            "values": {
+              "PC": 4278192369,
+              "CYCLE": 23737732,
+              "I_00C3": 0,
+              "I_00C4": 24,
+              "I_00C5": 63,
+              "I_00C6": 0,
+              "I_00C7": 173,
+              "I_00C8": 65,
+              "I_00C9": 88,
+              "I_00CA": 3,
+              "I_00CB": 161,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 197,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "ex0-prologue-complete",
+            "values": {
+              "PC": 4278192384,
+              "CYCLE": 23737746,
+              "I_00C3": 0,
+              "I_00C4": 24,
+              "I_00C5": 63,
+              "I_00C6": 128,
+              "I_00C7": 45,
+              "I_00C8": 203,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 248,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 203,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "mainline-immediate-return",
+            "values": {
+              "PC": 4278206232,
+              "CYCLE": 23737773,
+              "I_00C3": 0,
+              "I_00C4": 24,
+              "I_00C5": 63,
+              "I_00C6": 128,
+              "I_00C7": 45,
+              "I_00C8": 203,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 248,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 195,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "mainline-after-reti",
+            "values": {
+              "PC": 4278206229,
+              "CYCLE": 23737875,
+              "I_00C3": 0,
+              "I_00C4": 24,
+              "I_00C5": 63,
+              "I_00C6": 128,
+              "I_00C7": 45,
+              "I_00C8": 203,
+              "I_00C9": 0,
+              "I_00CA": 0,
+              "I_00CB": 248,
+              "I_00CC": 106,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "SP": 195,
+              "IEN0": 29,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 192,
+              "TCON": 69
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 6,
+        "observed_count": 6,
+        "checkpoints": [
+          {
+            "id": "mainline-eal-before-request",
+            "expected_pc": "0x3F15",
+            "observed_pc": "0x3F15",
+            "matches": true
+          },
+          {
+            "id": "ex0-vector-entry",
+            "expected_pc": "0x0003",
+            "observed_pc": "0x0003",
+            "matches": true
+          },
+          {
+            "id": "ex0-handler-entry",
+            "expected_pc": "0x08F1",
+            "observed_pc": "0x08F1",
+            "matches": true
+          },
+          {
+            "id": "ex0-prologue-complete",
+            "expected_pc": "0x0900",
+            "observed_pc": "0x0900",
+            "matches": true
+          },
+          {
+            "id": "mainline-immediate-return",
+            "expected_pc": "0x3F18",
+            "observed_pc": "0x3F18",
+            "matches": true
+          },
+          {
+            "id": "mainline-after-reti",
+            "expected_pc": "0x3F15",
+            "observed_pc": "0x3F15",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "mainline-eal-before-request": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278206229
+                ],
+                "observed": [
+                  4278206229
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  29
+                ],
+                "observed": [
+                  29
+                ],
+                "matches": true
+              },
+              "IP0": {
+                "expected": [
+                  52
+                ],
+                "observed": [
+                  52
+                ],
+                "matches": true
+              },
+              "IP1": {
+                "expected": [
+                  44
+                ],
+                "observed": [
+                  44
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "ex0-vector-entry": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278190083
+                ],
+                "observed": [
+                  4278190083
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  197
+                ],
+                "observed": [
+                  197
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  157
+                ],
+                "observed": [
+                  157
+                ],
+                "matches": true
+              },
+              "IP0": {
+                "expected": [
+                  52
+                ],
+                "observed": [
+                  52
+                ],
+                "matches": true
+              },
+              "IP1": {
+                "expected": [
+                  44
+                ],
+                "observed": [
+                  44
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              },
+              "I_00C4": {
+                "expected": [
+                  24
+                ],
+                "observed": [
+                  24
+                ],
+                "matches": true
+              },
+              "I_00C5": {
+                "expected": [
+                  63
+                ],
+                "observed": [
+                  63
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "ex0-handler-entry": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278192369
+                ],
+                "observed": [
+                  4278192369
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  197
+                ],
+                "observed": [
+                  197
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  157
+                ],
+                "observed": [
+                  157
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "ex0-prologue-complete": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278192384
+                ],
+                "observed": [
+                  4278192384
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  203
+                ],
+                "observed": [
+                  203
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  157
+                ],
+                "observed": [
+                  157
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              },
+              "I_00C6": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "I_00C7": {
+                "expected": [
+                  45
+                ],
+                "observed": [
+                  45
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "mainline-immediate-return": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278206232
+                ],
+                "observed": [
+                  4278206232
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  157
+                ],
+                "observed": [
+                  157
+                ],
+                "matches": true
+              },
+              "IP0": {
+                "expected": [
+                  52
+                ],
+                "observed": [
+                  52
+                ],
+                "matches": true
+              },
+              "IP1": {
+                "expected": [
+                  44
+                ],
+                "observed": [
+                  44
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              },
+              "I_00C4": {
+                "expected": [
+                  24
+                ],
+                "observed": [
+                  24
+                ],
+                "matches": true
+              },
+              "I_00C5": {
+                "expected": [
+                  63
+                ],
+                "observed": [
+                  63
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "mainline-after-reti": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278206229
+                ],
+                "observed": [
+                  4278206229
+                ],
+                "matches": true
+              },
+              "SP": {
+                "expected": [
+                  195
+                ],
+                "observed": [
+                  195
+                ],
+                "matches": true
+              },
+              "IEN0": {
+                "expected": [
+                  29
+                ],
+                "observed": [
+                  29
+                ],
+                "matches": true
+              },
+              "IP0": {
+                "expected": [
+                  52
+                ],
+                "observed": [
+                  52
+                ],
+                "matches": true
+              },
+              "IP1": {
+                "expected": [
+                  44
+                ],
+                "observed": [
+                  44
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  192
+                ],
+                "observed": [
+                  192
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  69
+                ],
+                "observed": [
+                  69
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": [
+            {
+              "checkpoint": "mainline-eal-before-request",
+              "actions": {
+                "set_sfr": [
+                  {
+                    "name": "TCON",
+                    "value": "0x47"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "mainline-eal-before-request",
+            "breakpoint": "0x3F15",
+            "expected_snapshot": {
+              "PC": 4278206229,
+              "SP": 195,
+              "IEN0": 29,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69
+            },
+            "actions_after_snapshot": {
+              "set_sfr": [
+                {
+                  "name": "TCON",
+                  "value": "0x47"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ex0-vector-entry",
+            "breakpoint": "0x0003",
+            "expected_snapshot": {
+              "PC": 4278190083,
+              "SP": 197,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69,
+              "I_00C4": 24,
+              "I_00C5": 63
+            }
+          },
+          {
+            "id": "ex0-handler-entry",
+            "breakpoint": "0x08F1",
+            "expected_snapshot": {
+              "PC": 4278192369,
+              "SP": 197,
+              "IEN0": 157,
+              "TCON": 69
+            }
+          },
+          {
+            "id": "ex0-prologue-complete",
+            "breakpoint": "0x0900",
+            "expected_snapshot": {
+              "PC": 4278192384,
+              "SP": 203,
+              "IEN0": 157,
+              "TCON": 69,
+              "I_00C6": 128,
+              "I_00C7": 45
+            }
+          },
+          {
+            "id": "mainline-immediate-return",
+            "breakpoint": "0x3F18",
+            "expected_snapshot": {
+              "PC": 4278206232,
+              "SP": 195,
+              "IEN0": 157,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 128,
+              "TCON": 69,
+              "I_00C4": 24,
+              "I_00C5": 63
+            }
+          },
+          {
+            "id": "mainline-after-reti",
+            "breakpoint": "0x3F15",
+            "expected_snapshot": {
+              "PC": 4278206229,
+              "SP": 195,
+              "IEN0": 29,
+              "IP0": 52,
+              "IP1": 44,
+              "PSW": 192,
+              "TCON": 69
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "mainline-eal-before-request",
+          "values": {
+            "PC": "0xFF003F15",
+            "CYCLE": 23737726,
+            "I_00C3": 0,
+            "I_00C4": 110,
+            "I_00C5": 62,
+            "I_00C6": 0,
+            "I_00C7": 173,
+            "I_00C8": 65,
+            "I_00C9": 88,
+            "I_00CA": 3,
+            "I_00CB": 161,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 195,
+            "IEN0": 29,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 128,
+            "TCON": 69
+          }
+        },
+        {
+          "checkpoint": "ex0-vector-entry",
+          "values": {
+            "PC": "0xFF000003",
+            "CYCLE": 23737730,
+            "I_00C3": 0,
+            "I_00C4": 24,
+            "I_00C5": 63,
+            "I_00C6": 0,
+            "I_00C7": 173,
+            "I_00C8": 65,
+            "I_00C9": 88,
+            "I_00CA": 3,
+            "I_00CB": 161,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 197,
+            "IEN0": 157,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 128,
+            "TCON": 69
+          }
+        },
+        {
+          "checkpoint": "ex0-handler-entry",
+          "values": {
+            "PC": "0xFF0008F1",
+            "CYCLE": 23737732,
+            "I_00C3": 0,
+            "I_00C4": 24,
+            "I_00C5": 63,
+            "I_00C6": 0,
+            "I_00C7": 173,
+            "I_00C8": 65,
+            "I_00C9": 88,
+            "I_00CA": 3,
+            "I_00CB": 161,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 197,
+            "IEN0": 157,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 128,
+            "TCON": 69
+          }
+        },
+        {
+          "checkpoint": "ex0-prologue-complete",
+          "values": {
+            "PC": "0xFF000900",
+            "CYCLE": 23737746,
+            "I_00C3": 0,
+            "I_00C4": 24,
+            "I_00C5": 63,
+            "I_00C6": 128,
+            "I_00C7": 45,
+            "I_00C8": 203,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 248,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 203,
+            "IEN0": 157,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 128,
+            "TCON": 69
+          }
+        },
+        {
+          "checkpoint": "mainline-immediate-return",
+          "values": {
+            "PC": "0xFF003F18",
+            "CYCLE": 23737773,
+            "I_00C3": 0,
+            "I_00C4": 24,
+            "I_00C5": 63,
+            "I_00C6": 128,
+            "I_00C7": 45,
+            "I_00C8": 203,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 248,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 195,
+            "IEN0": 157,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 128,
+            "TCON": 69
+          }
+        },
+        {
+          "checkpoint": "mainline-after-reti",
+          "values": {
+            "PC": "0xFF003F15",
+            "CYCLE": 23737875,
+            "I_00C3": 0,
+            "I_00C4": 24,
+            "I_00C5": 63,
+            "I_00C6": 128,
+            "I_00C7": 45,
+            "I_00C8": 203,
+            "I_00C9": 0,
+            "I_00CA": 0,
+            "I_00CB": 248,
+            "I_00CC": 106,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "SP": 195,
+            "IEN0": 29,
+            "IP0": 52,
+            "IP1": 44,
+            "PSW": 192,
+            "TCON": 69
+          }
+        }
+      ],
+      "coverage": [
+        "Session matched all 6 requested PC checkpoints; debugger actions were injected after 1 checkpoint(s).",
+        "Captured state after injection is debugger-seeded evidence and does not prove natural marker retention or branch reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "Checkpoint state was debugger-injected; later observations do not establish natural marker retention, branch reachability, or hardware reset behavior.",
+        "Keil STATES is approximate and is not converted to ECU wall time without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\reference_RESET-EAL-ROUTINE-EX0-NEST-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\reference_RESET-EAL-ROUTINE-EX0-NEST-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\timer1-interval-series\\openj7_TIMER1-11-natural-release-state-series.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "BA55E2A81E4BDAA70BA7E867403627A5A7C64DA65DFDB7DCEAAAB58BBD90DE2C",
+        "log_sha256": "3D3E1E9A90485ACE8EBD2E490A40CB0708AA50364F44F72228E7D6A4EC8A8331",
+        "project_sha256": "C91CFF51E266C96172509B548EDD24D582EC0BDFAF07BB0C106C05CAF496916B",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\timer1-interval-series\\openj7_TIMER1-11-natural-release-state-series.uvopt",
+        "project_options_sha256": "DC464030FD0C582A11E1BD2B30905F9B07DEAAC32383FF4AFFA4E71D0DD52A74",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\openj7_RESET-EAL-ROUTINE-EX0-NEST-01.uvproj",
+        "staged_project_sha256": "EE3209868D84EB94C0843E2EE959810C104ECA75719E0B5F83C7491835C31C24",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\eal-ex0-nest-16mhz-final-20261031\\openj7_RESET-EAL-ROUTINE-EX0-NEST-01.uvopt",
+        "staged_project_options_sha256": "5C2A5F175BD4A71D28FBC504B8235B57CA685E296428063829A46009FE81CA0B"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

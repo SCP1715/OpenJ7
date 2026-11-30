@@ -1,0 +1,104 @@
+{
+  "schema": "openj7-indirect-idata-target-overrides/v1",
+  "manual_target_groups": [
+    {
+      "file": "j7es.asm",
+      "lines": [902, 915, 917, 930, 935, 948, 950, 963],
+      "target_ranges": [[128, 143]],
+      "basis": "RAM_40 is startup-bounded to 0..3; RAM_43 copies it; the transform selects four 4-byte groups",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [1086, 1229],
+      "target_ranges": [[144, 144]],
+      "basis": "both branch targets retain the immediately preceding R1=0x90",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [1403],
+      "target_ranges": [[146, 146]],
+      "basis": "conditional branch from the R0=0x92 read reaches the dereference without rewriting R0",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [1904, 1906],
+      "target_ranges": [[160, 167]],
+      "basis": "RAM_43 is 0..3; rotate-left produces 0,2,4,6 added to base 0xA0; second store uses +1",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [4630],
+      "target_ranges": [[171, 171]],
+      "basis": "reset path preserves R0=0xAB from the preceding sentinel read",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [4658],
+      "target_ranges": [[1, 44]],
+      "basis": "startup clear loop range",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [4665],
+      "target_ranges": [[46, 255]],
+      "basis": "startup clear loop range; direct source trace shows no call or push in the loop",
+      "condition": "EAL is cleared before and throughout this clear loop",
+      "qualification": "source-derived; intersects stack addresses only before runtime stack use"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [10072, 10081, 10866, 13983, 14012, 14039, 14189, 14220, 14240, 14342],
+      "target_ranges": [[172, 175]],
+      "basis": "four-element RAM arrays; literal bounds or R1=0..3; one lookup derives the group from the 0x80/0x84/0x88/0x8C loop",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [10955, 10957, 10959, 10961],
+      "target_ranges": [[128, 143]],
+      "basis": "R0 begins at 0x80, writes four bytes per pass, and exits at 0x90",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [12214],
+      "target_ranges": [[145, 145]],
+      "basis": "R0=0x91 is set immediately before the read/conditional update",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [15338],
+      "target_ranges": [[32, 175]],
+      "basis": "six caller-supplied CODE lookup lists terminate with zero; observed nonzero entries in the pinned BIN are below 0xC3",
+      "qualification": "reference-BIN profile only; not a source-wide table guarantee"
+    },
+    {
+      "file": "j7es.asm",
+      "lines": [15972],
+      "target_ranges": [[115, 115]],
+      "basis": "the R0=0x73 pointer is preserved along the JC path to the read",
+      "qualification": "source-derived"
+    },
+    {
+      "file": "j7es_hsp_m.asm",
+      "lines": [42],
+      "target_ranges": [[176, 181]],
+      "basis": "macro initializes R0=0xB0 and increments through the first span",
+      "qualification": "macro template; call expansion and path reachability not implied"
+    },
+    {
+      "file": "j7es_hsp_m.asm",
+      "lines": [54],
+      "target_ranges": [[178, 180]],
+      "basis": "macro resets R0=0xB2 for a three-iteration loop",
+      "qualification": "macro template; call expansion and path reachability not implied"
+    }
+  ]
+}

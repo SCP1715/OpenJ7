@@ -1,0 +1,159 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EX6-P1.3-REQUEST-MASKED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started C509-L Keil simulation with EX6 locally enabled and global interrupt admission masked.",
+        "purpose": "Verify that a simulated P1.3 transition sets the EX6 request flag independently of ISR admission.",
+        "limitation": "This isolated pin/request probe does not establish natural EX6 cadence, interrupt preemption, HSP path selection, or UART queue interleaving.",
+        "expected_snapshot": {
+          "IEN0": "0x00",
+          "IEN1": "0x40",
+          "IRCON": "0x20",
+          "P1": "0xFF"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-MASKED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-MASKED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278247212,
+          "CYCLE": 7,
+          "IEN0": 0,
+          "IEN1": 64,
+          "IRCON": 32,
+          "P1": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "IEN0": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "IEN1": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          },
+          "IRCON": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "P1": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 4,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN1",
+              "value": "0x40"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P1",
+              "value": "0xFF"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF00DF2C",
+            "CYCLE": 7,
+            "IEN0": 0,
+            "IEN1": 64,
+            "IRCON": 32,
+            "P1": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00DF2C for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-MASKED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-MASKED-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "33F368B252EE0E86DD921344C98098E7236590141A60D1A8A4A38FD7FB293778",
+        "log_sha256": "ACAD04B4A95EBAA80AC856B5766F2635C38B1C23B30ED1130D3B14E0B1C1D299",
+        "project_sha256": "994969325DF610BD280A1F0B42D1BD1CA29E8735F7662F2770D3B74423F16233",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvopt",
+        "project_options_sha256": "3062F3EF26E391EAF92BF4E1E083626CC890AA852A696A0A069174DF91D4988A",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-REQUEST-MASKED-01.uvproj",
+        "staged_project_sha256": "356D26736B07697F6496BBFD02E5EFE68AF27166CDB879D8725FE4A382EFA33C",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-REQUEST-MASKED-01.uvopt",
+        "staged_project_options_sha256": "9D03C0877D475960226D3F560B3F3202BFEC30AE461B6F3B1509D1D7ADBAA293"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

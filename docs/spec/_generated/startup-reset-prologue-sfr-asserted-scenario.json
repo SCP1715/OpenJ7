@@ -1,0 +1,37 @@
+{
+  "id": "STARTUP-RESET-PROLOGUE-SFR-ASSERTED-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x1C3D"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute to common continuation 0x1C3D after the optional HIP9011 branch"],
+    "sample": "PC and reset-initialized CPU, watchdog, serial, port, and ADC registers",
+    "expected_snapshot": {
+      "PC": "0xFF001C3D",
+      "ACC": "0x01",
+      "PSW": "0x01",
+      "SP": "0xC3",
+      "IP0": "0x34",
+      "IP1": "0x2C",
+      "P1": "0x1C",
+      "P6": "0xD0",
+      "P9": "0x00",
+      "WDTREL": "0xE2",
+      "ADCON0": "0xC0",
+      "ADCON1": "0x00",
+      "S0CON": "0x50",
+      "S0RELL": "0xD0",
+      "S0RELH": "0x03"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "PSW", "SP", "IP0", "IP1", "P1", "P6", "P9", "WDTREL", "ADCON0", "ADCON1", "S0CON", "S0RELL", "S0RELH"],
+    "ram": []
+  }
+}

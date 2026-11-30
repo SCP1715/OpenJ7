@@ -1,0 +1,29 @@
+{
+  "id": "STARTUP-CHARGE-TEMP-DETAIL-NATURAL-FIRST-RELEASE-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-017",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x2130"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute to the first foreground scheduler wait/release boundary"],
+    "sample": "charge-temperature output from the startup coolant-temperature table",
+    "expected_snapshot": {
+      "X:0xF87B": "0x6B"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      {"space": "X", "start": "0xF80B", "length": 1},
+      {"space": "X", "start": "0xF87B", "length": 1},
+      {"space": "X", "start": "0xF887", "length": 2},
+      {"space": "X", "start": "0xF99B", "length": 1},
+      {"space": "X", "start": "0xF9C7", "length": 1},
+      {"space": "I", "start": "0x49", "length": 1}
+    ]
+  }
+}

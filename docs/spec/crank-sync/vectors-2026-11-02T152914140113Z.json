@@ -1,0 +1,1559 @@
+{
+  "schema": "openj7-reference-bin-vector/v1",
+  "module_id": "MOD04",
+  "oracle_kind": "reference-bin-emulator-only",
+  "emulator": {
+    "product": "Keil µVision Simulator",
+    "version": "5.38.0",
+    "cpu_model": "C509-L",
+    "configured_clock_mhz": 12,
+    "clock_warning": "The configured simulator clock is not a measurement of the ECU oscillator."
+  },
+  "reference_image": {
+    "bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "hex_path": "C:/OpenJ7RefSimProbe/j7esa_reference.hex",
+    "hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920"
+  },
+  "snapshot_policy": "Only listed fields were captured. Omitted RAM, SFR, port, timer and interrupt fields are unknown, not zero. These are reference-image observations, not OpenJ7 implementation passes.",
+  "vectors": [
+    {
+      "id": "CRANK-EDGE-POLARITY-01",
+      "function_id": "MOD04_FN01",
+      "spec_item": "SPEC-crank-001",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started with explicit interrupt/capture configuration",
+      "preconditions": {
+        "start": "reset",
+        "CCEN": "0x40",
+        "IEN0": "0x9D",
+        "IEN1": "0x60",
+        "checkpoint": "PC=0xFF002E2F"
+      },
+      "stimulus_cases": [
+        {
+          "edge": "P1.3 high-to-low",
+          "observed": {
+            "PC_after_1000_steps": "0xFF002E2F",
+            "CC3_capture": "0x0000"
+          }
+        },
+        {
+          "edge": "P1.3 low-to-high",
+          "observed": {
+            "INT6_handler_PC": "0xFF000105",
+            "CC3_capture": "0x7174"
+          }
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-pickup-edge-polarity.log",
+        "sha256": "729E005217E7D59E4A3C41E273E7F12DE25184331A2B8C3CA3D42C04E8CFEA61"
+      },
+      "coverage": [
+        "configured rising-versus-falling edge dispatch",
+        "CC3 capture on tested rising edge"
+      ],
+      "limitations": [
+        "The capture mode and interrupt enables were debugger-configured.",
+        "Does not establish connector identity, physical polarity, normal-profile reachability, or absolute timing."
+      ]
+    },
+    {
+      "id": "CRANK-CC3-CAPTURE-01",
+      "function_id": "MOD04_FN01",
+      "spec_item": "SPEC-crank-001",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started configured rising-edge capture",
+      "preconditions": {
+        "start": "reset",
+        "CCEN": "0x40",
+        "EAL": "1",
+        "EX6": "1",
+        "Timer2_before_edge": "0xA4EA"
+      },
+      "stimulus": {
+        "edge": "P1.3 low-to-high"
+      },
+      "observed": {
+        "CC3_capture": "0xA4EB",
+        "INT6_handler_reached": true,
+        "SP_after_return": "0xC3"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-capture-enabled.log",
+        "sha256": "645381CD99C636B05A397B5F9AC78B75C7508A295732FC9147C195C207643567"
+      },
+      "coverage": [
+        "one capture and ISR return"
+      ],
+      "limitations": [
+        "A second signal method captured 0xA4EA from the same pre-edge timer value; edge-to-timer sampling is uncertain by one tick."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE1-LOW-BOUNDARY-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry; synthetic return frame",
+      "preconditions": {
+        "phase": "1",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1",
+        "bypass_0x3B": "0"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x01F3",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x01F4",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x01F5",
+          "observed_phase": "2"
+        }
+      ],
+      "observed_common": {
+        "return_PC": "0xFF002E2F",
+        "SP": "0x30",
+        "IDATA[0x25..0x27]": "00 22 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/vector-scenarios/int6-phase1-half-interval-probe.log",
+        "sha256": "262ACE2452ED661D193532B414BBB887D8C61575B6627C2E7245A3B3BF04FE1C"
+      },
+      "coverage": [
+        "three seeded phase-1 half-interval points"
+      ],
+      "limitations": [
+        "Does not prove natural initialization or complete phase-1 interval range."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE1-UPPER-BOUNDARIES-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry; synthetic return frame",
+      "preconditions": {
+        "phase": "1",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x03E7",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x03E8",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x03E9",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x05DB",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x05DC",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x05DD",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07CF",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D0",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D1",
+          "observed_phase": "2"
+        }
+      ],
+      "observed_common": {
+        "SP": "0x30",
+        "IDATA[0x25..0x27]": "00 22 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/vector-scenarios/int6-phase1-upper-boundaries-probe.log",
+        "sha256": "B99B4AB9833F549EB37D518683E9CA40B9A6346D44AFD724E7CF22D38AB0CF21"
+      },
+      "coverage": [
+        "one-, one-and-a-half-, and two-interval seeded phase-1 neighborhoods"
+      ],
+      "limitations": [
+        "One case used a different post-ISR PC after the same 100-cycle observation budget; phase/raw flags were stable, not later control flow."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE2-HALF-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "2",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x01F3",
+          "observed_phase": "3"
+        },
+        {
+          "D": "0x01F4",
+          "observed_phase": "3"
+        },
+        {
+          "D": "0x01F5",
+          "observed_phase": "3"
+        }
+      ],
+      "observed_common": {
+        "return_PC": "0xFF002E2F",
+        "SP": "0x30",
+        "IDATA[0x25..0x27]": "00 22 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase2-half-interval.log",
+        "sha256": "20BF5B40224E244E49934BF4AFD567F3B112A3169D113D0E9A6A220945A26698"
+      },
+      "coverage": [
+        "three seeded phase-2 half-interval points"
+      ],
+      "limitations": [
+        "Synthetic raw interval; does not assign RPM/time."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE2-TWO-INTERVAL-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "2",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x07CF",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D0",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D1",
+          "observed_phase": "2"
+        }
+      ],
+      "observed_common": {
+        "SP": "0x30",
+        "IDATA[0x25..0x27]": "00 22 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase2-two-interval.log",
+        "sha256": "6984F6C7BCC9C9EBE762DC8F5712AF24F9E4FFFF3C114A954C6D97F817EFB30C"
+      },
+      "coverage": [
+        "three seeded phase-2 two-interval points"
+      ],
+      "limitations": [
+        "No conclusion about delta ratios outside the tested neighborhood."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE3-ONE-AND-HALF-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "3",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x05DB",
+          "observed_phase": "3"
+        },
+        {
+          "D": "0x05DC",
+          "observed_phase": "3"
+        },
+        {
+          "D": "0x05DD",
+          "observed_phase": "2"
+        }
+      ],
+      "observed_common": {
+        "return_PC": "0xFF002E2F",
+        "SP": "0x30",
+        "IDATA[0x25..0x27]": "00 22 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase3-one-and-half-interval.log",
+        "sha256": "61EFA95AE1B6A20FEA5BABE09195B19ACA772976E7C401A8221033A8BC27D5EA"
+      },
+      "coverage": [
+        "inclusive 1.5-interval boundary for phase 3"
+      ],
+      "limitations": [
+        "No physical phase meaning or output effect."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE3-TWO-INTERVAL-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "3",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x07CF",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D0",
+          "observed_phase": "2"
+        },
+        {
+          "D": "0x07D1",
+          "observed_phase": "2"
+        }
+      ],
+      "observed_common": {
+        "IDATA[0x25..0x27]": "00 22 00",
+        "SP": "0x30"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase3-two-interval.log",
+        "sha256": "BD2DB5AF2C72A538C38D3C0965BD856D55B65E3AA6805B46BF9B54265B0199DE"
+      },
+      "coverage": [
+        "three seeded phase-3 two-interval points"
+      ],
+      "limitations": [
+        "No surrounding transition interval was located."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE4-HALF-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "4",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x01F3",
+          "observed_phase": "4",
+          "IDATA[0x25..0x27]": "00 02 04"
+        },
+        {
+          "D": "0x01F4",
+          "observed_phase": "4",
+          "IDATA[0x25..0x27]": "00 22 00"
+        },
+        {
+          "D": "0x01F5",
+          "observed_phase": "4",
+          "IDATA[0x25..0x27]": "00 22 00"
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase4-half.log",
+        "sha256": "B0E72125BEA454FDEA9BAD0C20CB0D941F7632133588E7BCFC8189BEEBC702BE"
+      },
+      "coverage": [
+        "phase-4 half-interval flags"
+      ],
+      "limitations": [
+        "Raw bits are not assigned physical meaning."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE4-TWO-INTERVAL-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded real ISR entry",
+      "preconditions": {
+        "phase": "4",
+        "P": "0x03E8",
+        "previous_capture": "0x0000",
+        "phase_gate_0x31.1": "1"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x07CF",
+          "observed_phase": "4"
+        },
+        {
+          "D": "0x07D0",
+          "observed_phase": "4"
+        },
+        {
+          "D": "0x07D1",
+          "observed_phase": "0"
+        }
+      ],
+      "observed_common": {
+        "SP": "0x30",
+        "IDATA[0x25..0x27]_for_first_two": "00 22 00",
+        "IDATA[0x25..0x27]_for_last": "04 02 00"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-phase4-two-interval.log",
+        "sha256": "2D127F6265CDE7D96895E428D371F9C75707F73F927DC956ED33FC4328D75374"
+      },
+      "coverage": [
+        "phase-4 transition one count above two intervals"
+      ],
+      "limitations": [
+        "State is seeded; no natural angle or wheel interpretation."
+      ]
+    },
+    {
+      "id": "CRANK-NATURAL-PHASE-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started natural INT6/deferred-block sequence with synthetic P1.3 edges",
+      "preconditions": {
+        "AIN0": "5.0 V",
+        "CCEN": "0x40",
+        "IEN0": "0x9D",
+        "IEN1": "0x60",
+        "checkpoint_PC": "0xFF0022B4"
+      },
+      "stimulus": {
+        "pulse_count": 5,
+        "ordinary_spacing": "as encoded in probe log"
+      },
+      "observations": [
+        {
+          "captured_CC3": "0x41CC",
+          "phase": "1",
+          "previous_capture": "0x41CC",
+          "prior_interval": "0x41CC"
+        },
+        {
+          "captured_CC3": "0x82E6",
+          "phase": "2",
+          "previous_capture": "0x82E6",
+          "prior_interval": "0x1A41"
+        },
+        {
+          "captured_CC3": "0xB900",
+          "phase": "3",
+          "previous_capture": "0xB900",
+          "prior_interval": "0x1A37"
+        },
+        {
+          "captured_CC3": "0xF91A",
+          "phase": "3",
+          "previous_capture": "0xF91A",
+          "prior_interval": "0x1A40"
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-natural-eight-edges.log",
+        "sha256": "1588B97E4B400D6B0EF77E571B21168AF8854AA5BA25D9D6D1DAE321291F488C"
+      },
+      "coverage": [
+        "reset-started route reaches phase 1, 2, and 3 using synthetic edges"
+      ],
+      "limitations": [
+        "Synthetic pulse train is not a validated supported wheel profile.",
+        "AIN0 role and physical edge timing are unqualified."
+      ]
+    },
+    {
+      "id": "CRANK-NATURAL-PHASE3-LONG-GAP-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started natural phase-3 sequence with extended ninth-edge gap",
+      "preconditions": {
+        "prior_phase": "3",
+        "prior_interval": "0x1A40"
+      },
+      "stimulus": {
+        "ninth_edge_delay_variants": [
+          "1.350x",
+          "1.476x",
+          "1.534x"
+        ]
+      },
+      "observed": {
+        "ratios_1_and_2_phase": "3",
+        "ratio_3_phase": "2",
+        "deferred_block_reached": "0xFF0022DD"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-natural-nine-edge-long-gap.log",
+        "sha256": "815FAB6B7A13B9484F0133D2B6F4095F5A85D08FB6CD9168FA74365942979F7F"
+      },
+      "coverage": [
+        "natural phase-3 transition is bracketed for this injected simulator pulse profile"
+      ],
+      "limitations": [
+        "Not a crank-wheel acceptance test; timer counts are not calibrated to board time."
+      ]
+    },
+    {
+      "id": "CRANK-PHASE4-NATURAL-2X-BOUNDARY-01",
+      "function_id": "MOD04_FN02",
+      "spec_item": "SPEC-crank-002",
+      "source": "reference-bin-emulator",
+      "path_kind": "natural phase-4 state after synthetic reset-started pulse sequence",
+      "preconditions": {
+        "phase": "4",
+        "prior_interval": "0x17F4"
+      },
+      "stimulus_cases": [
+        {
+          "D": "0x2FE8",
+          "relation": "exactly 2*P",
+          "observed": {
+            "phase": "4",
+            "PC": "0xFF0022B4"
+          }
+        },
+        {
+          "D": "0x2FE9",
+          "relation": "one count above 2*P",
+          "observed": {
+            "phase": "0",
+            "PC": "0xFF00212D"
+          }
+        }
+      ],
+      "trace": {
+        "paths": [
+          {
+            "path": "C:/OpenJ7RefSimProbe/int6-natural-phase4-21920.log",
+            "sha256": "825785A5C8F2B52F64EBAC3DA815C866F6448350A61D8BC3BB326A05612101E2"
+          },
+          {
+            "path": "C:/OpenJ7RefSimProbe/int6-natural-phase4-21922.log",
+            "sha256": "1D84463711D6ACA8FB28FA22AEE5D70DF65E3FB66DD620CD31DF0786E74115B3"
+          }
+        ]
+      },
+      "coverage": [
+        "natural phase-4 retention and first-count-above boundary under one synthetic profile"
+      ],
+      "limitations": [
+        "The pulse profile is synthetic and does not establish a supported physical wheel or crank-angle scale."
+      ]
+    },
+    {
+      "id": "CRANK-PARAM-PUBLISH-01",
+      "function_id": "MOD04_FN03",
+      "spec_item": "SPEC-crank-003",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started synthetic three-revolution P1.3 pulse sequence",
+      "preconditions": {
+        "profile": "60-2-like simulator pulses",
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920"
+      },
+      "observations": [
+        {
+          "checkpoint": "10,000,000 states before pulse sequence",
+          "IDATA[0x80..0x8F]": "2D C0 2F EB 0F C0 11 EB repeated twice",
+          "slots[0x10..0x17]": "0F C0 11 EB 2D C0 2F EB"
+        },
+        {
+          "after_pulse_sequence": "records and slots unchanged; compare pairs zero"
+        },
+        {
+          "fast_profile_after_additional_5,000,000_states": "slots 0F C0 11 EB 2D C0 2F EB; E5:E4=F5:F4=0xE660; E7:E6=F3:F2=0x9F38; CC1EN=0xFF"
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/c509-p4-observability-package36/p4-p1-highres-fast-package58.log",
+        "sha256": "C8FBE72CCA2823AF120A6352C1B386B0212A5849B3A87E4129C911870B91CD20"
+      },
+      "coverage": [
+        "record and slot snapshot",
+        "one later nonzero compare checkpoint"
+      ],
+      "limitations": [
+        "The pulses are not proven to cause each record or compare update.",
+        "No physical units, output mapping, or consumer coverage."
+      ]
+    },
+    {
+      "id": "CRANK-COMPARE-WRITER-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded direct-entry writer blocks after normal reference-image startup",
+      "stimulus_cases": [
+        {
+          "entry": "0x04A1",
+          "slot": "0x10",
+          "base": "0x1234",
+          "addend": "0x0056",
+          "observed": {
+            "E5:E4": "0x128A",
+            "CC1EN": "0x10"
+          }
+        },
+        {
+          "entry": "0x04FF",
+          "slot": "0x12",
+          "interval": "0x0200",
+          "fraction": "3",
+          "observed": {
+            "E5:E4": "F5:F4=0x1240",
+            "CC1EN": "0x90"
+          }
+        },
+        {
+          "entry": "0x0546",
+          "slot": "0x14",
+          "interval": "0x0200",
+          "fraction": "3",
+          "observed": {
+            "F3:F2": "0x1240",
+            "CC1EN": "0x40"
+          }
+        },
+        {
+          "entry": "0x05CD",
+          "slot": "0x16",
+          "interval": "0x0200",
+          "fraction": "3",
+          "observed": {
+            "E7:E6": "0x1240",
+            "CC1EN": "0x60"
+          }
+        }
+      ],
+      "traces": [
+        {
+          "path": "C:/OpenJ7RefSimProbe/int6-compare-e4.log",
+          "sha256": "D368420B1915631F8BF6CB50DE7AD05C0FD940BB869F3BFB7D587C5EBD293F27"
+        },
+        {
+          "path": "C:/OpenJ7RefSimProbe/int6-compare-e6.log",
+          "sha256": "AA3008C9C52D588293D36CBE66304438EEDBDCCCFDB689BC8D39232BE8D835F2"
+        },
+        {
+          "path": "C:/OpenJ7RefSimProbe/int6-compare-f2.log",
+          "sha256": "CA1E5C83B161D1D57EA07186CD902166210F23362810D12CF88B780B3C653BB6"
+        }
+      ],
+      "coverage": [
+        "four selected compare writer routes"
+      ],
+      "limitations": [
+        "Writer blocks were seeded; these tests do not establish the complete natural schedule or physical channels."
+      ]
+    },
+    {
+      "id": "CRANK-COMPARE-BOUNDARY-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded direct-entry writer blocks; five arithmetic boundaries across all four pair routes",
+      "preconditions": {
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+        "entry_and_stop_pc_by_route": {
+          "0x10/0x11": "0xFF000478→0xFF0004FF",
+          "0x12/0x13": "0xFF0004FF→0xFF000547",
+          "0x14/0x15": "0xFF000546→0xFF0005CD",
+          "0x16/0x17": "0xFF0005CD→0xFF000614"
+        },
+        "selector": "R6 equals the selected IDATA index; PSW=0x18 before R6 is seeded",
+        "pair_gates": "bit 0x2A.2 clear for pairs 0x12/0x13 and 0x16/0x17",
+        "mode": "Options.5=0; IDATA[0x90]=3 for 0x10/0x11 and =0 for 0x14/0x15",
+        "C_source": "R3:R2, seeded as the prior CC3 capture",
+        "P_source": "R5:R4",
+        "method": "Reference HEX loaded, CPU reset, then register and slot state seeded at each direct entry; not a natural crank sequence",
+        "runner": "UV4 -d index-source.uvproj -t Simulator -j0 -o keil-cli.log"
+      },
+      "stimulus_cases": [
+        {
+          "route": "0x10/0x11",
+          "P": "0x0001",
+          "F": "0x7F",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0000",
+            "compare": "0x0000"
+          },
+          "observed": {
+            "E5:E4": "0x0000",
+            "CMEN": "0x10"
+          }
+        },
+        {
+          "route": "0x10/0x11",
+          "P": "0x0001",
+          "F": "0x80",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0001",
+            "compare": "0x0001"
+          },
+          "observed": {
+            "E5:E4": "0x0001",
+            "CMEN": "0x10"
+          }
+        },
+        {
+          "route": "0x10/0x11",
+          "P": "0x7FFF",
+          "F": "0xFF",
+          "C": "0x1234",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0xFEFE",
+            "compare": "0x1132"
+          },
+          "observed": {
+            "E5:E4": "0x1132",
+            "CMEN": "0x10"
+          }
+        },
+        {
+          "route": "0x10/0x11",
+          "P": "0x8000",
+          "F": "0xFF",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0x0000",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E5:E4": "0xFFFF",
+            "CMEN": "0x10"
+          }
+        },
+        {
+          "route": "0x10/0x11",
+          "P": "0xFFFF",
+          "F": "0x00",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E5:E4": "0xFFFF",
+            "CMEN": "0x10"
+          }
+        },
+        {
+          "route": "0x12/0x13",
+          "P": "0x0001",
+          "F": "0x7F",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0000",
+            "compare": "0x0000"
+          },
+          "observed": {
+            "E5:E4": "0x0000",
+            "F5:F4": "0x0000",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "route": "0x12/0x13",
+          "P": "0x0001",
+          "F": "0x80",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0001",
+            "compare": "0x0001"
+          },
+          "observed": {
+            "E5:E4": "0x0001",
+            "F5:F4": "0x0001",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "route": "0x12/0x13",
+          "P": "0x7FFF",
+          "F": "0xFF",
+          "C": "0x1234",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0xFEFE",
+            "compare": "0x1132"
+          },
+          "observed": {
+            "E5:E4": "0x1132",
+            "F5:F4": "0x1132",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "route": "0x12/0x13",
+          "P": "0x8000",
+          "F": "0xFF",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0x0000",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E5:E4": "0xFFFF",
+            "F5:F4": "0xFFFF",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "route": "0x12/0x13",
+          "P": "0xFFFF",
+          "F": "0x00",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E5:E4": "0xFFFF",
+            "F5:F4": "0xFFFF",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "route": "0x14/0x15",
+          "P": "0x0001",
+          "F": "0x7F",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0000",
+            "compare": "0x0000"
+          },
+          "observed": {
+            "F3:F2": "0x0000",
+            "CMEN": "0x40"
+          }
+        },
+        {
+          "route": "0x14/0x15",
+          "P": "0x0001",
+          "F": "0x80",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0001",
+            "compare": "0x0001"
+          },
+          "observed": {
+            "F3:F2": "0x0001",
+            "CMEN": "0x40"
+          }
+        },
+        {
+          "route": "0x14/0x15",
+          "P": "0x7FFF",
+          "F": "0xFF",
+          "C": "0x1234",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0xFEFE",
+            "compare": "0x1132"
+          },
+          "observed": {
+            "F3:F2": "0x1132",
+            "CMEN": "0x40"
+          }
+        },
+        {
+          "route": "0x14/0x15",
+          "P": "0x8000",
+          "F": "0xFF",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0x0000",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "F3:F2": "0xFFFF",
+            "CMEN": "0x40"
+          }
+        },
+        {
+          "route": "0x14/0x15",
+          "P": "0xFFFF",
+          "F": "0x00",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "F3:F2": "0xFFFF",
+            "CMEN": "0x40"
+          }
+        },
+        {
+          "route": "0x16/0x17",
+          "P": "0x0001",
+          "F": "0x7F",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0000",
+            "compare": "0x0000"
+          },
+          "observed": {
+            "E7:E6": "0x0000",
+            "F3:F2": "0x0000",
+            "CMEN": "0x60"
+          }
+        },
+        {
+          "route": "0x16/0x17",
+          "P": "0x0001",
+          "F": "0x80",
+          "C": "0x0000",
+          "expected": {
+            "D": "0x0002",
+            "A": "0x0001",
+            "compare": "0x0001"
+          },
+          "observed": {
+            "E7:E6": "0x0001",
+            "F3:F2": "0x0001",
+            "CMEN": "0x60"
+          }
+        },
+        {
+          "route": "0x16/0x17",
+          "P": "0x7FFF",
+          "F": "0xFF",
+          "C": "0x1234",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0xFEFE",
+            "compare": "0x1132"
+          },
+          "observed": {
+            "E7:E6": "0x1132",
+            "F3:F2": "0x1132",
+            "CMEN": "0x60"
+          }
+        },
+        {
+          "route": "0x16/0x17",
+          "P": "0x8000",
+          "F": "0xFF",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0x0000",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E7:E6": "0xFFFF",
+            "F3:F2": "0xFFFF",
+            "CMEN": "0x60"
+          }
+        },
+        {
+          "route": "0x16/0x17",
+          "P": "0xFFFF",
+          "F": "0x00",
+          "C": "0xFFFF",
+          "expected": {
+            "D": "0xFFFE",
+            "A": "0x0000",
+            "compare": "0xFFFF"
+          },
+          "observed": {
+            "E7:E6": "0xFFFF",
+            "F3:F2": "0xFFFF",
+            "CMEN": "0x60"
+          }
+        }
+      ],
+      "observed_common": {
+        "stop_pc_by_route": {
+          "0x10/0x11": "0xFF0004FF",
+          "0x12/0x13": "0xFF000547",
+          "0x14/0x15": "0xFF0005CD",
+          "0x16/0x17": "0xFF000614"
+        },
+        "result": "all 20 observed route outputs equal the expected modulo-16 compare value"
+      },
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/int6-compare-boundaries-package114/compare-all-pairs.ini",
+        "ini_sha256": "73B8DAEDFFE404A5C9C6E4375795AA30987CF678A63FAA01168B998F6511C977",
+        "log": "C:/OpenJ7RefSimProbe/int6-compare-boundaries-package114/compare-all-pairs.log",
+        "log_sha256": "68826B358F9F72E3EC6A3E091EF1DFF4B1ADB378DC6FAC9F59433AF234B031F6"
+      },
+      "coverage": [
+        "five arithmetic boundary inputs on each of the four compare-pair routes",
+        "fraction low/high boundary",
+        "unsigned double overflow",
+        "24-bit multiply truncation",
+        "16-bit compare addition wrap"
+      ],
+      "limitations": [
+        "All runs enter seeded writer blocks; they do not establish natural slot generation or ordering.",
+        "Only the selected mode was tested for the 0x10/0x11 and 0x14/0x15 routes; alternate and invalid mode selectors and blocked 0x2A.2 cases remain untested.",
+        "Active compare bank, physical channel mapping, and loaded output effect remain unqualified."
+      ]
+    },
+    {
+      "id": "CRANK-COMPARE-DISPATCH-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded direct-entry selector and pair-gate dispatch",
+      "preconditions": {
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+        "common_inputs": "P=0x0200, F=0x03, C=0x1234; expected D=0x0400, A=0x000C, compare=0x1240",
+        "selector": "R6 equals the selected IDATA index; PSW=0x18 before R6 is seeded",
+        "entry_and_stop_pc": {
+          "0x10/0x11": "0xFF000478→0xFF0004FF",
+          "0x12/0x13": "0xFF0004FF→0xFF000547",
+          "0x14/0x15": "0xFF000546→0xFF0005CD",
+          "0x16/0x17": "0xFF0005CD→0xFF000614"
+        },
+        "method": "Reference HEX loaded, CPU reset, then registers, selector bytes and gate state seeded at each direct entry; not a natural crank sequence"
+      },
+      "stimulus_cases": [
+        {
+          "case": "0x2101 pair 0x10/0x11, Options.5=1, I90=0",
+          "observed": {
+            "PC": "0x04FF",
+            "E5:E4": "0x1240",
+            "F5:F4": "0x1240",
+            "CMEN": "0x90"
+          }
+        },
+        {
+          "case": "0x2102 pair 0x10/0x11, Options.5=0, I90=1",
+          "observed": {
+            "PC": "0x04FF",
+            "E5:E4": "0x0000",
+            "F5:F4": "0x1240",
+            "CMEN": "0x80"
+          }
+        },
+        {
+          "case": "0x2103 pair 0x10/0x11, Options.5=0, invalid I90=2",
+          "observed": {
+            "PC": "0x04FF",
+            "E5:E4": "0x0000",
+            "F5:F4": "0x0000",
+            "CMEN": "0x00"
+          }
+        },
+        {
+          "case": "0x2104 pair 0x14/0x15, Options.5=1, I90=1",
+          "observed": {
+            "PC": "0x05CD",
+            "E7:E6": "0x1240",
+            "F3:F2": "0x1240",
+            "CMEN": "0x60"
+          }
+        },
+        {
+          "case": "0x2105 pair 0x14/0x15, Options.5=0, I90=2",
+          "observed": {
+            "PC": "0x05CD",
+            "E7:E6": "0x1240",
+            "F3:F2": "0x0000",
+            "CMEN": "0x20"
+          }
+        },
+        {
+          "case": "0x2106 pair 0x14/0x15, Options.5=0, invalid I90=1",
+          "observed": {
+            "PC": "0x05CD",
+            "E7:E6": "0x0000",
+            "F3:F2": "0x0000",
+            "CMEN": "0x00"
+          }
+        },
+        {
+          "case": "0x2107 pair 0x12/0x13, bit 0x2A.2 set",
+          "observed": {
+            "PC": "0x0547",
+            "E5:E4": "0x0000",
+            "F5:F4": "0x0000",
+            "CMEN": "0x00"
+          }
+        },
+        {
+          "case": "0x2108 pair 0x16/0x17, bit 0x2A.2 set",
+          "observed": {
+            "PC": "0x0614",
+            "E7:E6": "0x0000",
+            "F3:F2": "0x0000",
+            "CMEN": "0x00"
+          }
+        }
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/int6-compare-boundaries-package114/compare-dispatch.ini",
+        "ini_sha256": "9973650B1F2A7993130AAAB45DBDB771FF0AE7338E1FCB25197B9CFD7F55E29C",
+        "log": "C:/OpenJ7RefSimProbe/int6-compare-boundaries-package114/compare-dispatch.log",
+        "log_sha256": "44FAF0B6E5D31401D2E901BD6C6C0C7C8A58D58AE6060EDADFB97A14F9C2E175"
+      },
+      "coverage": [
+        "both Options.5 destination choices for pairs 0x10/0x11 and 0x14/0x15",
+        "valid and rejected IDATA[0x90] selector values",
+        "blocking of pairs 0x12/0x13 and 0x16/0x17 when bit 0x2A.2 is set"
+      ],
+      "limitations": [
+        "All cases use seeded direct-entry writer blocks and do not establish natural slot production/order or state publication.",
+        "The probes do not qualify active SFR bank, CC1EN behavior in a natural run, physical channel/cylinder mapping, pin waveform, or loaded electrical output."
+      ]
+    },
+    {
+      "id": "CRANK-SLOT-MATCH-MISS-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "seeded slot selector after normal startup",
+      "stimulus_cases": [
+        {
+          "case": "one pair matches R6=0x10",
+          "observed": {
+            "PC": "0x04FF",
+            "E5:E4": "0x1240",
+            "CC1EN": "0x10"
+          }
+        },
+        {
+          "case": "R6=0x11 misses all four indices",
+          "observed": {
+            "PC": "0x0614",
+            "compare_pairs": "all zero",
+            "CC1EN": "zero"
+          }
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-slot-select.log",
+        "sha256": "3A84F18E5BC9EDE08E5E87D38585C9EF960297596C27C5310C240FC1BFC34CBE"
+      },
+      "coverage": [
+        "selected event-pair match",
+        "four-pair miss/no-write"
+      ],
+      "limitations": [
+        "Natural phase generation of these slots and compare-to-pin mapping remain open."
+      ]
+    },
+    {
+      "id": "CRANK-NATURAL-PHASE4-SFR-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "natural synthetic pulse sequence; repeated SFR/IDATA checkpoints",
+      "observations": [
+        {
+          "checkpoint": "phase 4 entry",
+          "CCEN": "0x40",
+          "T2CON": "0x01",
+          "phase": "4",
+          "IDATA[0x1E..0x1F]": "0x0000",
+          "XDATA[0xF873]": "3"
+        },
+        {
+          "checkpoint": "next natural edge and deferred block",
+          "CCEN": "0x40",
+          "T2CON": "0x01",
+          "phase": "4",
+          "IDATA[0x1E..0x1F]": "0x0101",
+          "XDATA[0xF873]": "3"
+        },
+        {
+          "both_checkpoints": "sampled compare pairs zero; P4 latch 0xFF"
+        }
+      ],
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/int6-natural-phase4-sfr.log",
+        "sha256": "3665535D3B23B2FD224666798459AE43FA90750D509EA8F3E270EAEF8F1705EB"
+      },
+      "coverage": [
+        "phase-4 SFR/raw-state snapshot across one following natural edge"
+      ],
+      "limitations": [
+        "Does not establish physical channel mapping, output-pin effect, or valid wheel timing."
+      ]
+    },
+    {
+      "id": "CRANK-SYNTHETIC-PULSE-OUTPUT-SNAPSHOT-01",
+      "function_id": "MOD04_FN04",
+      "spec_item": "SPEC-crank-004",
+      "source": "reference-bin-emulator",
+      "path_kind": "reset-started synthetic three-revolution P1.3 pulse train",
+      "preconditions": {
+        "ordinary_tooth_wait_states": 49988,
+        "gap_wait_states": 149988,
+        "tail_steps": 5000000
+      },
+      "observed": {
+        "P4_transitions_sampled": 20,
+        "final_PC": "0xFF00212D",
+        "event_slots": "0F C0 11 EB 2D C0 2F EB",
+        "compare_pairs": "E660/E660/9F38/9F38",
+        "CC1EN": "0xFF",
+        "P4_latch": "0xFF"
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/c509-p4-observability-package36/p4-p1-highres-fast-package58.log",
+        "sha256": "C8FBE72CCA2823AF120A6352C1B386B0212A5849B3A87E4129C911870B91CD20"
+      },
+      "coverage": [
+        "one integrated synthetic checkpoint with event slots and compare values"
+      ],
+      "limitations": [
+        "Twenty sampled latch transitions are not one-to-one event measurements.",
+        "No physical pin load, polarity, cylinder map or calibrated timing."
+      ]
+    },
+    {
+      "id": "CRANK-STOP-HELPER-01",
+      "function_id": "MOD00_FNB4F6",
+      "spec_item": "SPEC-crank-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "reference BIN, debugger-seeded direct entry at 0xB4F6",
+        "expected_snapshot": {
+          "D:0x26": "0x00",
+          "D:0x7C": "0x00",
+          "IEN1": "0x00",
+          "CMEN": "0x00",
+          "P4": "0xFF"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\j7esa_v0.4.9_branch_batch_fe2228c24def.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\j7esa_v0.4.9_branch_batch_fe2228c24def.log",
+        "batch_id": "fe2228c24def"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278236422,
+          "CYCLE": 10,
+          "D_0026": 0,
+          "D_007C": 0,
+          "SYSCON": 0,
+          "IEN1": 0,
+          "CMEN": 0,
+          "P4": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x26": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "D:0x7C": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "IEN1": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "CMEN": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "P4": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB4F6",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x26",
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x7C",
+              "bytes": [
+                255
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SYSCON",
+              "value": "0x00"
+            },
+            {
+              "name": "IEN1",
+              "value": "0x20"
+            },
+            {
+              "name": "CMEN",
+              "value": "0xFF"
+            }
+          ],
+          "set_port": [
+            {
+              "name": "P4",
+              "value": "0x00"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB506"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B506",
+            "CYCLE": 10,
+            "D_0026": 0,
+            "D_007C": 0,
+            "SYSCON": 0,
+            "IEN1": 0,
+            "CMEN": 0,
+            "P4": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00B506 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\j7esa_v0.4.9_branch_batch_fe2228c24def.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\j7esa_v0.4.9_branch_batch_fe2228c24def.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-scope-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "8B1D3CC8738E04A74CE652D28140C2B71CBA04F56CB8AE32C6645FBC5EE15AA9",
+        "log_sha256": "CD2A5FA69DD19EEDC7A531ED05D836BCFB75CF1FBFCE772350FD79E27972EBCB",
+        "project_sha256": "1093DFD7DF52789A0029AD87BDA2F933E9EE7FE2D761B940F6338991E083CBF6",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-scope-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "B6F100A6C9EC516623C65988AAC2F2571BD94C03681792F93604B21EC4C7052B",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\openj7_batch-fe2228c24def.uvproj",
+        "staged_project_sha256": "EC7BE3AB6EB5E9F75AF7FB1C328E830B1358F9C1CEBBB63207DAF59D5C287E75",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\crank-helper-batch-20261102\\openj7_batch-fe2228c24def.uvopt",
+        "staged_project_options_sha256": "E24300A495AF7C57B1F3FE18CB15DE5371E58FFFF620B413CE12B20FBFD2C539"
+      }
+    },
+    {
+      "id": "CRANK-ENABLE-HELPER-01",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "oracle_status": "measured",
+      "source": "reference-bin-emulator",
+      "path_kind": "entry-seeded direct helper execution",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB4C6",
+        "debugger_state_writes": {
+          "IDATA[0x29]": "0x60",
+          "IDATA[0x2C]": "0x00",
+          "IDATA[0x26]": "0x00",
+          "XDATA[0xF810]": "0xFF",
+          "XDATA[0xF9A8]": "0xFF",
+          "XDATA[0xF95B]": "0xAA",
+          "XDATA[0xF95C]": "0x55",
+          "XDATA[0xF9A7]": "0x00",
+          "SYSCON": "reset default 0xA1; not overridden",
+          "IEN1": "0x00",
+          "P4": "0xA5"
+        }
+      },
+      "expected_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0xFC", "X_F9A7": "0x48", "X_F9A8": "0xEF",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0xA5"
+      },
+      "observed_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0xFC", "X_F9A7": "0x48", "X_F9A8": "0xEF",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0xA5", "PC": "0xFF00B4F5", "CYCLE": 42
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/crank-helper-final-20261102/j7esa_v0.4.9_branch_batch_ee88a5615669.log",
+        "sha256": "A9BE62603DAF9987433D15A6FA5A387C64253B98938136023E6E8EBA627695AE"
+      },
+      "limitations": ["Debugger-seeded entry confirms the local helper contract, not natural reachability."]
+    },
+    {
+      "id": "CRANK-ENABLE-HELPER-02",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "oracle_status": "measured",
+      "source": "reference-bin-emulator",
+      "path_kind": "entry-seeded direct helper execution",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB4C6",
+        "debugger_state_writes": {
+          "IDATA[0x29]": "0x00", "IDATA[0x2C]": "0x00", "IDATA[0x26]": "0x00",
+          "XDATA[0xF810]": "0x55", "XDATA[0xF9A8]": "0xA5",
+          "XDATA[0xF95B]": "0x01", "XDATA[0xF95C]": "0xFE",
+          "XDATA[0xF9A7]": "0x87", "SYSCON": "reset default 0xA1; not overridden",
+          "IEN1": "0x00", "P4": "0x5A"
+        }
+      },
+      "expected_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0x54", "X_F9A7": "0xCF", "X_F9A8": "0xA5",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0x5A"
+      },
+      "observed_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0x54", "X_F9A7": "0xCF", "X_F9A8": "0xA5",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0x5A", "PC": "0xFF00B4F5", "CYCLE": 42
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/crank-helper-final-20261102/j7esa_v0.4.9_branch_batch_ee88a5615669.log",
+        "sha256": "A9BE62603DAF9987433D15A6FA5A387C64253B98938136023E6E8EBA627695AE"
+      },
+      "limitations": ["Debugger-seeded entry confirms the local helper contract, not natural reachability."]
+    },
+    {
+      "id": "CRANK-ENABLE-HELPER-03",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "oracle_status": "measured",
+      "source": "reference-bin-emulator",
+      "path_kind": "entry-seeded direct helper execution",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB4C6",
+        "debugger_state_writes": {
+          "IDATA[0x29]": "0x60", "IDATA[0x2C]": "0x00", "IDATA[0x26]": "0x00",
+          "XDATA[0xF810]": "0x00", "XDATA[0xF9A8]": "0x11",
+          "XDATA[0xF95B]": "0xFF", "XDATA[0xF95C]": "0xFF",
+          "XDATA[0xF9A7]": "0x30", "SYSCON": "reset default 0xA1; not overridden",
+          "IEN1": "0x00", "P4": "0x00"
+        }
+      },
+      "expected_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0x00", "X_F9A7": "0x78", "X_F9A8": "0x01",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0x00"
+      },
+      "observed_snapshot": {
+        "D_0026": "0x02", "D_0029": "0x00", "D_002C": "0x04",
+        "X_F810": "0x00", "X_F9A7": "0x78", "X_F9A8": "0x01",
+        "X_F95B": "0x00", "X_F95C": "0x00", "SYSCON": "0xA1",
+        "IEN1": "0x20", "P4": "0x00", "PC": "0xFF00B4F5", "CYCLE": 42
+      },
+      "trace": {
+        "path": "C:/OpenJ7RefSimProbe/crank-helper-final-20261102/j7esa_v0.4.9_branch_batch_ee88a5615669.log",
+        "sha256": "A9BE62603DAF9987433D15A6FA5A387C64253B98938136023E6E8EBA627695AE"
+      },
+      "limitations": ["Debugger-seeded entry confirms the local helper contract, not natural reachability."]
+    }
+  ]
+}

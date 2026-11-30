@@ -1,0 +1,100 @@
+{
+  "schema": "openj7-module-roster/v1",
+  "date": "2026-11-03",
+  "module": "injection-ignition",
+  "status": "reviewed_with_accepted_tier_b_gaps",
+  "scope_definition": "Every CFG function whose audited tier-assignment membership includes injection-ignition; cross-module membership is listed separately and is not duplicated as a new function.",
+  "generated_from": [
+    "docs/spec/_generated/tier-assignment.json",
+    "docs/spec/_generated/cfg.json"
+  ],
+  "counts": {
+    "identified_cfg_functions": 3,
+    "A-core": 1,
+    "A-helper": 2,
+    "already_assigned_to_other_modules": 1,
+    "new_to_this_module": 2,
+    "closed_new_functions": 2,
+    "pending_spec": 0,
+    "shared_contracts_reviewed": 1,
+    "split_required": false
+  },
+  "functions": {
+    "MOD00_FNAEDB": {
+      "function_id": "MOD00_FNAEDB",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "spec_item": "SPEC-ign-005",
+      "measured_vectors": 6,
+      "vector_ids": [
+        "CFG-MOD00_FNAEDB-BB_AEDB-TAKEN",
+        "CFG-MOD00_FNAEDB-BB_AEDB-FALLTHROUGH",
+        "CFG-MOD00_FNAEDB-BB_AEDF-TAKEN",
+        "CFG-MOD00_FNAEDB-BB_AEDF-FALLTHROUGH",
+        "CFG-MOD00_FNAEDB-BB_AEE7-TAKEN",
+        "CFG-MOD00_FNAEDB-BB_AEE7-FALLTHROUGH"
+      ],
+      "already_in": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "module_assignment_evidence": [
+        "tier-assignment.json:shared-module-membership"
+      ],
+      "module_assignment_review": "shared CFG identity; canonical contract SPEC-ign-005 is documented once and reused across all assigned modules; counted once globally"
+    },
+    "MOD00_FNDE9E": {
+      "function_id": "MOD00_FNDE9E",
+      "tier": "A-core",
+      "status": "locked",
+      "spec_status": "locked",
+      "spec_item": "SPEC-ign-003",
+      "measured_vectors": 10,
+      "vector_ids": [
+        "CFG-MOD00_FNDE9E-BB_DE9E-TAKEN",
+        "CFG-MOD00_FNDE9E-BB_DE9E-FALLTHROUGH",
+        "CFG-MOD00_FNDE9E-BB_DEA6-TAKEN",
+        "CFG-MOD00_FNDE9E-BB_DEA6-FALLTHROUGH",
+        "CFG-MOD00_FNDE9E-BB_DEC5-TAKEN",
+        "CFG-MOD00_FNDE9E-BB_DEC5-FALLTHROUGH",
+        "CFG-MOD00_FNDE9E-BB_DEE4-TAKEN",
+        "CFG-MOD00_FNDE9E-BB_DEE4-FALLTHROUGH",
+        "CFG-MOD00_FNDE9E-BB_DEE9-TAKEN",
+        "CFG-MOD00_FNDE9E-BB_DEE9-FALLTHROUGH"
+      ],
+      "already_in": [],
+      "module_assignment_evidence": [
+        "tier-assignment.json:module=injection-ignition"
+      ]
+    },
+    "MOD00_FNE778": {
+      "function_id": "MOD00_FNE778",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "spec_item": "SPEC-ign-004",
+      "measured_vectors": 4,
+      "vector_ids": [
+        "CFG-MOD00_FNE778-BB_E785-TAKEN",
+        "CFG-MOD00_FNE778-BB_E785-FALLTHROUGH",
+        "CFG-MOD00_FNE778-BB_E795-TAKEN",
+        "CFG-MOD00_FNE778-BB_E795-FALLTHROUGH"
+      ],
+      "already_in": [],
+      "module_assignment_evidence": [
+        "tier-assignment.json:module=injection-ignition"
+      ]
+    }
+  },
+  "next_batch_candidates": [],
+  "limitations": [
+    "Roster membership is an audited module assignment, not proof that all injection/ignition behavior is covered.",
+    "The shared function MOD00_FNAEDB has one canonical SPEC item and is counted once globally; module references do not create duplicate F entries.",
+    "All three module roster functions have reviewed/locked CFG-function items; module exit applies to this CFG scope plus the user's explicit acceptance of seven prose flows as Stage-2 Tier-B gaps.",
+    "Seven MOD06 flow headings are not distinct CFG functions and do not add F. Five end-to-end traces remain unrun; this documentation-scope acceptance does not claim natural reachability, ECU safety, or hardware validation."
+  ]
+}

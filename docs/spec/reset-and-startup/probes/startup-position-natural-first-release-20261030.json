@@ -1,0 +1,29 @@
+{
+  "id": "STARTUP-POSITION-NATURAL-FIRST-RELEASE-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-017",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x2130"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute to the first foreground scheduler wait/release boundary"],
+    "sample": "startup stepper command, confirmed position and retained-state gates",
+    "expected_snapshot": {
+      "X:0xF80A": "0xD7"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      {"space": "X", "start": "0xF80A", "length": 1},
+      {"space": "X", "start": "0xF845", "length": 2},
+      {"space": "X", "start": "0xF8C2", "length": 1},
+      {"space": "X", "start": "0xF9C1", "length": 2},
+      {"space": "I", "start": "0x22", "length": 1},
+      {"space": "I", "start": "0x64", "length": 2}
+    ]
+  }
+}

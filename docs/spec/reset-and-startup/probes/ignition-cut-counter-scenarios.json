@@ -1,0 +1,154 @@
+[
+  {
+    "id": "RESET-EX6-CUT-COUNT-NO-TRIGGER-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-044",
+    "branch": "counter-below-threshold",
+    "start": "reset",
+    "start_pc": "0x0397",
+    "set_ram": [
+      {"space": "I", "address": "0x68", "bytes": [0]},
+      {"space": "I", "address": "0x69", "bytes": [3]},
+      {"space": "X", "address": "0xFA9B", "bytes": [128]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded entry at the EX6 counter block; increment remains below threshold 3.",
+      "expected_snapshot": {
+        "PC": "0xFF0003B4", "SP": "0xC3", "PSW": "0x18", "ACC": "0x00",
+        "I:0x68": "0x01", "I:0x69": "0x03", "X:0xFA9B": "0x80"
+      }
+    },
+    "breakpoints": ["0x03B4"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x68", "length": 2},
+        {"space": "X", "start": "0xFA9B", "length": 1}
+      ]
+    },
+    "notes": [
+      "The precondition and PC are debugger-seeded; this does not prove natural EX6 reachability or call cadence.",
+      "The sentinel byte and bit-preservation rules are tested in separate vectors."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CUT-COUNT-THRESHOLD-3-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-044",
+    "branch": "counter-exceeds-threshold-3",
+    "start": "reset",
+    "start_pc": "0x0397",
+    "set_ram": [
+      {"space": "I", "address": "0x68", "bytes": [3]},
+      {"space": "I", "address": "0x69", "bytes": [3]},
+      {"space": "X", "address": "0xFA9B", "bytes": [128]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded entry at the EX6 counter block; increment crosses threshold 3 and the rearm path applies.",
+      "expected_snapshot": {
+        "PC": "0xFF0003B4", "SP": "0xC3", "PSW": "0x18", "ACC": "0x00",
+        "I:0x68": "0x01", "I:0x69": "0x03", "X:0xFA9B": "0x81"
+      }
+    },
+    "breakpoints": ["0x03B4"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x68", "length": 2},
+        {"space": "X", "start": "0xFA9B", "length": 1}
+      ]
+    },
+    "notes": [
+      "The resulting one-byte flag update preserves the unrelated high bit of XDATA[0xFA9B].",
+      "This is a debugger-seeded local path, not a physical cut/output test."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CUT-COUNT-LOW-THRESHOLD-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-044",
+    "branch": "counter-exceeds-low-threshold-2",
+    "start": "reset",
+    "start_pc": "0x0397",
+    "set_ram": [
+      {"space": "I", "address": "0x68", "bytes": [2]},
+      {"space": "I", "address": "0x69", "bytes": [2]},
+      {"space": "X", "address": "0xFA9B", "bytes": [160]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded entry at the EX6 counter block; increment crosses threshold 2, below the rearm boundary.",
+      "expected_snapshot": {
+        "PC": "0xFF0003B4", "SP": "0xC3", "PSW": "0xD8", "ACC": "0xFF",
+        "I:0x68": "0x00", "I:0x69": "0x02", "X:0xFA9B": "0xA1"
+      }
+    },
+    "breakpoints": ["0x03B4"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x68", "length": 2},
+        {"space": "X", "start": "0xFA9B", "length": 1}
+      ]
+    },
+    "notes": [
+      "The carry flag at the checkpoint is the borrow result from comparing threshold 2 with the rearm boundary 3.",
+      "This is a debugger-seeded local path, not a physical cut/output test."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CUT-COUNT-STARTUP-SENTINEL-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-044",
+    "branch": "startup-sentinel-ff-wrap",
+    "start": "reset",
+    "start_pc": "0x0397",
+    "set_ram": [
+      {"space": "I", "address": "0x68", "bytes": [255]},
+      {"space": "I", "address": "0x69", "bytes": [255]},
+      {"space": "X", "address": "0xFA9B", "bytes": [64]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded entry with the reset sentinel 0xFF in both counter and threshold bytes.",
+      "expected_snapshot": {
+        "PC": "0xFF0003B4", "SP": "0xC3", "PSW": "0x18", "ACC": "0xFC",
+        "I:0x68": "0x01", "I:0x69": "0xFF", "X:0xFA9B": "0x40"
+      }
+    },
+    "breakpoints": ["0x03B4"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x68", "length": 2},
+        {"space": "X", "start": "0xFA9B", "length": 1}
+      ]
+    },
+    "notes": [
+      "The 0xFF counter wraps to 0x00; the 0xFF threshold prevents this first update from setting XDATA[0xFA9B].0.",
+      "This is a debugger-seeded local path, not a natural startup-to-EX6 trace."
+    ]
+  }
+]

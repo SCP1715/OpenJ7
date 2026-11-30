@@ -1,0 +1,38 @@
+{
+  "id": "RESET-EX6-P1.3-REQUEST-MASKED-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "single_step": 4,
+  "set_sfr": [
+    {"name": "IEN0", "value": "0x00"},
+    {"name": "IEN1", "value": "0x40"}
+  ],
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "inject_interrupt": [
+    {
+      "name": "EX6-P1.3-low-high-pulse",
+      "at_cycle": 1,
+      "signal_expr": "PORT1 = 0xF7; twatch(1); PORT1 = 0xFF;"
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "IRCON", "P1"],
+    "ram": []
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L Keil simulation with EX6 locally enabled and global interrupt admission masked.",
+    "purpose": "Verify that a simulated P1.3 transition sets the EX6 request flag independently of ISR admission.",
+    "limitation": "This isolated pin/request probe does not establish natural EX6 cadence, interrupt preemption, HSP path selection, or UART queue interleaving.",
+    "expected_snapshot": {
+      "IEN0": "0x00",
+      "IEN1": "0x40",
+      "IRCON": "0x20",
+      "P1": "0xFF"
+    }
+  }
+}

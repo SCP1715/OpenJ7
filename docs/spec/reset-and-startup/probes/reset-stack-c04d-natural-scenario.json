@@ -1,0 +1,32 @@
+{
+  "id": "RESET-STACK-C04D-NATURAL-10M-CAP-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "breakpoints": ["0xC04D"],
+  "run_cycles": 10000000,
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "DPL", "DPH", "IEN0", "IEN1", "IEN2", "IEN3"],
+    "ram": [
+      { "space": "I", "start": "0x64", "length": 2 },
+      { "space": "I", "start": "0xC8", "length": 8 }
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+    "purpose": "Bound the reset-started default-input profile to ten million Keil CPU states, capture live stack/DPTR state, and test the static reset-root candidate at 0xC04D.",
+    "expected_snapshot": {
+      "PC": "0xFF00ADBD",
+      "CYCLE": 10000000,
+      "SP": "0xC5",
+      "DPL": "0x0A",
+      "DPH": "0xF8",
+      "I:0x64": 0,
+      "I:0x65": 127
+    },
+    "limitation": "The 0xC04D breakpoint was not reached before the bounded stop; the terminal PC is 0xADBD with SP=0xC5 and IDATA[0x64..0x65]=00 7F. This is one default-input profile, not proof that the static candidate is globally unreachable or a continuous stack high-water scan; interrupt overlap, physical timing, and source-to-image provenance remain unqualified."
+  }
+}

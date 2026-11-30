@@ -1,0 +1,94 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "debugger_state_writes": "none; reset and execution breakpoint only",
+        "steps": [
+          "RESET; execute through initialization to common continuation 0x1C3D"
+        ],
+        "sample": "IEN0/IEN1 watchdog enable bits and reload value after early initialization"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197309,
+          "CYCLE": 872061,
+          "IEN0": 16,
+          "IEN1": 64,
+          "WDTREL": 226
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1C3D"
+        ],
+        "run_cycles": 10000000
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF001C3D",
+            "CYCLE": 872061,
+            "IEN0": 16,
+            "IEN1": 64,
+            "WDTREL": 226
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF001C3D.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-RESET-WATCHDOG-STATE-NATURAL-RESET-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "A575F52E924F8D9804C97A058A3A826C2D871129244E0C847796FF9BBAC5B049",
+        "log_sha256": "1C2CB4F6608A7D76C9D7F99A79D246FACD707A48CAE08A2E8EC8E08FA95A594E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

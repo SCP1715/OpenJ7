@@ -1,0 +1,59 @@
+[
+  {
+    "id": "TIMER1-11-natural-release-state-series",
+    "function_id": "MOD02_FN05",
+    "function_ids": ["MOD00_FN061D"],
+    "spec_item": "SPEC-reset-005",
+    "configured_clock_mhz": 16,
+    "start": "reset",
+    "checkpoint_sequence": [
+      {
+        "id": "timer-entry",
+        "breakpoint": "0x061D",
+        "repeat": 20,
+        "expected_snapshots": [
+          {"I:0x29": "0x00", "I:0x46": "0x14"},
+          {"I:0x29": "0x00", "I:0x46": "0x13"},
+          {"I:0x29": "0x00", "I:0x46": "0x12"},
+          {"I:0x29": "0x00", "I:0x46": "0x11"},
+          {"I:0x29": "0x00", "I:0x46": "0x10"},
+          {"I:0x29": "0x00", "I:0x46": "0x0F"},
+          {"I:0x29": "0x00", "I:0x46": "0x0E"},
+          {"I:0x29": "0x00", "I:0x46": "0x0D"},
+          {"I:0x29": "0x00", "I:0x46": "0x0C"},
+          {"I:0x29": "0x00", "I:0x46": "0x0B"},
+          {"I:0x29": "0x00", "I:0x46": "0x0A"},
+          {"I:0x29": "0x00", "I:0x46": "0x09"},
+          {"I:0x29": "0x00", "I:0x46": "0x08"},
+          {"I:0x29": "0x00", "I:0x46": "0x07"},
+          {"I:0x29": "0x00", "I:0x46": "0x06"},
+          {"I:0x29": "0x00", "I:0x46": "0x05"},
+          {"I:0x29": "0x00", "I:0x46": "0x04"},
+          {"I:0x29": "0x00", "I:0x46": "0x03"},
+          {"I:0x29": "0x00", "I:0x46": "0x02"},
+          {"I:0x29": "0x00", "I:0x46": "0x01"}
+        ]
+      },
+      {
+        "id": "release-published",
+        "breakpoint": "0x064F",
+        "expected_snapshot": {"I:0x29": "0x01", "I:0x46": "0x14"}
+      }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        {"space": "I", "start": "0x29"},
+        {"space": "I", "start": "0x46"}
+      ],
+      "sfr": ["TL1", "TH1", "TCON"]
+    },
+    "stimulus": {
+      "expected_snapshot": {
+        "PC": "0xFF00064F",
+        "I:0x46": "0x14"
+      }
+    }
+  }
+]

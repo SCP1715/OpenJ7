@@ -1,0 +1,260 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-014",
+      "branch": "BB_AE8B->0xAE8B",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded helper entry; conversion started by BIN code; no debugger write to ADC busy bit",
+        "instruction": "JB ADCON0.4,0xAE8B",
+        "expected_snapshot": {
+          "PC": "0xFF00AE8B",
+          "ADCON0": 17
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234763,
+          "CYCLE": 7,
+          "I_0028": 0,
+          "B": 1,
+          "ADCON0": 17,
+          "ADCON1": 1,
+          "ADDATH": 0,
+          "ADDATL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278234763
+            ],
+            "observed": [
+              4278234763
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              17
+            ],
+            "observed": [
+              17
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xAE83",
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN1",
+            "value": 2.5
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "run_cycles": 7
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00AE8B",
+            "CYCLE": 7,
+            "I_0028": 0,
+            "B": 1,
+            "ADCON0": 17,
+            "ADCON1": 1,
+            "ADDATH": 0,
+            "ADDATL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00AE8B for requested CFG successor BB_AE8B->0xAE8B.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "395FA3EB1ABD5B586A1180FF9CBD8FDB7FC438B12260C909D3F9A06E14C1B717",
+        "log_sha256": "E8D64E5A2121319AE71534641F79A03E55ACC5ABA32E24F55C80461E11DA64C6",
+        "project_sha256": "5C90DA41AEAEE1A2CC4DF68522298538EE94AFB4C1DAD858B17220839106BC32",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvopt",
+        "project_options_sha256": "CCA2FFB2DF9B3AD43BF8B838897F137A352899369001B21EDB95FC50F44335AB",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\openj7_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.uvproj",
+        "staged_project_sha256": "97D47FF56D300874E8C6C80D9FC9AA15D5201D913243C79AAD88E38079F5C820",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\openj7_ADC-READ-HELPER-BUSY-LOOP-OBSERVED-01.uvopt",
+        "staged_project_options_sha256": "03D5D2568CCBF8EC3FB0102CE5A24605B197F978541D35BC8E0663DBA2A7EDAC"
+      }
+    },
+    {
+      "id": "ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01",
+      "function_id": "MOD00_FNDCD7",
+      "spec_item": "SPEC-sensors-015",
+      "branch": "BB_DCDF->0xDCDF",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded selector-2 helper entry; conversion and busy state generated by BIN/peripheral model",
+        "instruction": "JB ADCON0.4,0xDCDF",
+        "expected_snapshot": {
+          "PC": "0xFF00DCDF",
+          "ADCON0": 18
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278246623,
+          "CYCLE": 7,
+          "I_0028": 0,
+          "X_F5FF": 0,
+          "ADCON0": 18,
+          "ADCON1": 2,
+          "ADDATH": 0,
+          "ADDATL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278246623
+            ],
+            "observed": [
+              4278246623
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              18
+            ],
+            "observed": [
+              18
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xDCD7",
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN2",
+            "value": 2.5
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "run_cycles": 7
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00DCDF",
+            "CYCLE": 7,
+            "I_0028": 0,
+            "X_F5FF": 0,
+            "ADCON0": 18,
+            "ADCON1": 2,
+            "ADDATH": 0,
+            "ADDATL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00DCDF for requested CFG successor BB_DCDF->0xDCDF.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\j7esa_v0.4.9_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1A0C007C259C2CB9B259718E6A7B18E566E65DD7DB0B5407DCFFB25FB6BA6F65",
+        "log_sha256": "FBF1C8F0C41BAD0A89460287C30E74A8A643A345DC30188A00F87BAAD86FCC95",
+        "project_sha256": "5C90DA41AEAEE1A2CC4DF68522298538EE94AFB4C1DAD858B17220839106BC32",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvopt",
+        "project_options_sha256": "CCA2FFB2DF9B3AD43BF8B838897F137A352899369001B21EDB95FC50F44335AB",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\openj7_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.uvproj",
+        "staged_project_sha256": "13FCF56657510541B3BC97C4D5C6ECA6CEA87E6A1028872211F2188B10495BD0",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-busy-loop-resolution-20261102\\openj7_ADC-SELECTOR2-BUSY-LOOP-OBSERVED-01.uvopt",
+        "staged_project_options_sha256": "7FA60A78B7A78F3908A8F5C11FA0B737F36B8067161672E697912ADEB5AFBA87"
+      }
+    }
+  ],
+  "count": 2,
+  "status": "measured"
+}

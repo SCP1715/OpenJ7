@@ -1,0 +1,928 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Отладчиком заданы индекс, нулевая ячейка и положительная коррекция; проверить локальный writer до CODE[0x5F01] gate. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x01",
+          "X:0xF88C": "0x01",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278233041,
+          "CYCLE": 31,
+          "I_006A": 32,
+          "X_FD20": 1,
+          "X_F88C": 1,
+          "X_F88E": 32,
+          "X_F889": 0,
+          "B": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278233041
+            ],
+            "observed": [
+              4278233041
+            ],
+            "matches": true
+          },
+          "I:0x6A": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xFD20": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "X:0xF88C": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "X:0xF88E": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xF889": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xA7A2",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x6A",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFD20",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF85F",
+              "bytes": [
+                16
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x10"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xA7D1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00A7D1",
+            "CYCLE": 31,
+            "I_006A": 32,
+            "X_FD20": 1,
+            "X_F88C": 1,
+            "X_F88E": 32,
+            "X_F889": 0,
+            "B": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00A7D1 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE8ACBFCBFA1EA4D7DD591F5378551AADBF619CFEF5C60F3C679B7B6CA07F47B",
+        "log_sha256": "8D4EDC9DC2AEB1968A14B1FE7A4F2A00162C31673DC281B3D9F21A232EF947F2",
+        "project_sha256": "6BC4E39373E4CBCBBAB8DACDC66F85F7E1196133DFC52F79E44665FF67A41BC3",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvopt",
+        "project_options_sha256": "C2FB20E9178C2580C1AC7F3865C5263B8D3C14CAE1ABDC9C42D1E9D771450B6B",
+        "staged_project": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.uvproj",
+        "staged_project_sha256": "280CEF0468E60D1586374D6E6CEC112FE9BEC7357FBDE51EB495B80D117D5DD7",
+        "staged_project_options": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED.uvopt",
+        "staged_project_options_sha256": "2A44DADE798E4945B41ABB2A7119A5ABD790890D96A98F3C2E8B24DF6416B766"
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Отладчиком заданы ненулевая ячейка и нулевая коррекция; проверить, что writer сохраняет ячейку. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x55",
+          "X:0xF88C": "0x55",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278233041,
+          "CYCLE": 28,
+          "I_006A": 32,
+          "X_FD20": 85,
+          "X_F88C": 85,
+          "X_F88E": 32,
+          "X_F889": 0,
+          "B": 85
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278233041
+            ],
+            "observed": [
+              4278233041
+            ],
+            "matches": true
+          },
+          "I:0x6A": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xFD20": {
+            "expected": [
+              85
+            ],
+            "observed": [
+              85
+            ],
+            "matches": true
+          },
+          "X:0xF88C": {
+            "expected": [
+              85
+            ],
+            "observed": [
+              85
+            ],
+            "matches": true
+          },
+          "X:0xF88E": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xF889": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xA7A2",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x6A",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFD20",
+              "bytes": [
+                85
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF85F",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xA7D1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00A7D1",
+            "CYCLE": 28,
+            "I_006A": 32,
+            "X_FD20": 85,
+            "X_F88C": 85,
+            "X_F88E": 32,
+            "X_F889": 0,
+            "B": 85
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00A7D1 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "ACF5D504A80C960FE98F50149C33CCAC7DE7133A56EA9C3DF87265A16AAACC9F",
+        "log_sha256": "E5BEB7844A6228C15A186B24BEC1BF62D3E8013CA95F758FC44F20BD8B240760",
+        "project_sha256": "6BC4E39373E4CBCBBAB8DACDC66F85F7E1196133DFC52F79E44665FF67A41BC3",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvopt",
+        "project_options_sha256": "C2FB20E9178C2580C1AC7F3865C5263B8D3C14CAE1ABDC9C42D1E9D771450B6B",
+        "staged_project": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.uvproj",
+        "staged_project_sha256": "6FD87D8F1F238D8ED139A4AC1634EA5AF6F3E2CDAF52FF50949197EE6AD6FD94",
+        "staged_project_options": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDE.uvopt",
+        "staged_project_options_sha256": "D69DCD50602864C4ACC6BDB09FDC70709D2D29C0FD204EEB3743A92C71980165"
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Отладчиком заданы отрицательная знаковая коррекция и ячейка 1; проверить шаг вниз до 0. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x00",
+          "X:0xF88C": "0x00",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278233041,
+          "CYCLE": 31,
+          "I_006A": 32,
+          "X_FD20": 0,
+          "X_F88C": 0,
+          "X_F88E": 32,
+          "X_F889": 0,
+          "B": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278233041
+            ],
+            "observed": [
+              4278233041
+            ],
+            "matches": true
+          },
+          "I:0x6A": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xFD20": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF88C": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF88E": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xF889": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xA7A2",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x6A",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFD20",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF85F",
+              "bytes": [
+                255
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0xFF"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xA7D1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00A7D1",
+            "CYCLE": 31,
+            "I_006A": 32,
+            "X_FD20": 0,
+            "X_F88C": 0,
+            "X_F88E": 32,
+            "X_F889": 0,
+            "B": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00A7D1 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "D10F98F95F5E27C9ECEEE127F72BED504E41AABE3823C9C5DF1AEE7F3707547F",
+        "log_sha256": "D50068ADD365B92AC75A20913C2415EBFBDF42986246980ACEAE93144E734412",
+        "project_sha256": "6BC4E39373E4CBCBBAB8DACDC66F85F7E1196133DFC52F79E44665FF67A41BC3",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvopt",
+        "project_options_sha256": "C2FB20E9178C2580C1AC7F3865C5263B8D3C14CAE1ABDC9C42D1E9D771450B6B",
+        "staged_project": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.uvproj",
+        "staged_project_sha256": "4651C207A3FE379462F2A8B13ED91A3A771EB7762B93E5275CC29421CD8F999D",
+        "staged_project_options": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED.uvopt",
+        "staged_project_options_sha256": "26A93A7AC08D278600523E6C3F340B98FAECB5C0529D67F2365D1B65E2FBC2E6"
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Отладчиком заданы положительная коррекция и ячейка FF; проверить верхнее насыщение. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0xFF",
+          "X:0xF88C": "0xFF",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278233041,
+          "CYCLE": 34,
+          "I_006A": 32,
+          "X_FD20": 255,
+          "X_F88C": 255,
+          "X_F88E": 32,
+          "X_F889": 0,
+          "B": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278233041
+            ],
+            "observed": [
+              4278233041
+            ],
+            "matches": true
+          },
+          "I:0x6A": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xFD20": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "X:0xF88C": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "X:0xF88E": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xF889": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xA7A2",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x6A",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFD20",
+              "bytes": [
+                255
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF85F",
+              "bytes": [
+                16
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0x10"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xA7D1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00A7D1",
+            "CYCLE": 34,
+            "I_006A": 32,
+            "X_FD20": 255,
+            "X_F88C": 255,
+            "X_F88E": 32,
+            "X_F889": 0,
+            "B": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00A7D1 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1BC5018B6A35C663E9DA45528512635E93CF5AE7D8A6A6B1D718FDB73A7F4A9F",
+        "log_sha256": "4FCF99E8572C0F19636C91CA626D3D4E6F391DA6ACC6628A2407EC3A16D010A6",
+        "project_sha256": "6BC4E39373E4CBCBBAB8DACDC66F85F7E1196133DFC52F79E44665FF67A41BC3",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvopt",
+        "project_options_sha256": "C2FB20E9178C2580C1AC7F3865C5263B8D3C14CAE1ABDC9C42D1E9D771450B6B",
+        "staged_project": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.uvproj",
+        "staged_project_sha256": "A62607DF0502F03AFA4E30F66D2DD3A539F7C8FEC627A9CECA2EFD24F621551F",
+        "staged_project_options": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED.uvopt",
+        "staged_project_options_sha256": "0DB4EA2EF11E40A4B85DCA1B1800DFD7D69A83ADD3D3B47FC07DFE66CCFD16CF"
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "Отладчиком заданы отрицательная коррекция и нулевая ячейка; проверить нижнее насыщение. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x00",
+          "X:0xF88C": "0x00",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278233041,
+          "CYCLE": 30,
+          "I_006A": 32,
+          "X_FD20": 0,
+          "X_F88C": 0,
+          "X_F88E": 32,
+          "X_F889": 0,
+          "B": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278233041
+            ],
+            "observed": [
+              4278233041
+            ],
+            "matches": true
+          },
+          "I:0x6A": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xFD20": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF88C": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF88E": {
+            "expected": [
+              32
+            ],
+            "observed": [
+              32
+            ],
+            "matches": true
+          },
+          "X:0xF889": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xA7A2",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x6A",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFD20",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF85F",
+              "bytes": [
+                255
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "B",
+              "value": "0xFF"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xA7D1"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00A7D1",
+            "CYCLE": 30,
+            "I_006A": 32,
+            "X_FD20": 0,
+            "X_F88C": 0,
+            "X_F88E": 32,
+            "X_F889": 0,
+            "B": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00A7D1 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.ini",
+        "log": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\j7esa_v0.4.9_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "29D59333C3B5AFC7506F89290F0BD6DD6A97D60F7DD2A7D87C4F289C7A5C9608",
+        "log_sha256": "BBE55C3731C5ED71D92DE9797EBA0FA645FD237F91D1ADAED2B7ED809DD55BB6",
+        "project_sha256": "6BC4E39373E4CBCBBAB8DACDC66F85F7E1196133DFC52F79E44665FF67A41BC3",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-contract-20261031\\openj7_batch-a844012c92ef.uvopt",
+        "project_options_sha256": "C2FB20E9178C2580C1AC7F3865C5263B8D3C14CAE1ABDC9C42D1E9D771450B6B",
+        "staged_project": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.uvproj",
+        "staged_project_sha256": "25BDF1D10793CBA7734A60CB5BD3F841C378D7551BE083ED8AE5C79FE637952E",
+        "staged_project_options": "C:\\OpenJ7SpecProbe\\adaptation-nb-indexed-20261031\\openj7_ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED.uvopt",
+        "staged_project_options_sha256": "A5E63B3A939425C1CBDEAE5F623DF3AE47C917668D15A802ACE05D73D358B282"
+      }
+    }
+  ],
+  "count": 5,
+  "status": "measured"
+}

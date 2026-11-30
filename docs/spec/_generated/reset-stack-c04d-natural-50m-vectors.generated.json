@@ -1,0 +1,336 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-STACK-C04D-NATURAL-50M-CAP-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+        "purpose": "Repeat the bounded natural reset trace at fifty million Keil CPU states, verify its endpoint, and watch the static reset-root candidate at 0xC04D.",
+        "expected_snapshot": {
+          "PC": "0xFF002E2F",
+          "CYCLE": 50000000,
+          "SP": "0xC3",
+          "PSW": "0x82",
+          "DPL": "0x04",
+          "DPH": "0xF8",
+          "IEN0": "0x1D",
+          "IEN1": "0x40",
+          "IEN2": "0x00",
+          "IEN3": "0x00",
+          "I:0x64": 88,
+          "I:0x65": 88,
+          "I:0xC8": 1,
+          "I:0xC9": 67,
+          "I:0xCA": 248,
+          "I:0xCB": 3,
+          "I:0xCC": 255,
+          "I:0xCD": 14,
+          "I:0xCE": 1,
+          "I:0xCF": 167
+        },
+        "limitation": "One default-input simulator profile only; even a reached breakpoint would not establish global stack high-water, alternate-input reachability, interrupt overlap, physical timing, or source-to-image provenance."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-NATURAL-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-NATURAL-50M-CAP-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278201903,
+          "CYCLE": 50000000,
+          "I_0064": 88,
+          "I_0065": 88,
+          "I_00C8": 1,
+          "I_00C9": 67,
+          "I_00CA": 248,
+          "I_00CB": 3,
+          "I_00CC": 255,
+          "I_00CD": 14,
+          "I_00CE": 1,
+          "I_00CF": 167,
+          "SP": 195,
+          "PSW": 130,
+          "DPL": 4,
+          "DPH": 248,
+          "IEN0": 29,
+          "IEN1": 64,
+          "IEN2": 0,
+          "IEN3": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278201903
+            ],
+            "observed": [
+              4278201903
+            ],
+            "matches": true
+          },
+          "CYCLE": {
+            "expected": [
+              50000000
+            ],
+            "observed": [
+              50000000
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              130
+            ],
+            "observed": [
+              130
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              4
+            ],
+            "observed": [
+              4
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "IEN0": {
+            "expected": [
+              29
+            ],
+            "observed": [
+              29
+            ],
+            "matches": true
+          },
+          "IEN1": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          },
+          "IEN2": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "IEN3": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x64": {
+            "expected": [
+              88
+            ],
+            "observed": [
+              88
+            ],
+            "matches": true
+          },
+          "I:0x65": {
+            "expected": [
+              88
+            ],
+            "observed": [
+              88
+            ],
+            "matches": true
+          },
+          "I:0xC8": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "I:0xC9": {
+            "expected": [
+              67
+            ],
+            "observed": [
+              67
+            ],
+            "matches": true
+          },
+          "I:0xCA": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "I:0xCB": {
+            "expected": [
+              3
+            ],
+            "observed": [
+              3
+            ],
+            "matches": true
+          },
+          "I:0xCC": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "I:0xCD": {
+            "expected": [
+              14
+            ],
+            "observed": [
+              14
+            ],
+            "matches": true
+          },
+          "I:0xCE": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "I:0xCF": {
+            "expected": [
+              167
+            ],
+            "observed": [
+              167
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xC04D"
+        ],
+        "run_cycles": 50000000
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002E2F",
+            "CYCLE": 50000000,
+            "I_0064": 88,
+            "I_0065": 88,
+            "I_00C8": 1,
+            "I_00C9": 67,
+            "I_00CA": 248,
+            "I_00CB": 3,
+            "I_00CC": 255,
+            "I_00CD": 14,
+            "I_00CE": 1,
+            "I_00CF": 167,
+            "SP": 195,
+            "PSW": 130,
+            "DPL": 4,
+            "DPH": 248,
+            "IEN0": 29,
+            "IEN1": 64,
+            "IEN2": 0,
+            "IEN3": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002E2F.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-NATURAL-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-NATURAL-50M-CAP-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "E7725858F38EB1490BCCFC5055AD1E3231DE09C1B6613F489CB2798EE36491B7",
+        "log_sha256": "6BFD4C1FBD2041F6994BC30D3B5074C3F590A21C45A53A3F54AD75B21B448EA0",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-STACK-C04D-NATURAL-50M-CAP-01.uvproj",
+        "staged_project_sha256": "0850DF7FA447DCC6833795A7DBB3BB9FD8EEED8A287CE1C52DBA79E242D80168",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-STACK-C04D-NATURAL-50M-CAP-01.uvopt",
+        "staged_project_options_sha256": "ED56FAB3C8E3E819DC526DFB55C7E1D2059D8D03B3645A3A3D105CE3EDEAAA31"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

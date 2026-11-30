@@ -1,0 +1,128 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-POSITION-NATURAL-FIRST-RELEASE-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "debugger_state_writes": "none; reset and execution breakpoint only",
+        "steps": [
+          "RESET; execute to the first foreground scheduler wait/release boundary"
+        ],
+        "sample": "startup stepper command, confirmed position and retained-state gates",
+        "expected_snapshot": {
+          "X:0xF80A": "0xD7"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 3521354,
+          "X_F80A": 215,
+          "X_F845": 128,
+          "X_F846": 5,
+          "X_F8C2": 85,
+          "X_F9C1": 0,
+          "X_F9C2": 2,
+          "I_0022": 0,
+          "I_0064": 88,
+          "I_0065": 88
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "X:0xF80A": {
+            "expected": [
+              215
+            ],
+            "observed": [
+              215
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ],
+        "run_cycles": 10000000
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 3521354,
+            "X_F80A": 215,
+            "X_F845": 128,
+            "X_F846": 5,
+            "X_F8C2": 85,
+            "X_F9C1": 0,
+            "X_F9C2": 2,
+            "I_0022": 0,
+            "I_0064": 88,
+            "I_0065": 88
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "0651F7F1FC3F71329A9F744221393AFFEC9EDB7213BB4AE1AC02B76DB93F436D",
+        "log_sha256": "04B4E1672694002A8FCF7BFBD6EA5A1217657D11D27E51FADA16DEF216828782",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.uvproj",
+        "staged_project_sha256": "3A6B7964E0FBAE92B0C4034407D57E307B20127A597C6ADE9AA397A6B660F0BC",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_STARTUP-POSITION-NATURAL-FIRST-RELEASE-01.uvopt",
+        "staged_project_options_sha256": "B1E834DA7F72D59492FCCC018C7F456ABEC2FFE1970C8B40387BA7A167A00B9E"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

@@ -1,0 +1,407 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-HIP-ADC-STARTED-CONVERSION",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "reference-BIN segment starting before ADC setup",
+        "expected_snapshot": {
+          "PC": "0xFF001C19"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-STARTED-CONVERSION.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-STARTED-CONVERSION.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197273,
+          "CYCLE": 12,
+          "ADCON0": 7,
+          "ADCON1": 7,
+          "ADDATL": 0,
+          "ADDATH": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278197273
+            ],
+            "observed": [
+              4278197273
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1C10",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1C19"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001C19",
+            "CYCLE": 12,
+            "ADCON0": 7,
+            "ADCON1": 7,
+            "ADDATL": 0,
+            "ADDATH": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001C19 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-STARTED-CONVERSION.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-STARTED-CONVERSION.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1F5675EB824F2E8BB598069AA1A4087F65CF18FEB5FBD79C174302BC9F431D05",
+        "log_sha256": "5008040912A33298F6D78207F8BFE1D0FA94BF37CC7727A3317DB0EF855C3945",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "RESET-HIP-ADC-IDLE-CONTROL",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded idle control at ADC-busy branch",
+        "expected_snapshot": {
+          "PC": "0xFF001C19",
+          "ADCON0": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-IDLE-CONTROL.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-IDLE-CONTROL.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197273,
+          "CYCLE": 2,
+          "ADCON0": 0,
+          "ADCON1": 0,
+          "ADDATL": 0,
+          "ADDATH": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278197273
+            ],
+            "observed": [
+              4278197273
+            ],
+            "matches": true
+          },
+          "ADCON0": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1C16",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ADCON0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x1C19"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF001C19",
+            "CYCLE": 2,
+            "ADCON0": 0,
+            "ADCON1": 0,
+            "ADDATL": 0,
+            "ADDATH": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001C19 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-IDLE-CONTROL.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_RESET-HIP-ADC-IDLE-CONTROL.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "C49CC31B0A3353C251314355983E91E182C65F2F277C78ABC1C1010B9F06ABEA",
+        "log_sha256": "D602720642F6FE62517DDF3F87B67ED34F9FDA436000C67698B936D2C5E10286",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "branch": "BB_1C16->0x1C16",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "conversion started by the preceding reference-BIN instructions",
+        "instruction_pc": "0x1C16",
+        "instruction": "JB bit 0xDC,0x1C16",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1C16",
+        "fallthrough_successor": "0x1C19",
+        "interpretation": "after the conversion-start sequence, one busy poll should return to the branch PC"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278197270,
+          "CYCLE": 6,
+          "D_00D8": 23,
+          "D_00D9": 0,
+          "D_00DA": 0,
+          "D_00DB": 255,
+          "D_00DC": 7,
+          "D_00DD": 15,
+          "ADCON0": 23,
+          "ADCON1": 7,
+          "ADDATL": 0,
+          "ADDATH": 0,
+          "PSW": 0
+        },
+        "checkpoints": [
+          {
+            "id": "before-branch",
+            "values": {
+              "PC": 4278197270,
+              "CYCLE": 4,
+              "D_00D8": 23,
+              "D_00D9": 0,
+              "D_00DA": 0,
+              "D_00DB": 255,
+              "D_00DC": 7,
+              "D_00DD": 15,
+              "ADCON0": 23,
+              "ADCON1": 7,
+              "ADDATL": 0,
+              "ADDATH": 0,
+              "PSW": 0
+            }
+          },
+          {
+            "id": "after-one-poll",
+            "values": {
+              "PC": 4278197270,
+              "CYCLE": 6,
+              "D_00D8": 23,
+              "D_00D9": 0,
+              "D_00DA": 0,
+              "D_00DB": 255,
+              "D_00DC": 7,
+              "D_00DD": 15,
+              "ADCON0": 23,
+              "ADCON1": 7,
+              "ADDATL": 0,
+              "ADDATH": 0,
+              "PSW": 0
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x1C16",
+        "observed_pc": "0x1C16",
+        "matches": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "checkpoints": [
+          {
+            "id": "before-branch",
+            "expected_pc": "0x1C16",
+            "observed_pc": "0x1C16",
+            "matches": true
+          },
+          {
+            "id": "after-one-poll",
+            "expected_pc": "0x1C16",
+            "observed_pc": "0x1C16",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x1C10",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "before-branch",
+            "breakpoint": "0x1C16"
+          },
+          {
+            "id": "after-one-poll",
+            "breakpoint": "0x1C16"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "before-branch",
+          "values": {
+            "PC": "0xFF001C16",
+            "CYCLE": 4,
+            "D_00D8": 23,
+            "D_00D9": 0,
+            "D_00DA": 0,
+            "D_00DB": 255,
+            "D_00DC": 7,
+            "D_00DD": 15,
+            "ADCON0": 23,
+            "ADCON1": 7,
+            "ADDATL": 0,
+            "ADDATH": 0,
+            "PSW": 0
+          }
+        },
+        {
+          "checkpoint": "after-one-poll",
+          "values": {
+            "PC": "0xFF001C16",
+            "CYCLE": 6,
+            "D_00D8": 23,
+            "D_00D9": 0,
+            "D_00DA": 0,
+            "D_00DB": 255,
+            "D_00DC": 7,
+            "D_00DD": 15,
+            "ADCON0": 23,
+            "ADCON1": 7,
+            "ADDATL": 0,
+            "ADDATH": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 2 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\reset-hip-adc-natural-20261030\\j7esa_v0.4.9_CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B6CCDF6CD7CFAACF1E54D22940795930435533BAC25A9159A52796962125A1BB",
+        "log_sha256": "8BE9EA9A74551E3E1E2ECAE734C268E61D6709CBBFA278D9755D7EAEDF599A70",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 3,
+  "status": "measured"
+}

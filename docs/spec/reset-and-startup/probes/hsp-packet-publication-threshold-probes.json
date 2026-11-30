@@ -1,0 +1,169 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-HSP-PACKET-PUBLISH-THRESHOLD-EQUAL-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x02C4",
+      "set_ram": [
+        {"space": "I", "address": "0x18", "bytes": [0, 0, 16, 1, 0, 0, 0, 0]},
+        {"space": "I", "address": "0x26", "bytes": [128]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x51", "bytes": [5]},
+        {"space": "I", "address": "0x61", "bytes": [221]},
+        {"space": "I", "address": "0x78", "bytes": [165]},
+        {"space": "I", "address": "0xB0", "bytes": [0, 0, 0, 0, 0, 1]},
+        {"space": "X", "address": "0xF88F", "bytes": [170]},
+        {"space": "X", "address": "0xF991", "bytes": [187, 204]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 0, 0, 0, 0, 0, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0x0346"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "S0CON"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x26", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0xB0", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at reference-BIN HSP serializer PC 0x02C4",
+        "purpose": "Проверить включительную границу HSP-порога: накопленное значение равно B5, остальные входы совпадают с принятой публикацией пакета.",
+        "expected_snapshot": {
+          "PC": "0xFF000346",
+          "I:0x26": 128,
+          "I:0x2F": 230,
+          "I:0x51": 9,
+          "I:0x78": 0,
+          "I:0xB0..0xB5": [16, 1, 0, 0, 0, 1],
+          "X:0xF8D0..0xF8D8": [165, 90, 1, 16, 1, 170, 221, 187, 204],
+          "S0CON": 18,
+          "DPSEL": 5
+        },
+        "limitation": "Сценарий задаёт вход в сериализатор отладчиком и не подтверждает естественный вызов EX6, реальный период, порядок TX или электрическую передачу."
+      }
+    },
+    {
+      "id": "RESET-HSP-PACKET-PUBLISH-THRESHOLD-BELOW-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x02C4",
+      "set_ram": [
+        {"space": "I", "address": "0x18", "bytes": [0, 0, 16, 1, 0, 0, 0, 0]},
+        {"space": "I", "address": "0x26", "bytes": [128]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x51", "bytes": [5]},
+        {"space": "I", "address": "0x61", "bytes": [221]},
+        {"space": "I", "address": "0x78", "bytes": [165]},
+        {"space": "I", "address": "0xB0", "bytes": [0, 0, 0, 0, 0, 2]},
+        {"space": "X", "address": "0xF88F", "bytes": [170]},
+        {"space": "X", "address": "0xF991", "bytes": [187, 204]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 0, 0, 0, 0, 0, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0x0346"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "S0CON"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x26", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0xB0", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at reference-BIN HSP serializer PC 0x02C4",
+        "purpose": "Проверить ветвь ниже порога: накопленная величина меньше B5, публикация и передача пакета не выполняются.",
+        "expected_snapshot": {
+          "PC": "0xFF000346",
+          "I:0x26": 128,
+          "I:0x2F": 255,
+          "I:0x51": 5,
+          "I:0x78": 165,
+          "I:0xB0..0xB5": [16, 1, 1, 16, 1, 2],
+          "X:0xF8D0..0xF8D8": [165, 90, 0, 0, 0, 0, 0, 187, 204],
+          "S0CON": 0,
+          "DPSEL": 5
+        },
+        "limitation": "Сценарий отладочно входит в сериализатор и не подтверждает естественное достижение порога или отсутствие других producer-путей."
+      }
+    },
+    {
+      "id": "RESET-HSP-PACKET-PUBLISH-MODE-DISABLED-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x02C4",
+      "set_ram": [
+        {"space": "I", "address": "0x18", "bytes": [0, 0, 16, 1, 0, 0, 0, 0]},
+        {"space": "I", "address": "0x26", "bytes": [0]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x51", "bytes": [5]},
+        {"space": "I", "address": "0x61", "bytes": [221]},
+        {"space": "I", "address": "0x78", "bytes": [165]},
+        {"space": "I", "address": "0xB0", "bytes": [0, 0, 0, 0, 0, 0]},
+        {"space": "X", "address": "0xF88F", "bytes": [170]},
+        {"space": "X", "address": "0xF991", "bytes": [187, 204]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 0, 0, 0, 0, 0, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0x0346"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "S0CON"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x26", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0xB0", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at reference-BIN HSP serializer PC 0x02C4",
+        "purpose": "Проверить запрет публикации при очищенном enable-бите RAM_26.7; измерить обновление накопителя отдельно от отправки.",
+        "expected_snapshot": {
+          "PC": "0xFF000346",
+          "I:0x26": 0,
+          "I:0x2F": 255,
+          "I:0x51": 5,
+          "I:0x78": 165,
+          "I:0xB0..0xB5": [16, 1, 1, 16, 1, 0],
+          "X:0xF8D0..0xF8D8": [165, 90, 0, 0, 0, 0, 0, 187, 204],
+          "S0CON": 0,
+          "DPSEL": 5
+        },
+        "limitation": "Сценарий отладочно входит в сериализатор; он не устанавливает, когда RAM_26.7 естественно включается и какой внешний режим оно обозначает."
+      }
+    }
+  ]
+}

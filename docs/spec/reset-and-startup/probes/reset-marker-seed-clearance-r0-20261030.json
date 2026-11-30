@@ -1,0 +1,69 @@
+{
+  "id": "RESET-MARKER-SEED-CLEARANCE-R0-20261030",
+  "purpose": "Check whether a debugger-seeded retained marker survives the cold reset path. This is not a marker-match test; the measured run records the marker value at the decision boundary.",
+  "start": "reset",
+  "set_ram": [
+    {
+      "space": "X",
+      "address": "0xF8C2",
+      "bytes": [85]
+    }
+  ],
+  "checkpoint_sequence": [
+    {
+      "id": "before-output-helper-and-marker-check",
+      "breakpoint": "0x1935"
+    },
+    {
+      "id": "after-output-helper-before-marker-read",
+      "breakpoint": "0x1951"
+    },
+    {
+      "id": "before-marker-branch",
+      "breakpoint": "0x1957"
+    },
+    {
+      "id": "before-indirect-store",
+      "breakpoint": "0x196F"
+    },
+    {
+      "id": "after-indirect-store",
+      "breakpoint": "0x1970"
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      {
+        "space": "I",
+        "start": "0x00",
+        "length": 32
+      },
+      {
+        "space": "I",
+        "start": "0x2D",
+        "length": 1
+      },
+      {
+        "space": "I",
+        "start": "0xAB",
+        "length": 1
+      },
+      {
+        "space": "X",
+        "start": "0xF8C2",
+        "length": 1
+      },
+      {
+        "space": "X",
+        "start": "0xF9C2",
+        "length": 1
+      }
+    ],
+    "sfr": [
+      "PSW",
+      "SP"
+    ]
+  }
+}

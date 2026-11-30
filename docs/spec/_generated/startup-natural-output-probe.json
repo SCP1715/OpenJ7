@@ -1,0 +1,398 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-017",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "debugger_state_writes": "none; reset and execution breakpoint only",
+        "steps": [
+          "RESET; execute to the first foreground scheduler wait/release boundary"
+        ],
+        "sample": "PC, approximate Keil STATES, startup sensor bytes and selected timer/startup state",
+        "expected_snapshot": {
+          "I:0x49": "0xD7",
+          "I:0x50": "0x80",
+          "I:0x52": "0x00",
+          "I:0x60..0x61": [
+            "0x62",
+            "0x62"
+          ],
+          "X:0xF845..0xF846": [
+            "0x80",
+            "0x05"
+          ],
+          "X:0xF868": "0x00",
+          "X:0xF887..0xF888": [
+            "0x24",
+            "0x00"
+          ],
+          "X:0xF978": "0x55",
+          "X:0xF98C": "0x00",
+          "X:0xF99B": "0xD7",
+          "X:0xF9A5": "0x02",
+          "X:0xF9B1..0xF9B2": [
+            "0x00",
+            "0x00"
+          ],
+          "X:0xF9C7": "0xD7",
+          "X:0xFF4D..0xFF4E": [
+            "0xF0",
+            "0x0F"
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 3521354,
+          "I_0020": 25,
+          "I_0021": 114,
+          "I_0022": 0,
+          "I_0023": 0,
+          "I_0024": 0,
+          "I_0025": 0,
+          "I_0026": 0,
+          "I_0027": 128,
+          "I_0028": 24,
+          "I_0029": 1,
+          "I_002A": 26,
+          "I_002B": 1,
+          "I_002C": 4,
+          "I_002D": 0,
+          "I_002E": 1,
+          "I_002F": 1,
+          "I_0046": 11,
+          "I_0047": 0,
+          "I_0048": 0,
+          "I_0049": 215,
+          "I_004A": 0,
+          "I_004B": 104,
+          "I_004C": 0,
+          "I_004D": 0,
+          "I_004E": 36,
+          "I_004F": 0,
+          "I_0050": 128,
+          "I_0051": 0,
+          "I_0052": 0,
+          "I_005A": 255,
+          "I_005B": 0,
+          "I_005C": 0,
+          "I_005D": 0,
+          "I_005E": 0,
+          "I_005F": 0,
+          "I_0060": 98,
+          "I_0061": 98,
+          "I_0062": 0,
+          "I_0063": 0,
+          "I_0064": 88,
+          "I_0065": 88,
+          "I_0066": 1,
+          "I_0067": 15,
+          "I_0068": 255,
+          "I_0069": 255,
+          "I_006A": 0,
+          "I_006B": 0,
+          "I_006C": 0,
+          "I_006D": 0,
+          "I_006E": 0,
+          "I_006F": 128,
+          "X_F80B": 0,
+          "X_F80C": 0,
+          "X_F80D": 0,
+          "X_F827": 39,
+          "X_F845": 128,
+          "X_F846": 5,
+          "X_F868": 0,
+          "X_F887": 36,
+          "X_F888": 0,
+          "X_F978": 85,
+          "X_F98C": 0,
+          "X_F99B": 215,
+          "X_F9A5": 2,
+          "X_F9B1": 0,
+          "X_F9B2": 0,
+          "X_F9C7": 215,
+          "X_FF4D": 240,
+          "X_FF4E": 15
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "I:0x49": {
+            "expected": [
+              215
+            ],
+            "observed": [
+              215
+            ],
+            "matches": true
+          },
+          "I:0x50": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          },
+          "I:0x52": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "I:0x60..0x61": {
+            "expected": [
+              98,
+              98
+            ],
+            "observed": [
+              98,
+              98
+            ],
+            "matches": true
+          },
+          "X:0xF845..0xF846": {
+            "expected": [
+              128,
+              5
+            ],
+            "observed": [
+              128,
+              5
+            ],
+            "matches": true
+          },
+          "X:0xF868": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF887..0xF888": {
+            "expected": [
+              36,
+              0
+            ],
+            "observed": [
+              36,
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF978": {
+            "expected": [
+              85
+            ],
+            "observed": [
+              85
+            ],
+            "matches": true
+          },
+          "X:0xF98C": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF99B": {
+            "expected": [
+              215
+            ],
+            "observed": [
+              215
+            ],
+            "matches": true
+          },
+          "X:0xF9A5": {
+            "expected": [
+              2
+            ],
+            "observed": [
+              2
+            ],
+            "matches": true
+          },
+          "X:0xF9B1..0xF9B2": {
+            "expected": [
+              0,
+              0
+            ],
+            "observed": [
+              0,
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF9C7": {
+            "expected": [
+              215
+            ],
+            "observed": [
+              215
+            ],
+            "matches": true
+          },
+          "X:0xFF4D..0xFF4E": {
+            "expected": [
+              240,
+              15
+            ],
+            "observed": [
+              240,
+              15
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "run_cycles": 10000000,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 3521354,
+            "I_0020": 25,
+            "I_0021": 114,
+            "I_0022": 0,
+            "I_0023": 0,
+            "I_0024": 0,
+            "I_0025": 0,
+            "I_0026": 0,
+            "I_0027": 128,
+            "I_0028": 24,
+            "I_0029": 1,
+            "I_002A": 26,
+            "I_002B": 1,
+            "I_002C": 4,
+            "I_002D": 0,
+            "I_002E": 1,
+            "I_002F": 1,
+            "I_0046": 11,
+            "I_0047": 0,
+            "I_0048": 0,
+            "I_0049": 215,
+            "I_004A": 0,
+            "I_004B": 104,
+            "I_004C": 0,
+            "I_004D": 0,
+            "I_004E": 36,
+            "I_004F": 0,
+            "I_0050": 128,
+            "I_0051": 0,
+            "I_0052": 0,
+            "I_005A": 255,
+            "I_005B": 0,
+            "I_005C": 0,
+            "I_005D": 0,
+            "I_005E": 0,
+            "I_005F": 0,
+            "I_0060": 98,
+            "I_0061": 98,
+            "I_0062": 0,
+            "I_0063": 0,
+            "I_0064": 88,
+            "I_0065": 88,
+            "I_0066": 1,
+            "I_0067": 15,
+            "I_0068": 255,
+            "I_0069": 255,
+            "I_006A": 0,
+            "I_006B": 0,
+            "I_006C": 0,
+            "I_006D": 0,
+            "I_006E": 0,
+            "I_006F": 128,
+            "X_F80B": 0,
+            "X_F80C": 0,
+            "X_F80D": 0,
+            "X_F827": 39,
+            "X_F845": 128,
+            "X_F846": 5,
+            "X_F868": 0,
+            "X_F887": 36,
+            "X_F888": 0,
+            "X_F978": 85,
+            "X_F98C": 0,
+            "X_F99B": 215,
+            "X_F9A5": 2,
+            "X_F9B1": 0,
+            "X_F9B2": 0,
+            "X_F9C7": 215,
+            "X_FF4D": 240,
+            "X_FF4E": 15
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with no debugger state writes reached PC=0xFF002130.",
+        "This records the selected simulator default-input path only; it does not qualify physical inputs or ECU timing."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-OUTPUTS-NATURAL-FIRST-RELEASE-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2E5418D1FE5407709810D17674F0EE0559744DCA3B5776D80D2C7A2D0472F8C3",
+        "log_sha256": "4544FB689E3223FC3958FCDD238F98E67A82A50FC460DDAB36F04983CF4AE0BE",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

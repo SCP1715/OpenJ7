@@ -1,0 +1,34 @@
+[
+  {
+    "id": "STARTUP-RETAINED-MARKER-MATCH-SEED-20261031",
+    "function_id": "MOD00_FNDF24",
+    "spec_item": "SPEC-reset-017",
+    "start": "reset",
+    "configured_clock_mhz": 12,
+    "run_cycles": 10000000,
+    "set_ram": [
+      { "space": "X", "address": "0xF8C2", "bytes": [85] },
+      { "space": "X", "address": "0xF9C2", "bytes": [2] }
+    ],
+    "stimulus": {
+      "description": "Смоделировать сохранённый startup-marker после RESET; значения вводятся отладчиком перед запуском кода, поэтому это не проверка физического удержания XRAM.",
+      "sample": "Сравнить маркер на gate 0x20A6 и state/output после первого foreground boundary 0x2130"
+    },
+    "checkpoint_sequence": [
+      { "id": "retained-marker-gate", "breakpoint": "0x20A6" },
+      { "id": "first-foreground-boundary", "breakpoint": "0x2130" }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        { "space": "X", "start": "0xF8C2" },
+        { "space": "X", "start": "0xF9C2" },
+        { "space": "X", "start": "0xF845", "length": 2 },
+        { "space": "X", "start": "0xF80A" },
+        { "space": "I", "start": "0x22" },
+        { "space": "I", "start": "0x64", "length": 2 }
+      ]
+    }
+  }
+]

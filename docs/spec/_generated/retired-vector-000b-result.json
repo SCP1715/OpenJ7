@@ -1,0 +1,133 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-VECTOR-000B-RETI-STACK-01",
+      "function_id": "MOD00_FN000B",
+      "spec_item": "SPEC-reset-and-startup-119",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "expected_snapshot": {
+          "PC": "0xFF001234",
+          "SP": "0xC3"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\j7esa_v0.4.9_RESET-VECTOR-000B-RETI-STACK-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\j7esa_v0.4.9_RESET-VECTOR-000B-RETI-STACK-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278194740,
+          "CYCLE": 2,
+          "I_00C4": 52,
+          "I_00C5": 18,
+          "SP": 195
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278194740
+            ],
+            "observed": [
+              4278194740
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xFF00000B",
+        "single_step": 1,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                52,
+                18
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF001234",
+            "CYCLE": 2,
+            "I_00C4": 52,
+            "I_00C5": 18,
+            "SP": 195
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF001234 for requested CFG successor None.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\j7esa_v0.4.9_RESET-VECTOR-000B-RETI-STACK-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\j7esa_v0.4.9_RESET-VECTOR-000B-RETI-STACK-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "16EA5EC99B7F79533B219E3673D24D3072434D3D7CCC0E65DFEE3BF9AFABC581",
+        "log_sha256": "2FC171E17ACA29939FB1A17E049AC8D71CF73F2DDB4D0E1422BD2769150D49E8",
+        "project_sha256": "16F8B6050CACE29B7457965A7DDCBC83B754A0FAA06F354F101EB75ED53C00EA",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\adc4-60-2-dispatch-probe.uvopt",
+        "project_options_sha256": "BB728D858D8F0B161E50DE2EB2998F51F31EAF0EEE222079DB8292804891ECF1",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\openj7_RESET-VECTOR-000B-RETI-STACK-01.uvproj",
+        "staged_project_sha256": "6A1FB1F31DB24B937F907561ADD318C2EE89723BE86F4DB49D23E3B4E60072C4",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\retired-vector-000b-20261030\\openj7_RESET-VECTOR-000B-RETI-STACK-01.uvopt",
+        "staged_project_options_sha256": "F677AD21306CED67F44DB4AA502FA5C201CABFB5F6F154C8425017767B637770"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

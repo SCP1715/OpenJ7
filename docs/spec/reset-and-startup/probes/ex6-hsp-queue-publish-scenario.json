@@ -1,0 +1,32 @@
+{
+  "id": "RESET-EX6-HSP-QUEUE-PUBLISH-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "inject_interrupt": [
+    {
+      "name": "EX6-P1.3-pulse-near-foreground-entry",
+      "at_cycle": 3521353,
+      "signal_expr": "PORT1 = 0xF7; twatch(1); PORT1 = 0xFF;"
+    }
+  ],
+  "breakpoints": ["0x0333", "0x2130"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "IRCON"],
+    "ram": [
+      {"space": "I", "start": "0x26", "length": 1},
+      {"space": "I", "start": "0x2F", "length": 1},
+      {"space": "I", "start": "0x51", "length": 1}
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L simulation with a P1.3 pulse and the pinned reference image's own configuration/state.",
+    "purpose": "Check whether the naturally admitted EX6 event reaches the HSP queue-count publication instruction.",
+    "limitation": "The signal uses a Keil twatch delay, not an ECU-time measurement; stopping at 0x0333 observes the queue count after its store but before the following HSP pointer and TI0 publication."
+  }
+}

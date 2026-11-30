@@ -1,0 +1,292 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-U16-NEGATE-ZERO-SEEDED",
+      "function_id": "MOD00_FNAF37",
+      "spec_item": "SPEC-reset-046",
+      "start": "reset",
+      "start_pc": "0xAF37",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [0, 0, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка 16-битового отрицания нулевого операнда в банке 0.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 0, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-NEGATE-ONE-SEEDED",
+      "function_id": "MOD00_FNAF37",
+      "spec_item": "SPEC-reset-046",
+      "start": "reset",
+      "start_pc": "0xAF37",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [1, 0, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка переноса за младший байт при отрицании 0x0001.",
+        "expected_snapshot": { "D:0x00..0x03": [255, 255, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-NEGATE-HIGHBIT-SEEDED",
+      "function_id": "MOD00_FNAF37",
+      "spec_item": "SPEC-reset-046",
+      "start": "reset",
+      "start_pc": "0xAF37",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [0, 128, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка отрицания значения с установленным старшим битом.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 128, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SHR1-ZERO-SEEDED",
+      "function_id": "MOD00_FNAF7A",
+      "spec_item": "SPEC-reset-049",
+      "start": "reset",
+      "start_pc": "0xAF7A",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [0, 0, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка логического сдвига нуля вправо на один разряд.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 0, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SHR1-ALL-ONES-SEEDED",
+      "function_id": "MOD00_FNAF7A",
+      "spec_item": "SPEC-reset-049",
+      "start": "reset",
+      "start_pc": "0xAF7A",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [255, 255, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка потери старшего бита и переноса между байтами.",
+        "expected_snapshot": { "D:0x00..0x03": [255, 127, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SHR1-HIGHBIT-SEEDED",
+      "function_id": "MOD00_FNAF7A",
+      "spec_item": "SPEC-reset-049",
+      "start": "reset",
+      "start_pc": "0xAF7A",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [1, 128, 0, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка логического сдвига 0x8001 вправо.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 64, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-ADD-ZERO-SEEDED",
+      "function_id": "MOD00_FNAF9D",
+      "spec_item": "SPEC-reset-047",
+      "start": "reset",
+      "start_pc": "0xAF9D",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [52, 18, 0, 0] }],
+      "single_step": 6,
+      "stimulus": {
+        "interpretation": "Изолированная проверка сложения 0x1234 + 0x0000.",
+        "expected_snapshot": { "D:0x00..0x03": [52, 18, 0, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-ADD-CARRY-SEEDED",
+      "function_id": "MOD00_FNAF9D",
+      "spec_item": "SPEC-reset-047",
+      "start": "reset",
+      "start_pc": "0xAF9D",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [255, 255, 1, 0] }],
+      "single_step": 6,
+      "stimulus": {
+        "interpretation": "Изолированная проверка переноса при сложении 0xFFFF + 0x0001.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 0, 1, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-ADD-MIXED-SEEDED",
+      "function_id": "MOD00_FNAF9D",
+      "spec_item": "SPEC-reset-047",
+      "start": "reset",
+      "start_pc": "0xAF9D",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [52, 18, 34, 34] }],
+      "single_step": 6,
+      "stimulus": {
+        "interpretation": "Изолированная проверка межбайтового сложения 0x1234 + 0x2222.",
+        "expected_snapshot": { "D:0x00..0x03": [86, 52, 34, 34] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SUB-NO-BORROW-SEEDED",
+      "function_id": "MOD00_FNAFA4",
+      "spec_item": "SPEC-reset-048",
+      "start": "reset",
+      "start_pc": "0xAFA4",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [52, 18, 52, 2] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка вычитания 0x1234 - 0x0234 без заёма.",
+        "expected_snapshot": { "D:0x00..0x03": [0, 16, 52, 2] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SUB-BORROW-SEEDED",
+      "function_id": "MOD00_FNAFA4",
+      "spec_item": "SPEC-reset-048",
+      "start": "reset",
+      "start_pc": "0xAFA4",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [0, 0, 1, 0] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка заёма при вычислении 0x0000 - 0x0001.",
+        "expected_snapshot": { "D:0x00..0x03": [255, 255, 1, 0] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-U16-SUB-MIXED-SEEDED",
+      "function_id": "MOD00_FNAFA4",
+      "spec_item": "SPEC-reset-048",
+      "start": "reset",
+      "start_pc": "0xAFA4",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "set_ram": [{ "space": "D", "address": "0x00", "bytes": [0, 128, 255, 127] }],
+      "single_step": 7,
+      "stimulus": {
+        "interpretation": "Изолированная проверка разности 0x8000 - 0x7FFF.",
+        "expected_snapshot": { "D:0x00..0x03": [1, 0, 255, 127] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 4 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-16-ALL-FF-SEEDED",
+      "function_id": "MOD00_FNB987",
+      "spec_item": "SPEC-reset-062",
+      "start": "reset",
+      "start_pc": "0xB987",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF812", "bytes": [90, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255] }],
+      "single_step": 51,
+      "stimulus": {
+        "interpretation": "Изолированная проверка очистки шестнадцати XDATA-байт и сохранения соседних байтов.",
+        "expected_snapshot": { "X:0xF812..0xF823": [90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF812", "length": 18 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-16-ALTERNATING-SEEDED",
+      "function_id": "MOD00_FNB987",
+      "spec_item": "SPEC-reset-062",
+      "start": "reset",
+      "start_pc": "0xB987",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF812", "bytes": [90, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 255] }],
+      "single_step": 51,
+      "stimulus": {
+        "interpretation": "Повторная проверка полной очистки при перемежающемся исходном содержимом.",
+        "expected_snapshot": { "X:0xF812..0xF823": [90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF812", "length": 18 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-16-INCREMENTING-SEEDED",
+      "function_id": "MOD00_FNB987",
+      "spec_item": "SPEC-reset-062",
+      "start": "reset",
+      "start_pc": "0xB987",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF812", "bytes": [90, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 255] }],
+      "single_step": 51,
+      "stimulus": {
+        "interpretation": "Повторная проверка очистки при уникальном содержимом каждой ячейки.",
+        "expected_snapshot": { "X:0xF812..0xF823": [90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF812", "length": 18 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-5-RANGE-ALL-FF-SEEDED",
+      "function_id": "MOD00_FNAC05",
+      "spec_item": "SPEC-reset-063",
+      "start": "reset",
+      "start_pc": "0xAC05",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF850", "bytes": [90, 255, 255, 255, 255, 255, 255, 255, 255, 255] }],
+      "single_step": 18,
+      "stimulus": {
+        "interpretation": "Изолированная проверка очистки пяти XDATA-байтов и сохранения соседей.",
+        "expected_snapshot": { "X:0xF850..0xF859": [90, 0, 0, 0, 0, 0, 255, 255, 255, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF850", "length": 10 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-5-RANGE-ALTERNATING-SEEDED",
+      "function_id": "MOD00_FNAC05",
+      "spec_item": "SPEC-reset-063",
+      "start": "reset",
+      "start_pc": "0xAC05",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF850", "bytes": [90, 0, 255, 0, 255, 0, 255, 0, 255, 255] }],
+      "single_step": 18,
+      "stimulus": {
+        "interpretation": "Повторная проверка очистки при перемежающемся исходном содержимом.",
+        "expected_snapshot": { "X:0xF850..0xF859": [90, 0, 0, 0, 0, 0, 255, 0, 255, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF850", "length": 10 }] }
+    },
+    {
+      "id": "RESET-XDATA-CLEAR-5-RANGE-INCREMENTING-SEEDED",
+      "function_id": "MOD00_FNAC05",
+      "spec_item": "SPEC-reset-063",
+      "start": "reset",
+      "start_pc": "0xAC05",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }, { "name": "DPSEL", "value": "0x00" }],
+      "set_ram": [{ "space": "X", "address": "0xF850", "bytes": [90, 1, 2, 3, 4, 5, 6, 7, 8, 255] }],
+      "single_step": 18,
+      "stimulus": {
+        "interpretation": "Повторная проверка очистки при уникальным исходным содержимом.",
+        "expected_snapshot": { "X:0xF850..0xF859": [90, 0, 0, 0, 0, 0, 6, 7, 8, 255] }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["DPSEL"], "ram": [{ "space": "X", "start": "0xF850", "length": 10 }] }
+    }
+  ]
+}

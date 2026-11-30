@@ -1,0 +1,132 @@
+{
+  "module": "MOD12",
+  "status": "draft",
+  "reference_bin_vectors": [],
+  "source_oracles": [
+    {
+      "id": "MOD12-SRC-01",
+      "contract": "SPEC-ram-002",
+      "status": "unrun",
+      "case": "Confirm exact payload sizes and aggregate preflight for 32x32, four 16x16, and 32x16 maps, including 16-bit cell formats and arithmetic overflow."
+    },
+    {
+      "id": "MOD12-SRC-02",
+      "contract": "SPEC-ram-006",
+      "status": "unrun",
+      "case": "For every active legacy selector classify whether the reader substitutes the 0xFE page, which geometry branch it serves, and whether any extended ROM path bypasses it."
+    },
+    {
+      "id": "MOD12-SRC-03",
+      "contract": "SPEC-ram-001",
+      "status": "unrun",
+      "case": "Validate descriptor source extents, row-major cell offsets, axis extents and data-type bounds for every candidate explicitly enabled in the manifest."
+    },
+    {
+      "id": "MOD12-SRC-04",
+      "contract": "SPEC-ram-007",
+      "status": "unrun",
+      "case": "Reject BIN size/hash mismatch, unknown axis conversion, wrong cell width, address-space confusion, and stale A2L binding before exposing writable metadata."
+    },
+    {
+      "id": "MOD12-SRC-05",
+      "contract": "SPEC-ram-003..005",
+      "status": "unrun",
+      "case": "Verify bank/generation publication protocol with one writer and concurrent bounded readers; all reads must return a single committed generation."
+    },
+    {
+      "id": "MOD12-SRC-06",
+      "contract": "SPEC-ram-005",
+      "status": "unrun",
+      "case": "Inject failure at each transaction validation/apply/commit stage; active payload and generation remain unchanged unless commit publishes once."
+    },
+    {
+      "id": "MOD12-SRC-07",
+      "contract": "SPEC-ram-002",
+      "status": "unrun",
+      "case": "Fail the target linker/budget gate on any overlapping fixed XRAM object, exhausted stack margin, pool overflow, or unapproved external-RAM profile."
+    }
+  ],
+  "dynamic_acceptance": [
+    {
+      "id": "MOD12-DYN-01",
+      "contract": "SPEC-ram-003",
+      "scenario_ids": ["RAMCAP-01"],
+      "stimulus": "Cold-reset a profile with a valid descriptor set and one source read failure injected at each map position.",
+      "observe": "No partially captured map set becomes visible; the reported error and selected safe fallback are deterministic.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-02",
+      "contract": "SPEC-ram-004",
+      "scenario_ids": ["RAMCAP-04", "RAMCAP-05"],
+      "stimulus": "Read one four-corner map while a complete replacement bank is being committed.",
+      "observe": "Each sample uses only the old or new generation and never a mixture; record max reader latency and interrupt state.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-03",
+      "contract": "SPEC-ram-004",
+      "scenario_ids": ["RAMCAP-09"],
+      "stimulus": "Read a control result across a simultaneous multi-map commit.",
+      "observe": "All dependencies use the documented snapshot policy; no torn or cross-generation control output appears.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-04",
+      "contract": "SPEC-ram-005",
+      "scenario_ids": ["RAMCAP-06", "RAMCAP-07"],
+      "stimulus": "Send valid edits, stale-generation edits, invalid range, bad CRC, duplicate transaction, explicit abort, and link loss before commit.",
+      "observe": "Generation increments once only on successful commit; every rejected/aborted path preserves the active bytes.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-05",
+      "contract": "SPEC-ram-005",
+      "scenario_ids": ["RAMCAP-08"],
+      "stimulus": "Reset after edits and after an acknowledged commit.",
+      "observe": "Volatile RAM edits are discarded and the exact selected defaults are reloaded; no undocumented NVM write occurs.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-06",
+      "contract": "SPEC-ram-002",
+      "scenario_ids": ["RAMCAP-02", "RAMCAP-03"],
+      "stimulus": "Build the complete C509 profile with the maximum advertised 2-KiB two-bank payload and all runtime components enabled.",
+      "observe": "Linker map enumerates every memory segment, fixed reservation, stack/high-water margin and overlap check; build fails closed if the profile does not fit.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-07",
+      "contract": "SPEC-ram-006",
+      "scenario_ids": ["RAMCAP-01", "RAMCAP-07"],
+      "stimulus": "Request legacy-window compatibility for a 256-byte map and then for 512-/1024-byte maps.",
+      "observe": "Only a proven compatible one-page reader is routed to 0xFE00; oversized maps are rejected or use the native descriptor path, never wrap at 8 bits.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-08",
+      "contract": "SPEC-ram-007",
+      "scenario_ids": ["RAMCAP-01"],
+      "stimulus": "Generate A2L for a verified BIN and then for a same-size but different-hash BIN.",
+      "observe": "The verified binding emits exact descriptors; the changed image is refused and reports the identity mismatch.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-09",
+      "contract": "SPEC-ram-003..005",
+      "scenario_ids": ["RAMCAP-05", "RAMCAP-09"],
+      "stimulus": "Measure C509 worst-case cycle costs for one-cell, four-corner, 32-byte batch, bank publication and reset rollback under enabled interrupt load.",
+      "observe": "Record bounds per priority context and prove no control-deadline violation or lost event.",
+      "status": "not-run"
+    },
+    {
+      "id": "MOD12-DYN-10",
+      "contract": "SPEC-ram-002",
+      "scenario_ids": ["RAMCAP-10"],
+      "stimulus": "Build the default profile and each explicitly configured optional external-RAM profile, including a missing/mismatched backend configuration.",
+      "observe": "Default build has no external-RAM access; only a matched profile uses the configured range; invalid/missing combinations fail configuration or link, and each build reports its separate complete budget.",
+      "status": "not-run"
+    }
+  ],
+  "scenario_status_changes": []
+}

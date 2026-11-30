@@ -1,0 +1,86 @@
+[
+  {
+    "id": "RESET-TF1-LAUNCH-ELAPSED-ZERO-01",
+    "function_id": "MOD00_FN061D",
+    "spec_item": "SPEC-reset-007",
+    "branch": "launch-counter-zero-is-not-started-by-timer1",
+    "start": "reset",
+    "start_pc": "0x064F",
+    "set_ram": [
+      {"space": "I", "address": "0x4A", "bytes": [0]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded immediately before the Timer-1 launch-counter read.",
+      "expected_snapshot": {"PC": "0xFF000658", "I:0x4A": "0x00"}
+    },
+    "breakpoints": ["0x0658"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [{"space": "I", "start": "0x4A", "length": 1}]
+    },
+    "notes": [
+      "The instruction window is entered directly; this does not prove natural Timer-1 cadence or launch-mode admission."
+    ]
+  },
+  {
+    "id": "RESET-TF1-LAUNCH-ELAPSED-PRE-SATURATION-01",
+    "function_id": "MOD00_FN061D",
+    "spec_item": "SPEC-reset-007",
+    "branch": "launch-counter-fe-increments-to-ff",
+    "start": "reset",
+    "start_pc": "0x064F",
+    "set_ram": [
+      {"space": "I", "address": "0x4A", "bytes": [254]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded immediately before the Timer-1 launch-counter read.",
+      "expected_snapshot": {"PC": "0xFF000658", "I:0x4A": "0xFF"}
+    },
+    "breakpoints": ["0x0658"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [{"space": "I", "start": "0x4A", "length": 1}]
+    },
+    "notes": [
+      "The instruction window is entered directly; this does not prove natural Timer-1 cadence or launch-mode admission."
+    ]
+  },
+  {
+    "id": "RESET-TF1-LAUNCH-ELAPSED-SATURATED-01",
+    "function_id": "MOD00_FN061D",
+    "spec_item": "SPEC-reset-007",
+    "branch": "launch-counter-ff-does-not-wrap-to-zero",
+    "start": "reset",
+    "start_pc": "0x064F",
+    "set_ram": [
+      {"space": "I", "address": "0x4A", "bytes": [255]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded immediately before the Timer-1 launch-counter read.",
+      "expected_snapshot": {"PC": "0xFF000658", "I:0x4A": "0xFF"}
+    },
+    "breakpoints": ["0x0658"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [{"space": "I", "start": "0x4A", "length": 1}]
+    },
+    "notes": [
+      "The instruction window is entered directly; this does not prove natural Timer-1 cadence or launch-mode admission."
+    ]
+  }
+]

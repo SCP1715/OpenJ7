@@ -1,0 +1,40 @@
+{
+  "id": "synthetic-error-list-full-64",
+  "start": "reset",
+  "checkpoint_sequence": [
+    {
+      "id": "before-error-list",
+      "breakpoint": "0x4556",
+      "actions_after_snapshot": {
+        "set_ram": [
+          {
+            "space": "X",
+            "address": "0xF512",
+            "bytes": [
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160,
+              160, 160, 160, 160, 160, 160, 160, 160
+            ]
+          }
+        ]
+      }
+    },
+    { "id": "after-error-list", "breakpoint": "0xC155" }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "DPSEL", "DPL", "DPH"],
+    "ram": [
+      { "space": "I", "start": "0x93", "length": 1 },
+      { "space": "X", "start": "0xF400", "length": 256 },
+      { "space": "X", "start": "0xF512", "length": 64 }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "RESET-COMSET-ISR-PHASE-0-01",
+    "function_id": "MOD00_FN4A6C",
+    "spec_item": "SPEC-reset-036",
+    "branch": "BB_4A6C->0x4A8E-fallthrough",
+    "start": "reset",
+    "start_pc": "0x4A6C",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x67", "bytes": [0]},
+      {"space": "X", "address": "0xF8A2", "bytes": [48, 2]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "COMSETL", "value": "0xF0"},
+      {"name": "COMSETH", "value": "0x10"},
+      {"name": "PSW", "value": "0x00"},
+      {"name": "ACC", "value": "0x5A"},
+      {"name": "DPL", "value": "0x34"},
+      {"name": "DPH", "value": "0x12"}
+    ],
+    "set_port": [{"name": "P5", "value": "0xFF"}],
+    "stimulus": {
+      "profile": "Debugger-forced entry at compare-set vector handler; 16-bit interval addition carries from low to high byte.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "I:0x67": "0x01",
+        "COMSETL": "0x20", "COMSETH": "0x13", "P5": "0xFB",
+        "PSW": "0x00", "ACC": "0x5A", "DPL": "0x34", "DPH": "0x12"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "COMSETL", "COMSETH", "PSW", "ACC", "DPL", "DPH"],
+      "ports": ["P5"],
+      "ram": [{"space": "I", "start": "0x67", "length": 1}]
+    }
+  },
+  {
+    "id": "RESET-COMSET-ISR-PHASE-2-01",
+    "function_id": "MOD00_FN4A6C",
+    "spec_item": "SPEC-reset-036",
+    "branch": "BB_4A8E->0x4A91-fallthrough",
+    "start": "reset",
+    "start_pc": "0x4A6C",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x67", "bytes": [2]},
+      {"space": "X", "address": "0xF8A4", "bytes": [69, 0]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "COMSETL", "value": "0x05"},
+      {"name": "COMSETH", "value": "0x12"},
+      {"name": "PSW", "value": "0x00"},
+      {"name": "ACC", "value": "0x5A"},
+      {"name": "DPL", "value": "0x34"},
+      {"name": "DPH", "value": "0x12"}
+    ],
+    "set_port": [{"name": "P5", "value": "0xFF"}],
+    "stimulus": {
+      "profile": "Debugger-forced entry at compare-set vector handler; phase 2 reads the second little-endian interval and takes the second comparator branch.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "I:0x67": "0x03",
+        "COMSETL": "0x4A", "COMSETH": "0x12", "P5": "0xFD",
+        "PSW": "0x00", "ACC": "0x5A", "DPL": "0x34", "DPH": "0x12"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "COMSETL", "COMSETH", "PSW", "ACC", "DPL", "DPH"],
+      "ports": ["P5"],
+      "ram": [{"space": "I", "start": "0x67", "length": 1}]
+    }
+  },
+  {
+    "id": "RESET-COMSET-ISR-PHASE-1-01",
+    "function_id": "MOD00_FN4A6C",
+    "spec_item": "SPEC-reset-036",
+    "branch": "BB_4A8E->0x4AA6-taken",
+    "start": "reset",
+    "start_pc": "0x4A6C",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x67", "bytes": [1]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "COMSETL", "value": "0xF0"},
+      {"name": "COMSETH", "value": "0x12"},
+      {"name": "PSW", "value": "0x00"},
+      {"name": "ACC", "value": "0x5A"},
+      {"name": "DPL", "value": "0x34"},
+      {"name": "DPH", "value": "0x12"}
+    ],
+    "set_port": [{"name": "P5", "value": "0xFF"}],
+    "stimulus": {
+      "profile": "Debugger-forced entry at compare-set vector handler; an unhandled phase adds the fixed 0x0028 modulo-16-bit interval.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "I:0x67": "0x02",
+        "COMSETL": "0x18", "COMSETH": "0x13", "P5": "0xF9",
+        "PSW": "0x00", "ACC": "0x5A", "DPL": "0x34", "DPH": "0x12"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "COMSETL", "COMSETH", "PSW", "ACC", "DPL", "DPH"],
+      "ports": ["P5"],
+      "ram": [{"space": "I", "start": "0x67", "length": 1}]
+    }
+  },
+  {
+    "id": "RESET-COMSET-ISR-PHASE-WRAP-01",
+    "function_id": "MOD00_FN4A6C",
+    "spec_item": "SPEC-reset-036",
+    "branch": "BB_4A8E->0x4AA6-taken",
+    "start": "reset",
+    "start_pc": "0x4A6C",
+    "set_ram": [
+      {"space": "I", "address": "0xC4", "bytes": [52, 18]},
+      {"space": "I", "address": "0x67", "bytes": [255]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "COMSETL", "value": "0xF0"},
+      {"name": "COMSETH", "value": "0xFF"},
+      {"name": "PSW", "value": "0x00"},
+      {"name": "ACC", "value": "0x5A"},
+      {"name": "DPL", "value": "0x34"},
+      {"name": "DPH", "value": "0x12"}
+    ],
+    "set_port": [{"name": "P5", "value": "0xFF"}],
+    "stimulus": {
+      "profile": "Debugger-forced entry at compare-set vector handler; verifies both 16-bit timer overflow and modulo-four phase wrap.",
+      "expected_snapshot": {
+        "PC": "0xFF001234", "SP": "0xC3", "I:0x67": "0x00",
+        "COMSETL": "0x18", "COMSETH": "0x00", "P5": "0xF9",
+        "PSW": "0x00", "ACC": "0x5A", "DPL": "0x34", "DPH": "0x12"
+      }
+    },
+    "breakpoints": ["0x1234"],
+    "snapshot": {
+      "pc": true, "cycle": true,
+      "sfr": ["SP", "COMSETL", "COMSETH", "PSW", "ACC", "DPL", "DPH"],
+      "ports": ["P5"],
+      "ram": [{"space": "I", "start": "0x67", "length": 1}]
+    }
+  }
+]

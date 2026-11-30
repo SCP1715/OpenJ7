@@ -1,0 +1,32 @@
+{
+  "id": "STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-01",
+  "function_id": "MOD00_FNDF24",
+  "function_ids": ["MOD02_FN05"],
+  "spec_item": "SPEC-reset-004",
+  "spec_items": ["SPEC-reset-004", "SPEC-reset-005"],
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": ["Reset naturally through foreground admission and sample each instruction boundary around WDT/SWDT service."],
+    "sample": "ordered PC, approximate cycle, scheduler latch, IEN0, IEN1, and WDTREL"
+  },
+  "checkpoint_sequence": [
+    {"id": "FOREGROUND_ADMISSION", "breakpoint": "0x2130"},
+    {"id": "WDT_BEFORE_SET", "breakpoint": "0x2132"},
+    {"id": "SWDT_BEFORE_SET", "breakpoint": "0x2134"},
+    {"id": "AFTER_SWDT", "breakpoint": "0x2136"},
+    {"id": "AFTER_FIRST_FLAG_COPY", "breakpoint": "0x2138"},
+    {"id": "AFTER_FIRST_FLAG_PUBLISH", "breakpoint": "0x213A"},
+    {"id": "AFTER_SECOND_FLAG_READ", "breakpoint": "0x213C"},
+    {"id": "BEFORE_TASK_INITIALIZER_CALL", "breakpoint": "0x213E"},
+    {"id": "AFTER_TASK_INITIALIZER_CALL", "breakpoint": "0x2141"}
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "WDTREL"],
+    "ram": [{"space": "I", "start": "0x29"}]
+  }
+}

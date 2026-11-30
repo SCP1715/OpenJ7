@@ -1,0 +1,164 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-HSP-PACKET-PUBLISH-DIVISIBLE-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x02C4",
+      "set_ram": [
+        {"space": "I", "address": "0x18", "bytes": [0, 0, 16, 1, 0, 0, 0, 0]},
+        {"space": "I", "address": "0x26", "bytes": [128]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x51", "bytes": [0]},
+        {"space": "I", "address": "0x61", "bytes": [221]},
+        {"space": "I", "address": "0xB0", "bytes": [0, 0, 0, 0, 0, 0]},
+        {"space": "X", "address": "0xF88F", "bytes": [170]},
+        {"space": "X", "address": "0xF991", "bytes": [187, 204]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 0, 0, 0, 0, 0, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "after-count-publication",
+          "breakpoint": "0x0333",
+          "expected_snapshot": {
+            "PC": "0xFF000333",
+            "I:0x51": 9,
+            "I:0xB0..0xB5": [16, 1, 0, 0, 0, 0],
+            "X:0xF8D0..0xF8D8": [165, 90, 1, 16, 1, 170, 221, 187, 204]
+          }
+        },
+        {
+          "id": "after-pointer-and-transmit-arming",
+          "breakpoint": "0x0346",
+          "expected_snapshot": {
+            "PC": "0xFF000346",
+            "I:0x51": 9,
+            "I:0x2F": 230,
+            "I:0x78": 0,
+            "X:0xF8D0..0xF8D8": [165, 90, 1, 16, 1, 170, 221, 187, 204],
+            "S0CON": 18,
+            "DPSEL": 5
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "S0CON"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0xB0", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at the reference-BIN HSP serializer body (PC 0x02C4), register bank 3 and explicit IDATA/XDATA sentinels",
+        "purpose": "Exercise the reference-BIN HSP packet serializer's threshold-pass, fixed-count publication, pointer selection, and UART transmit arming as an isolated instruction-level producer probe.",
+        "limitation": "The entry, banked registers, threshold state, and packet sentinels are debugger-seeded. This does not establish natural EX6 reachability, live UART/HSP overlap, consumer interleaving, packet wire order, or fitted-board behavior."
+      }
+    },
+    {
+      "id": "RESET-HSP-PACKET-PUBLISH-DIVIDER-CONTROL-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x02C4",
+      "set_ram": [
+        {"space": "I", "address": "0x18", "bytes": [0, 0, 16, 1, 0, 0, 1, 1]},
+        {"space": "I", "address": "0x26", "bytes": [128]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x51", "bytes": [5]},
+        {"space": "I", "address": "0x78", "bytes": [165]},
+        {"space": "I", "address": "0xB0", "bytes": [1, 2, 3, 4, 5, 6]},
+        {"space": "X", "address": "0xF88F", "bytes": [170]},
+        {"space": "X", "address": "0xF991", "bytes": [187, 204]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 0, 0, 0, 0, 0, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0x0346"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "S0CON"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0xB0", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at the reference-BIN HSP serializer body (PC 0x02C4), register bank 3 and explicit IDATA/XDATA sentinels",
+        "purpose": "Check the serializer's R7 modulo-3 reject path and show that it leaves queue count, accumulators, and packet bytes untouched.",
+        "expected_snapshot": {
+          "PC": "0xFF000346",
+          "I:0x51": 5,
+          "I:0x78": 165,
+          "I:0xB0..0xB5": [1, 2, 3, 4, 5, 6],
+          "X:0xF8D0..0xF8D8": [165, 90, 0, 0, 0, 0, 0, 187, 204],
+          "S0CON": 0
+        },
+        "limitation": "This is a debugger-seeded local divider-control probe. It does not prove natural EX6 cadence or any queue race."
+      }
+    },
+    {
+      "id": "RESET-HSP-UART-CONSUMER-FIRST-BYTE-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xCB9D",
+      "set_ram": [
+        {"space": "I", "address": "0x51", "bytes": [9]},
+        {"space": "I", "address": "0xC4", "bytes": [16, 1, 0, 0, 0, 5]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "DPH", "value": "0xF8"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "SP", "value": "0xC9"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0xCBB3"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPSEL", "DPL", "DPH"],
+        "ram": [
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0xC4", "length": 6},
+          {"space": "X", "start": "0xF8D0", "length": 9}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; debugger-seeded entry at reference UART0 TX consumer PC 0xCB9D with a synthetic post-prologue stack and bank-7 packet pointer",
+        "purpose": "Verify one local TX consumer step: read the first packet byte through bank-7 DPTR, write S0BUF, advance the pointer, and decrement the shared count.",
+        "expected_snapshot": {
+          "PC": "0xFF00CBB3",
+          "I:0x51": 8,
+          "DPSEL": 7,
+          "DPL": 1,
+          "DPH": 248
+        },
+        "limitation": "The UART entry, saved stack frame, queue count, and pointer are debugger-seeded. This verifies one local consumer step only, not a natural TX interrupt, complete packet transmission, EX6 overlap, or electrical wire output."
+      }
+    }
+  ]
+}

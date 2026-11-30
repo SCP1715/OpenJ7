@@ -1,0 +1,34 @@
+{
+  "id": "STARTUP-COMPARE-DEFAULT-PATH-NATURAL-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-018",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "checkpoint_sequence": [
+    {"id": "compare-mode-test", "breakpoint": "0x20D5"},
+    {"id": "selected-default-path", "breakpoint": "0x20FC"},
+    {"id": "scheduler-gate", "breakpoint": "0x212D"},
+    {"id": "first-release", "breakpoint": "0x2130"}
+  ],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": ["RESET; continue naturally through the compare-mode branch to the first scheduler admission"],
+    "sample": "PC, approximate Keil STATES, compare mode, timer/interrupt setup, and pending latch"
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "PSW", "CC4EN", "COMSETL", "COMSETH", "P5", "IEN0", "IEN2"],
+    "ram": [
+      {"space": "I", "start": "0x29", "length": 1},
+      {"space": "I", "start": "0x2B", "length": 2},
+      {"space": "I", "start": "0x4A", "length": 1},
+      {"space": "I", "start": "0x68", "length": 2},
+      {"space": "X", "start": "0xF8A2", "length": 4},
+      {"space": "X", "start": "0xF8C2", "length": 1},
+      {"space": "X", "start": "0xF8D0", "length": 2},
+      {"space": "X", "start": "0xF9A6", "length": 1},
+      {"space": "X", "start": "0xF9B7", "length": 1}
+    ]
+  }
+}

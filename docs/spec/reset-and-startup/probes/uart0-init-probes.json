@@ -1,0 +1,200 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-UART0-INIT-DPSEL0-02",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "start": "reset",
+      "start_pc": "0xBFD6",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [164]},
+        {"space": "I", "address": "0x51", "bytes": [238]},
+        {"space": "I", "address": "0x7E", "bytes": [170]},
+        {"space": "I", "address": "0x92", "bytes": [250]},
+        {"space": "I", "address": "0x93", "bytes": [204]},
+        {"space": "I", "address": "0xA8", "bytes": [171]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "DPH", "value": "0x00"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"},
+        {"name": "PCON", "value": "0x00"},
+        {"name": "ADCON0", "value": "0x00"},
+        {"name": "S0RELL", "value": "0x00"},
+        {"name": "S0RELH", "value": "0x00"},
+        {"name": "IEN0", "value": "0x08"}
+      ],
+      "checkpoint_sequence": [
+        {"id": "pointer-six-loaded", "breakpoint": "0xC005", "expected_snapshot": {
+          "PC": "0xFF00C005", "SP": 198, "DPSEL": 6,
+          "DPH": 247, "DPL": 0, "ACC": 0
+        }},
+        {"id": "pointer-seven-loaded-and-length-cleared", "breakpoint": "0xC016", "expected_snapshot": {
+          "PC": "0xFF00C016", "SP": 198, "DPSEL": 7,
+          "DPH": 246, "DPL": 0, "ACC": 0,
+          "I:0x51": 0, "I:0x92": 0
+        }},
+        {"id": "uart-and-queue-state-initialized", "breakpoint": "0xBFF9", "expected_snapshot": {
+          "PC": "0xFF00BFF9", "SP": 195, "DPSEL": 0,
+          "DPH": 0, "DPL": 0, "ACC": 0,
+          "S0CON": 80, "PCON": 128, "ADCON0": 192,
+          "S0RELL": 208, "S0RELH": 3, "IEN0": 24,
+          "I:0x2F": 165, "I:0x51": 0, "I:0x7E": 0,
+          "I:0x92": 0, "I:0x93": 0, "I:0xA8": 208
+        }}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "DPSEL", "DPH", "DPL", "ACC", "S0CON", "PCON", "ADCON0", "S0RELL", "S0RELH", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x7E", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0x93", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check the ordered UART0 initialization, DPTR6/DPTR7 setup, queue-counter reset, and preservation of a different incoming DPSEL.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      }
+    },
+    {
+      "id": "RESET-UART0-INIT-DPSEL5-02",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "start": "reset",
+      "start_pc": "0xBFD6",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [164]},
+        {"space": "I", "address": "0x51", "bytes": [17]},
+        {"space": "I", "address": "0x7E", "bytes": [34]},
+        {"space": "I", "address": "0x92", "bytes": [51]},
+        {"space": "I", "address": "0x93", "bytes": [68]},
+        {"space": "I", "address": "0xA8", "bytes": [85]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "DPH", "value": "0x00"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"},
+        {"name": "PCON", "value": "0x00"},
+        {"name": "ADCON0", "value": "0x00"},
+        {"name": "S0RELL", "value": "0x00"},
+        {"name": "S0RELH", "value": "0x00"},
+        {"name": "IEN0", "value": "0x08"}
+      ],
+      "checkpoint_sequence": [
+        {"id": "pointer-six-loaded", "breakpoint": "0xC005", "expected_snapshot": {
+          "PC": "0xFF00C005", "SP": 198, "DPSEL": 6,
+          "DPH": 247, "DPL": 0, "ACC": 0
+        }},
+        {"id": "pointer-seven-loaded-and-length-cleared", "breakpoint": "0xC016", "expected_snapshot": {
+          "PC": "0xFF00C016", "SP": 198, "DPSEL": 7,
+          "DPH": 246, "DPL": 0, "ACC": 0,
+          "I:0x51": 0, "I:0x92": 0
+        }},
+        {"id": "uart-and-queue-state-initialized", "breakpoint": "0xBFF9", "expected_snapshot": {
+          "PC": "0xFF00BFF9", "SP": 195, "DPSEL": 5,
+          "DPH": 0, "DPL": 0, "ACC": 0,
+          "S0CON": 80, "PCON": 128, "ADCON0": 192,
+          "S0RELL": 208, "S0RELH": 3, "IEN0": 24,
+          "I:0x2F": 165, "I:0x51": 0, "I:0x7E": 0,
+          "I:0x92": 0, "I:0x93": 0, "I:0xA8": 208
+        }}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "DPSEL", "DPH", "DPL", "ACC", "S0CON", "PCON", "ADCON0", "S0RELL", "S0RELH", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x7E", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0x93", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check that UART0 setup returns to the original DPTR selection while other pending/transmit state is reinitialized.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      }
+    },
+    {
+      "id": "RESET-UART0-INIT-DPSEL7-02",
+      "function_id": "MOD00_FNBFD6",
+      "spec_item": "SPEC-reset-055",
+      "start": "reset",
+      "start_pc": "0xBFD6",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [164]},
+        {"space": "I", "address": "0x51", "bytes": [255]},
+        {"space": "I", "address": "0x7E", "bytes": [102]},
+        {"space": "I", "address": "0x92", "bytes": [153]},
+        {"space": "I", "address": "0x93", "bytes": [136]},
+        {"space": "I", "address": "0xA8", "bytes": [119]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPH", "value": "0x00"},
+        {"name": "DPL", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"},
+        {"name": "PCON", "value": "0x00"},
+        {"name": "ADCON0", "value": "0x00"},
+        {"name": "S0RELL", "value": "0x00"},
+        {"name": "S0RELH", "value": "0x00"},
+        {"name": "IEN0", "value": "0x08"}
+      ],
+      "checkpoint_sequence": [
+        {"id": "pointer-six-loaded", "breakpoint": "0xC005", "expected_snapshot": {
+          "PC": "0xFF00C005", "SP": 198, "DPSEL": 6,
+          "DPH": 247, "DPL": 0, "ACC": 0
+        }},
+        {"id": "pointer-seven-loaded-and-length-cleared", "breakpoint": "0xC016", "expected_snapshot": {
+          "PC": "0xFF00C016", "SP": 198, "DPSEL": 7,
+          "DPH": 246, "DPL": 0, "ACC": 0,
+          "I:0x51": 0, "I:0x92": 0
+        }},
+        {"id": "uart-and-queue-state-initialized", "breakpoint": "0xBFF9", "expected_snapshot": {
+          "PC": "0xFF00BFF9", "SP": 195, "DPSEL": 7,
+          "DPH": 246, "DPL": 0, "ACC": 0,
+          "S0CON": 80, "PCON": 128, "ADCON0": 192,
+          "S0RELL": 208, "S0RELH": 3, "IEN0": 24,
+          "I:0x2F": 165, "I:0x51": 0, "I:0x7E": 0,
+          "I:0x92": 0, "I:0x93": 0, "I:0xA8": 208
+        }}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "DPSEL", "DPH", "DPL", "ACC", "S0CON", "PCON", "ADCON0", "S0RELL", "S0RELH", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x7E", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0x93", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at 0xBFD6, register bank 0",
+        "purpose": "Check that UART0 initialization also preserves the incoming DPSEL value when it is already 7.",
+        "limitation": "Entry state is debugger-seeded. This does not establish startup caller timing, physical baud, external transceiver behavior, or a complete request/response exchange."
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "openj7-j7esa-parity-vectors/v1",
+  "reference": {
+    "name": "J7ESA v0.4.9",
+    "bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "input_encoding": {
+    "adc8": "Нормализованный тестовый код 0..255; в текущем C Sensor_Read_* берёт ADC10 >> 2.",
+    "throttle": "Для вектора используется допущение 0..100% -> 0..255, как в примере запроса; это не подтверждённая калибровка reference BIN.",
+    "map": "Для плановых кодов используется допущение 0..100 kPa -> 0..255; шкала датчика и преобразование reference BIN не подтверждены.",
+    "coolant": "Код АЦП для температуры не выводится без подтверждённой передаточной характеристики датчика.",
+    "rpm": "RPM нельзя подать напрямую в текущий эмулятор: нужны профиль репера, число зубьев, масштаб захвата и последовательность INT6."
+  },
+  "scenarios": [
+    {
+      "id": "idle-850",
+      "label": "Холостой ход",
+      "target": {"rpm": 850, "throttle_percent": 0, "map_kpa": 30, "coolant_c": null},
+      "planned_adc8": {"throttle": 0, "map": 77, "coolant": null},
+      "planned_adc10_for_c_if_adc8_shifted": {"throttle": 0, "map": 308, "coolant": null},
+      "crank_capture_ticks": null,
+      "executable": false
+    },
+    {
+      "id": "medium-load-3000",
+      "label": "Средняя нагрузка",
+      "target": {"rpm": 3000, "throttle_percent": 50, "map_kpa": 60, "coolant_c": null},
+      "planned_adc8": {"throttle": 128, "map": 153, "coolant": null},
+      "planned_adc10_for_c_if_adc8_shifted": {"throttle": 512, "map": 612, "coolant": null},
+      "crank_capture_ticks": null,
+      "executable": false
+    },
+    {
+      "id": "wide-open-6000",
+      "label": "Полная нагрузка",
+      "target": {"rpm": 6000, "throttle_percent": 100, "map_kpa": 100, "coolant_c": null},
+      "planned_adc8": {"throttle": 255, "map": 255, "coolant": null},
+      "planned_adc10_for_c_if_adc8_shifted": {"throttle": 1020, "map": 1020, "coolant": null},
+      "crank_capture_ticks": null,
+      "executable": false
+    },
+    {
+      "id": "cold-start-200",
+      "label": "Холодный пуск",
+      "target": {"rpm": 200, "throttle_percent": 0, "map_kpa": null, "coolant_c": -10},
+      "planned_adc8": {"throttle": 0, "map": null, "coolant": null},
+      "planned_adc10_for_c_if_adc8_shifted": {"throttle": 0, "map": null, "coolant": null},
+      "crank_capture_ticks": null,
+      "executable": false
+    },
+    {
+      "id": "cutoff-7000",
+      "label": "Отсечка",
+      "target": {"rpm": 7000, "throttle_percent": 0, "map_kpa": null, "coolant_c": null},
+      "planned_adc8": {"throttle": 0, "map": null, "coolant": null},
+      "planned_adc10_for_c_if_adc8_shifted": {"throttle": 0, "map": null, "coolant": null},
+      "crank_capture_ticks": null,
+      "executable": false
+    }
+  ],
+  "execution_blockers": [
+    "Указанные MAP ADC-коды являются явной линейной гипотезой, не калибровкой J7ESA.",
+    "Нет подтверждённого преобразования RPM в серию захватов Timer 2 для выбранного типа репера.",
+    "Для -10 C отсутствует подтверждённый ADC-код датчика ОЖ.",
+    "Точки наблюдения топлива/зажигания и их физические единицы не установлены как сквозные выходы reference BIN.",
+    "Текущие Fuel_Calculate и Ignition_Calculate используют mock-координаты и не реализуют полную логику J7ESA."
+  ]
+}

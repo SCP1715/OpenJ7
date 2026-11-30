@@ -1,0 +1,737 @@
+{
+  "schema": "openj7-module-assignment-resolution/v1",
+  "date": "2026-11-03",
+  "method": "Direct caller ownership where singular; known diagnostic descendants resolved by diagnostic call-graph subtree; cross-domain callers stay shared.",
+  "before_unassigned_count": 48,
+  "after_unassigned_count": 0,
+  "resolved_function_count": 48,
+  "counts_by_module": {
+    "crank-sync": 24,
+    "diagnostics": 71,
+    "injection-ignition": 3,
+    "load-fuel": 20,
+    "output-drivers": 18,
+    "protections": 6,
+    "ram-calibration": 8,
+    "reset-and-startup": 99,
+    "sensors": 20,
+    "start-idle": 4,
+    "timer": 24
+  },
+  "resolved_ids": {
+    "diagnostics": [
+      "MOD00_FNC049",
+      "MOD00_FNCD10",
+      "MOD00_FNCD27",
+      "MOD00_FNCD4B",
+      "MOD00_FNCDA1",
+      "MOD00_FNCDC9",
+      "MOD00_FNCDE8",
+      "MOD00_FNCE33",
+      "MOD00_FNCFEF",
+      "MOD00_FND01D",
+      "MOD00_FND04E",
+      "MOD00_FND1FB",
+      "MOD00_FND20C",
+      "MOD00_FND321",
+      "MOD00_FND365",
+      "MOD00_FND676",
+      "MOD00_FND6B9",
+      "MOD00_FND6FC",
+      "MOD00_FND73B",
+      "MOD00_FND77E",
+      "MOD00_FND7C5",
+      "MOD00_FND7F8",
+      "MOD00_FND82D",
+      "MOD00_FND881",
+      "MOD00_FNDA2D",
+      "MOD00_FNDB94",
+      "MOD00_FNDBC1",
+      "MOD00_FNDBEE",
+      "MOD00_FNDC20",
+      "MOD00_FNDC52",
+      "MOD00_FNDC7F",
+      "MOD00_FNDCAC"
+    ],
+    "reset-and-startup": [
+      "MOD00_FNAEFC"
+    ],
+    "shared": [
+      "MOD00_FNAEDB",
+      "MOD00_FNAEF0",
+      "MOD00_FNAFE2",
+      "MOD00_FNB123",
+      "MOD00_FNB16A",
+      "MOD00_FNB1A4",
+      "MOD00_FNB238",
+      "MOD00_FNB7D1",
+      "MOD00_FNB7ED",
+      "MOD00_FNB862",
+      "MOD00_FND8E0",
+      "MOD00_FNDE49",
+      "MOD00_FNDEFC",
+      "MOD00_FNDFBD",
+      "MOD00_FNDFC9"
+    ]
+  },
+  "evidence_by_id": {
+    "MOD00_FNAEDB": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "injection-ignition",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNA817",
+        "MOD00_FNDF24",
+        "MOD00_FNE5B9",
+        "MOD00_FNE778"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNA817,MOD00_FNDF24,MOD00_FNE5B9,MOD00_FNE778"
+      ]
+    },
+    "MOD00_FNAEF0": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "load-fuel",
+        "protections",
+        "reset-and-startup"
+      ],
+      "direct_callers": [
+        "MOD00_FN08F1",
+        "MOD00_FNA817"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FN08F1,MOD00_FNA817"
+      ]
+    },
+    "MOD00_FNAEFC": {
+      "module": "reset-and-startup",
+      "modules": [
+        "reset-and-startup"
+      ],
+      "direct_callers": [
+        "MOD00_FNA817"
+      ],
+      "assignment_evidence": [
+        "callgraph:only-caller-reset-startup:MOD00_FNA817"
+      ]
+    },
+    "MOD00_FNAFE2": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "load-fuel",
+        "protections",
+        "reset-and-startup",
+        "start-idle"
+      ],
+      "direct_callers": [
+        "MOD00_FN08F1",
+        "MOD00_FNAC7E",
+        "MOD00_FNACCE",
+        "MOD00_FNE5B9"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FN08F1,MOD00_FNAC7E,MOD00_FNACCE,MOD00_FNE5B9"
+      ]
+    },
+    "MOD00_FNB123": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB16A": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB1A4": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB238": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB7D1": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB7ED": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNB862": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNC049": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FND11A",
+        "MOD00_FND3A2",
+        "MOD00_FND3CD",
+        "MOD00_FND3F8",
+        "MOD00_FND423",
+        "MOD00_FND44E"
+      ],
+      "assignment_evidence": [
+        "callgraph:all-direct-callers-diagnostics-only"
+      ]
+    },
+    "MOD00_FNCD10": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCD27": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCD4B": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCDA1": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCDC9": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCDE8": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCE33": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNCFEF": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FND01D": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-protocol-subtree:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FND04E": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCDE8"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-error-helper-parent:MOD00_FNCDE8"
+      ]
+    },
+    "MOD00_FND1FB": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FND11A",
+        "MOD00_FND20C",
+        "MOD00_FND28B",
+        "MOD00_FND2D6",
+        "MOD00_FND321",
+        "MOD00_FND365",
+        "MOD00_FND3A2",
+        "MOD00_FND3CD",
+        "MOD00_FND3F8",
+        "MOD00_FND423",
+        "MOD00_FND44E",
+        "MOD00_FND77E",
+        "MOD00_FND82D",
+        "MOD00_FND8E0",
+        "MOD00_FND967",
+        "MOD00_FNDA50",
+        "MOD00_FNDCAC"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-buffer-consumers"
+      ]
+    },
+    "MOD00_FND20C": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCE33"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCE33"
+      ]
+    },
+    "MOD00_FND321": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCE8C"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCE8C"
+      ]
+    },
+    "MOD00_FND365": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCE8C"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCE8C"
+      ]
+    },
+    "MOD00_FND676": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND6B9": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND6FC": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND73B": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND77E": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND7C5": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND7F8": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND82D": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND881": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNCEFB"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNCEFB"
+      ]
+    },
+    "MOD00_FND8E0": {
+      "module": "shared",
+      "modules": [
+        "diagnostics",
+        "reset-and-startup"
+      ],
+      "direct_callers": [
+        "MOD00_FNCC84"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNCC84"
+      ]
+    },
+    "MOD00_FNDA2D": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDA50"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-response-parent:MOD00_FNDA50"
+      ]
+    },
+    "MOD00_FNDB94": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDBC1": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDBEE": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDC20": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDC52": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDC7F": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDCAC": {
+      "module": "diagnostics",
+      "modules": [
+        "diagnostics"
+      ],
+      "direct_callers": [
+        "MOD00_FNDADE"
+      ],
+      "assignment_evidence": [
+        "callgraph:diagnostic-command-parser-subtree:MOD00_FNDADE"
+      ]
+    },
+    "MOD00_FNDE49": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNDEFC": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    },
+    "MOD00_FNDFBD": {
+      "module": "shared",
+      "modules": [
+        "output-drivers",
+        "reset-and-startup"
+      ],
+      "direct_callers": [
+        "MOD00_FN4735"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FN4735"
+      ]
+    },
+    "MOD00_FNDFC9": {
+      "module": "shared",
+      "modules": [
+        "crank-sync",
+        "output-drivers",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "direct_callers": [
+        "MOD00_FNDF24"
+      ],
+      "assignment_evidence": [
+        "callgraph:shared-caller-membership:MOD00_FNDF24"
+      ]
+    }
+  }
+}

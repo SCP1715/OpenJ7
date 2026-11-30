@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "id": "TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "start": "reset",
+      "start_pc": "0x085D",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [0] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка установки RAM_28.3 после принятого результата первой ветви Timer 1",
+        "expected_snapshot": { "D:0x28": 8 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "start": "reset",
+      "start_pc": "0x088D",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [0] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка установки RAM_28.3 после принятого результата альтернативной ветви Timer 1",
+        "expected_snapshot": { "D:0x28": 8 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    }
+  ]
+}

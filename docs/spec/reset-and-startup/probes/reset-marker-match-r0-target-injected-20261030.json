@@ -1,0 +1,127 @@
+[
+  {
+    "id": "RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030",
+    "function_id": "MOD00_FNDF24",
+    "spec_item": "SPEC-reset-019",
+    "branch": null,
+    "start": "reset",
+    "checkpoint_sequence": [
+      {
+        "id": "before-marker-read",
+        "breakpoint": "0x1951",
+        "expected_snapshot": {
+          "PC": "0xFF001951",
+          "X:0xF8C2": "0x00",
+          "I:0x00": "0x00",
+          "I:0x2D": "0x00",
+          "PSW": "0x80"
+        },
+        "actions_after_snapshot": {
+          "set_ram": [
+            {
+              "space": "X",
+              "address": "0xF8C2",
+              "bytes": [85]
+            },
+            {
+              "space": "I",
+              "address": "0x00",
+              "bytes": [45]
+            },
+            {
+              "space": "I",
+              "address": "0x2D",
+              "bytes": [255]
+            }
+          ]
+        }
+      },
+      {
+        "id": "before-marker-branch",
+        "breakpoint": "0x1957",
+        "expected_snapshot": {
+          "PC": "0xFF001957",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x2D",
+          "I:0x2D": "0xFF",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "marker-match-target",
+        "breakpoint": "0x1968",
+        "expected_snapshot": {
+          "PC": "0xFF001968",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x2D",
+          "I:0x2D": "0xFF",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "before-indirect-clear",
+        "breakpoint": "0x196F",
+        "expected_snapshot": {
+          "PC": "0xFF00196F",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x2D",
+          "I:0x2D": "0xFF",
+          "I:0xAB": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      },
+      {
+        "id": "after-indirect-clear",
+        "breakpoint": "0x1970",
+        "expected_snapshot": {
+          "PC": "0xFF001970",
+          "X:0xF8C2": "0x55",
+          "I:0x00": "0x2D",
+          "I:0x2D": "0x00",
+          "I:0xAB": "0x00",
+          "ACC": "0x00",
+          "PSW": "0x80"
+        }
+      }
+    ],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "ram": [
+        {
+          "space": "I",
+          "start": "0x00",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0x2D",
+          "length": 1
+        },
+        {
+          "space": "I",
+          "start": "0xAB",
+          "length": 1
+        },
+        {
+          "space": "X",
+          "start": "0xF8C2",
+          "length": 1
+        }
+      ],
+      "sfr": [
+        "ACC",
+        "PSW",
+        "SP"
+      ]
+    },
+    "stimulus": {
+      "profile": "Reset-started Keil C509-L session; after PC 0x1951 inject marker 0x55, bank-0 R0=0x2D, and IDATA[0x2D]=0xFF.",
+      "purpose": "Verify that marker-match skips the local R0 assignment and the following indirect zero store uses the incoming bank-0 R0 target.",
+      "limitation": "Both marker and R0 are debugger-injected; this proves the instruction path and target dependence, not the natural warm-reset register value or hardware retention."
+    }
+  }
+]

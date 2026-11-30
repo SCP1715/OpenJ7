@@ -1,0 +1,21 @@
+{
+  "id": "RESET-EX6-P1.3-REQUEST-ADMISSION-CONTROL-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "breakpoints": ["0x006B", "0x2130"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "IRCON", "P1"],
+    "ram": []
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L Keil control run with no injected P1.3 pulse.",
+    "purpose": "Determine whether the EX6 vector is reached naturally before the first foreground-entry breakpoint in the control run.",
+    "limitation": "Simulator-only control; it does not establish board wiring or physical signal timing."
+  }
+}

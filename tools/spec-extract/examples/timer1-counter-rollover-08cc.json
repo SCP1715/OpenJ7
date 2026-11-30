@@ -1,0 +1,44 @@
+{
+  "id": "TIMER1-COUNTER-ROLLOVER-08CC-SEEDED",
+  "function_id": "MOD00_FN061D",
+  "spec_item": "SPEC-reset-005",
+  "start": "reset",
+  "start_pc": "0xFF0008CC",
+  "set_ram": [
+    { "space": "I", "address": "0x27", "bytes": [16] },
+    { "space": "I", "address": "0xC0", "bytes": [254, 255, 127] }
+  ],
+  "set_sfr": [
+    { "name": "PSW", "value": "0x00" }
+  ],
+  "set_port": [
+    { "name": "P3", "value": "0x20" }
+  ],
+  "breakpoints": ["0x08DF"],
+  "stimulus": {
+    "debugger_seed": {
+      "I:0x27": "0x10",
+      "I:0xC0..0xC2": ["0xFE", "0xFF", "0x7F"],
+      "PSW": "0x00",
+      "P3_latch": "0x20"
+    },
+    "interpretation": "synthetic instruction-boundary test of the armed Timer-1 increment path; P3 is debugger-seeded SFR state, not an electrical pin stimulus",
+    "expected_snapshot": {
+      "I:0x27": "0x00",
+      "I:0xC0..0xC2": ["0xFF", "0x00", "0x80"],
+      "PSW": "0x00",
+      "P3": "0x20",
+      "PC": "0xFF0008DF"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["PSW"],
+    "ports": ["P3"],
+    "ram": [
+      { "space": "I", "start": "0x27", "length": 1 },
+      { "space": "I", "start": "0xC0", "length": 3 }
+    ]
+  }
+}

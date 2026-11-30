@@ -1,0 +1,23 @@
+%% SPEC-load-016
+flowchart TD
+    START([Вход])
+    S1["Read route bits 'D(0x23).6' and 'D(0x24).6' into carry by OR. 'BR-001' / '0xE168 JNC': условие 'CY=0' (both bits clear); taken → pressure input at '0xE182'; fallthrough → throttle fallback at '0xE16A'. Побочные эффекты: ACC/CY change; neither branch writes RAM yet."]
+    S2["On fallback, read 'CODE(0x7208+D(0x52))', set 'R3' to its value and 'R2=D(0x57)', call the surface reader at '0xA1B1', multiply its byte by 100, and jump to common publication. Побочные эффекты: CODE reads; ACC/B/DPTR/R0..R3/PSW and MDU working state may change; no ADC conversion is performed."]
+    S3["On pressure path, test 'D(0x33)'. 'BR-002' / '0xE184 JNZ': условие 'D(0x33)≠0'; taken → '0xE187'; fallthrough → '0xE186 RET'. Побочные эффекты: taken begins ADC conversion; fallthrough returns with every observed pressure/filter/coordinate output unchanged."]
+    S4["Build the unsigned dividend from 'D(0x7F):D(0x35):D(0x34)', divisor '64×D(0x33)', then issue the C509 32/16 MDU divide. 'BR-003' / '0xE1B1 JZ': условие quotient byte 'MD2==0'; taken → '0xE1B7'; fallthrough → '0xE1B3', substitute '0xFFFF' for the 16-bit quotient. Побочные эффекты: MD0..MD5 are operands/results; R2:R3 receives the low quotient or saturation value; ACC/B/PSW change."]
+    S5["Add little-endian 'CODE(0x609A..0x609B)' to R2:R3 modulo '2^16', load 'CODE(0x6098..0x6099)', and run the MDU 16×16 multiply. 'BR-004' / '0xE1E5 JZ': условие product byte 'MD3==0'; taken → '0xE1EB' and use 'floor(product/256)'; fallthrough → '0xE1E7' and substitute '0xFFFF'. Побочные эффекты: MDU operands are overwritten by result; R0:R1 carries the pressure result."]
+    S6["Publish P to 'D(0x47..0x48)' and 'X(0xF876..0xF877)'. Subtract retained C from P as signed 16-bit, call the signed Q8 multiply helper with 'CODE(0x60E1)', add the signed result to C modulo '2^16', and store C' in 'X(0xF896..0xF897)'. Побочные эффекты: two pressure publications and one filter-state write; ACC/B/PSW/DPTR/R0..R3 and MDU registers are clobbered."]
+    S7["Calculate 'qP=floor(P×3/5)' with the MDU. Subtract '0x04B0'. 'BR-005' / '0xE25E JC': условие subtraction borrows ('qP<0x04B0'); taken → '0xE278' with coordinate 0; fallthrough → '0xE260' and continue. Побочные эффекты: unsigned compare flags and MDU working registers change; the pressure coordinate is not yet written on fallthrough."]
+    S8["On non-borrow, divide the remaining 16-bit value by 8 and multiply by 'CODE(0x5EF4)'. 'BR-006' / '0xE26E JNZ': условие high result byte 'R1≠0'; taken → '0xE276' and cap at '0xF0'; fallthrough → '0xE270'. 'BR-007' / '0xE271 CJNE A,#0xF0': условие 'A≠0xF0'; taken → '0xE274'; fallthrough → '0xE274' as well, with CY=1 iff 'A<0xF0'. At '0xE274', 'BR-008' / 'JC': условие 'A<0xF0'; taken → '0xE278' preserving A; fallthrough → '0xE276' and cap at '0xF0'. Побочные эффекты: comparisons update CY; the taken-below-cap route preserves the candidate, while at/above-cap routes replace it with '0xF0'."]
+    S9["Write the selected coordinate to 'X(0xF89A)'; round coordinate and 'D(0x57)' by adding 8 modulo 256, take their high nibbles, pack coordinate in the high nibble and RPM index in the low nibble, write 'X(0xF88D)', then return at '0xE28F'. Побочные эффекты: final coordinate publications; ACC/B/PSW/DPTR and MDU registers retain working values; stack return address is consumed."]
+    END([Выход])
+    START --> S1
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> END

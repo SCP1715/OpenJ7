@@ -1,0 +1,77 @@
+{
+  "id": "RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDED-01",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "start_pc": "0x39BB",
+  "set_ram": [
+    { "space": "I", "address": "0x21", "bytes": [1] },
+    { "space": "I", "address": "0x23", "bytes": [0] },
+    { "space": "I", "address": "0x24", "bytes": [0] },
+    { "space": "I", "address": "0x25", "bytes": [0] },
+    { "space": "I", "address": "0x28", "bytes": [1] },
+    { "space": "I", "address": "0x29", "bytes": [128] },
+    { "space": "I", "address": "0x2B", "bytes": [2] },
+    { "space": "I", "address": "0x57", "bytes": [64] },
+    { "space": "I", "address": "0x5C", "bytes": [32] },
+    { "space": "I", "address": "0x5D", "bytes": [1] },
+    { "space": "I", "address": "0x5F", "bytes": [0] },
+    { "space": "X", "address": "0xF82E", "bytes": [0, 0] },
+    { "space": "X", "address": "0xF9C2", "bytes": [0] }
+  ],
+  "set_sfr": [
+    { "name": "SP", "value": "0xC3" },
+    { "name": "DPH", "value": "0x63" },
+    { "name": "DPL", "value": "0xD3" },
+    { "name": "IEN0", "value": "0x81" },
+    { "name": "TCON", "value": "0x01" }
+  ],
+  "checkpoint_sequence": [
+    {
+      "id": "old-5f-gate-consumed",
+      "breakpoint": "0x39C1",
+      "expected_snapshot": {
+        "I:0x5D": 1,
+        "I:0x5F": 0,
+        "ACC": 4,
+        "TCON": 1
+      },
+      "actions_after_snapshot": {
+        "set_sfr": [{ "name": "TCON", "value": "0x03" }]
+      }
+    },
+    {
+      "id": "nbl-init-after-forced-ex0",
+      "breakpoint": "0xA5C1",
+      "expected_snapshot": {
+        "I:0x5D": 0,
+        "I:0x5F": 4,
+        "ACC": 0,
+        "TCON": 1
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "SP", "TCON", "IEN0", "DPH", "DPL"],
+    "ram": [
+      { "space": "I", "start": "0x21", "length": 1 },
+      { "space": "I", "start": "0x28", "length": 1 },
+      { "space": "I", "start": "0x29", "length": 1 },
+      { "space": "I", "start": "0x2B", "length": 1 },
+      { "space": "I", "start": "0x57", "length": 1 },
+      { "space": "I", "start": "0x5C", "length": 1 },
+      { "space": "I", "start": "0x5D", "length": 1 },
+      { "space": "I", "start": "0x5F", "length": 1 },
+      { "space": "X", "start": "0xF82E", "length": 2 },
+      { "space": "X", "start": "0xF85C", "length": 2 },
+      { "space": "X", "start": "0xF9C2", "length": 1 }
+    ]
+  },
+  "notes": [
+    "Debugger-seeded instruction-path probe; not a reset-root reachability or physical timing test.",
+    "TCON.0 selects edge-triggered EX0; TCON.1 is set after the 0x5F-derived gate has been evaluated.",
+    "IDATA[0x21].0 selects the DAD filling route; IDATA[0x28].0 requests the EX0 filling update.",
+    "The result is useful only if both requested checkpoints are reached and the snapshots show the EX0 publication before the 0x5D read."
+  ]
+}

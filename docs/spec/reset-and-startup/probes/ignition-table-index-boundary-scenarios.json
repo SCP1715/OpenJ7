@@ -1,0 +1,161 @@
+{
+  "schema": "openj7-manual-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "RESET-IGN-TABLE-INDEX-01-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "start": "reset",
+      "start_pc": "0x3ED0",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x0B"},
+        {"name": "B", "value": "0x0C"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x01", "bytes": [161]},
+        {"space": "D", "address": "0x03", "bytes": [163]},
+        {"space": "D", "address": "0x18", "bytes": [128]},
+        {"space": "D", "address": "0x1B", "bytes": [47]},
+        {"space": "X", "address": "0xF800", "bytes": [0]},
+        {"space": "X", "address": "0xF801", "bytes": [10]}
+      ],
+      "breakpoints": ["0x3F17"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "B", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x80", "length": 4},
+          {"space": "X", "start": "0xF800", "length": 2}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=11, F801=10 gives primary index 1; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 139,
+          "X:0xF800..0xF801": [0, 10]
+        }
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-10-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "start": "reset",
+      "start_pc": "0x3ED0",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x00"},
+        {"name": "B", "value": "0x0C"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x01", "bytes": [161]},
+        {"space": "D", "address": "0x03", "bytes": [163]},
+        {"space": "D", "address": "0x18", "bytes": [128]},
+        {"space": "D", "address": "0x1B", "bytes": [47]},
+        {"space": "X", "address": "0xF800", "bytes": [0]},
+        {"space": "X", "address": "0xF801", "bytes": [2]}
+      ],
+      "breakpoints": ["0x3F17"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "B", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x80", "length": 4},
+          {"space": "X", "start": "0xF800", "length": 2}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=0, F801=2 gives primary index 10; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 235,
+          "X:0xF800..0xF801": [0, 2]
+        }
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-11-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "start": "reset",
+      "start_pc": "0x3ED0",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x09"},
+        {"name": "B", "value": "0x0C"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x01", "bytes": [161]},
+        {"space": "D", "address": "0x03", "bytes": [163]},
+        {"space": "D", "address": "0x18", "bytes": [128]},
+        {"space": "D", "address": "0x1B", "bytes": [47]},
+        {"space": "X", "address": "0xF800", "bytes": [0]},
+        {"space": "X", "address": "0xF801", "bytes": [10]}
+      ],
+      "breakpoints": ["0x3F17"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "B", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x80", "length": 4},
+          {"space": "X", "start": "0xF800", "length": 2}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=9, F801=10 gives primary index 11; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 245,
+          "X:0xF800..0xF801": [0, 10]
+        }
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-00-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "start": "reset",
+      "start_pc": "0x3ED0",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x0A"},
+        {"name": "B", "value": "0x0C"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x01", "bytes": [161]},
+        {"space": "D", "address": "0x03", "bytes": [163]},
+        {"space": "D", "address": "0x18", "bytes": [128]},
+        {"space": "D", "address": "0x1B", "bytes": [47]},
+        {"space": "X", "address": "0xF800", "bytes": [0]},
+        {"space": "X", "address": "0xF801", "bytes": [10]}
+      ],
+      "breakpoints": ["0x3F17"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "B", "IEN0"],
+        "ram": [
+          {"space": "I", "start": "0x80", "length": 4},
+          {"space": "X", "start": "0xF800", "length": 2}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=10, F801=10 gives primary index 0; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 128,
+          "X:0xF800..0xF801": [0, 10]
+        }
+      }
+    }
+  ]
+}

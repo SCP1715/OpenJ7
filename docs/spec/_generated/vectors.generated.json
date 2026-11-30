@@ -1,0 +1,67 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "TOOLING-RESET-SMOKE-01",
+      "function_id": null,
+      "spec_item": null,
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "TOOLING-RESET-SMOKE-01",
+        "start": "reset",
+        "breakpoints": [
+          "0x212D"
+        ],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "SP",
+            "IEN0"
+          ],
+          "ports": [
+            "P3"
+          ],
+          "ram": [
+            {
+              "space": "X",
+              "start": "0xF8C2",
+              "length": 2
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\final-verified\\j7esa_v0.4.9_TOOLING-RESET-SMOKE-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\final-verified\\j7esa_v0.4.9_TOOLING-RESET-SMOKE-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198573,
+          "CYCLE": 3521352,
+          "X_F8C2": 85,
+          "X_F8C3": 0,
+          "SP": 195,
+          "IEN0": 157,
+          "P3": 57
+        },
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured"
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

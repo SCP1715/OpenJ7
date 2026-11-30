@@ -1,0 +1,384 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-004",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "debugger_state_writes": "none; reset and execution breakpoints only",
+        "steps": [
+          "Reset naturally through foreground admission and sample each instruction boundary around WDT/SWDT service."
+        ],
+        "sample": "ordered PC, approximate cycle, scheduler latch, IEN0, IEN1, and WDTREL"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198593,
+          "CYCLE": 3521417,
+          "I_0029": 0,
+          "IEN0": 157,
+          "IEN1": 96,
+          "WDTREL": 226
+        },
+        "checkpoints": [
+          {
+            "id": "FOREGROUND_ADMISSION",
+            "values": {
+              "PC": 4278198576,
+              "CYCLE": 3521354,
+              "I_0029": 1,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "WDT_BEFORE_SET",
+            "values": {
+              "PC": 4278198578,
+              "CYCLE": 3521355,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "SWDT_BEFORE_SET",
+            "values": {
+              "PC": 4278198580,
+              "CYCLE": 3521356,
+              "I_0029": 0,
+              "IEN0": 221,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "AFTER_SWDT",
+            "values": {
+              "PC": 4278198582,
+              "CYCLE": 3521357,
+              "I_0029": 0,
+              "IEN0": 221,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_COPY",
+            "values": {
+              "PC": 4278198584,
+              "CYCLE": 3521358,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_PUBLISH",
+            "values": {
+              "PC": 4278198586,
+              "CYCLE": 3521360,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "AFTER_SECOND_FLAG_READ",
+            "values": {
+              "PC": 4278198588,
+              "CYCLE": 3521361,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "BEFORE_TASK_INITIALIZER_CALL",
+            "values": {
+              "PC": 4278198590,
+              "CYCLE": 3521363,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "AFTER_TASK_INITIALIZER_CALL",
+            "values": {
+              "PC": 4278198593,
+              "CYCLE": 3521417,
+              "I_0029": 0,
+              "IEN0": 157,
+              "IEN1": 96,
+              "WDTREL": 226
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 9,
+        "observed_count": 9,
+        "checkpoints": [
+          {
+            "id": "FOREGROUND_ADMISSION",
+            "expected_pc": "0x2130",
+            "observed_pc": "0x2130",
+            "matches": true
+          },
+          {
+            "id": "WDT_BEFORE_SET",
+            "expected_pc": "0x2132",
+            "observed_pc": "0x2132",
+            "matches": true
+          },
+          {
+            "id": "SWDT_BEFORE_SET",
+            "expected_pc": "0x2134",
+            "observed_pc": "0x2134",
+            "matches": true
+          },
+          {
+            "id": "AFTER_SWDT",
+            "expected_pc": "0x2136",
+            "observed_pc": "0x2136",
+            "matches": true
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_COPY",
+            "expected_pc": "0x2138",
+            "observed_pc": "0x2138",
+            "matches": true
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_PUBLISH",
+            "expected_pc": "0x213A",
+            "observed_pc": "0x213A",
+            "matches": true
+          },
+          {
+            "id": "AFTER_SECOND_FLAG_READ",
+            "expected_pc": "0x213C",
+            "observed_pc": "0x213C",
+            "matches": true
+          },
+          {
+            "id": "BEFORE_TASK_INITIALIZER_CALL",
+            "expected_pc": "0x213E",
+            "observed_pc": "0x213E",
+            "matches": true
+          },
+          {
+            "id": "AFTER_TASK_INITIALIZER_CALL",
+            "expected_pc": "0x2141",
+            "observed_pc": "0x2141",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 12,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [],
+        "run_cycles": 10000000,
+        "checkpoint_sequence": [
+          {
+            "id": "FOREGROUND_ADMISSION",
+            "breakpoint": "0x2130"
+          },
+          {
+            "id": "WDT_BEFORE_SET",
+            "breakpoint": "0x2132"
+          },
+          {
+            "id": "SWDT_BEFORE_SET",
+            "breakpoint": "0x2134"
+          },
+          {
+            "id": "AFTER_SWDT",
+            "breakpoint": "0x2136"
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_COPY",
+            "breakpoint": "0x2138"
+          },
+          {
+            "id": "AFTER_FIRST_FLAG_PUBLISH",
+            "breakpoint": "0x213A"
+          },
+          {
+            "id": "AFTER_SECOND_FLAG_READ",
+            "breakpoint": "0x213C"
+          },
+          {
+            "id": "BEFORE_TASK_INITIALIZER_CALL",
+            "breakpoint": "0x213E"
+          },
+          {
+            "id": "AFTER_TASK_INITIALIZER_CALL",
+            "breakpoint": "0x2141"
+          }
+        ]
+      },
+      "function_ids": [
+        "MOD02_FN05"
+      ],
+      "observations": [
+        {
+          "checkpoint": "FOREGROUND_ADMISSION",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 3521354,
+            "I_0029": 1,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "WDT_BEFORE_SET",
+          "values": {
+            "PC": "0xFF002132",
+            "CYCLE": 3521355,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "SWDT_BEFORE_SET",
+          "values": {
+            "PC": "0xFF002134",
+            "CYCLE": 3521356,
+            "I_0029": 0,
+            "IEN0": 221,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "AFTER_SWDT",
+          "values": {
+            "PC": "0xFF002136",
+            "CYCLE": 3521357,
+            "I_0029": 0,
+            "IEN0": 221,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "AFTER_FIRST_FLAG_COPY",
+          "values": {
+            "PC": "0xFF002138",
+            "CYCLE": 3521358,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "AFTER_FIRST_FLAG_PUBLISH",
+          "values": {
+            "PC": "0xFF00213A",
+            "CYCLE": 3521360,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "AFTER_SECOND_FLAG_READ",
+          "values": {
+            "PC": "0xFF00213C",
+            "CYCLE": 3521361,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "BEFORE_TASK_INITIALIZER_CALL",
+          "values": {
+            "PC": "0xFF00213E",
+            "CYCLE": 3521363,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "AFTER_TASK_INITIALIZER_CALL",
+          "values": {
+            "PC": "0xFF002141",
+            "CYCLE": 3521417,
+            "I_0029": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "WDTREL": 226
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 9 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "The result is limited to the reset-started Keil C509-L simulator profile; it does not establish ECU wall time or physical board behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_STARTUP-FOREGROUND-WATCHDOG-MICROSEQUENCE-RESET-.log",
+        "project": "C:\\OpenJ7RefSimProbe\\timer1-pass-order-20261029\\pass-order.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "27980BBFCC59543BA105BCAF7BC016CDCB9658A323E891608EDE536A4A2FAC9A",
+        "log_sha256": "C0A63CDF95B3030D556614D1F9204BAFA64F2272B43C755CE295CCE868D20CC4",
+        "project_sha256": "F15F73514083D46990A52ED9AD9AF3255E4BFA61122553572FB638B0EB758669",
+        "project_options": "C:\\OpenJ7RefSimProbe\\timer1-pass-order-20261029\\pass-order.uvopt",
+        "project_options_sha256": "D82ACD5BED5CDDB543BE53C6928037ED25AB4C946D4714153632C5219C215030"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

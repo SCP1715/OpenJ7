@@ -1,0 +1,793 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-IGN-TABLE-INDEX-01-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=11, F801=10 gives primary index 1; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 139,
+          "X:0xF800..0xF801": [
+            0,
+            10
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-01-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-01-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278206231,
+          "CYCLE": 57,
+          "I_0080": 47,
+          "I_0081": 139,
+          "I_0082": 163,
+          "I_0083": 161,
+          "X_F800": 0,
+          "X_F801": 10,
+          "SP": 195,
+          "PSW": 153,
+          "ACC": 47,
+          "B": 139,
+          "IEN0": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "I:0x81": {
+            "expected": [
+              139
+            ],
+            "observed": [
+              139
+            ],
+            "matches": true
+          },
+          "X:0xF800..0xF801": {
+            "expected": [
+              0,
+              10
+            ],
+            "observed": [
+              0,
+              10
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x3ED0",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x01",
+              "bytes": [
+                161
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x03",
+              "bytes": [
+                163
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x18",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x1B",
+              "bytes": [
+                47
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF800",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF801",
+              "bytes": [
+                10
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x18"
+            },
+            {
+              "name": "ACC",
+              "value": "0x0B"
+            },
+            {
+              "name": "B",
+              "value": "0x0C"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x3F17"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF003F17",
+            "CYCLE": 57,
+            "I_0080": 47,
+            "I_0081": 139,
+            "I_0082": 163,
+            "I_0083": 161,
+            "X_F800": 0,
+            "X_F801": 10,
+            "SP": 195,
+            "PSW": 153,
+            "ACC": 47,
+            "B": 139,
+            "IEN0": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF003F17 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-01-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-01-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "1FB2CD942596B8B9E3D811125C1EAFFCE6E59A31A663A80D997C9FE90B91C9ED",
+        "log_sha256": "D738CF383FF60EE4309205624F7C2E067FCE5C154FBA31189A3CF821BC3A626E",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-01-01.uvproj",
+        "staged_project_sha256": "FE07BE8FFB7D8CC8EFF391C1AB985F6393CE51F41D22F064C949807DF763458E",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-01-01.uvopt",
+        "staged_project_options_sha256": "7AE63458E81C51C92A4EA4E04D5D071A546B45A70F79430A4BB199E622EA3005"
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-10-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=0, F801=2 gives primary index 10; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 235,
+          "X:0xF800..0xF801": [
+            0,
+            2
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-10-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-10-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278206231,
+          "CYCLE": 59,
+          "I_0080": 46,
+          "I_0081": 235,
+          "I_0082": 163,
+          "I_0083": 161,
+          "X_F800": 0,
+          "X_F801": 2,
+          "SP": 195,
+          "PSW": 152,
+          "ACC": 46,
+          "B": 235,
+          "IEN0": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "I:0x81": {
+            "expected": [
+              235
+            ],
+            "observed": [
+              235
+            ],
+            "matches": true
+          },
+          "X:0xF800..0xF801": {
+            "expected": [
+              0,
+              2
+            ],
+            "observed": [
+              0,
+              2
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x3ED0",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x01",
+              "bytes": [
+                161
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x03",
+              "bytes": [
+                163
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x18",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x1B",
+              "bytes": [
+                47
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF800",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF801",
+              "bytes": [
+                2
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x18"
+            },
+            {
+              "name": "ACC",
+              "value": "0x00"
+            },
+            {
+              "name": "B",
+              "value": "0x0C"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x3F17"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF003F17",
+            "CYCLE": 59,
+            "I_0080": 46,
+            "I_0081": 235,
+            "I_0082": 163,
+            "I_0083": 161,
+            "X_F800": 0,
+            "X_F801": 2,
+            "SP": 195,
+            "PSW": 152,
+            "ACC": 46,
+            "B": 235,
+            "IEN0": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF003F17 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-10-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-10-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "FC7F8F10AD97BD64FC7E77134632CFC294612A875E3BBC9156D8931C4537E41C",
+        "log_sha256": "8924776D9E5BE853D48A3B4A55F15C1F8BCF0345D673B6C10C02652A23511BA2",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-10-01.uvproj",
+        "staged_project_sha256": "69F3F7747C5A76270BD0B80F6BED083BD556BA8ACA982519D067595458E7A067",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-10-01.uvopt",
+        "staged_project_options_sha256": "CD5FA121E503D2623EB74E8E8E0DD745AC36E42E55B1379AFBE7356461BC29AA"
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-11-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=9, F801=10 gives primary index 11; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 245,
+          "X:0xF800..0xF801": [
+            0,
+            10
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-11-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-11-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278206231,
+          "CYCLE": 59,
+          "I_0080": 46,
+          "I_0081": 245,
+          "I_0082": 163,
+          "I_0083": 161,
+          "X_F800": 0,
+          "X_F801": 10,
+          "SP": 195,
+          "PSW": 152,
+          "ACC": 46,
+          "B": 245,
+          "IEN0": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "I:0x81": {
+            "expected": [
+              245
+            ],
+            "observed": [
+              245
+            ],
+            "matches": true
+          },
+          "X:0xF800..0xF801": {
+            "expected": [
+              0,
+              10
+            ],
+            "observed": [
+              0,
+              10
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x3ED0",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x01",
+              "bytes": [
+                161
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x03",
+              "bytes": [
+                163
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x18",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x1B",
+              "bytes": [
+                47
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF800",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF801",
+              "bytes": [
+                10
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x18"
+            },
+            {
+              "name": "ACC",
+              "value": "0x09"
+            },
+            {
+              "name": "B",
+              "value": "0x0C"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x3F17"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF003F17",
+            "CYCLE": 59,
+            "I_0080": 46,
+            "I_0081": 245,
+            "I_0082": 163,
+            "I_0083": 161,
+            "X_F800": 0,
+            "X_F801": 10,
+            "SP": 195,
+            "PSW": 152,
+            "ACC": 46,
+            "B": 245,
+            "IEN0": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF003F17 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-11-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-11-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "CD94511B49F6B20C316D8C47C162292364A157532DDF2681D3F9D95A9E01799E",
+        "log_sha256": "2EE044ED6F5B851FBEB0863E01288C04AA2D029D3608625D626DEC666E18B8BC",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-11-01.uvproj",
+        "staged_project_sha256": "64D0FC1906183B2B41D70FECDD4E4738A6F1694D4CD01276318CCA8ECE7F372C",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-11-01.uvopt",
+        "staged_project_options_sha256": "0653644F4E87DA79E575AB42301AD3D9C8E2DCE14E137566EAF9A90E0FC9BB3E"
+      }
+    },
+    {
+      "id": "RESET-IGN-TABLE-INDEX-00-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-029",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded modulo-12 boundary; r=10, F801=10 gives primary index 0; not natural producer reachability.",
+        "expected_snapshot": {
+          "I:0x81": 128,
+          "X:0xF800..0xF801": [
+            0,
+            10
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-00-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-00-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278206231,
+          "CYCLE": 57,
+          "I_0080": 47,
+          "I_0081": 128,
+          "I_0082": 163,
+          "I_0083": 161,
+          "X_F800": 0,
+          "X_F801": 10,
+          "SP": 195,
+          "PSW": 153,
+          "ACC": 47,
+          "B": 128,
+          "IEN0": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "I:0x81": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          },
+          "X:0xF800..0xF801": {
+            "expected": [
+              0,
+              10
+            ],
+            "observed": [
+              0,
+              10
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x3ED0",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x01",
+              "bytes": [
+                161
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x03",
+              "bytes": [
+                163
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x18",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x1B",
+              "bytes": [
+                47
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF800",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF801",
+              "bytes": [
+                10
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "PSW",
+              "value": "0x18"
+            },
+            {
+              "name": "ACC",
+              "value": "0x0A"
+            },
+            {
+              "name": "B",
+              "value": "0x0C"
+            },
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x3F17"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF003F17",
+            "CYCLE": 57,
+            "I_0080": 47,
+            "I_0081": 128,
+            "I_0082": 163,
+            "I_0083": 161,
+            "X_F800": 0,
+            "X_F801": 10,
+            "SP": 195,
+            "PSW": 153,
+            "ACC": 47,
+            "B": 128,
+            "IEN0": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF003F17 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-00-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-IGN-TABLE-INDEX-00-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "2439E207812C0800F45B40F3E26D7B91DE9443F28A4FD94DF9DE2A7315A2D73F",
+        "log_sha256": "9F45316E7B418940ADA8EB409C12D97400086CA80CF7B3945905533129A96CEC",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-00-01.uvproj",
+        "staged_project_sha256": "1DD4E0F12500988D9DE927F46F601A8048319212623DAB667CB4BAFC09676DFE",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-IGN-TABLE-INDEX-00-01.uvopt",
+        "staged_project_options_sha256": "07C2AE46CA2C1F1C0176EC72AEB1608B7148A3689BB9604B22DCFA90A3F9FEA0"
+      }
+    }
+  ],
+  "count": 4,
+  "status": "measured"
+}

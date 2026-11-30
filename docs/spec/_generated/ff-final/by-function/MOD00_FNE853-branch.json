@@ -1,0 +1,98 @@
+{
+  "schema": "openj7-final-branch-scenarios/v1",
+  "function_id": "MOD00_FNE853",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNE853-BB_E853-TAKEN",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-final-E853",
+      "branch": "BB_E853->0xE860",
+      "start": "reset",
+      "start_pc": "0xE856",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x01"
+        }
+      ],
+      "breakpoints": [
+        "0xE860"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE856",
+        "instruction": "JNZ 0xE860",
+        "selected_outcome": "taken",
+        "branch_successor": "0xE860",
+        "fallthrough_successor": "0xE858",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNE853-BB_E853-FALLTHROUGH",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-final-E853",
+      "branch": "BB_E853->0xE858",
+      "start": "reset",
+      "start_pc": "0xE856",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ACC",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [
+        "0xE858"
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW"
+        ],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xE856",
+        "instruction": "JNZ 0xE860",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xE860",
+        "fallthrough_successor": "0xE858",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "id": "RESET-TIMER0-NATURAL-RESET-PROBE-01",
+  "function_id": "MOD00_FN000B",
+  "spec_item": "SPEC-reset-and-startup-119",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "run_cycles": 50000000,
+  "tracepoints": [
+    {
+      "id": "timer0-vector-entry",
+      "address": "0x000B",
+      "snapshot": {
+        "sfr": ["SP", "PSW", "IEN0", "TMOD", "TCON", "TL0", "TH0"]
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "IEN0", "TMOD", "TCON", "TL0", "TH0"]
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L reference BIN at 16 MHz; default simulator inputs; no debugger PC, RAM, SFR, port, or analog writes.",
+    "purpose": "Observe whether ordinary reset execution naturally admits Timer-0 interrupt vector 0x000B within 50 million simulator states.",
+    "limitation": "A missing tracepoint is a negative result for this simulator profile only; it does not prove unreachability in other configurations or on hardware."
+  }
+}

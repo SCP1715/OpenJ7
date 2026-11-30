@@ -1,0 +1,70 @@
+{
+  "scenarios": [
+    {
+      "id": "FOREGROUND-SELECT-NO-MATCH-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF004282",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [30, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42E0"],
+      "stimulus": {
+        "debugger_seed": "enter selector with counter 30; incremented value 31 matches none of quotient 10, half-value 15 or original value 30",
+        "interpretation": "instruction-boundary probe of selector fall-through under bank 0; stops before the following unrelated branch",
+        "expected_snapshot": {
+          "D:0x00..0x01": ["0x0F", "0x1E"],
+          "I:0xC0..0xC2": ["0x11", "0x22", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x1F", "0xEE"],
+          "PC": "0xFF0042E0"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 2 },
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "FOREGROUND-SELECT-WRAP-NO-MATCH-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF004282",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [255, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42E0"],
+      "stimulus": {
+        "debugger_seed": "enter selector with counter 0xFF; 8-bit increment wraps to zero and matches none of quotient 10, half-value 15 or original value 30",
+        "interpretation": "instruction-boundary probe of selector fall-through after modulo-256 increment under bank 0",
+        "expected_snapshot": {
+          "D:0x00..0x01": ["0x0F", "0x1E"],
+          "I:0xC0..0xC2": ["0x11", "0x22", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x00", "0xEE"],
+          "PC": "0xFF0042E0"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 2 },
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    }
+  ]
+}

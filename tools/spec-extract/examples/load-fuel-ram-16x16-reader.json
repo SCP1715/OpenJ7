@@ -1,0 +1,193 @@
+{
+  "scenarios": [
+    {
+      "id": "LOAD-RAM-16X16-EXACT-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "start": "reset",
+      "start_pc": "0xFF00B0AA",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [165, 90, 0, 0, 0, 0] },
+        { "space": "X", "address": "0xFE00", "bytes": [10] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x00" },
+        { "name": "DPH", "value": "0xFE" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "breakpoints": ["0xB0C5"],
+      "stimulus": {
+        "interpretation": "Debugger-seeded exact XDATA cell at FE:00; synthetic affine surface z=10+3*x+5*y.",
+        "expected_snapshot": {
+          "PC": "0xFF00B0C5",
+          "ACC": "0x0A",
+          "DPL": "0x00",
+          "DPH": "0xFE",
+          "D:0x00": "0xA5",
+          "D:0x01": "0x5A",
+          "D:0x02": "0x00",
+          "D:0x03": "0x00",
+          "D:0x04": "0x00",
+          "X:0xFE00": "0x0A"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "SYSCON"],
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 6 },
+          { "space": "X", "start": "0xFE00", "length": 1 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-X-FRACTION-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "start": "reset",
+      "start_pc": "0xFF00B0AA",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 56, 0, 0, 0] },
+        { "space": "X", "address": "0xFE03", "bytes": [19] },
+        { "space": "X", "address": "0xFE04", "bytes": [22] },
+        { "space": "X", "address": "0xFE13", "bytes": [24] },
+        { "space": "X", "address": "0xFE14", "bytes": [27] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x00" },
+        { "name": "DPH", "value": "0xFE" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "breakpoints": ["0xB115"],
+      "stimulus": {
+        "interpretation": "x index 3/fraction 8 and y index 0/fraction 0 on seeded affine cells; weighted result is 0x1480.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x14",
+          "DPL": "0x03",
+          "DPH": "0xFE",
+          "D:0x00": "0x80",
+          "D:0x01": "0x0B",
+          "D:0x02": "0x08",
+          "D:0x03": "0x10",
+          "D:0x04": "0x03",
+          "X:0xFE03": "0x13",
+          "X:0xFE04": "0x16",
+          "X:0xFE13": "0x18",
+          "X:0xFE14": "0x1B"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "SYSCON"],
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 6 },
+          { "space": "X", "start": "0xFE03", "length": 2 },
+          { "space": "X", "start": "0xFE13", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-Y-FRACTION-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "start": "reset",
+      "start_pc": "0xFF00B0AA",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 0, 72, 0, 0] },
+        { "space": "X", "address": "0xFE40", "bytes": [30] },
+        { "space": "X", "address": "0xFE41", "bytes": [33] },
+        { "space": "X", "address": "0xFE50", "bytes": [35] },
+        { "space": "X", "address": "0xFE51", "bytes": [38] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x00" },
+        { "name": "DPH", "value": "0xFE" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "breakpoints": ["0xB115"],
+      "stimulus": {
+        "interpretation": "x index 0/fraction 0 and y index 4/fraction 8 on seeded affine cells; weighted result is 0x2080.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x20",
+          "DPL": "0x40",
+          "DPH": "0xFE",
+          "D:0x00": "0x80",
+          "D:0x01": "0x11",
+          "D:0x02": "0x00",
+          "D:0x03": "0x08",
+          "D:0x04": "0x40",
+          "X:0xFE40": "0x1E",
+          "X:0xFE41": "0x21",
+          "X:0xFE50": "0x23",
+          "X:0xFE51": "0x26"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "SYSCON"],
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 6 },
+          { "space": "X", "start": "0xFE40", "length": 2 },
+          { "space": "X", "start": "0xFE50", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-RAM-16X16-BILINEAR-SEEDED-01",
+      "function_id": "MOD00_FNB0AA",
+      "spec_item": "SPEC-load-014",
+      "start": "reset",
+      "start_pc": "0xFF00B0AA",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 53, 71, 0, 0] },
+        { "space": "X", "address": "0xFE43", "bytes": [39] },
+        { "space": "X", "address": "0xFE44", "bytes": [42] },
+        { "space": "X", "address": "0xFE53", "bytes": [44] },
+        { "space": "X", "address": "0xFE54", "bytes": [47] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x00" },
+        { "name": "DPH", "value": "0xFE" },
+        { "name": "SYSCON", "value": "0xA1" }
+      ],
+      "breakpoints": ["0xB115"],
+      "stimulus": {
+        "interpretation": "x index 3/fraction 5 and y index 4/fraction 7 on seeded affine cells; weighted result is 0x2A20.",
+        "expected_snapshot": {
+          "PC": "0xFF00B115",
+          "ACC": "0x2A",
+          "DPL": "0x43",
+          "DPH": "0xFE",
+          "D:0x00": "0x20",
+          "D:0x01": "0x1B",
+          "D:0x02": "0x05",
+          "D:0x03": "0x09",
+          "D:0x04": "0x43",
+          "X:0xFE43": "0x27",
+          "X:0xFE44": "0x2A",
+          "X:0xFE53": "0x2C",
+          "X:0xFE54": "0x2F"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH", "SYSCON"],
+        "ram": [
+          { "space": "D", "start": "0x00", "length": 6 },
+          { "space": "X", "start": "0xFE43", "length": 2 },
+          { "space": "X", "start": "0xFE53", "length": 2 }
+        ]
+      }
+    }
+  ]
+}

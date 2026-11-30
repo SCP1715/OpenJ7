@@ -1,0 +1,72 @@
+{
+  "id": "RESET-LAUNCH-AGE-TIMER1-PREEMPT-ARM-01",
+  "function_id": "MOD00_FNDF24",
+  "function_ids": ["MOD00_FNDF24", "MOD00_FN061D"],
+  "spec_item": "SPEC-reset-007",
+  "branch": "timer1-preempts-after-zero-age-snapshot",
+  "start": "reset",
+  "start_pc": "0x2165",
+  "set_ram": [
+    {"space": "I", "address": "0x46", "bytes": [1]},
+    {"space": "I", "address": "0x4A", "bytes": [0]}
+  ],
+  "set_sfr": [
+    {"name": "SP", "value": "0xC3"},
+    {"name": "PSW", "value": "0x00"},
+    {"name": "IEN0", "value": "0x88"},
+    {"name": "TCON", "value": "0x40"}
+  ],
+  "checkpoint_sequence": [
+    {
+      "id": "foreground-has-snapshotted-zero",
+      "breakpoint": "0x2167",
+      "expected_snapshot": {
+        "PC": "0xFF002167",
+        "ACC": 0,
+        "I:0x4A": 0,
+        "I:0x46": 1,
+        "TCON": 64,
+        "IEN0": 136
+      },
+      "actions_after_snapshot": {
+        "set_sfr": [{"name": "TCON", "value": "0xC0"}]
+      }
+    },
+    {
+      "id": "timer1-has-advanced-shared-byte",
+      "breakpoint": "0x0658",
+      "expected_snapshot": {
+        "PC": "0xFF000658",
+        "I:0x4A": 0,
+        "I:0x46": 20
+      }
+    },
+    {
+      "id": "foreground-arm-increments-again-from-stale-zero",
+      "breakpoint": "0x216F",
+      "expected_snapshot": {
+        "PC": "0xFF00216F",
+        "I:0x4A": 1
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "ACC", "IEN0", "TCON"],
+    "ram": [
+      {"space": "I", "start": "0x46", "length": 1},
+      {"space": "I", "start": "0x4A", "length": 1},
+      {"space": "I", "start": "0xC4", "length": 8}
+    ]
+  },
+  "stimulus": {
+    "profile": "Debugger-seeded foreground Launch-limit byte-read window with a forced Timer-1 overflow request after the zero value is loaded into ACC.",
+    "purpose": "Measure the source-permitted ordering between the foreground zero-to-one arm and Timer-1's saturating age increment.",
+    "limitation": "The start PC, state, and Timer-1 request are debugger-controlled. This demonstrates one allowed instruction interleave, not its natural frequency or vehicle behavior."
+  },
+  "notes": [
+    "The second checkpoint is inside the Timer-1 handler after its age-byte update; the third is the resumed foreground path after its direct INC IDATA[0x4A].",
+    "Keil STATES is not interpreted as ECU wall time."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FNAE83-BB_AE8B-TAKEN",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "branch": "BB_AE8B->0xAE8B",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "изолированная проверка busy-ветви через именованный SFR",
+        "instruction_pc": "0xAE8B",
+        "instruction": "JB ADCON0.4,0xAE8B",
+        "selected_outcome": "taken",
+        "branch_successor": "0xAE8B",
+        "fallthrough_successor": "0xAE8E",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ADCON0",
+              "value": "0x10"
+            }
+          ]
+        },
+        "interpretation": "single-step одной ветви JB; debugger seed не доказывает генерацию busy аппаратурой АЦП"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\j7esa_v0.4.9_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\j7esa_v0.4.9_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278234766,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0,
+          "ADCON0": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0xAE8B",
+        "observed_pc": "0xAE8E",
+        "matches": false
+      },
+      "oracle_status": "branch-mismatch",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xAE8B",
+        "single_step": 1,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ADCON0",
+              "value": "0x10"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF00AE8E",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0,
+            "ADCON0": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0xAE8B; simulator snapshot observed 0xAE8E.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\j7esa_v0.4.9_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\j7esa_v0.4.9_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "BF3A7340A53C4A64584BF60A3F9A8C69A30FDA2C248B9550AC7B426E19A454BC",
+        "log_sha256": "27AE394FA99B6B739DA26FE2756BED982D4E5EC1E861EB0C1DCE0B91AD033BE2",
+        "project_sha256": "5C90DA41AEAEE1A2CC4DF68522298538EE94AFB4C1DAD858B17220839106BC32",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvopt",
+        "project_options_sha256": "CCA2FFB2DF9B3AD43BF8B838897F137A352899369001B21EDB95FC50F44335AB",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\openj7_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.uvproj",
+        "staged_project_sha256": "7AD996F355E9D9A7392286B01BC71109C07789DF612199B6AC6BCB726159170F",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\adc-generic-helper-busy-taken-sfr-20261031\\openj7_CFG-MOD00_FNAE83-BB_AE8B-TAKEN.uvopt",
+        "staged_project_options_sha256": "CDA0C3BE6334658F72A2E7F42ADFFBEADC41704552ADC009838150EEAFB73F24"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "incomplete"
+}

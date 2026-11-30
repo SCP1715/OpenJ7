@@ -1,0 +1,37 @@
+{
+  "id": "STARTUP-RESET-PROLOGUE-COMPLETE-RESET-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x1C3D"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute through ordinary startup initialization and optional HIP9011 initialization to the common continuation at 0x1C3D"],
+    "sample": "startup state, reset-owned memory sentinels, initialized calibration bytes, and peripheral registers"
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "PSW", "SP", "IP0", "IP1", "P1", "P6", "P9", "WDTREL", "ADCON0", "ADCON1", "S0CON", "S0RELL", "S0RELH"],
+    "ram": [
+      {"space": "I", "start": "0x01", "length": 4},
+      {"space": "I", "start": "0x22", "length": 2},
+      {"space": "I", "start": "0x28", "length": 6},
+      {"space": "I", "start": "0xAB", "length": 1},
+      {"space": "I", "start": "0xB5", "length": 1},
+      {"space": "X", "start": "0xF8C2", "length": 1},
+      {"space": "X", "start": "0xF82B", "length": 1},
+      {"space": "X", "start": "0xF934", "length": 2},
+      {"space": "X", "start": "0xF943", "length": 1},
+      {"space": "X", "start": "0xF946", "length": 3},
+      {"space": "X", "start": "0xF953", "length": 6},
+      {"space": "X", "start": "0xF966", "length": 8},
+      {"space": "X", "start": "0xF9A7", "length": 2},
+      {"space": "X", "start": "0xF9C2", "length": 1},
+      {"space": "X", "start": "0xF9D1", "length": 2},
+      {"space": "X", "start": "0xFA92", "length": 2}
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "scenarios": [
+    {
+      "id": "LOAD-COORD-NORM-BELOW-CAP-01",
+      "function_id": "MOD00_FNB07B",
+      "spec_item": "SPEC-load-010",
+      "start": "reset",
+      "start_pc": "0xFF00B07B",
+      "set_sfr": [
+        { "name": "ACC", "value": "0xB3" },
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x34" },
+        { "name": "DPH", "value": "0x87" }
+      ],
+      "breakpoints": ["0xB08E"],
+      "stimulus": {
+        "interpretation": "A=179; quotient 35 is below the cap, remainder 4 produces fraction 204.",
+        "expected_snapshot": {
+          "PC": "0xFF00B08E",
+          "ACC": "0xCC",
+          "B": "0x00",
+          "PSW": "0x00",
+          "D:0x02": "0x23",
+          "D:0x03": "0xCC",
+          "DPL": "0x34",
+          "DPH": "0x87"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [
+          { "space": "D", "start": "0x02", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-COORD-NORM-AT-CAP-01",
+      "function_id": "MOD00_FNB07B",
+      "spec_item": "SPEC-load-010",
+      "start": "reset",
+      "start_pc": "0xFF00B07B",
+      "set_sfr": [
+        { "name": "ACC", "value": "0xB4" },
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x04" },
+        { "name": "DPH", "value": "0x61" }
+      ],
+      "breakpoints": ["0xB08E"],
+      "stimulus": {
+        "interpretation": "A=180; quotient 36 equals the cap and remainder 0 produces fraction 0.",
+        "expected_snapshot": {
+          "PC": "0xFF00B08E",
+          "ACC": "0x00",
+          "B": "0x00",
+          "PSW": "0x00",
+          "D:0x02": "0x24",
+          "D:0x03": "0x00",
+          "DPL": "0x04",
+          "DPH": "0x61"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [
+          { "space": "D", "start": "0x02", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-COORD-NORM-ABOVE-CAP-01",
+      "function_id": "MOD00_FNB07B",
+      "spec_item": "SPEC-load-010",
+      "start": "reset",
+      "start_pc": "0xFF00B07B",
+      "set_sfr": [
+        { "name": "ACC", "value": "0xBD" },
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0x04" },
+        { "name": "DPH", "value": "0x61" }
+      ],
+      "breakpoints": ["0xB08E"],
+      "stimulus": {
+        "interpretation": "A=189; quotient 37 is clamped to 36 and remainder 4 produces fraction 204.",
+        "expected_snapshot": {
+          "PC": "0xFF00B08E",
+          "ACC": "0xCC",
+          "B": "0x00",
+          "PSW": "0x00",
+          "D:0x02": "0x24",
+          "D:0x03": "0xCC",
+          "DPL": "0x04",
+          "DPH": "0x61"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [
+          { "space": "D", "start": "0x02", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "LOAD-COORD-NORM-CAP-FRACTION-EDGE-01",
+      "function_id": "MOD00_FNB07B",
+      "spec_item": "SPEC-load-010",
+      "start": "reset",
+      "start_pc": "0xFF00B07B",
+      "set_sfr": [
+        { "name": "ACC", "value": "0xBC" },
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xE4" },
+        { "name": "DPH", "value": "0x87" }
+      ],
+      "breakpoints": ["0xB08E"],
+      "stimulus": {
+        "interpretation": "A=188; quotient 37 is clamped to 36 while remainder 3 produces fraction 153.",
+        "expected_snapshot": {
+          "PC": "0xFF00B08E",
+          "ACC": "0x99",
+          "B": "0x00",
+          "PSW": "0x00",
+          "D:0x02": "0x24",
+          "D:0x03": "0x99",
+          "DPL": "0xE4",
+          "DPH": "0x87"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [
+          { "space": "D", "start": "0x02", "length": 2 }
+        ]
+      }
+    }
+  ]
+}

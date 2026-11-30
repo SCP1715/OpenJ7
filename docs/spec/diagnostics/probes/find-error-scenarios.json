@@ -1,0 +1,85 @@
+{
+  "schema": "openj7-function-probe-scenarios/v1",
+  "function_id": "MOD00_FNC0EF",
+  "spec_item": "SPEC-diagnostics-013",
+  "scenarios": [
+    {
+      "id": "DIAG-FIND-ERROR-EMPTY-64",
+      "function_id": "MOD00_FNC0EF",
+      "spec_item": "SPEC-diagnostics-013",
+      "selected_outcome": "all 64 inspected bytes have bit 7 clear; return carry clear",
+      "start": "reset",
+      "start_pc": "0xC0EF",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [0, 193]},
+        {"space": "X", "address": "0xF512", "bytes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "ACC", "value": "0x5A"}
+      ],
+      "breakpoints": ["0xC100"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "ACC", "DPH", "DPL"],
+        "ports": []
+      }
+    },
+    {
+      "id": "DIAG-FIND-ERROR-FIRST-HIGH",
+      "function_id": "MOD00_FNC0EF",
+      "spec_item": "SPEC-diagnostics-013",
+      "selected_outcome": "first inspected byte has bit 7 set; return carry set",
+      "start": "reset",
+      "start_pc": "0xC0EF",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [0, 193]},
+        {"space": "X", "address": "0xF512", "bytes": [128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "ACC", "value": "0x00"}
+      ],
+      "breakpoints": ["0xC100"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "ACC", "DPH", "DPL"],
+        "ports": []
+      }
+    },
+    {
+      "id": "DIAG-FIND-ERROR-LAST-HIGH",
+      "function_id": "MOD00_FNC0EF",
+      "spec_item": "SPEC-diagnostics-013",
+      "selected_outcome": "last inspected byte has bit 7 set; return carry set after 64 entries",
+      "start": "reset",
+      "start_pc": "0xC0EF",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [0, 193]},
+        {"space": "X", "address": "0xF512", "bytes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x00"},
+        {"name": "ACC", "value": "0x00"}
+      ],
+      "breakpoints": ["0xC100"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "ACC", "DPH", "DPL"],
+        "ports": []
+      }
+    }
+  ]
+}

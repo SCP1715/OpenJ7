@@ -1,0 +1,26 @@
+; OpenJ7 map annotations for ASEM-51.
+; These macros only define labels. They emit no CODE bytes.
+; Axis and map start markers go immediately before the first data byte;
+; matching END markers go immediately after the final byte. Any ORG must
+; precede the start marker. Metadata arguments are consumed from the listing.
+$PAGEWIDTH (255)
+
+OPENJ7_AXIS MACRO AXIS_ID, START_LABEL, END_LABEL, AXIS_LABEL, UNIT, STORAGE, SCALE, OFFSET
+START_LABEL:
+ENDM
+
+OPENJ7_AXIS_END MACRO END_LABEL
+END_LABEL:
+ENDM
+
+OPENJ7_MAP1D MACRO MAP_ID, START_LABEL, END_LABEL, MAP_LABEL, TREE_PATH, STORAGE, X_AXIS_ID, VALUE_UNIT, SCALE, OFFSET, OVERLAY_GROUP
+START_LABEL:
+ENDM
+
+OPENJ7_MAP2D MACRO MAP_ID, START_LABEL, END_LABEL, MAP_LABEL, TREE_PATH, STORAGE, X_AXIS_ID, Y_AXIS_ID, VALUE_UNIT, SCALE, OFFSET, OVERLAY_GROUP
+START_LABEL:
+ENDM
+
+OPENJ7_MAP_END MACRO END_LABEL
+END_LABEL:
+ENDM

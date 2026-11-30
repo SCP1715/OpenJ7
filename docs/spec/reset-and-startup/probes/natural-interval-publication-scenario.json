@@ -1,0 +1,49 @@
+{
+  "id": "RESET-NATURAL-COMPARE-INTERVAL-PUBLISH-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "spec_items": ["SPEC-reset-036", "SPEC-reset-037"],
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "checkpoint_sequence": [
+    {
+      "id": "before-first-interval-byte-store",
+      "breakpoint": "0x3E1D",
+      "expected_snapshot": {
+        "PC": "0xFF003E1D",
+        "I:0x00": "0xA6",
+        "I:0x01": "0x03",
+        "I:0x44": "0x00",
+        "I:0x45": "0x00"
+      }
+    },
+    {
+      "id": "after-both-interval-bytes-stored",
+      "breakpoint": "0x3E21",
+      "expected_snapshot": {
+        "PC": "0xFF003E21",
+        "I:0x00": "0xA6",
+        "I:0x01": "0x03",
+        "I:0x44": "0xA6",
+        "I:0x45": "0x03"
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "IEN0", "IEN2", "IRCON1", "CML4", "CMH4", "CMEN"],
+    "ports": ["P4"],
+    "ram": [
+      { "space": "I", "start": "0x00", "length": 2 },
+      { "space": "I", "start": "0x44", "length": 2 },
+      { "space": "I", "start": "0x67", "length": 1 },
+      { "space": "I", "start": "0x68", "length": 1 }
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN execution with CLOCK(16000000) and no RAM, SFR, port, or analog debugger writes.",
+    "purpose": "Capture the first naturally reached foreground publication of IDATA[0x44..0x45] and adjacent compare/output state before and after its two consecutive byte stores.",
+    "limitation": "This records the default simulator profile only. It does not establish natural Timer-2 compare coincidence in the publication window, calibrated ECU timing, dwell units, or a physical output effect; Keil STATES are not elapsed wall time."
+  }
+}

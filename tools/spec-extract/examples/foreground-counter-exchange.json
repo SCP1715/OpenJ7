@@ -1,0 +1,103 @@
+{
+  "scenarios": [
+    {
+      "id": "FOREGROUND-C0-XCH-PUBLISH-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF00429B",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [55, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "foreground local branch: exchange IDATA[0xC0] with zero and publish prior byte",
+        "interpretation": "synthetic instruction-boundary probe; not evidence of the natural foreground selector or cadence",
+        "expected_snapshot": {
+          "I:0xC0..0xC2": ["0x00", "0x22", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x37", "0x11"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "FOREGROUND-C1-XCH-PUBLISH-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF0042A4",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [55, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "foreground local branch: exchange IDATA[0xC1] with zero and publish prior byte",
+        "interpretation": "synthetic instruction-boundary probe; not evidence of the natural foreground selector or cadence",
+        "expected_snapshot": {
+          "I:0xC0..0xC2": ["0x11", "0x00", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x37", "0x22"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "FOREGROUND-C2-XCH-PUBLISH-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF0042AD",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [55, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "foreground local branch: clear XDATA[0xF8AD], exchange IDATA[0xC2] with zero and publish prior byte",
+        "interpretation": "synthetic instruction-boundary probe; not evidence of the natural foreground selector or cadence",
+        "expected_snapshot": {
+          "I:0xC0..0xC2": ["0x11", "0x22", "0x00"],
+          "X:0xF8AD..0xF8AE": ["0x00", "0x33"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    }
+  ]
+}

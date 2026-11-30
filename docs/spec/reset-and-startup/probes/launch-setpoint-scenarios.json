@@ -1,0 +1,279 @@
+{
+  "schema": "openj7-manual-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "LAUNCH-SETPOINT-DISABLED-BYPASS",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [0]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [0]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Disabled configuration bypasses the table, clears the movement timer and publishes the base threshold.",
+        "expected_snapshot": {"D:0x4A": "0x00", "X:0xF9B7": "0x80"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-INHIBIT-BYPASS",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [64]},
+        {"space": "D", "address": "0x4A", "bytes": [16]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "The inhibit bit clears the timer and bypasses table limiting.",
+        "expected_snapshot": {"D:0x4A": "0x00", "X:0xF9B7": "0x80"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [9]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [5]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Equality does not advance the timer; the first ROM table byte still limits the published threshold.",
+        "expected_snapshot": {"D:0x4A": "0x00", "X:0xF9B7": "0x40"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-FIRST-MOVEMENT-COUNT",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [0]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "The first sample above the entry threshold sets the movement counter to one but reads table index zero in the same calculation.",
+        "expected_snapshot": {"D:0x4A": "0x01", "X:0xF9B7": "0x40"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-INDEX-ONE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [8]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "A speed above the entry byte and count 8 select the second ROM table element.",
+        "expected_snapshot": {"D:0x4A": "0x08", "X:0xF9B7": "0x46"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-CLAMP-TO-BASE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [16]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [66]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Table element 2 is above the base byte, so the base wins the minimum comparison.",
+        "expected_snapshot": {"D:0x4A": "0x10", "X:0xF9B7": "0x42"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-TIMER-SATURATED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [255]},
+        {"space": "X", "address": "0xF832", "bytes": [0]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Counter 0xFF bypasses the table and publishes the base byte.",
+        "expected_snapshot": {"D:0x4A": "0xFF", "X:0xF9B7": "0x80"}
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "start": "reset",
+      "start_pc": "0x2141",
+      "set_ram": [
+        {"space": "D", "address": "0x21", "bytes": [16]},
+        {"space": "D", "address": "0x25", "bytes": [0]},
+        {"space": "D", "address": "0x4A", "bytes": [8]},
+        {"space": "X", "address": "0xF832", "bytes": [9]},
+        {"space": "X", "address": "0xF8AE", "bytes": [6]},
+        {"space": "X", "address": "0xF9A6", "bytes": [128]},
+        {"space": "X", "address": "0xFE01", "bytes": [80]}
+      ],
+      "breakpoints": ["0x219E"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW"],
+        "ram": [
+          {"space": "D", "start": "0x21", "length": 1},
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "D", "start": "0x4A", "length": 1},
+          {"space": "X", "start": "0xF9A6", "length": 2},
+          {"space": "X", "start": "0xF9B7", "length": 1},
+          {"space": "X", "start": "0xF832", "length": 1},
+          {"space": "X", "start": "0xFE01", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Capture mode 9 reads the selected byte from XDATA 0xFE00 plus index rather than CODE.",
+        "expected_snapshot": {"D:0x4A": "0x08", "X:0xF9B7": "0x50"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "openj7-j7esa-emulator-results/v1",
+  "status": "blocked",
+  "reference_bin": {
+    "path": "J7ESA v0.4.9 reference image (not included)",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "size_bytes": 65536
+  },
+  "emulator_attempts": [
+    {
+      "tool": "tools/spec-extract/emu.py / Keil C509-L Simulator",
+      "work_directory": "C:/OpenJ7RefSimProbe/iter7-reference-single-step-ascii",
+      "result": "Control probe succeeded: one instruction executed; snapshot contained PC, Keil states and XDATA F841:F842.",
+      "snapshot": {"CYCLE": 2, "X_F841": 0, "X_F842": 0},
+      "is_test_vector_result": false
+    },
+    {
+    "tool": "tools/spec-extract/emu.py / Keil C509-L Simulator",
+      "project": "docs/spec/_generated/emu-runs/reset-device-package2-20261030/openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+      "result": "The first attempts used a Unicode work path and timed out. Retrying from the ASCII work directory succeeded for a one-step control probe.",
+      "measured": false
+    }
+  ],
+  "scenarios": {
+    "idle-850": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}, "reason": "No captured reference output; input-to-RPM and sensor transfer mappings are unresolved."},
+    "medium-load-3000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}, "reason": "No captured reference output; input-to-RPM and sensor transfer mappings are unresolved."},
+    "wide-open-6000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}, "reason": "No captured reference output; input-to-RPM and sensor transfer mappings are unresolved."},
+    "cold-start-200": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}, "reason": "No captured reference output; coolant ADC transfer and crank event sequence are unresolved."},
+    "cutoff-7000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}, "reason": "No captured reference output; crank event sequence and natural cutoff gate are unresolved."}
+  }
+}

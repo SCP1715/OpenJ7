@@ -1,0 +1,204 @@
+{
+  "scenarios": [
+    {
+      "id": "CRANK-ENABLE-HELPER-01",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "start": "reset",
+      "start_pc": "0xB4C6",
+      "breakpoints": ["0xB4F5"],
+      "set_ram": [
+        {"space": "D", "address": "0x29", "bytes": [96]},
+        {"space": "D", "address": "0x2C", "bytes": [0]},
+        {"space": "D", "address": "0x26", "bytes": [0]},
+        {"space": "X", "address": "0xF810", "bytes": [255]},
+        {"space": "X", "address": "0xF9A8", "bytes": [255]},
+        {"space": "X", "address": "0xF95B", "bytes": [170]},
+        {"space": "X", "address": "0xF95C", "bytes": [85]},
+        {"space": "X", "address": "0xF9A7", "bytes": [0]}
+      ],
+      "set_sfr": [
+        {"name": "IEN1", "value": "0x00"}
+      ],
+      "set_port": [{"name": "P4", "value": "0xA5"}],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SYSCON", "IEN1"],
+        "ports": ["P4"],
+        "ram": [
+          {"space": "D", "start": "0x26", "length": 1},
+          {"space": "D", "start": "0x29", "length": 1},
+          {"space": "D", "start": "0x2C", "length": 1},
+          {"space": "X", "start": "0xF810", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1},
+          {"space": "X", "start": "0xF9A8", "length": 1},
+          {"space": "X", "start": "0xF95B", "length": 1},
+          {"space": "X", "start": "0xF95C", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "reference BIN, debugger-seeded direct entry at 0xB4C6; preserve reset-default SYSCON=0xA1",
+        "expected_snapshot": {
+          "D:0x26": "0x02",
+          "D:0x29": "0x00",
+          "D:0x2C": "0x04",
+          "X:0xF810": "0xFC",
+          "X:0xF9A7": "0x48",
+          "X:0xF9A8": "0xEF",
+          "X:0xF95B": "0x00",
+          "X:0xF95C": "0x00",
+          "SYSCON": "0xA1",
+          "IEN1": "0x20",
+          "P4": "0xA5"
+        }
+      }
+    },
+    {
+      "id": "CRANK-ENABLE-HELPER-02",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "start": "reset",
+      "start_pc": "0xB4C6",
+      "breakpoints": ["0xB4F5"],
+      "set_ram": [
+        {"space": "D", "address": "0x29", "bytes": [0]},
+        {"space": "D", "address": "0x2C", "bytes": [0]},
+        {"space": "D", "address": "0x26", "bytes": [0]},
+        {"space": "X", "address": "0xF810", "bytes": [85]},
+        {"space": "X", "address": "0xF9A8", "bytes": [165]},
+        {"space": "X", "address": "0xF95B", "bytes": [1]},
+        {"space": "X", "address": "0xF95C", "bytes": [254]},
+        {"space": "X", "address": "0xF9A7", "bytes": [135]}
+      ],
+      "set_sfr": [
+        {"name": "IEN1", "value": "0x00"}
+      ],
+      "set_port": [{"name": "P4", "value": "0x5A"}],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SYSCON", "IEN1"],
+        "ports": ["P4"],
+        "ram": [
+          {"space": "D", "start": "0x26", "length": 1},
+          {"space": "D", "start": "0x29", "length": 1},
+          {"space": "D", "start": "0x2C", "length": 1},
+          {"space": "X", "start": "0xF810", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1},
+          {"space": "X", "start": "0xF9A8", "length": 1},
+          {"space": "X", "start": "0xF95B", "length": 1},
+          {"space": "X", "start": "0xF95C", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "reference BIN, debugger-seeded direct entry at 0xB4C6; preserve reset-default SYSCON=0xA1",
+        "expected_snapshot": {
+          "D:0x26": "0x02",
+          "D:0x29": "0x00",
+          "D:0x2C": "0x04",
+          "X:0xF810": "0x54",
+          "X:0xF9A7": "0xCF",
+          "X:0xF9A8": "0xA5",
+          "X:0xF95B": "0x00",
+          "X:0xF95C": "0x00",
+          "SYSCON": "0xA1",
+          "IEN1": "0x20",
+          "P4": "0x5A"
+        }
+      }
+    },
+    {
+      "id": "CRANK-ENABLE-HELPER-03",
+      "function_id": "MOD00_FNB4C6",
+      "spec_item": "SPEC-crank-006",
+      "start": "reset",
+      "start_pc": "0xB4C6",
+      "breakpoints": ["0xB4F5"],
+      "set_ram": [
+        {"space": "D", "address": "0x29", "bytes": [96]},
+        {"space": "D", "address": "0x2C", "bytes": [0]},
+        {"space": "D", "address": "0x26", "bytes": [0]},
+        {"space": "X", "address": "0xF810", "bytes": [0]},
+        {"space": "X", "address": "0xF9A8", "bytes": [17]},
+        {"space": "X", "address": "0xF95B", "bytes": [255]},
+        {"space": "X", "address": "0xF95C", "bytes": [255]},
+        {"space": "X", "address": "0xF9A7", "bytes": [48]}
+      ],
+      "set_sfr": [
+        {"name": "IEN1", "value": "0x00"}
+      ],
+      "set_port": [{"name": "P4", "value": "0x00"}],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SYSCON", "IEN1"],
+        "ports": ["P4"],
+        "ram": [
+          {"space": "D", "start": "0x26", "length": 1},
+          {"space": "D", "start": "0x29", "length": 1},
+          {"space": "D", "start": "0x2C", "length": 1},
+          {"space": "X", "start": "0xF810", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1},
+          {"space": "X", "start": "0xF9A8", "length": 1},
+          {"space": "X", "start": "0xF95B", "length": 1},
+          {"space": "X", "start": "0xF95C", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "reference BIN, debugger-seeded direct entry at 0xB4C6; preserve reset-default SYSCON=0xA1",
+        "expected_snapshot": {
+          "D:0x26": "0x02",
+          "D:0x29": "0x00",
+          "D:0x2C": "0x04",
+          "X:0xF810": "0x00",
+          "X:0xF9A7": "0x78",
+          "X:0xF9A8": "0x01",
+          "X:0xF95B": "0x00",
+          "X:0xF95C": "0x00",
+          "SYSCON": "0xA1",
+          "IEN1": "0x20",
+          "P4": "0x00"
+        }
+      }
+    },
+    {
+      "id": "CRANK-STOP-HELPER-01",
+      "function_id": "MOD00_FNB4F6",
+      "spec_item": "SPEC-crank-007",
+      "start": "reset",
+      "start_pc": "0xB4F6",
+      "breakpoints": ["0xB506"],
+      "set_ram": [
+        {"space": "D", "address": "0x26", "bytes": [2]},
+        {"space": "D", "address": "0x7C", "bytes": [255]}
+      ],
+      "set_sfr": [
+        {"name": "SYSCON", "value": "0x00"},
+        {"name": "IEN1", "value": "0x20"},
+        {"name": "CMEN", "value": "0xFF"}
+      ],
+      "set_port": [{"name": "P4", "value": "0x00"}],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SYSCON", "IEN1", "CMEN"],
+        "ports": ["P4"],
+        "ram": [
+          {"space": "D", "start": "0x26", "length": 1},
+          {"space": "D", "start": "0x7C", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "reference BIN, debugger-seeded direct entry at 0xB4F6",
+        "expected_snapshot": {
+          "D:0x26": "0x00",
+          "D:0x7C": "0x00",
+          "IEN1": "0x00",
+          "CMEN": "0x00",
+          "P4": "0xFF"
+        }
+      }
+    }
+  ]
+}

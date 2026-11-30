@@ -1,0 +1,148 @@
+{
+  "schema": "openj7-function-probe-batch/v1",
+  "scenarios": [
+    {
+      "id": "OUTPUT-START-VARIANT-KEIL-20261103-OFF",
+      "function_id": "MOD00_FNE80F",
+      "spec_item": "SPEC-output-011",
+      "start_pc": "0xE80F",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x00"}],
+      "snapshot": {
+        "sfr": ["P6"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-START-VARIANT-KEIL-20261103-ON",
+      "function_id": "MOD00_FNE80F",
+      "spec_item": "SPEC-output-011",
+      "start_pc": "0xE80F",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x10"}],
+      "snapshot": {
+        "sfr": ["P6"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-START-VARIANT-KEIL-20261103-BLOCKED",
+      "function_id": "MOD00_FNE80F",
+      "spec_item": "SPEC-output-011",
+      "start_pc": "0xE80F",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [1]},
+        {"space": "X", "address": "0xF843", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x10"}],
+      "snapshot": {
+        "sfr": ["P6"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-SET-VARIANT-KEIL-20261103-UNCHANGED",
+      "function_id": "MOD00_FNE815",
+      "spec_item": "SPEC-output-012",
+      "start_pc": "0xE815",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [0]},
+        {"space": "X", "address": "0xF9A7", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x00"}, {"name": "B", "value": "0x00"}],
+      "snapshot": {
+        "sfr": ["P6", "B"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-SET-VARIANT-KEIL-20261103-CLEAR",
+      "function_id": "MOD00_FNE815",
+      "spec_item": "SPEC-output-012",
+      "start_pc": "0xE815",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [1]},
+        {"space": "X", "address": "0xF9A7", "bytes": [8]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x00"}, {"name": "B", "value": "0x01"}],
+      "snapshot": {
+        "sfr": ["P6", "B"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-SET-VARIANT-KEIL-20261103-SET",
+      "function_id": "MOD00_FNE815",
+      "spec_item": "SPEC-output-012",
+      "start_pc": "0xE815",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [0]},
+        {"space": "X", "address": "0xF9A7", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x10"}, {"name": "B", "value": "0x00"}],
+      "snapshot": {
+        "sfr": ["P6", "B"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    },
+    {
+      "id": "OUTPUT-START-VARIANT-KEIL-20261103-GATED-CORRECTED",
+      "function_id": "MOD00_FNE80F",
+      "spec_item": "SPEC-output-011",
+      "start_pc": "0xE80F",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x25", "bytes": [8]},
+        {"space": "X", "address": "0xF843", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x10"}],
+      "snapshot": {
+        "sfr": ["P6"],
+        "ram": [
+          {"space": "D", "start": "0x25", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    }
+  ]
+}

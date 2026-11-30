@@ -1,0 +1,123 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FN061D-BB_0852-TAKEN",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": "BB_0852->0x0852",
+      "start": "reset",
+      "start_pc": "0x0852",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ADCON1",
+          "value": "0x53"
+        },
+        {
+          "name": "ADDATL",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW",
+          "ADCON0"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD8",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x0852",
+        "instruction": "JB bit 0xDC,0x0852",
+        "selected_outcome": "taken",
+        "branch_successor": "0x0852",
+        "fallthrough_successor": "0x0855",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x53"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps one self-loop instruction to distinguish it from the initial PC stop"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN061D-BB_0885-TAKEN",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": "BB_0885->0x0885",
+      "start": "reset",
+      "start_pc": "0x0885",
+      "single_step": 1,
+      "set_ram": [],
+      "set_sfr": [
+        {
+          "name": "ADCON1",
+          "value": "0x03"
+        },
+        {
+          "name": "ADDATL",
+          "value": "0x00"
+        }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": [
+          "ACC",
+          "PSW",
+          "ADCON0"
+        ],
+        "ram": [
+          {
+            "space": "D",
+            "start": "0xD8",
+            "length": 1
+          }
+        ]
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x0885",
+        "instruction": "JB bit 0xDC,0x0885",
+        "selected_outcome": "taken",
+        "branch_successor": "0x0885",
+        "fallthrough_successor": "0x0888",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x03"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps one self-loop instruction to distinguish it from the initial PC stop"
+      }
+    }
+  ]
+}

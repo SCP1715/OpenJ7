@@ -1,0 +1,49 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-STARTUP_DELAY_LOOP-HELPER-BANK0-SEEDED",
+      "function_id": "MOD00_FNC0E6",
+      "spec_item": "SPEC-reset-064",
+      "start": "reset",
+      "start_pc": "0xC0E6",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xC0EE"],
+      "stimulus": {
+        "interpretation": "Выполнение изолированного двойного счётного цикла в банке регистров 0.",
+        "expected_snapshot": { "D:0x03": 0, "D:0x04": 0, "PSW": 0 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x00", "length": 8 }] }
+    },
+    {
+      "id": "RESET-STARTUP_DELAY_LOOP-HELPER-BANK1-SEEDED",
+      "function_id": "MOD00_FNC0E6",
+      "spec_item": "SPEC-reset-064",
+      "start": "reset",
+      "start_pc": "0xC0E6",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x08" }],
+      "breakpoints": ["0xC0EE"],
+      "stimulus": {
+        "interpretation": "Повторное выполнение двойного цикла при выборе банка регистров 1.",
+        "expected_snapshot": { "D:0x0B": 0, "D:0x0C": 0, "PSW": 8 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x08", "length": 8 }] }
+    },
+    {
+      "id": "RESET-STARTUP_DELAY_LOOP-HELPER-BANK2-SEEDED",
+      "function_id": "MOD00_FNC0E6",
+      "spec_item": "SPEC-reset-064",
+      "start": "reset",
+      "start_pc": "0xC0E6",
+      "configured_clock_mhz": 16,
+      "set_sfr": [{ "name": "PSW", "value": "0x10" }],
+      "breakpoints": ["0xC0EE"],
+      "stimulus": {
+        "interpretation": "Повторное выполнение двойного цикла при выборе банка регистров 2.",
+        "expected_snapshot": { "D:0x13": 0, "D:0x14": 0, "PSW": 16 }
+      },
+      "snapshot": { "pc": true, "cycle": true, "sfr": ["PSW"], "ram": [{ "space": "D", "start": "0x10", "length": 8 }] }
+    }
+  ]
+}

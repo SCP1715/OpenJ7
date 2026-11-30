@@ -1,0 +1,104 @@
+{
+  "id": "RESET-EAL-ROUTINE-EX0-NEST-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "stimulus": {
+    "description": "На reset-started достижении 0x3F15 отладчиком выставить только pending-флаг IE0 и измерить аппаратный кадр, пролог EX0 и возврат в следующий проход EAL-цикла.",
+    "debugger_data_writes": "TCON=0x47 at first 0x3F15 checkpoint; no PC/SP/IP0/IP1 writes"
+  },
+  "checkpoint_sequence": [
+    {
+      "id": "mainline-eal-before-request",
+      "breakpoint": "0x3F15",
+      "expected_snapshot": {
+        "PC": 4278206229,
+        "SP": 195,
+        "IEN0": 29,
+        "IP0": 52,
+        "IP1": 44,
+        "PSW": 128,
+        "TCON": 69
+      },
+      "actions_after_snapshot": {
+        "set_sfr": [
+          { "name": "TCON", "value": "0x47" }
+        ]
+      }
+    },
+    {
+      "id": "ex0-vector-entry",
+      "breakpoint": "0x0003",
+      "expected_snapshot": {
+        "PC": 4278190083,
+        "SP": 197,
+        "IEN0": 157,
+        "IP0": 52,
+        "IP1": 44,
+        "PSW": 128,
+        "TCON": 69,
+        "I_00C4": 24,
+        "I_00C5": 63
+      }
+    },
+    {
+      "id": "ex0-handler-entry",
+      "breakpoint": "0x08F1",
+      "expected_snapshot": {
+        "PC": 4278192369,
+        "SP": 197,
+        "IEN0": 157,
+        "TCON": 69
+      }
+    },
+    {
+      "id": "ex0-prologue-complete",
+      "breakpoint": "0x0900",
+      "expected_snapshot": {
+        "PC": 4278192384,
+        "SP": 203,
+        "IEN0": 157,
+        "TCON": 69,
+        "I_00C6": 128,
+        "I_00C7": 45
+      }
+    },
+    {
+      "id": "mainline-immediate-return",
+      "breakpoint": "0x3F18",
+      "expected_snapshot": {
+        "PC": 4278206232,
+        "SP": 195,
+        "IEN0": 157,
+        "IP0": 52,
+        "IP1": 44,
+        "PSW": 128,
+        "TCON": 69,
+        "I_00C4": 24,
+        "I_00C5": 63
+      }
+    },
+    {
+      "id": "mainline-after-reti",
+      "breakpoint": "0x3F15",
+      "expected_snapshot": {
+        "PC": 4278206229,
+        "SP": 195,
+        "IEN0": 29,
+        "IP0": 52,
+        "IP1": 44,
+        "PSW": 192,
+        "TCON": 69
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "IEN0", "IP0", "IP1", "PSW", "TCON"],
+    "ram": [
+      { "space": "I", "start": "0xC3", "length": 12 }
+    ]
+  }
+}

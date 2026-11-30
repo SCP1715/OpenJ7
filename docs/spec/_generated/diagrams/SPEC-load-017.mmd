@@ -1,0 +1,31 @@
+%% SPEC-load-017
+flowchart TD
+    START([Вход])
+    S1["Read 'CODE(0x5F02)' and test bit 6 at '0xE2AA JB ACC.6': taken ('bit=1') selects '0x9AA7' and pressure coordinate 'X(0xF89A)'; fallthrough ('bit=0') selects '0x6613' and 'CODE(0x7208+X(0xF98C))'. Both use 'D(0x57)' as 'R2'; call the 3D reader and retain its result as Q8 coefficient 'k'. Побочные эффекты: CODE reads; ACC, B, DPTR, R2/R3 and helper scratch registers change; the branch itself writes no RAM."]
+    S2["Set 'R0=X(0xF87B)', subtract it from 'X(0xF93B)'. '0xE2D5 JNC': taken when target ≥ current ('0xE2E2'); fallthrough when target < current ('0xE2D7'). Multiply the unsigned magnitude by 'k', take the high byte and add/subtract it from the current byte modulo 256. Побочные эффекты: ACC/B/CY/R0/R1 change; no external state is published yet."]
+    S3["Load prior 'X(0xF99B)' and 'CODE(0x5F07)'; calculate the signed-magnitude Q8 correction from candidate minus prior. '0xE2F5 JNC': taken for nonnegative difference ('0xE302'); fallthrough for negative difference ('0xE2F7'). Побочные эффекты: ACC/B/CY/R0/R1 change; the candidate is retained in registers and prior state is not overwritten until step 4."]
+    S4["Store the filtered byte to 'X(0xF99B)' and its mirror 'X(0xF99A)'; push the filtered value for later temperature-coordinate calculation. Побочные эффекты: two XDATA writes and one stack push; DPTR/ACC change."]
+    S5["Load pressure 'D(0x48):D(0x47)' and factor 'CODE(0x60AE):CODE(0x60AD)' into the C509 MDU; retain the unsigned product high word. Побочные эффекты: MD0..MD5 and R0/R1 change; source pressure bytes are read only."]
+    S6["Restore the filtered byte and call the arithmetic helper at '0xAED3': divide by 5, cap integer quotient at '0x24', compute '(remainder*0x33) mod 256', and publish that fraction to 'X(0xF979)'. The preceding DPTR load '0x8C27' is not dereferenced. Побочные эффекты: ACC/B/R2/R3 and DPTR change; XDATA '0xF979' is written; the helper does not read CODE at '0x8C27'."]
+    S7["Saturating-double the pressure-volume high word, then multiply by the fraction using the 16×8 high-word helper; write the resulting little-endian pair to 'X(0xF99C..0xF99D)'. Побочные эффекты: R0/R1/B and arithmetic flags change; two XDATA bytes are written."]
+    S8["Read and quantize throttle 'X(0xF98C)' through 'CODE(0x7208)'. At '0xE35D JNB ACC.3', taken when 'CODE(0x5F02).3=0' enters the capture wrapper ('0xE368'); fallthrough when set calls direct ROM map '0x7CF7' ('0xE360'). In the wrapper, '0xE36E JNZ' is taken when 'X(0xF832)≠4' and uses ROM fallback ('0xE378'); fallthrough on equality reads the captured map ('0xE370'). Побочные эффекты: CODE/XDATA map reads; ACC/B/DPTR/R0..R3/PSW and MDU scratch state change."]
+    S9["Publish throttle-map byte at 'X(0xF945)'. At '0xE38E JNB ACC.4', taken when 'CODE(0x5F02).4=0' enters the pressure-map wrapper ('0xE399'); fallthrough when set calls direct ROM map '0x9294' ('0xE391'). In the wrapper, '0xE39F JNZ' is taken when 'X(0xF832)≠0x13' and uses ROM fallback ('0xE3A9'); fallthrough on equality reads the captured map ('0xE3A1'). Побочные эффекты: 'X(0xF945)' is already written; map lookup changes ACC/B/DPTR/R0..R3 and memory-page state as required by the helper."]
+    S10["Publish pressure-map result at 'X(0xF8B9)'; read additive surface 'CODE(0x76EF)' with 'R2=D(0x65)' and 'R3' equal to quantized throttle. Double the 'X(0xF99C..0xF99D)' pair with saturation, multiply by 'X(0xF945)', double with saturation again and multiply by 'X(0xF8B9)'. Interpolate 'CODE(0x866F)' using 'X(0xF887..0xF888)', multiply once more, add '4×' the additive byte modulo 16 bits, then store the pair to 'X(0xF869..0xF86A)'. Побочные эффекты: CODE/XDATA table reads; output pair written; stack pop; R0..R3/ACC/B/DPTR/MDU change."]
+    S11["Load filter coefficient 'CODE(0x5F09)' if 'D(0x2B).1' is set ('0xE40E JB' taken to '0xE414'); otherwise load 'CODE(0x5F08)' (fallthrough '0xE411'). Subtract old 'X(0xF82C..0xF82D)' from the new pair, apply the signed 16×8 helper, add old state modulo 16 bits, and write both 'X(0xF82C..0xF82D)' and mirror 'X(0xF82E..0xF82F)'. Побочные эффекты: four XDATA writes and changes to ACC/B/PSW/R0..R3/MDU scratch."]
+    S12["Test 'D(0x55)' at '0xE43B JNZ': taken when nonzero ('0xE443') divides 1000 by the filtered pair, then multiplies the quotient by 'D(0x39):D(0x38)'; fallthrough when zero ('0xE43D') sets the result pair to zero and skips both MDU operations. Store the low result word to 'X(0xF808..0xF809)'. Побочные эффекты: MD0..MD5, R0..R3 and arithmetic flags change; two XDATA result bytes are written."]
+    S13["Test '(high_byte & 0xFE)' at '0xE48C JZ': taken when zero ('0xE492') right-shifts the 16-bit result once and publishes its low byte; fallthrough when nonzero ('0xE48E') saturates output to '0xFF'. Write 'X(0xFF48)', then return at '0xE49A'. Побочные эффекты: one XDATA write; ACC/B/PSW/DPTR change and the return address is consumed."]
+    END([Выход])
+    START --> S1
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 --> S12
+    S12 --> S13
+    S13 --> END

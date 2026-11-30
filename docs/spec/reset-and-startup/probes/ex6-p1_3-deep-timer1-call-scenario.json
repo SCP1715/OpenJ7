@@ -1,0 +1,91 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-EX6-P1.3-DEEP-TIMER1-CALL-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "configured_clock_mhz": 16,
+      "set_vtreg": [
+        { "name": "AIN0", "value": 5.0 }
+      ],
+      "set_port": [
+        { "name": "P1", "value": "0xFF" }
+      ],
+      "inject_interrupt": [
+        {
+          "name": "wait-for-deep-timer1-call-then-pulse-p1_3",
+          "at_cycle": 0,
+          "signal_expr": "while (PC != 0xFF00BFFF || _RBYTE(D:0xB8) != 0x60 || _RBYTE(D:0x81) < 0xCE) twatch(1); printf(\"OPENJ7_P1_3_LOW PC=%X STATES=%X SP=%X IEN1=%X IRCON0=%X\\n\",PC,states,_RBYTE(D:0x81),_RBYTE(D:0xB8),_RBYTE(D:0xC0)); PORT1 = 0xF7; twatch(1); printf(\"OPENJ7_P1_3_HIGH PC=%X STATES=%X SP=%X IEN1=%X IRCON0=%X\\n\",PC,states,_RBYTE(D:0x81),_RBYTE(D:0xB8),_RBYTE(D:0xC0)); PORT1 = 0xFF;"
+        }
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "common-setup-after-ex6-enable",
+          "breakpoint": "0x212B",
+          "actions_after_snapshot": {
+            "set_sfr": [{ "name": "TCON", "value": "0xC5" }],
+            "clear_current_breakpoint": true
+          }
+        },
+        {
+          "id": "timer1-vector",
+          "breakpoint": "0x001B",
+          "actions_after_snapshot": { "clear_current_breakpoint": true }
+        },
+        {
+          "id": "timer1-handler-entry",
+          "breakpoint": "0x061D",
+          "actions_after_snapshot": { "clear_current_breakpoint": true }
+        },
+        {
+          "id": "timer1-counter-test",
+          "breakpoint": "0x0645",
+          "actions_after_snapshot": { "clear_current_breakpoint": true }
+        },
+        {
+          "id": "timer1-call-gate",
+          "breakpoint": "0x0647",
+          "actions_after_snapshot": {
+            "set_ram": [
+              { "space": "I", "address": "0x46", "bytes": [1] },
+              { "space": "I", "address": "0x2F", "bytes": [2] },
+              { "space": "I", "address": "0x78", "bytes": [19] },
+              { "space": "I", "address": "0x92", "bytes": [249] }
+            ],
+            "clear_current_breakpoint": true
+          }
+        },
+        {
+          "id": "timer1-call-site",
+          "breakpoint": "0x06B6",
+          "actions_after_snapshot": { "clear_current_breakpoint": true }
+        },
+        {
+          "id": "ex6-vector-entry",
+          "breakpoint": "0x006B",
+          "actions_after_snapshot": { "clear_current_breakpoint": true }
+        },
+        {
+          "id": "ex6-after-four-register-saves",
+          "breakpoint": "0x0110"
+        }
+      ],
+      "run_cycles": 50000000,
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "IEN0", "IEN1", "IRCON", "P1"],
+        "ram": [
+          { "space": "I", "start": "0xC0", "length": 48 }
+        ]
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L run. The program's EX6-enable setup is observed; TCON and Timer-1 branch-gate bytes are debugger-seeded at named checkpoints to reach the known 0x06B6 call path. A Keil SIGNAL function waits for PC=0xBFFF with IEN1=0x60 and SP>=0xCE, then supplies one P1.3 low-high pulse instead of writing IEX6.",
+        "purpose": "Check EX6 admission from a simulated P1.3 edge while the deeper Timer-1 INIT_RSV_BUF call frame is live; capture vector-entry and post-prologue stack depths.",
+        "limitation": "Timer-1 request/gate state is debugger-seeded, and the P1.3 pulse is simulator-generated. This tests one conditional call/priority path, not natural Timer-1 cadence, hardware crank timing, board wiring, or global runtime high-water."
+      }
+    }
+  ]
+}

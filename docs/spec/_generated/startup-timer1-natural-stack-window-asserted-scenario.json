@@ -1,0 +1,44 @@
+{
+  "id": "STARTUP-TIMER1-NATURAL-STACK-WINDOW-ASSERTED-01",
+  "function_id": "MOD02_FN05",
+  "function_ids": ["MOD00_FNDF24"],
+  "spec_item": "SPEC-reset-007",
+  "spec_items": ["SPEC-reset-005", "SPEC-reset-006", "SPEC-reset-007"],
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "run_cycles": 10000000,
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoints only",
+    "steps": ["Repeat the natural Timer-1 release and assert ISR-entry stack depth and the full release-point stack window."],
+    "sample": "SP at 20 natural ISR entries; SP, PSW, IEN0, and IDATA C3..CD at release publication"
+  },
+  "checkpoint_sequence": [
+    {
+      "id": "TIMER1_ISR_ENTRY",
+      "breakpoint": "0x061D",
+      "repeat": 20,
+      "expected_snapshots": [
+        {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"},
+        {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"},
+        {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"},
+        {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}, {"SP": "0xC7"}
+      ]
+    },
+    {
+      "id": "RELEASE_PUBLISHED",
+      "breakpoint": "0x064F",
+      "expected_snapshot": {
+        "SP": "0xCD",
+        "PSW": "0x00",
+        "IEN0": "0x9D",
+        "I:0xC3..0xCD": ["0x00", "0xA9", "0x20", "0xBB", "0xAD", "0xC0", "0x00", "0x03", "0x0A", "0xF8", "0x00"]
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["SP", "PSW", "IEN0"],
+    "ram": [{"space": "I", "start": "0xC3", "length": 11}]
+  }
+}

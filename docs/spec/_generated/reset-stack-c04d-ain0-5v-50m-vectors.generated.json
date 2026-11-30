@@ -1,0 +1,158 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-STACK-C04D-AIN0-5V-50M-CAP-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with simulator VTREG AIN0=5.0 V and no debugger RAM/SFR/port writes.",
+        "purpose": "Test whether the selected simulator analog stimulus exits the default low-voltage qualification loop and reaches the reset-root stack candidate at BIN PC 0xC04D before a 50-million-state cap.",
+        "limitation": "AIN0 is an uncalibrated simulator input, not a physical battery voltage or board mapping; a single capped route cannot establish global stack high-water or hardware startup behavior."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198573,
+          "CYCLE": 50000001,
+          "I_0000": 3,
+          "I_0001": 1,
+          "I_0002": 0,
+          "I_0003": 0,
+          "I_0004": 0,
+          "I_0064": 88,
+          "I_0065": 88,
+          "I_00C8": 1,
+          "I_00C9": 67,
+          "I_00CA": 248,
+          "I_00CB": 3,
+          "I_00CC": 130,
+          "I_00CD": 63,
+          "I_00CE": 1,
+          "I_00CF": 168,
+          "X_F804": 42,
+          "X_F87C": 0,
+          "SP": 195,
+          "PSW": 130,
+          "DPL": 67,
+          "DPH": 248,
+          "IEN0": 157,
+          "IEN1": 96,
+          "IEN2": 0,
+          "IEN3": 0,
+          "ADCON0": 195,
+          "ADCON1": 3,
+          "ADDATL": 0,
+          "ADDATH": 0,
+          "WDTREL": 226
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xC04D"
+        ],
+        "run_cycles": 50000000
+      },
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF00212D",
+            "CYCLE": 50000001,
+            "I_0000": 3,
+            "I_0001": 1,
+            "I_0002": 0,
+            "I_0003": 0,
+            "I_0004": 0,
+            "I_0064": 88,
+            "I_0065": 88,
+            "I_00C8": 1,
+            "I_00C9": 67,
+            "I_00CA": 248,
+            "I_00CB": 3,
+            "I_00CC": 130,
+            "I_00CD": 63,
+            "I_00CE": 1,
+            "I_00CF": 168,
+            "X_F804": 42,
+            "X_F87C": 0,
+            "SP": 195,
+            "PSW": 130,
+            "DPL": 67,
+            "DPH": 248,
+            "IEN0": 157,
+            "IEN1": 96,
+            "IEN2": 0,
+            "IEN3": 0,
+            "ADCON0": 195,
+            "ADCON1": 3,
+            "ADDATL": 0,
+            "ADDATH": 0,
+            "WDTREL": 226
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with simulator analog input(s) AIN0=5.0 V and no debugger RAM/SFR/port writes reached PC=0xFF00212D.",
+        "This records only the selected Keil VTREG stimulus; it does not identify a physical signal or qualify voltage, board behavior, or ECU timing."
+      ],
+      "limitations": [
+        "Configured analog VTREG values are simulator stimuli, not calibrated sensor/battery voltages or identified board signals; the result does not qualify physical startup behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "AAC6E1222DD68A77126AE97C3954CB5F9C0243C7BB74047D58C14305DB296E42",
+        "log_sha256": "0A712B6F40F4660A108F5F1E8BDA9B986195D7A31CA322D449CAA588274BB28F",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.uvproj",
+        "staged_project_sha256": "01E93A03B404FE98548A29ACD1DB6006314A90F38E04D281C2AA52F03D625C95",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-STACK-C04D-AIN0-5V-50M-CAP-01.uvopt",
+        "staged_project_options_sha256": "4B68934429F464E974815C14D8E0EAF9653AC80377D1FDCD5615712120F236CB"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

@@ -1,0 +1,721 @@
+{
+  "schema": "openj7-iex6-branch-batch-results/v1",
+  "binary_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "scenario_count": 10,
+  "passed": 10,
+  "batch_id": "bec466b91a85",
+  "artifacts": {
+    "hex": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\j7esa_v0.4.9_branch_batch_bec466b91a85.hex",
+      "sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4"
+    },
+    "ini": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\j7esa_v0.4.9_branch_batch_bec466b91a85.ini",
+      "sha256": "4A6AB809EEFE8AF030CB2A12692E755DC021D32E308F02AFA46593064D395505"
+    },
+    "log": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\j7esa_v0.4.9_branch_batch_bec466b91a85.log",
+      "sha256": "7AF4665FC2F4EBEE68034D43B69603131D02BCE7B854D177707F8AB2C9A16855"
+    },
+    "project": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\openj7_batch-bec466b91a85.uvproj",
+      "sha256": "C2DAEEFCE3B15B4CED4F96BF04A3B20D01A144BF2EAB2A30B7D1ADBCC016CE6C"
+    },
+    "project_options": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\openj7_batch-bec466b91a85.uvopt",
+      "sha256": "767B9D34F7E8B326505F2A11E74697E3E3DAF54220E1F6C05B51B886556DB478"
+    },
+    "cli_log": {
+      "path": "C:\\OpenJ7RefSimProbe\\package2-iex6-branch-additional-20261031\\openj7_batch-bec466b91a85.cli.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  "vectors": [
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05A3-TAKEN",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05A3->0x05B6",
+        "start": "reset",
+        "start_pc": "0x05B2",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x00"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05B2",
+          "instruction": "JZ 0x05B6",
+          "selected_outcome": "taken",
+          "branch_successor": "0x05B6",
+          "fallthrough_successor": "0x05B4",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x00"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191542,
+        "CYCLE": 2,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05A3-FALLTHROUGH",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05A3->0x05B4",
+        "start": "reset",
+        "start_pc": "0x05B2",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x01"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05B2",
+          "instruction": "JZ 0x05B6",
+          "selected_outcome": "fallthrough",
+          "branch_successor": "0x05B6",
+          "fallthrough_successor": "0x05B4",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x01"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191540,
+        "CYCLE": 2,
+        "ACC": 1,
+        "PSW": 25
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05B6-TAKEN",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05B6->0x05C5",
+        "start": "reset",
+        "start_pc": "0x05C1",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x00"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05C1",
+          "instruction": "JZ 0x05C5",
+          "selected_outcome": "taken",
+          "branch_successor": "0x05C5",
+          "fallthrough_successor": "0x05C3",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x00"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191557,
+        "CYCLE": 2,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05B6-FALLTHROUGH",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05B6->0x05C3",
+        "start": "reset",
+        "start_pc": "0x05C1",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x01"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05C1",
+          "instruction": "JZ 0x05C5",
+          "selected_outcome": "fallthrough",
+          "branch_successor": "0x05C5",
+          "fallthrough_successor": "0x05C3",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x01"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191555,
+        "CYCLE": 2,
+        "ACC": 1,
+        "PSW": 25
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05CE-TAKEN",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05CE->0x0614",
+        "start": "reset",
+        "start_pc": "0x05CE",
+        "single_step": 1,
+        "set_ram": [
+          {
+            "space": "D",
+            "address": "0x16",
+            "bytes": [
+              0
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x01"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": [
+            {
+              "space": "D",
+              "start": "0x16",
+              "length": 1
+            }
+          ]
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05CE",
+          "instruction": "CJNE A,0x16,0x0614",
+          "selected_outcome": "taken",
+          "branch_successor": "0x0614",
+          "fallthrough_successor": "0x05D1",
+          "debugger_seed": {
+            "direct_bytes": [
+              {
+                "space": "D",
+                "address": "0x16",
+                "bytes": [
+                  0
+                ]
+              }
+            ],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x01"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191636,
+        "CYCLE": 2,
+        "D_0016": 0,
+        "ACC": 1,
+        "PSW": 25
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05CE-FALLTHROUGH",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05CE->0x05D1",
+        "start": "reset",
+        "start_pc": "0x05CE",
+        "single_step": 1,
+        "set_ram": [
+          {
+            "space": "D",
+            "address": "0x16",
+            "bytes": [
+              0
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x00"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": [
+            {
+              "space": "D",
+              "start": "0x16",
+              "length": 1
+            }
+          ]
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05CE",
+          "instruction": "CJNE A,0x16,0x0614",
+          "selected_outcome": "fallthrough",
+          "branch_successor": "0x0614",
+          "fallthrough_successor": "0x05D1",
+          "debugger_seed": {
+            "direct_bytes": [
+              {
+                "space": "D",
+                "address": "0x16",
+                "bytes": [
+                  0
+                ]
+              }
+            ],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x00"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191569,
+        "CYCLE": 2,
+        "D_0016": 0,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05D1-TAKEN",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05D1->0x0614",
+        "start": "reset",
+        "start_pc": "0x05D1",
+        "single_step": 1,
+        "set_ram": [
+          {
+            "space": "D",
+            "address": "0x2A",
+            "bytes": [
+              4
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": [
+            {
+              "space": "D",
+              "start": "0x2A",
+              "length": 1
+            }
+          ]
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05D1",
+          "instruction": "JB bit 0x52,0x0614",
+          "selected_outcome": "taken",
+          "branch_successor": "0x0614",
+          "fallthrough_successor": "0x05D4",
+          "debugger_seed": {
+            "direct_bytes": [
+              {
+                "space": "D",
+                "address": "0x2A",
+                "bytes": [
+                  4
+                ]
+              }
+            ],
+            "sfr": [
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191636,
+        "CYCLE": 2,
+        "D_002A": 4,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05D1-FALLTHROUGH",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05D1->0x05D4",
+        "start": "reset",
+        "start_pc": "0x05D1",
+        "single_step": 1,
+        "set_ram": [
+          {
+            "space": "D",
+            "address": "0x2A",
+            "bytes": [
+              0
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": [
+            {
+              "space": "D",
+              "start": "0x2A",
+              "length": 1
+            }
+          ]
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05D1",
+          "instruction": "JB bit 0x52,0x0614",
+          "selected_outcome": "fallthrough",
+          "branch_successor": "0x0614",
+          "fallthrough_successor": "0x05D4",
+          "debugger_seed": {
+            "direct_bytes": [
+              {
+                "space": "D",
+                "address": "0x2A",
+                "bytes": [
+                  0
+                ]
+              }
+            ],
+            "sfr": [
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191572,
+        "CYCLE": 2,
+        "D_002A": 0,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05D4-TAKEN",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05D4->0x05F1",
+        "start": "reset",
+        "start_pc": "0x05DD",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x00"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05DD",
+          "instruction": "JZ 0x05F1",
+          "selected_outcome": "taken",
+          "branch_successor": "0x05F1",
+          "fallthrough_successor": "0x05DF",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x00"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191601,
+        "CYCLE": 2,
+        "ACC": 0,
+        "PSW": 24
+      },
+      "batch_id": "bec466b91a85"
+    },
+    {
+      "scenario": {
+        "id": "CFG-MOD00_FN0105-BB_05D4-FALLTHROUGH",
+        "function_id": "MOD00_FN0105",
+        "spec_item": "SPEC-reset-043",
+        "branch": "BB_05D4->0x05DF",
+        "start": "reset",
+        "start_pc": "0x05DD",
+        "single_step": 1,
+        "set_ram": [],
+        "set_sfr": [
+          {
+            "name": "ACC",
+            "value": "0x01"
+          },
+          {
+            "name": "PSW",
+            "value": "0x18"
+          }
+        ],
+        "breakpoints": [],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "PSW"
+          ],
+          "ram": []
+        },
+        "stimulus": {
+          "profile": "isolated conditional-instruction probe",
+          "instruction_pc": "0x05DD",
+          "instruction": "JZ 0x05F1",
+          "selected_outcome": "fallthrough",
+          "branch_successor": "0x05F1",
+          "fallthrough_successor": "0x05DF",
+          "debugger_seed": {
+            "direct_bytes": [],
+            "sfr": [
+              {
+                "name": "ACC",
+                "value": "0x01"
+              },
+              {
+                "name": "PSW",
+                "value": "0x18"
+              }
+            ]
+          },
+          "interpretation": "single-steps exactly one conditional instruction, avoiding an unbounded run if the seeded edge is not taken"
+        }
+      },
+      "snapshot": {
+        "PC": 4278191583,
+        "CYCLE": 2,
+        "ACC": 1,
+        "PSW": 25
+      },
+      "batch_id": "bec466b91a85"
+    }
+  ]
+}

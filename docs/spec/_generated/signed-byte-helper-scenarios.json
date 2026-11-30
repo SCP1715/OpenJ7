@@ -1,0 +1,1475 @@
+{
+    "schema":  "openj7-signed-helper-scenarios/v1",
+    "scenarios":  [
+                      {
+                          "id":  "RESET-I8-EXTEND-ZERO",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAC",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB2"
+                                          ],
+                          "snapshot":  {
+                                           "ram":  [
+                                                       {
+                                                           "space":  "I",
+                                                           "start":  "0x00",
+                                                           "length":  2
+                                                       }
+                                                   ],
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "I:0x00..0x01":  [
+                                                                                          0,
+                                                                                          0
+                                                                                      ]
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-EXTEND-MAX-POSITIVE",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAC",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            127
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB2"
+                                          ],
+                          "snapshot":  {
+                                           "ram":  [
+                                                       {
+                                                           "space":  "I",
+                                                           "start":  "0x00",
+                                                           "length":  2
+                                                       }
+                                                   ],
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "I:0x00..0x01":  [
+                                                                                          127,
+                                                                                          0
+                                                                                      ]
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-EXTEND-MIN-NEGATIVE",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAC",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB5"
+                                          ],
+                          "snapshot":  {
+                                           "ram":  [
+                                                       {
+                                                           "space":  "I",
+                                                           "start":  "0x00",
+                                                           "length":  2
+                                                       }
+                                                   ],
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "I:0x00..0x01":  [
+                                                                                          128,
+                                                                                          255
+                                                                                      ]
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-EXTEND-MINUS-ONE",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAC",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            255
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB5"
+                                          ],
+                          "snapshot":  {
+                                           "ram":  [
+                                                       {
+                                                           "space":  "I",
+                                                           "start":  "0x00",
+                                                           "length":  2
+                                                       }
+                                                   ],
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "I:0x00..0x01":  [
+                                                                                          255,
+                                                                                          255
+                                                                                      ]
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-ZERO",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            0,
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  0
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-MAX-POSITIVE",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            127,
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  127
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-POSITIVE-OVERFLOW-LOW",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            128,
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  127
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-POSITIVE-OVERFLOW-HIGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            0,
+                                                            1
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  127
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-MIN-NEGATIVE",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            128,
+                                                            255
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  128
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-NEGATIVE-OVERFLOW-LOW",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            127,
+                                                            255
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  128
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-MINUS-ONE",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            255,
+                                                            255
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  255
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I16-TO-I8-NEGATIVE-OVERFLOW-HIGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB6",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "PSW",
+                                              "value":  0
+                                          }
+                                      ],
+                          "set_ram":  [
+                                          {
+                                              "space":  "I",
+                                              "address":  "0x00",
+                                              "bytes":  [
+                                                            255,
+                                                            254
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  128
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-ZERO",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  0
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  0
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-ONE",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  1
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  1
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-MAX-POSITIVE",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  127
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  127
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-MIN-NEGATIVE",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  128
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  128
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-MIN-PLUS-ONE",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  129
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  127
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "RESET-I8-ABS-MINUS-ONE",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  255
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "expected_snapshot":  {
+                                                                     "ACC":  1
+                                                                 }
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFAC-BB_AFAC-TAKEN",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "branch":  "BB_AFAC-\u003e0xAFB3",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB3"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFAD",
+                                           "instruction":  "JB bit 0xE7,0xAFB3",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFB3",
+                                           "fallthrough_successor":  "0xAFB0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        128
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFAC-BB_AFAC-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFAC",
+                          "spec_item":  "SPEC-auto-AFAC",
+                          "branch":  "BB_AFAC-\u003e0xAFB0",
+                          "start":  "reset",
+                          "start_pc":  "0xAFAD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFB0"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFAD",
+                                           "instruction":  "JB bit 0xE7,0xAFB3",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFB3",
+                                           "fallthrough_successor":  "0xAFB0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        0
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFB6-TAKEN",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFB6-\u003e0xAFC3",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB7",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC3"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFB7",
+                                           "instruction":  "JB bit 0xE7,0xAFC3",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFC3",
+                                           "fallthrough_successor":  "0xAFBA",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        128
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFB6-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFB6-\u003e0xAFBA",
+                          "start":  "reset",
+                          "start_pc":  "0xAFB7",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFBA"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFB7",
+                                           "instruction":  "JB bit 0xE7,0xAFC3",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFC3",
+                                           "fallthrough_successor":  "0xAFBA",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        0
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFBA-TAKEN",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFBA-\u003e0xAFC0",
+                          "start":  "reset",
+                          "start_pc":  "0xAFBA",
+                          "single_step":  0,
+                          "set_ram":  [
+
+                                      ],
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  "0x01"
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC0"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFBA",
+                                           "instruction":  "JNZ 0xAFC0",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFC0",
+                                           "fallthrough_successor":  "0xAFBC",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+
+                                                                                  ],
+                                                                 "sfr":  [
+                                                                             {
+                                                                                 "name":  "ACC",
+                                                                                 "value":  "0x01"
+                                                                             }
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFBA-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFBA-\u003e0xAFBC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFBA",
+                          "single_step":  0,
+                          "set_ram":  [
+
+                                      ],
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  "0x00"
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFBC"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFBA",
+                                           "instruction":  "JNZ 0xAFC0",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFC0",
+                                           "fallthrough_successor":  "0xAFBC",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+
+                                                                                  ],
+                                                                 "sfr":  [
+                                                                             {
+                                                                                 "name":  "ACC",
+                                                                                 "value":  "0x00"
+                                                                             }
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFBC-TAKEN",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFBC-\u003e0xAFCC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFBD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFBD",
+                                           "instruction":  "JNB bit 0xE7,0xAFCC",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFCC",
+                                           "fallthrough_successor":  "0xAFC0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        0
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFBC-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFBC-\u003e0xAFC0",
+                          "start":  "reset",
+                          "start_pc":  "0xAFBD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC0"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFBD",
+                                           "instruction":  "JNB bit 0xE7,0xAFCC",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFCC",
+                                           "fallthrough_successor":  "0xAFC0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        128
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFC3-TAKEN",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFC3-\u003e0xAFCA",
+                          "start":  "reset",
+                          "start_pc":  "0xAFC4",
+                          "single_step":  0,
+                          "set_ram":  [
+
+                                      ],
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  "0x01"
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCA"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFC4",
+                                           "instruction":  "JNZ 0xAFCA",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFCA",
+                                           "fallthrough_successor":  "0xAFC6",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+
+                                                                                  ],
+                                                                 "sfr":  [
+                                                                             {
+                                                                                 "name":  "ACC",
+                                                                                 "value":  "0x01"
+                                                                             }
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFC3-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFC3-\u003e0xAFC6",
+                          "start":  "reset",
+                          "start_pc":  "0xAFC4",
+                          "single_step":  0,
+                          "set_ram":  [
+
+                                      ],
+                          "set_sfr":  [
+                                          {
+                                              "name":  "ACC",
+                                              "value":  "0x00"
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFC6"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFC4",
+                                           "instruction":  "JNZ 0xAFCA",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFCA",
+                                           "fallthrough_successor":  "0xAFC6",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+
+                                                                                  ],
+                                                                 "sfr":  [
+                                                                             {
+                                                                                 "name":  "ACC",
+                                                                                 "value":  "0x00"
+                                                                             }
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFC6-TAKEN",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFC6-\u003e0xAFCC",
+                          "start":  "reset",
+                          "start_pc":  "0xAFC7",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCC"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFC7",
+                                           "instruction":  "JB bit 0xE7,0xAFCC",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFCC",
+                                           "fallthrough_successor":  "0xAFCA",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        128
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFB6-BB_AFC6-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFB6",
+                          "spec_item":  "SPEC-auto-AFB6",
+                          "branch":  "BB_AFC6-\u003e0xAFCA",
+                          "start":  "reset",
+                          "start_pc":  "0xAFC7",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFCA"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFC7",
+                                           "instruction":  "JB bit 0xE7,0xAFCC",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFCC",
+                                           "fallthrough_successor":  "0xAFCA",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        0
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFCD-BB_AFCD-TAKEN",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "branch":  "BB_AFCD-\u003e0xAFD2",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD2"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFCD",
+                                           "instruction":  "JNB bit 0xE7,0xAFD2",
+                                           "selected_outcome":  "taken",
+                                           "branch_successor":  "0xAFD2",
+                                           "fallthrough_successor":  "0xAFD0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        0
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      },
+                      {
+                          "id":  "CFG-MOD00_FNAFCD-BB_AFCD-FALLTHROUGH",
+                          "function_id":  "MOD00_FNAFCD",
+                          "spec_item":  "SPEC-auto-AFCD",
+                          "branch":  "BB_AFCD-\u003e0xAFD0",
+                          "start":  "reset",
+                          "start_pc":  "0xAFCD",
+                          "single_step":  0,
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0xE0",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "set_sfr":  [
+
+                                      ],
+                          "breakpoints":  [
+                                              "0xAFD0"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0xE0",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "isolated conditional-instruction probe",
+                                           "instruction_pc":  "0xAFCD",
+                                           "instruction":  "JNB bit 0xE7,0xAFD2",
+                                           "selected_outcome":  "fallthrough",
+                                           "branch_successor":  "0xAFD2",
+                                           "fallthrough_successor":  "0xAFD0",
+                                           "debugger_seed":  {
+                                                                 "direct_bytes":  [
+                                                                                      {
+                                                                                          "space":  "D",
+                                                                                          "address":  "0xE0",
+                                                                                          "bytes":  [
+                                                                                                        128
+                                                                                                    ]
+                                                                                      }
+                                                                                  ],
+                                                                 "sfr":  [
+
+                                                                         ]
+                                                             },
+                                           "interpretation":  "checks one reference-BIN instruction edge; it is not a natural system-path test"
+                                       }
+                      }
+                  ]
+}

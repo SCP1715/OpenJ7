@@ -1,0 +1,272 @@
+{
+  "schema": "openj7-knock-correction-probes/v1",
+  "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "note": "Локальные debugger-seeded проверки EX0 event-mask publisher и correction update-рутин, измеренные на reference BIN в Keil C509-L. Они не проверяют естественную достижимость, outer caller gates, единицы коррекции или соответствие индекса цилиндру.",
+  "scenarios": [
+    {
+      "id": "KNOCK-CORR-REPEAT-EVENT-01",
+      "function_id": "MOD00_FNB63A",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0xB63A",
+      "breakpoints": ["0xB6F0"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x002C", "bytes": [8]},
+        {"space": "I", "address": "0x003A", "bytes": [1]},
+        {"space": "I", "address": "0x0058", "bytes": [11]},
+        {"space": "I", "address": "0x0071", "bytes": [1]},
+        {"space": "I", "address": "0x00C4", "bytes": [0, 0]},
+        {"space": "I", "address": "0x00AC", "bytes": [5, 5, 5, 5]},
+        {"space": "X", "address": "0xF86B", "bytes": [0, 0, 0, 0]},
+        {"space": "X", "address": "0xF953", "bytes": [1]},
+        {"space": "X", "address": "0xF954", "bytes": [255]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x2C", "length": 1},
+          {"space": "I", "start": "0x3A", "length": 1},
+          {"space": "I", "start": "0x58", "length": 1},
+          {"space": "I", "start": "0x71", "length": 1},
+          {"space": "I", "start": "0xAC", "length": 4},
+          {"space": "X", "start": "0xF86B", "length": 4},
+          {"space": "X", "start": "0xF953", "length": 2}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed one repeated channel-0 event below the active interval threshold; expect +4 raw units, event-bit consumption, and per-channel counter reset.",
+        "expected_snapshot": {
+          "PC": "0xFF00B6F0",
+          "I:0x3A": "0x01",
+          "I:0x71": "0x00",
+          "I:0xAC..0xAF": ["0x09", "0x05", "0x05", "0x05"],
+          "X:0xF86B..0xF86E": ["0x00", "0x01", "0x01", "0x01"]
+        }
+      }
+    },
+    {
+      "id": "KNOCK-CORR-RECOVERY-01",
+      "function_id": "MOD00_FNB63A",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0xB63A",
+      "breakpoints": ["0xB6F0"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x002C", "bytes": [8]},
+        {"space": "I", "address": "0x003A", "bytes": [1]},
+        {"space": "I", "address": "0x0058", "bytes": [11]},
+        {"space": "I", "address": "0x0071", "bytes": [0]},
+        {"space": "I", "address": "0x00C4", "bytes": [0, 0]},
+        {"space": "I", "address": "0x00AC", "bytes": [5, 6, 7, 8]},
+        {"space": "X", "address": "0xF86B", "bytes": [1, 0, 0, 0]},
+        {"space": "X", "address": "0xF953", "bytes": [2]},
+        {"space": "X", "address": "0xF954", "bytes": [1]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x3A", "length": 1},
+          {"space": "I", "start": "0xAC", "length": 4},
+          {"space": "X", "start": "0xF86B", "length": 4}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed no event and an expired channel-0 recovery counter; expect one-unit decay and latch clear.",
+        "expected_snapshot": {
+          "PC": "0xFF00B6F0",
+          "I:0x3A": "0x00",
+          "I:0xAC..0xAF": ["0x04", "0x06", "0x07", "0x08"],
+          "X:0xF86B..0xF86E": ["0x00", "0x01", "0x01", "0x01"]
+        }
+      }
+    },
+    {
+      "id": "KNOCK-CORR-SECONDARY-STATE-01",
+      "function_id": "MOD00_FNB516",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0xB516",
+      "breakpoints": ["0xB636"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x002C", "bytes": [8]},
+        {"space": "I", "address": "0x003A", "bytes": [1]},
+        {"space": "I", "address": "0x0058", "bytes": [11]},
+        {"space": "I", "address": "0x0071", "bytes": [1]},
+        {"space": "I", "address": "0x00C4", "bytes": [0, 0]},
+        {"space": "I", "address": "0x00AC", "bytes": [5, 5, 5, 5]},
+        {"space": "X", "address": "0xF86B", "bytes": [0, 0, 0, 0]},
+        {"space": "X", "address": "0xF900", "bytes": [6]},
+        {"space": "X", "address": "0xF90C", "bytes": [12]},
+        {"space": "X", "address": "0xF918", "bytes": [12]},
+        {"space": "X", "address": "0xF924", "bytes": [12]},
+        {"space": "X", "address": "0xF932", "bytes": [0]},
+        {"space": "X", "address": "0xF953", "bytes": [1]},
+        {"space": "X", "address": "0xF954", "bytes": [255]},
+        {"space": "X", "address": "0xF955", "bytes": [1, 5, 5, 5]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x2C", "length": 1},
+          {"space": "I", "start": "0x3A", "length": 1},
+          {"space": "I", "start": "0xAC", "length": 4},
+          {"space": "X", "start": "0xF86B", "length": 4},
+          {"space": "X", "start": "0xF900", "length": 1},
+          {"space": "X", "start": "0xF90C", "length": 1},
+          {"space": "X", "start": "0xF918", "length": 1},
+          {"space": "X", "start": "0xF924", "length": 1},
+          {"space": "X", "start": "0xF955", "length": 4}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed channel-0 repeated event and secondary state; both state values rise by four, leaving the recovery countdown ineligible.",
+        "expected_snapshot": {
+          "PC": "0xFF00B636",
+          "I:0x3A": "0x01",
+          "I:0xAC..0xAF": ["0x0A", "0x0C", "0x0C", "0x0C"],
+          "X:0xF86B..0xF86E": ["0x00", "0x01", "0x01", "0x01"],
+          "X:0xF900": "0x0A",
+          "X:0xF90C": "0x0C",
+          "X:0xF918": "0x0C",
+          "X:0xF924": "0x0C",
+          "X:0xF955..0xF958": ["0x01", "0x05", "0x05", "0x05"]
+        }
+      }
+    },
+    {
+      "id": "KNOCK-MASK-OR-PUBLISH-01",
+      "function_id": "MOD00_FN08F1",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0x0AB2",
+      "breakpoints": ["0x0ABB"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x0043", "bytes": [0]},
+        {"space": "I", "address": "0x0071", "bytes": [128]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x43", "length": 1},
+          {"space": "I", "start": "0x71", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed EX0's event index 0 and an unrelated pending mask bit; expect the one-instruction OR publish to preserve the unrelated bit.",
+        "expected_snapshot": {
+          "PC": "0xFF000ABB",
+          "I:0x71": "0x81"
+        }
+      }
+    },
+    {
+      "id": "KNOCK-CORR-NOISE-CAP-01",
+      "function_id": "MOD00_FNB63A",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0xB63A",
+      "breakpoints": ["0xB557"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x0023", "bytes": [128]},
+        {"space": "I", "address": "0x002C", "bytes": [8]},
+        {"space": "I", "address": "0x0058", "bytes": [11]},
+        {"space": "I", "address": "0x00C4", "bytes": [0, 0]},
+        {"space": "I", "address": "0x00AC", "bytes": [0, 1, 2, 3]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x23", "length": 1},
+          {"space": "I", "start": "0xAC", "length": 4}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed one noise/error status and a nonzero RPM cap; expect the common cap in all four indexed correction bytes.",
+        "expected_snapshot": {
+          "PC": "0xFF00B557",
+          "I:0xAC..0xAF": ["0x0C", "0x0C", "0x0C", "0x0C"]
+        }
+      }
+    },
+    {
+      "id": "KNOCK-CORR-SECONDARY-RECOVERY-ROLLOVER-01",
+      "function_id": "MOD00_FNB516",
+      "spec_item": "SPEC-protect-001",
+      "start": "reset",
+      "start_pc": "0xB516",
+      "breakpoints": ["0xB636"],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "I", "address": "0x002C", "bytes": [8]},
+        {"space": "I", "address": "0x003A", "bytes": [0]},
+        {"space": "I", "address": "0x0058", "bytes": [11]},
+        {"space": "I", "address": "0x0071", "bytes": [0]},
+        {"space": "I", "address": "0x00AC", "bytes": [7, 0, 0, 0]},
+        {"space": "X", "address": "0xF86B", "bytes": [255, 0, 0, 0]},
+        {"space": "X", "address": "0xF900", "bytes": [3]},
+        {"space": "X", "address": "0xF90C", "bytes": [0]},
+        {"space": "X", "address": "0xF918", "bytes": [0]},
+        {"space": "X", "address": "0xF924", "bytes": [0]},
+        {"space": "X", "address": "0xF932", "bytes": [0]},
+        {"space": "X", "address": "0xF954", "bytes": [255]},
+        {"space": "X", "address": "0xF955", "bytes": [1, 5, 5, 5]}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW"],
+        "ram": [
+          {"space": "I", "start": "0x3A", "length": 1},
+          {"space": "I", "start": "0xAC", "length": 4},
+          {"space": "X", "start": "0xF86B", "length": 4},
+          {"space": "X", "start": "0xF900", "length": 1},
+          {"space": "X", "start": "0xF955", "length": 4}
+        ]
+      },
+      "stimulus": {
+        "description": "Seed no channel-0 event, an expired recovery interval, C0=7>L0=3, and a countdown at one; expect both state decrements plus countdown rollover and reload to five.",
+        "expected_snapshot": {
+          "PC": "0xFF00B636",
+          "I:0x3A": "0x00",
+          "I:0xAC..0xAF": ["0x05", "0x00", "0x00", "0x00"],
+          "X:0xF86B..0xF86E": ["0x00", "0x01", "0x01", "0x01"],
+          "X:0xF900": "0x02",
+          "X:0xF955..0xF958": ["0x05", "0x05", "0x05", "0x05"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01",
+  "function_id": "MOD00_FN0105",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "set_port": [
+    {"name": "P1", "value": "0xFF"}
+  ],
+  "breakpoints": ["0x0333", "0x2130"],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["IEN0", "IEN1", "IRCON"],
+    "ram": [
+      {"space": "I", "start": "0x26", "length": 1},
+      {"space": "I", "start": "0x2F", "length": 1},
+      {"space": "I", "start": "0x51", "length": 1}
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started C509-L control run without a P1.3 pulse, using the pinned reference image's own configuration/state.",
+    "purpose": "Check whether the HSP queue-count publication instruction is reached without the injected EX6 event.",
+    "limitation": "The simulator result does not establish physical signal timing or behavior on a target ECU."
+  }
+}

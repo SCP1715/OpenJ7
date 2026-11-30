@@ -1,0 +1,94 @@
+{
+  "schema": "openj7-sensors-roster/v1",
+  "module": "sensors",
+  "cfg_sha256": "6DA1EF2B5EDDB1E1DF1D4F2A9FF2ADAFD59FFF5CACBFDFDB59400928D4E474EC",
+  "function_count": 9,
+  "package_status": "reviewed-not-locked",
+  "known_gaps": ["MOD00_FNDDF4"],
+  "counts": {
+    "A-core": 9,
+    "A-helper": 0,
+    "B": 0,
+    "C": 0,
+    "new": 3,
+    "already_in_reset": 6,
+    "already_in_timer_only": 0
+  },
+  "already_in_policy": "reset takes precedence when a function is present in the reset roster or reset SPEC CFG Functions; timer means present in timer roster but not reset; null means no prior reset/timer package link. Package overlap is not proof that sensor-specific behavior is complete.",
+  "scope_basis": {
+    "adc_vector_root": "MOD00_FN0043",
+    "direct_adc_sfr_owners": [
+      "MOD00_FN0105",
+      "MOD00_FN061D",
+      "MOD00_FNAE83",
+      "MOD00_FNDCD7",
+      "MOD00_FNDF24",
+      "MOD00_FNBFD6"
+    ],
+    "generic_adc_callsite_cfg_owners": [
+      "MOD00_FNDF24",
+      "MOD00_FNAD09",
+      "MOD00_FNDDF4"
+    ],
+    "source_callsite_pcs": [
+      "0x1EE2", "0x1F73", "0x1FAC", "0x202D", "0x21BD",
+      "0x258C", "0x259C", "0x25AC", "0x26E1", "0x29CE",
+      "0x2A1E", "0x2A3F", "0x2D94", "0x2E0E", "0x2E41",
+      "0x4046", "0xAD4F", "0xAD82", "0xAD9F", "0xDDFC"
+    ],
+    "sfr_map": "../_generated/sfr_map.json",
+    "source_census": "SOURCE-CENSUS.md"
+  },
+  "functions": {
+    "MOD00_FN0043": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "ADC vector entry at 0x0043; the vector body is retained even though the current CFG body returns immediately."
+    },
+    "MOD00_FN0105": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "Reset/startup acquisition path directly accesses ADC result and control registers."
+    },
+    "MOD00_FN061D": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "Timer-1 ISR owns a direct ADC acquisition branch; overlap with reset is counted once."
+    },
+    "MOD00_FNAE83": {
+      "category": "A-core",
+      "already_in": null,
+      "basis": "Shared ADC conversion helper writes the peripheral and shared retry latch; it is stateful, not a pure helper."
+    },
+    "MOD00_FNDCD7": {
+      "category": "A-core",
+      "already_in": null,
+      "basis": "Selector-2 ADC conversion helper publishes a packed result and participates in shared-latch retry."
+    },
+    "MOD00_FNDF24": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "Reset/main-loop root contains the cyclic sensor sampling and publication call sites."
+    },
+    "MOD00_FNBFD6": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "Reset initialization writes ADC peripheral control state; linked to the reset SPEC inventory."
+    },
+    "MOD00_FNAD09": {
+      "category": "A-core",
+      "already_in": "reset",
+      "basis": "Idle sensor acquisition helper calls the generic ADC helper at three mapped BIN PCs and updates shared idle/power state."
+    },
+    "MOD00_FNDDF4": {
+      "category": "A-core",
+      "already_in": null,
+      "basis": "Event-time throttle acquisition calls the generic ADC helper and publishes shared throttle state."
+    }
+  },
+  "limitations": [
+    "The ADC vector at 0x0043 has no CFG child calls; the roster therefore includes the vector root plus static ADC SFR owners and CFG owners of the 20 source-censused generic ADC call PCs.",
+    "The selector/caller census is static source-to-listing-to-BIN linkage; it does not prove that every call site is naturally reached in the default profile.",
+    "The roster contains 9 functions, so no sensors subpackage split is required."
+  ]
+}

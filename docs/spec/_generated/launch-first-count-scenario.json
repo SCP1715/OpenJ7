@@ -1,0 +1,107 @@
+{
+    "schema":  "openj7-manual-scenarios/v1",
+    "scenarios":  [
+                      {
+                          "id":  "LAUNCH-SETPOINT-FIRST-MOVEMENT-COUNT",
+                          "function_id":  "MOD00_FNDF24",
+                          "spec_item":  "SPEC-reset-016",
+                          "start":  "reset",
+                          "start_pc":  "0x2141",
+                          "set_ram":  [
+                                          {
+                                              "space":  "D",
+                                              "address":  "0x21",
+                                              "bytes":  [
+                                                            16
+                                                        ]
+                                          },
+                                          {
+                                              "space":  "D",
+                                              "address":  "0x25",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          },
+                                          {
+                                              "space":  "D",
+                                              "address":  "0x4A",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          },
+                                          {
+                                              "space":  "X",
+                                              "address":  "0xF832",
+                                              "bytes":  [
+                                                            0
+                                                        ]
+                                          },
+                                          {
+                                              "space":  "X",
+                                              "address":  "0xF8AE",
+                                              "bytes":  [
+                                                            6
+                                                        ]
+                                          },
+                                          {
+                                              "space":  "X",
+                                              "address":  "0xF9A6",
+                                              "bytes":  [
+                                                            128
+                                                        ]
+                                          }
+                                      ],
+                          "breakpoints":  [
+                                              "0x219E"
+                                          ],
+                          "snapshot":  {
+                                           "pc":  true,
+                                           "cycle":  true,
+                                           "sfr":  [
+                                                       "ACC",
+                                                       "PSW"
+                                                   ],
+                                           "ram":  [
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0x21",
+                                                           "length":  1
+                                                       },
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0x25",
+                                                           "length":  1
+                                                       },
+                                                       {
+                                                           "space":  "D",
+                                                           "start":  "0x4A",
+                                                           "length":  1
+                                                       },
+                                                       {
+                                                           "space":  "X",
+                                                           "start":  "0xF9A6",
+                                                           "length":  2
+                                                       },
+                                                       {
+                                                           "space":  "X",
+                                                           "start":  "0xF9B7",
+                                                           "length":  1
+                                                       },
+                                                       {
+                                                           "space":  "X",
+                                                           "start":  "0xF832",
+                                                           "length":  1
+                                                       }
+                                                   ]
+                                       },
+                          "stimulus":  {
+                                           "profile":  "debugger-seeded multi-instruction Launch calculation",
+                                           "interpretation":  "The first sample above the entry threshold sets the movement counter to one but reads table index zero in the same calculation.",
+                                           "expected_snapshot":  {
+                                                                     "D:0x4A":  "0x01",
+                                                                     "X:0xF9B7":  "0x40"
+                                                                 }
+                                       }
+                      }
+                  ]
+}

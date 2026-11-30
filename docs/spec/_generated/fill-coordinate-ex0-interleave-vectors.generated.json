@@ -1,0 +1,693 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDED-01",
+      "function_id": null,
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDED-01",
+        "spec_item": "SPEC-reset-007",
+        "start": "reset",
+        "start_pc": "0x39BB",
+        "set_ram": [
+          {
+            "space": "I",
+            "address": "0x21",
+            "bytes": [
+              1
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x23",
+            "bytes": [
+              0
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x24",
+            "bytes": [
+              0
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x25",
+            "bytes": [
+              0
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x28",
+            "bytes": [
+              1
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x29",
+            "bytes": [
+              128
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x2B",
+            "bytes": [
+              2
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x57",
+            "bytes": [
+              64
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x5C",
+            "bytes": [
+              32
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x5D",
+            "bytes": [
+              1
+            ]
+          },
+          {
+            "space": "I",
+            "address": "0x5F",
+            "bytes": [
+              0
+            ]
+          },
+          {
+            "space": "X",
+            "address": "0xF82E",
+            "bytes": [
+              0,
+              0
+            ]
+          },
+          {
+            "space": "X",
+            "address": "0xF9C2",
+            "bytes": [
+              0
+            ]
+          }
+        ],
+        "set_sfr": [
+          {
+            "name": "SP",
+            "value": "0xC3"
+          },
+          {
+            "name": "DPH",
+            "value": "0x63"
+          },
+          {
+            "name": "DPL",
+            "value": "0xD3"
+          },
+          {
+            "name": "IEN0",
+            "value": "0x81"
+          },
+          {
+            "name": "TCON",
+            "value": "0x01"
+          }
+        ],
+        "checkpoint_sequence": [
+          {
+            "id": "old-5f-gate-consumed",
+            "breakpoint": "0x39C1",
+            "expected_snapshot": {
+              "I:0x5D": 1,
+              "I:0x5F": 0,
+              "ACC": 4,
+              "TCON": 1
+            },
+            "actions_after_snapshot": {
+              "set_sfr": [
+                {
+                  "name": "TCON",
+                  "value": "0x03"
+                }
+              ]
+            }
+          },
+          {
+            "id": "nbl-init-after-forced-ex0",
+            "breakpoint": "0xA5C1",
+            "expected_snapshot": {
+              "I:0x5D": 0,
+              "I:0x5F": 4,
+              "ACC": 0,
+              "TCON": 1
+            }
+          }
+        ],
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "ACC",
+            "SP",
+            "TCON",
+            "IEN0",
+            "DPH",
+            "DPL"
+          ],
+          "ram": [
+            {
+              "space": "I",
+              "start": "0x21",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x28",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x29",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x2B",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x57",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x5C",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x5D",
+              "length": 1
+            },
+            {
+              "space": "I",
+              "start": "0x5F",
+              "length": 1
+            },
+            {
+              "space": "X",
+              "start": "0xF82E",
+              "length": 2
+            },
+            {
+              "space": "X",
+              "start": "0xF85C",
+              "length": 2
+            },
+            {
+              "space": "X",
+              "start": "0xF9C2",
+              "length": 1
+            }
+          ]
+        },
+        "notes": [
+          "Debugger-seeded instruction-path probe; not a reset-root reachability or physical timing test.",
+          "TCON.0 selects edge-triggered EX0; TCON.1 is set after the 0x5F-derived gate has been evaluated.",
+          "IDATA[0x21].0 selects the DAD filling route; IDATA[0x28].0 requests the EX0 filling update.",
+          "The result is useful only if both requested checkpoints are reached and the snapshots show the EX0 publication before the 0x5D read."
+        ]
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\j7esa_v0.4.9_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\j7esa_v0.4.9_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278232513,
+          "CYCLE": 1307,
+          "I_0021": 1,
+          "I_0028": 24,
+          "I_0029": 128,
+          "I_002B": 2,
+          "I_0057": 64,
+          "I_005C": 0,
+          "I_005D": 0,
+          "I_005F": 4,
+          "X_F82E": 0,
+          "X_F82F": 0,
+          "X_F85C": 0,
+          "X_F85D": 0,
+          "X_F9C2": 0,
+          "ACC": 0,
+          "SP": 197,
+          "TCON": 1,
+          "IEN0": 129,
+          "DPH": 248,
+          "DPL": 92
+        },
+        "checkpoints": [
+          {
+            "id": "old-5f-gate-consumed",
+            "values": {
+              "PC": 4278204865,
+              "CYCLE": 5,
+              "I_0021": 1,
+              "I_0028": 1,
+              "I_0029": 128,
+              "I_002B": 2,
+              "I_0057": 64,
+              "I_005C": 32,
+              "I_005D": 1,
+              "I_005F": 0,
+              "X_F82E": 0,
+              "X_F82F": 0,
+              "X_F85C": 0,
+              "X_F85D": 0,
+              "X_F9C2": 0,
+              "ACC": 4,
+              "SP": 195,
+              "TCON": 1,
+              "IEN0": 129,
+              "DPH": 99,
+              "DPL": 211
+            }
+          },
+          {
+            "id": "nbl-init-after-forced-ex0",
+            "values": {
+              "PC": 4278232513,
+              "CYCLE": 1307,
+              "I_0021": 1,
+              "I_0028": 24,
+              "I_0029": 128,
+              "I_002B": 2,
+              "I_0057": 64,
+              "I_005C": 0,
+              "I_005D": 0,
+              "I_005F": 4,
+              "X_F82E": 0,
+              "X_F82F": 0,
+              "X_F85C": 0,
+              "X_F85D": 0,
+              "X_F9C2": 0,
+              "ACC": 0,
+              "SP": 197,
+              "TCON": 1,
+              "IEN0": 129,
+              "DPH": 248,
+              "DPL": 92
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "checkpoints": [
+          {
+            "id": "old-5f-gate-consumed",
+            "expected_pc": "0x39C1",
+            "observed_pc": "0x39C1",
+            "matches": true
+          },
+          {
+            "id": "nbl-init-after-forced-ex0",
+            "expected_pc": "0xA5C1",
+            "observed_pc": "0xA5C1",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "old-5f-gate-consumed": {
+            "checks": {
+              "I:0x5D": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              },
+              "I:0x5F": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  4
+                ],
+                "observed": [
+                  4
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "nbl-init-after-forced-ex0": {
+            "checks": {
+              "I:0x5D": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x5F": {
+                "expected": [
+                  4
+                ],
+                "observed": [
+                  4
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "TCON": {
+                "expected": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x39BB",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x21",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x23",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x24",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x28",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x29",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x2B",
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x57",
+              "bytes": [
+                64
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x5C",
+              "bytes": [
+                32
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x5D",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x5F",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF82E",
+              "bytes": [
+                0,
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9C2",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC3"
+            },
+            {
+              "name": "DPH",
+              "value": "0x63"
+            },
+            {
+              "name": "DPL",
+              "value": "0xD3"
+            },
+            {
+              "name": "IEN0",
+              "value": "0x81"
+            },
+            {
+              "name": "TCON",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": [
+            {
+              "checkpoint": "old-5f-gate-consumed",
+              "actions": {
+                "set_sfr": [
+                  {
+                    "name": "TCON",
+                    "value": "0x03"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "old-5f-gate-consumed",
+            "breakpoint": "0x39C1",
+            "expected_snapshot": {
+              "I:0x5D": 1,
+              "I:0x5F": 0,
+              "ACC": 4,
+              "TCON": 1
+            },
+            "actions_after_snapshot": {
+              "set_sfr": [
+                {
+                  "name": "TCON",
+                  "value": "0x03"
+                }
+              ]
+            }
+          },
+          {
+            "id": "nbl-init-after-forced-ex0",
+            "breakpoint": "0xA5C1",
+            "expected_snapshot": {
+              "I:0x5D": 0,
+              "I:0x5F": 4,
+              "ACC": 0,
+              "TCON": 1
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "old-5f-gate-consumed",
+          "values": {
+            "PC": "0xFF0039C1",
+            "CYCLE": 5,
+            "I_0021": 1,
+            "I_0028": 1,
+            "I_0029": 128,
+            "I_002B": 2,
+            "I_0057": 64,
+            "I_005C": 32,
+            "I_005D": 1,
+            "I_005F": 0,
+            "X_F82E": 0,
+            "X_F82F": 0,
+            "X_F85C": 0,
+            "X_F85D": 0,
+            "X_F9C2": 0,
+            "ACC": 4,
+            "SP": 195,
+            "TCON": 1,
+            "IEN0": 129,
+            "DPH": 99,
+            "DPL": 211
+          }
+        },
+        {
+          "checkpoint": "nbl-init-after-forced-ex0",
+          "values": {
+            "PC": "0xFF00A5C1",
+            "CYCLE": 1307,
+            "I_0021": 1,
+            "I_0028": 24,
+            "I_0029": 128,
+            "I_002B": 2,
+            "I_0057": 64,
+            "I_005C": 0,
+            "I_005D": 0,
+            "I_005F": 4,
+            "X_F82E": 0,
+            "X_F82F": 0,
+            "X_F85C": 0,
+            "X_F85D": 0,
+            "X_F9C2": 0,
+            "ACC": 0,
+            "SP": 197,
+            "TCON": 1,
+            "IEN0": 129,
+            "DPH": 248,
+            "DPL": 92
+          }
+        }
+      ],
+      "coverage": [
+        "Session matched all 2 requested PC checkpoints; debugger actions were injected after 1 checkpoint(s).",
+        "Captured state after injection is debugger-seeded evidence and does not prove natural marker retention or branch reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "Checkpoint state was debugger-injected; later observations do not establish natural marker retention, branch reachability, or hardware reset behavior.",
+        "Keil STATES is approximate and is not converted to ECU wall time without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\j7esa_v0.4.9_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\j7esa_v0.4.9_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.log",
+        "project": "C:\\OpenJ7RefSimProbe\\adc-batch-clear-20261028\\adc-batch-clear.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "F952464C75722346179826B34E01450EBB90BAC931B6DC0FC73275273BD45A36",
+        "log_sha256": "7E26257878F2B8E2FBBE544ADA31290CF42267B32AD61A01733162C20EAC640B",
+        "project_sha256": "AD4FFF3C1992BCE5B206CE691C3DD769A41E9C45A5AF46FF4A00BD94DDC75215",
+        "project_options": "C:\\OpenJ7RefSimProbe\\adc-batch-clear-20261028\\adc-batch-clear.uvopt",
+        "project_options_sha256": "A297E89103C8837B4EEF9EAE494CBA2450A950099DACA4F386EDE2412A3AF27B",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvproj",
+        "staged_project_sha256": "C1218AE8E37DB6605210CA6BFB49B67841D54A24595AD775E19D78B1F54EFB2B",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\fill-coordinate-ex0-interleave-20261031\\openj7_RESET-GBC-EX0-BETWEEN-NB-GATE-AND-SNAPSHOT-SEEDE.uvopt",
+        "staged_project_options_sha256": "65902BEA02F4DA162A35BA54CB4355BDB72FE6CFD02F77C00DCC1070274E5ACF"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

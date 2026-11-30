@@ -1,0 +1,527 @@
+{
+  "id": "RESET-STACK-CANDIDATE-10M-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "breakpoints": [],
+  "run_cycles": 10000000,
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": [
+      "SP",
+      "PSW",
+      "DPL",
+      "DPH",
+      "IEN0",
+      "IEN1",
+      "IEN2",
+      "IEN3"
+    ],
+    "ram": [
+      {
+        "space": "I",
+        "start": "0x64",
+        "length": 2
+      },
+      {
+        "space": "I",
+        "start": "0xC8",
+        "length": 8
+      }
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+    "purpose": "Bound the reset-started default-input profile to ten million Keil CPU states, capture live stack/DPTR state, and test the static reset-root candidate at 0xC04D.",
+    "expected_snapshot": {
+      "PC": "0xFF00ADBD",
+      "CYCLE": 10000000,
+      "SP": "0xC5",
+      "DPL": "0x0A",
+      "DPH": "0xF8",
+      "I:0x64": 0,
+      "I:0x65": 127
+    },
+    "limitation": "The 0xC04D breakpoint was not reached before the bounded stop; the terminal PC is 0xADBD with SP=0xC5 and IDATA[0x64..0x65]=00 7F. This is one default-input profile, not proof that the static candidate is globally unreachable or a continuous stack high-water scan; interrupt overlap, physical timing, and source-to-image provenance remain unqualified."
+  },
+  "tracepoints": [
+    {
+      "id": "sp_0000",
+      "address": "0x0000",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0003",
+      "address": "0x0003",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_000B",
+      "address": "0x000B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0013",
+      "address": "0x0013",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_001B",
+      "address": "0x001B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0023",
+      "address": "0x0023",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_002B",
+      "address": "0x002B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0043",
+      "address": "0x0043",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_004B",
+      "address": "0x004B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0053",
+      "address": "0x0053",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_005B",
+      "address": "0x005B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0063",
+      "address": "0x0063",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_006B",
+      "address": "0x006B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0083",
+      "address": "0x0083",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0093",
+      "address": "0x0093",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_009B",
+      "address": "0x009B",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_00A3",
+      "address": "0x00A3",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_00AB",
+      "address": "0x00AB",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_00D3",
+      "address": "0x00D3",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_00DB",
+      "address": "0x00DB",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_0105",
+      "address": "0x0105",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_010E",
+      "address": "0x010E",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_061D",
+      "address": "0x061D",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_08F1",
+      "address": "0x08F1",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_18FE",
+      "address": "0x18FE",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_197F",
+      "address": "0x197F",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_4A6C",
+      "address": "0x4A6C",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_4A72",
+      "address": "0x4A72",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_B9A7",
+      "address": "0xB9A7",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_B9AB",
+      "address": "0xB9AB",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_BFFD",
+      "address": "0xBFFD",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_C04D",
+      "address": "0xC04D",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_CB05",
+      "address": "0xCB05",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_CB3D",
+      "address": "0xCB3D",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_DF24",
+      "address": "0xDF24",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_DF29",
+      "address": "0xDF29",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    },
+    {
+      "id": "sp_E051",
+      "address": "0xE051",
+      "snapshot": {
+        "sfr": [
+          "SP"
+        ]
+      }
+    }
+  ],
+  "stack_probe": {
+    "mode": "candidate",
+    "method": "Trace each vector, root entry, static root peak candidate, and post-SP-write PC.",
+    "disasm_sha256": "ECCD6938EE82ED29AD2FE8D2091E6B0BAA2E74F7D7147D1625FF22653651B8A2",
+    "binary_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "instruction_count": 17099,
+    "unique_call_targets": 0,
+    "push_sites": 88,
+    "sp_write_sites": 3,
+    "tracepoint_count": 37,
+    "tracepoint_roles": {
+      "0x0000": [
+        "vector:reset"
+      ],
+      "0x0003": [
+        "vector:external-0"
+      ],
+      "0x000B": [
+        "root-entry:timer-0",
+        "vector:timer-0"
+      ],
+      "0x0013": [
+        "root-entry:external-1",
+        "vector:external-1"
+      ],
+      "0x001B": [
+        "vector:timer-1"
+      ],
+      "0x0023": [
+        "vector:serial-0"
+      ],
+      "0x002B": [
+        "root-entry:timer-2",
+        "vector:timer-2"
+      ],
+      "0x0043": [
+        "root-entry:adc",
+        "vector:adc"
+      ],
+      "0x004B": [
+        "root-entry:external-2",
+        "vector:external-2"
+      ],
+      "0x0053": [
+        "root-entry:external-3",
+        "vector:external-3"
+      ],
+      "0x005B": [
+        "root-entry:external-4",
+        "vector:external-4"
+      ],
+      "0x0063": [
+        "root-entry:external-5",
+        "vector:external-5"
+      ],
+      "0x006B": [
+        "vector:external-6"
+      ],
+      "0x0083": [
+        "root-entry:serial-1",
+        "vector:serial-1"
+      ],
+      "0x0093": [
+        "vector:compare-0-7"
+      ],
+      "0x009B": [
+        "root-entry:compare-timer-0",
+        "vector:compare-timer-0"
+      ],
+      "0x00A3": [
+        "vector:compare-set"
+      ],
+      "0x00AB": [
+        "root-entry:compare-clear",
+        "vector:compare-clear"
+      ],
+      "0x00D3": [
+        "root-entry:capture-10-17",
+        "vector:capture-10-17"
+      ],
+      "0x00DB": [
+        "root-entry:compare-timer-1",
+        "vector:compare-timer-1"
+      ],
+      "0x0105": [
+        "root-entry:external-6"
+      ],
+      "0x010E": [
+        "root-candidate-peak:external-6"
+      ],
+      "0x061D": [
+        "root-entry:timer-1"
+      ],
+      "0x08F1": [
+        "root-entry:external-0"
+      ],
+      "0x18FE": [
+        "after-sp-reset:0x18FB"
+      ],
+      "0x197F": [
+        "after-sp-reset:0x197C"
+      ],
+      "0x4A6C": [
+        "root-entry:compare-set"
+      ],
+      "0x4A72": [
+        "root-candidate-peak:compare-set"
+      ],
+      "0xB9A7": [
+        "root-entry:compare-0-7"
+      ],
+      "0xB9AB": [
+        "root-candidate-peak:compare-0-7"
+      ],
+      "0xBFFD": [
+        "root-candidate-peak:timer-1"
+      ],
+      "0xC04D": [
+        "root-candidate-peak:reset"
+      ],
+      "0xCB05": [
+        "root-entry:serial-0"
+      ],
+      "0xCB3D": [
+        "root-candidate-peak:serial-0"
+      ],
+      "0xDF24": [
+        "root-entry:reset"
+      ],
+      "0xDF29": [
+        "after-sp-reset:0xDF26"
+      ],
+      "0xE051": [
+        "root-candidate-peak:external-0"
+      ]
+    },
+    "limitations": [
+      "Bounded simulator profile only; absence of a hit does not prove unreachability.",
+      "Candidate mode is not a continuous stack scan: it may miss a lower non-peak branch that happens to be the runtime maximum in the bounded profile.",
+      "Listed interrupt vectors and inventoried direct SP writes are included in both modes.",
+      "Tracepoint logging records stack-growth boundaries, not physical board timing or source-to-image provenance."
+    ]
+  }
+}

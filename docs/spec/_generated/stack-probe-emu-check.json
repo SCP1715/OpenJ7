@@ -1,0 +1,31 @@
+{
+  "schema": "openj7-emu-adapter-check/v1",
+  "binary": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+  "binary_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "binary_size": 65536,
+  "keil_uv4": "C:\\Keil_v5\\UV4\\UV4.exe",
+  "keil_cli_available": true,
+  "project": null,
+  "project_available": false,
+  "headless_command_supported": true,
+  "execution_ready": false,
+  "api": {
+    "load": "validates image and stages an Intel HEX copy for Keil; source BIN remains unchanged",
+    "set_ram": "writes explicit D/I/X bytes through debugger EVAL",
+    "set_sfr": "maps named SFR via REG509.H then writes direct space",
+    "set_port": "writes port latch; does not claim external pin stimulus",
+    "set_vtreg": "sets supported C509-L analog inputs AIN0..AIN7 to 0..5 V",
+    "start_pc": "allows a debugger-seeded entry only inside the mapped 64-KiB BIN window; does not prove natural reachability",
+    "inject_interrupt": "requires explicit simulator VTREG signal expression; no synthetic PC jump is accepted",
+    "run": "Keil SIGNAL twatch delay with configured project",
+    "snapshot": "records selected RAM/SFR/ports, PC and Keil STATES cycle estimate through simulator log",
+    "diff": "compares captured key/value maps"
+  },
+  "limitations": [
+    "A Keil project and simulator target are required for execution; --check itself is headless and non-mutating.",
+    "A port SFR write is not equivalent to an electrical pin/interrupt event.",
+    "Keil STATES is an approximate instruction-state counter; simulated memory-system wait cycles are excluded.",
+    "Simulator snapshots contain only selected fields; omitted state is unknown.",
+    "start_pc changes debugger execution state and is only an instruction-level probe, not evidence that reset naturally reaches that code."
+  ]
+}

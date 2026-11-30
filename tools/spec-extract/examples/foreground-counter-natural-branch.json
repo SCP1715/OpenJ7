@@ -1,0 +1,29 @@
+{
+  "id": "FOREGROUND-SELECT-NATURAL-BRANCH-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-005",
+  "start": "reset",
+  "breakpoints": ["0x42BA"],
+  "stimulus": {
+    "interpretation": "reset-started default-input simulator run through the foreground selector with no debugger RAM/SFR/port writes",
+    "expected_snapshot": {
+      "D:0x00": "0xC0",
+      "D:0x01": "0x1E",
+      "I:0xC0..0xC2": ["0x00", "0x00", "0x00"],
+      "X:0xF8AD..0xF8AE": ["0x0A", "0x00"],
+      "PSW": "0x02",
+      "P3": "0x39",
+      "PC": "0xFF0042BA"
+    }
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["PSW", "P3"],
+    "ram": [
+      { "space": "D", "start": "0x00", "length": 2 },
+      { "space": "I", "start": "0xC0", "length": 3 },
+      { "space": "X", "start": "0xF8AD", "length": 2 }
+    ]
+  }
+}

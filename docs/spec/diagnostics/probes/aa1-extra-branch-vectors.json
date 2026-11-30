@@ -1,0 +1,80 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "DIAG-FNC0C2-ACC80-NONZERO-01",
+      "function_id": "MOD00_FNC0C2",
+      "spec_item": "SPEC-diagnostics-036",
+      "branch": "BB_C0C6->0xC0CA",
+      "start": "reset",
+      "start_pc": "0xC0C8",
+      "single_step": 0,
+      "set_ram": [],
+      "set_sfr": [
+        {"name": "ACC", "value": "0x80"}
+      ],
+      "breakpoints": ["0xC0CA"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "PSW"], "ram": []},
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe with alternate nonzero ACC",
+        "instruction_pc": "0xC0C8",
+        "instruction": "JZ 0xC0E5",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xC0E5",
+        "fallthrough_successor": "0xC0CA",
+        "debugger_seed": {"direct_bytes": [], "sfr": [{"name": "ACC", "value": "0x80"}]},
+        "interpretation": "Checks the same fallthrough edge with a second nonzero ACC value; it is not a natural system-path test."
+      }
+    },
+    {
+      "id": "DIAG-FNE75-BIT2F-E0-01",
+      "function_id": "MOD00_FNCE75",
+      "spec_item": "SPEC-diagnostics-038",
+      "branch": "BB_CE78->0xCE7B",
+      "start": "reset",
+      "start_pc": "0xCE78",
+      "single_step": 0,
+      "set_ram": [
+        {"space": "D", "address": "0x2F", "bytes": [224]}
+      ],
+      "set_sfr": [],
+      "breakpoints": ["0xCE7B"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "PSW"], "ram": [{"space": "D", "start": "0x2F", "length": 1}]},
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe with additional unrelated flag bits set",
+        "instruction_pc": "0xCE78",
+        "instruction": "JNB bit 0x7D,0xCE82",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xCE82",
+        "fallthrough_successor": "0xCE7B",
+        "debugger_seed": {"direct_bytes": [{"space": "D", "address": "0x2F", "bytes": [224]}], "sfr": []},
+        "interpretation": "Checks bit 0x7D set while other bits in the containing byte are also set; it is not a natural system-path test."
+      }
+    },
+    {
+      "id": "DIAG-FND251-BIT2F-E0-01",
+      "function_id": "MOD00_FND251",
+      "spec_item": "SPEC-diagnostics-043",
+      "branch": "BB_D251->0xD254",
+      "start": "reset",
+      "start_pc": "0xD251",
+      "single_step": 0,
+      "set_ram": [
+        {"space": "D", "address": "0x2F", "bytes": [224]}
+      ],
+      "set_sfr": [],
+      "breakpoints": ["0xD254"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "PSW"], "ram": [{"space": "D", "start": "0x2F", "length": 1}]},
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe with additional unrelated flag bits set",
+        "instruction_pc": "0xD251",
+        "instruction": "JNB bit 0x7D,0xD28A",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xD28A",
+        "fallthrough_successor": "0xD254",
+        "debugger_seed": {"direct_bytes": [{"space": "D", "address": "0x2F", "bytes": [224]}], "sfr": []},
+        "interpretation": "Checks bit 0x7D set while other bits in the containing byte are also set; it is not a natural system-path test."
+      }
+    }
+  ]
+}

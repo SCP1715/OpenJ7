@@ -1,0 +1,34 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-TIMER-LATCH-AIN0-5V-SAMPLE-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "configured_clock_mhz": 16,
+      "set_vtreg": [
+        { "name": "AIN0", "value": 5.0 }
+      ],
+      "breakpoints": ["0x2130"],
+      "run_cycles": 500000000,
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPL", "DPH", "IEN0", "IEN1", "TCON", "TMOD", "TL1", "TH1", "WDTREL"],
+        "ram": [
+          { "space": "I", "start": "0x29", "length": 1 },
+          { "space": "I", "start": "0x46", "length": 1 },
+          { "space": "I", "start": "0x64", "length": 2 },
+          { "space": "X", "start": "0xF804", "length": 1 },
+          { "space": "X", "start": "0xF87C", "length": 1 }
+        ]
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with simulator VTREG AIN0=5.0 V and no debugger RAM/SFR/port writes.",
+        "purpose": "Capture the first natural fall-through from the common-startup JNB at BIN PC 0x212D after Timer-1 sets RAM_29.0; the breakpoint is on the following CLR instruction at 0x2130.",
+        "limitation": "AIN0 is an uncalibrated simulator input, not a physical battery voltage or board mapping; this single latch checkpoint is not a global stack high-water or hardware-startup qualification."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1135 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "LAUNCH-SETPOINT-DISABLED-BYPASS",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Disabled configuration bypasses the table, clears the movement timer and publishes the base threshold.",
+        "expected_snapshot": {
+          "D:0x4A": "0x00",
+          "X:0xF9B7": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-DISABLED-BYPASS.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-DISABLED-BYPASS.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 14,
+          "D_0021": 0,
+          "D_0025": 0,
+          "D_004A": 0,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 128,
+          "X_F832": 0,
+          "ACC": 128,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 14,
+            "D_0021": 0,
+            "D_0025": 0,
+            "D_004A": 0,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 128,
+            "X_F832": 0,
+            "ACC": 128,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-DISABLED-BYPASS.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-DISABLED-BYPASS.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B97732B57B750D0D593AD5BF6BED3EA957C16E0CFFBF76D15DF2B79217B04D68",
+        "log_sha256": "017FF1E92F558F1B96721E300FFC928EEF4AF8539F6ECADF960EA86C2B7B2E1C",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-INHIBIT-BYPASS",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "The inhibit bit clears the timer and bypasses table limiting.",
+        "expected_snapshot": {
+          "D:0x4A": "0x00",
+          "X:0xF9B7": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INHIBIT-BYPASS.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INHIBIT-BYPASS.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 16,
+          "D_0021": 16,
+          "D_0025": 64,
+          "D_004A": 0,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 128,
+          "X_F832": 0,
+          "ACC": 128,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                64
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 16,
+            "D_0021": 16,
+            "D_0025": 64,
+            "D_004A": 0,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 128,
+            "X_F832": 0,
+            "ACC": 128,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INHIBIT-BYPASS.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INHIBIT-BYPASS.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "5070A6A9C246A7E0048FD97097FDD26BB6180BE49D025EBF973F40CCC770D10E",
+        "log_sha256": "CA730D3B11EE3FB05B7B1CA53815ACBAF4A4E3078AD88B9E9DF049119E12345E",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Equality does not advance the timer; the first ROM table byte still limits the published threshold.",
+        "expected_snapshot": {
+          "D:0x4A": "0x00",
+          "X:0xF9B7": "0x40"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 49,
+          "D_0021": 16,
+          "D_0025": 0,
+          "D_004A": 0,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 64,
+          "X_F832": 0,
+          "ACC": 64,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              64
+            ],
+            "observed": [
+              64
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                9
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                5
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 49,
+            "D_0021": 16,
+            "D_0025": 0,
+            "D_004A": 0,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 64,
+            "X_F832": 0,
+            "ACC": 64,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-SPEED-EQUALS-ENTRY.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "884F3C9EBB67073F4A7DCF07295E12A2E03CE6FD80687522D431B103FC53DFB9",
+        "log_sha256": "6FDD6BDACF2CAE2DBB9BB1B90DF88D482AB889A0FD2F4E4DE10E9BBF9465FE34",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-INDEX-ONE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "A speed above the entry byte and count 8 select the second ROM table element.",
+        "expected_snapshot": {
+          "D:0x4A": "0x08",
+          "X:0xF9B7": "0x46"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INDEX-ONE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INDEX-ONE.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 56,
+          "D_0021": 16,
+          "D_0025": 0,
+          "D_004A": 8,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 70,
+          "X_F832": 0,
+          "ACC": 70,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              70
+            ],
+            "observed": [
+              70
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                8
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 56,
+            "D_0021": 16,
+            "D_0025": 0,
+            "D_004A": 8,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 70,
+            "X_F832": 0,
+            "ACC": 70,
+            "PSW": 1
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INDEX-ONE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-INDEX-ONE.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "F3624A46FBB1FB6C4A3ACF06C4CECFD9D169315BAEC557E4200B4C300EB0CEDC",
+        "log_sha256": "2124DF64CD3D431417A7DE042C272C1F8C2485D6DAEC416AA8BBAF55DD7C397D",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-CLAMP-TO-BASE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Table element 2 is above the base byte, so the base wins the minimum comparison.",
+        "expected_snapshot": {
+          "D:0x4A": "0x10",
+          "X:0xF9B7": "0x42"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-CLAMP-TO-BASE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-CLAMP-TO-BASE.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 55,
+          "D_0021": 16,
+          "D_0025": 0,
+          "D_004A": 16,
+          "X_F9A6": 66,
+          "X_F9A7": 0,
+          "X_F9B7": 66,
+          "X_F832": 0,
+          "ACC": 66,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              16
+            ],
+            "observed": [
+              16
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              66
+            ],
+            "observed": [
+              66
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                66
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 55,
+            "D_0021": 16,
+            "D_0025": 0,
+            "D_004A": 16,
+            "X_F9A6": 66,
+            "X_F9A7": 0,
+            "X_F9B7": 66,
+            "X_F832": 0,
+            "ACC": 66,
+            "PSW": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-CLAMP-TO-BASE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-CLAMP-TO-BASE.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DA66E6A3354938332E52F78AD5D841958A68B337C701839CD88D48DA73E5C141",
+        "log_sha256": "EA39E2C70CA4D8FE853310E83E6FA73E0121EC361989BC693867C121E547C24B",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-TIMER-SATURATED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Counter 0xFF bypasses the table and publishes the base byte.",
+        "expected_snapshot": {
+          "D:0x4A": "0xFF",
+          "X:0xF9B7": "0x80"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-TIMER-SATURATED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-TIMER-SATURATED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 32,
+          "D_0021": 16,
+          "D_0025": 0,
+          "D_004A": 255,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 128,
+          "X_F832": 0,
+          "ACC": 128,
+          "PSW": 129
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              255
+            ],
+            "observed": [
+              255
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              128
+            ],
+            "observed": [
+              128
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                255
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 32,
+            "D_0021": 16,
+            "D_0025": 0,
+            "D_004A": 255,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 128,
+            "X_F832": 0,
+            "ACC": 128,
+            "PSW": 129
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-TIMER-SATURATED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-TIMER-SATURATED.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "41B76E48135617A9AFBDF61FF9C5F228624DBBFFD9768E4DF6B123CD8BA30B18",
+        "log_sha256": "470B989D29B28856617CB72A1F1BBDDF85842FC4B608100E153F36797018404D",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    },
+    {
+      "id": "LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-016",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "debugger-seeded multi-instruction Launch calculation",
+        "interpretation": "Capture mode 9 reads the selected byte from XDATA 0xFE00 plus index rather than CODE.",
+        "expected_snapshot": {
+          "D:0x4A": "0x08",
+          "X:0xF9B7": "0x50"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198686,
+          "CYCLE": 59,
+          "D_0021": 16,
+          "D_0025": 0,
+          "D_004A": 8,
+          "X_F9A6": 128,
+          "X_F9A7": 0,
+          "X_F9B7": 80,
+          "X_F832": 9,
+          "X_FE01": 80,
+          "ACC": 80,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x4A": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          },
+          "X:0xF9B7": {
+            "expected": [
+              80
+            ],
+            "observed": [
+              80
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x2141",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x21",
+              "bytes": [
+                16
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x25",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "D",
+              "address": "0x4A",
+              "bytes": [
+                8
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                9
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF8AE",
+              "bytes": [
+                6
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF9A6",
+              "bytes": [
+                128
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xFE01",
+              "bytes": [
+                80
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": [
+          "0x219E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00219E",
+            "CYCLE": 59,
+            "D_0021": 16,
+            "D_0025": 0,
+            "D_004A": 8,
+            "X_F9A6": 128,
+            "X_F9A7": 0,
+            "X_F9B7": 80,
+            "X_F832": 9,
+            "X_FE01": 80,
+            "ACC": 80,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00219E for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\launch-setpoint-e2e-20261030-retry1\\j7esa_v0.4.9_LAUNCH-SETPOINT-RAM-CAPTURE-INDEX-ONE.log",
+        "project": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "44FA83E0E5D6D35285396CCEE708BEBA920527922CFD7C59898EE9EC5FBB9F2B",
+        "log_sha256": "9519BE62BB026EB5E634BA4D8560EF51CCD4DEE38822B26EEC799E3671D6241B",
+        "project_sha256": "67677EC656F3F99334D5C51DD5AC1C0E8E3C65C3B306B896B028A53E299C185C",
+        "project_options": "C:\\OpenJ7RefSimProbe\\rpm-cutoff-natural-project\\rpm-cutoff-test.uvopt",
+        "project_options_sha256": "0A1BE2401CC2D981C92944D3E775CB3FE6300090665006E1E048DF451E483BCC"
+      }
+    }
+  ],
+  "count": 7,
+  "status": "measured"
+}

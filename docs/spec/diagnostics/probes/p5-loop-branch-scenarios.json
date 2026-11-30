@@ -1,0 +1,51 @@
+{
+  "schema": "openj7-function-probe-scenarios/v1",
+  "function_id": "MOD00_FNB247",
+  "spec_item": "SPEC-diagnostics-012",
+  "scenarios": [
+    {
+      "id": "DIAG-P5-SERIAL-LOOP-TAKEN-01",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "selected_outcome": "DJNZ taken: seeded R3=2 decrements to 1 and transfers to 0xB249",
+      "start": "reset",
+      "start_pc": "0xB252",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [2]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "breakpoints": ["0xB249"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 1}
+        ],
+        "sfr": ["PSW"],
+        "ports": []
+      }
+    },
+    {
+      "id": "DIAG-P5-SERIAL-LOOP-FALLTHROUGH-01",
+      "function_id": "MOD00_FNB247",
+      "spec_item": "SPEC-diagnostics-012",
+      "selected_outcome": "DJNZ fallthrough: seeded R3=1 decrements to 0 and transfers to 0xB254",
+      "start": "reset",
+      "start_pc": "0xB252",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [1]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "breakpoints": ["0xB254"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 1}
+        ],
+        "sfr": ["PSW"],
+        "ports": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1808 @@
+{
+  "schema": "openj7-measured-branch-batch/v1",
+  "function_id": "MOD00_FN4825",
+  "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "matched": 16,
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FN4825-BB_4825-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4825->0x483A",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4835",
+        "instruction": "JZ 0x483A",
+        "selected_outcome": "taken",
+        "branch_successor": "0x483A",
+        "fallthrough_successor": "0x4837",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208570,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x483A",
+        "observed_pc": "0x483A",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4835",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x483A"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x483A",
+            "CYCLE": "0x2",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x483A; observed 0x483A."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.477181+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4825-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4825->0x4837",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4835",
+        "instruction": "JZ 0x483A",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x483A",
+        "fallthrough_successor": "0x4837",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208567,
+          "CYCLE": 2,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4837",
+        "observed_pc": "0x4837",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4835",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4837"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4837",
+            "CYCLE": "0x2",
+            "ACC": "0x1",
+            "PSW": "0x1"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4837; observed 0x4837."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.478180+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_483A-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_483A->0x4842",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x483F",
+        "instruction": "CJNE A,0xF0,0x4842",
+        "selected_outcome": "taken",
+        "branch_successor": "0x4842",
+        "fallthrough_successor": "0x4842",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208578,
+          "CYCLE": 2,
+          "D_00F0": 0,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4842",
+        "observed_pc": "0x4842",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x483F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4842"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4842",
+            "CYCLE": "0x2",
+            "D_00F0": "0x0",
+            "ACC": "0x1",
+            "PSW": "0x1"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4842; observed 0x4842.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.480156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_483A-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_483A->0x4842",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x483F",
+        "instruction": "CJNE A,0xF0,0x4842",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x4842",
+        "fallthrough_successor": "0x4842",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208578,
+          "CYCLE": 2,
+          "D_00F0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4842",
+        "observed_pc": "0x4842",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x483F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4842"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4842",
+            "CYCLE": "0x2",
+            "D_00F0": "0x0",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4842; observed 0x4842.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.481156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4842-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4842->0x484F",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4842",
+        "instruction": "JC 0x484F",
+        "selected_outcome": "taken",
+        "branch_successor": "0x484F",
+        "fallthrough_successor": "0x4844",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208591,
+          "CYCLE": 2,
+          "D_00D0": 128,
+          "ACC": 0,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x484F",
+        "observed_pc": "0x484F",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4842",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x484F"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x484F",
+            "CYCLE": "0x2",
+            "D_00D0": "0x80",
+            "ACC": "0x0",
+            "PSW": "0x80"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x484F; observed 0x484F."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.482155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4842-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4842->0x4844",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4842",
+        "instruction": "JC 0x484F",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x484F",
+        "fallthrough_successor": "0x4844",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208580,
+          "CYCLE": 2,
+          "D_00D0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4844",
+        "observed_pc": "0x4844",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4842",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4844"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4844",
+            "CYCLE": "0x2",
+            "D_00D0": "0x0",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4844; observed 0x4844."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.484157+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4844-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4844->0x484C",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4849",
+        "instruction": "CJNE A,0xF0,0x484C",
+        "selected_outcome": "taken",
+        "branch_successor": "0x484C",
+        "fallthrough_successor": "0x484C",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208588,
+          "CYCLE": 2,
+          "D_00F0": 0,
+          "ACC": 1,
+          "PSW": 1
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x484C",
+        "observed_pc": "0x484C",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4849",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x01"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x484C"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x484C",
+            "CYCLE": "0x2",
+            "D_00F0": "0x0",
+            "ACC": "0x1",
+            "PSW": "0x1"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x484C; observed 0x484C.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.485156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4844-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4844->0x484C",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4849",
+        "instruction": "CJNE A,0xF0,0x484C",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x484C",
+        "fallthrough_successor": "0x484C",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208588,
+          "CYCLE": 2,
+          "D_00F0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x484C",
+        "observed_pc": "0x484C",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4849",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xF0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "ACC",
+              "value": "0x00"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x484C"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x484C",
+            "CYCLE": "0x2",
+            "D_00F0": "0x0",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x484C; observed 0x484C.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.487157+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_484C-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_484C->0x4867",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x484C",
+        "instruction": "JNC 0x4867",
+        "selected_outcome": "taken",
+        "branch_successor": "0x4867",
+        "fallthrough_successor": "0x484E",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208615,
+          "CYCLE": 2,
+          "D_00D0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4867",
+        "observed_pc": "0x4867",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x484C",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4867"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4867",
+            "CYCLE": "0x2",
+            "D_00D0": "0x0",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4867; observed 0x4867."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.489156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_484C-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_484C->0x484E",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x484C",
+        "instruction": "JNC 0x4867",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x4867",
+        "fallthrough_successor": "0x484E",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208590,
+          "CYCLE": 2,
+          "D_00D0": 128,
+          "ACC": 0,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x484E",
+        "observed_pc": "0x484E",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x484C",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x484E"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x484E",
+            "CYCLE": "0x2",
+            "D_00D0": "0x80",
+            "ACC": "0x0",
+            "PSW": "0x80"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x484E; observed 0x484E."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.490156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_484F-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_484F->0x4853",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x484F",
+        "instruction": "CJNE R2,#0x10,0x4853",
+        "selected_outcome": "taken",
+        "branch_successor": "0x4853",
+        "fallthrough_successor": "0x4852",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                17
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208595,
+          "CYCLE": 2,
+          "D_0002": 17,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4853",
+        "observed_pc": "0x4853",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x484F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                17
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4853"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4853",
+            "CYCLE": "0x2",
+            "D_0002": "0x11",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4853; observed 0x4853.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.492155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_484F-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_484F->0x4852",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x484F",
+        "instruction": "CJNE R2,#0x10,0x4853",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x4853",
+        "fallthrough_successor": "0x4852",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                16
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208594,
+          "CYCLE": 2,
+          "D_0002": 16,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x4852",
+        "observed_pc": "0x4852",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x484F",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                16
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x4852"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x4852",
+            "CYCLE": "0x2",
+            "D_0002": "0x10",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x4852; observed 0x4852.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.494155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4867-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4867->0x486A",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4867",
+        "instruction": "CJNE R2,#0x08,0x486A",
+        "selected_outcome": "taken",
+        "branch_successor": "0x486A",
+        "fallthrough_successor": "0x486A",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                9
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208618,
+          "CYCLE": 2,
+          "D_0002": 9,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x486A",
+        "observed_pc": "0x486A",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4867",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                9
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x486A"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x486A",
+            "CYCLE": "0x2",
+            "D_0002": "0x9",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x486A; observed 0x486A.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.495155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_4867-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_4867->0x486A",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x4867",
+        "instruction": "CJNE R2,#0x08,0x486A",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x486A",
+        "fallthrough_successor": "0x486A",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                8
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208618,
+          "CYCLE": 2,
+          "D_0002": 8,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x486A",
+        "observed_pc": "0x486A",
+        "matches": true,
+        "expected_carry": 0,
+        "observed_carry": 0,
+        "carry_matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x4867",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x02",
+              "bytes": [
+                8
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x486A"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x486A",
+            "CYCLE": "0x2",
+            "D_0002": "0x8",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x486A; observed 0x486A.",
+        "CJNE CY expected 0; observed 0."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.496155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_486A-TAKEN",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_486A->0x486D",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x486A",
+        "instruction": "JNC 0x486D",
+        "selected_outcome": "taken",
+        "branch_successor": "0x486D",
+        "fallthrough_successor": "0x486C",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208621,
+          "CYCLE": 2,
+          "D_00D0": 0,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x486D",
+        "observed_pc": "0x486D",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x486A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x486D"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x486D",
+            "CYCLE": "0x2",
+            "D_00D0": "0x0",
+            "ACC": "0x0",
+            "PSW": "0x0"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x486D; observed 0x486D."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.497156+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN4825-BB_486A-FALLTHROUGH",
+      "function_id": "MOD00_FN4825",
+      "spec_item": "SPEC-final-4825",
+      "branch": "BB_486A->0x486C",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x486A",
+        "instruction": "JNC 0x486D",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0x486D",
+        "fallthrough_successor": "0x486C",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "sfr": []
+        },
+        "interpretation": "checks one reference-BIN instruction edge; it is not a natural system-path test"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "batch_id": "2b473b995245"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278208620,
+          "CYCLE": 2,
+          "D_00D0": 128,
+          "ACC": 0,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x486C",
+        "observed_pc": "0x486C",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x486A",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x486C"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "single conditional instruction",
+          "values": {
+            "PC": "0x486C",
+            "CYCLE": "0x2",
+            "D_00D0": "0x80",
+            "ACC": "0x0",
+            "PSW": "0x80"
+          }
+        }
+      ],
+      "coverage": [
+        "Expected successor 0x486C; observed 0x486C."
+      ],
+      "limitations": [
+        "Debugger-seeded instruction-edge probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ],
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-03T13:36:53.499155+00:00",
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\j7esa_v0.4.9_branch_batch_2b473b995245.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ff-final-MOD00_FN4825\\openj7_batch-2b473b995245.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "DE1B0C08949A8144EE1430CA767CA33E0B7EB4091936A4D97D013A648D0A4D52",
+        "log_sha256": "8F142D2681C9E8DE97BD55B64664562D7642C40BF640F65AF8399E005A15DA9C",
+        "project_sha256": "3B189EF1DB95FB892DEA34D78DB06B8A3F58FECFD0288117D47464D699060E0E"
+      }
+    }
+  ]
+}

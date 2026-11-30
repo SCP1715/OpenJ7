@@ -1,0 +1,139 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-SHR16-2-ZERO",
+      "function_id": "MOD00_FNAF82",
+      "spec_item": "SPEC-auto-AF82",
+      "start": "reset",
+      "start_pc": "0xAF82",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0, 0] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 0] } }
+    },
+    {
+      "id": "RESET-SHR16-2-MAX",
+      "function_id": "MOD00_FNAF82",
+      "spec_item": "SPEC-auto-AF82",
+      "start": "reset",
+      "start_pc": "0xAF82",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255, 255] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [255, 63] } }
+    },
+    {
+      "id": "RESET-SHR16-2-MSB-AND-LOW-BITS",
+      "function_id": "MOD00_FNAF82",
+      "spec_item": "SPEC-auto-AF82",
+      "start": "reset",
+      "start_pc": "0xAF82",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [3, 128] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 32] } }
+    },
+    {
+      "id": "RESET-SHR16-5-ZERO",
+      "function_id": "MOD00_FNAF8C",
+      "spec_item": "SPEC-auto-AF8C",
+      "start": "reset",
+      "start_pc": "0xAF8C",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0, 0] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 0] } }
+    },
+    {
+      "id": "RESET-SHR16-5-MAX",
+      "function_id": "MOD00_FNAF8C",
+      "spec_item": "SPEC-auto-AF8C",
+      "start": "reset",
+      "start_pc": "0xAF8C",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255, 255] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [255, 7] } }
+    },
+    {
+      "id": "RESET-SHR16-5-MSB-AND-LOW-BIT",
+      "function_id": "MOD00_FNAF8C",
+      "spec_item": "SPEC-auto-AF8C",
+      "start": "reset",
+      "start_pc": "0xAF8C",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [1, 128] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 4] } }
+    },
+    {
+      "id": "RESET-SHR16-3-ZERO",
+      "function_id": "MOD00_FNAF91",
+      "spec_item": "SPEC-auto-AF91",
+      "start": "reset",
+      "start_pc": "0xAF91",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [0, 0] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 0] } }
+    },
+    {
+      "id": "RESET-SHR16-3-MAX",
+      "function_id": "MOD00_FNAF91",
+      "spec_item": "SPEC-auto-AF91",
+      "start": "reset",
+      "start_pc": "0xAF91",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [255, 255] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [255, 31] } }
+    },
+    {
+      "id": "RESET-SHR16-3-MSB-AND-LOW-BITS",
+      "function_id": "MOD00_FNAF91",
+      "spec_item": "SPEC-auto-AF91",
+      "start": "reset",
+      "start_pc": "0xAF91",
+      "set_sfr": [{ "name": "PSW", "value": 0 }],
+      "set_ram": [{ "space": "I", "address": "0x00", "bytes": [7, 128] }],
+      "breakpoints": ["0xAF9C"],
+      "snapshot": {
+        "ram": [{ "space": "I", "start": "0x00", "length": 2 }],
+        "sfr": ["ACC", "PSW"]
+      },
+      "stimulus": { "expected_snapshot": { "I:0x00..0x01": [0, 16] } }
+    }
+  ]
+}

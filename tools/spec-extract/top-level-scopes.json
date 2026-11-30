@@ -1,0 +1,272 @@
+{
+  "schema": "openj7-top-level-spec-scopes/v1",
+  "description": "Семантические адресные области крупных Tier-A функций; CFG-ветви извлекаются из cfg.json.",
+  "functions": {
+    "MOD00_FNDE9E": [
+      {
+        "item_id": "SPEC-ign-003",
+        "title": "Выбор и коррекция карты угла по рабочему режиму",
+        "start": "0xDE9E",
+        "end_exclusive": "0xDEFC",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNE778": [
+      {
+        "item_id": "SPEC-ign-004",
+        "title": "Расчёт регуляторной поправки угла для холостого хода",
+        "start": "0xE778",
+        "end_exclusive": "0xE7C5",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNAEDB": [
+      {
+        "item_id": "SPEC-ign-005",
+        "title": "Побайтовое преобразование с выбором порога по ACC.7",
+        "start": "0xAEDB",
+        "end_exclusive": "0xAEF0",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FN061D": [
+      {
+        "item_id": "SPEC-reset-005",
+        "title": "Перезагрузка Timer 1 и публикация scheduler-запроса",
+        "start": "0x061D",
+        "end_exclusive": "0x0658",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-010",
+        "title": "Таймаут приёма UART и повторное разрешение приёма",
+        "start": "0x0658",
+        "end_exclusive": "0x06BB",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-011",
+        "title": "Таймированное обслуживание верхней группы P4.4–P4.7",
+        "start": "0x06BB",
+        "end_exclusive": "0x071B",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-012",
+        "title": "Обслуживание compare-выходов P4.0–P4.3",
+        "start": "0x071B",
+        "end_exclusive": "0x0772",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-013",
+        "title": "Управление шаговым РХХ в регуляторе холостого хода",
+        "start": "0x0772",
+        "end_exclusive": "0x0837",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-014",
+        "title": "Выборка АЦП и ветвь накопления суммы",
+        "start": "0x0837",
+        "end_exclusive": "0x08AB",
+        "tier": "A",
+        "single_step_preconditions": {
+          "0x0852": {
+            "set_ram": [],
+            "set_sfr": [
+              {"name": "ADCON1", "value": "0x53"},
+              {"name": "ADDATL", "value": "0x00"}
+            ],
+            "snapshot_sfr": ["ADCON0"]
+          },
+          "0x0885": {
+            "set_ram": [],
+            "set_sfr": [
+              {"name": "ADCON1", "value": "0x03"},
+              {"name": "ADDATL", "value": "0x00"}
+            ],
+            "snapshot_sfr": ["ADCON0"]
+          }
+        }
+      },
+      {
+        "item_id": "SPEC-reset-015",
+        "title": "ШИМ, счётчики переходов и завершение прерывания",
+        "start": "0x08AB",
+        "end_exclusive": "0x08F1",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNDF24": [
+      {
+        "item_id": "SPEC-reset-016",
+        "title": "Вход в Launch и ограничение оборотов по времени движения",
+        "start": "0x2141",
+        "end_exclusive": "0x2198",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-017",
+        "title": "Инициализация датчиков и стартовых рабочих состояний",
+        "start": "0x1C3D",
+        "end_exclusive": "0x20A5",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-018",
+        "title": "Выбор режима compare и admission первого foreground-прохода",
+        "start": "0x20C7",
+        "end_exclusive": "0x2141",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-019",
+        "title": "Ранний reset-пролог и очистка внутренней памяти",
+        "start": "0x18E4",
+        "end_exclusive": "0x1C16",
+        "tier": "A"
+      },
+      {
+        "item_id": "SPEC-reset-020",
+        "title": "Проверка OpenOLT, инициализация XDATA и выбор ROM-ID",
+        "start": "0xDF24",
+        "end_exclusive": "0xDFB8",
+        "tier": "A"
+        },
+        {
+          "item_id": "SPEC-reset-021",
+          "title": "Опрос готовности ADC для HIP9011",
+          "start": "0x1C16",
+          "end_exclusive": "0x1C21",
+          "tier": "A",
+          "single_step_preconditions": {
+            "0x1C16": {
+              "set_ram": [],
+              "set_sfr": [
+                {
+                  "name": "ADCON0",
+                  "value": "0x10"
+                }
+              ],
+              "snapshot_sfr": ["ADCON0"]
+            }
+          }
+        },
+        {
+          "item_id": "SPEC-reset-022",
+          "title": "Допуск чтения ДАД и диагностической реакции",
+          "start": "0x219E",
+          "end_exclusive": "0x21CA",
+          "tier": "A"
+        },
+        {
+          "item_id": "SPEC-reset-023",
+          "title": "Выбор источника оборотов для ветви наполнения по дросселю",
+          "start": "0x2551",
+          "end_exclusive": "0x2581",
+          "tier": "A"
+        },
+        {
+          "item_id": "SPEC-reset-024",
+          "title": "Выбор CODE/XDATA-источника в точках RAM-захвата",
+          "ranges": [
+            {"start": "0x2174", "end_exclusive": "0x217D"},
+            {"start": "0x2525", "end_exclusive": "0x252C"},
+            {"start": "0x2E88", "end_exclusive": "0x2E8F"},
+            {"start": "0x2EA2", "end_exclusive": "0x2EB1"},
+            {"start": "0x31CA", "end_exclusive": "0x31D1"},
+            {"start": "0x336D", "end_exclusive": "0x337C"},
+            {"start": "0x3391", "end_exclusive": "0x3398"},
+            {"start": "0x3515", "end_exclusive": "0x3526"},
+            {"start": "0x35B2", "end_exclusive": "0x35C5"},
+            {"start": "0x3BD4", "end_exclusive": "0x3BDF"}
+          ],
+          "tier": "A"
+      }
+    ],
+    "MOD00_FNDCF9": [
+      {
+        "item_id": "SPEC-reset-008",
+        "title": "Опрос presence и сброс линии однопроводного ROM",
+        "start": "0xDCF9",
+        "end_exclusive": "0xDD48",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNDD48": [
+      {
+        "item_id": "SPEC-reset-008",
+        "title": "Передача команды чтения однопроводного ROM",
+        "start": "0xDD48",
+        "end_exclusive": "0xDD7B",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNDD7B": [
+      {
+        "item_id": "SPEC-reset-008",
+        "title": "Считывание одного байта однопроводного ROM",
+        "start": "0xDD7B",
+        "end_exclusive": "0xDDC2",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNDDC2": [
+      {
+        "item_id": "SPEC-reset-008",
+        "title": "Сборка ROM-ID и проверка CRC",
+        "start": "0xDDC2",
+        "end_exclusive": "0xDDF4",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FN4666": [
+      {
+        "item_id": "SPEC-output-007",
+        "title": "CFG-контракт оценивания трёх выходных дескрипторов",
+        "start": "0x4666",
+        "end_exclusive": "0x4735",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FN4735": [
+      {
+        "item_id": "SPEC-output-010",
+        "title": "Сведение и последовательная публикация выходной маски",
+        "start": "0x4735",
+        "end_exclusive": "0x479D",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNDFBD": [
+      {
+        "item_id": "SPEC-output-009",
+        "title": "Побитовая передача байта через P5.3",
+        "start": "0xDFBD",
+        "end_exclusive": "0xDFC9",
+        "tier": "A"
+      }
+    ],
+    "MOD00_FNE164": [
+      {
+        "item_id": "SPEC-load-016",
+        "title": "Получение давления и координат наполнения по ДАД",
+        "start": "0xE164",
+        "end_exclusive": "0xE290",
+        "tier": "A",
+        "single_step_branches": true
+      }
+    ],
+    "MOD00_FNE2A5": [
+      {
+        "item_id": "SPEC-load-017",
+        "title": "Сведение поправок циклового наполнения по ДАД и дросселю",
+        "start": "0xE2A5",
+        "end_exclusive": "0xE49B",
+        "tier": "A",
+        "single_step_branches": true
+      }
+    ]
+  }
+}

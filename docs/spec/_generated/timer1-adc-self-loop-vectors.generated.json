@@ -1,0 +1,227 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FN061D-BB_0852-TAKEN",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": "BB_0852->0x0852",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x0852",
+        "instruction": "JB bit 0xDC,0x0852",
+        "selected_outcome": "taken",
+        "branch_successor": "0x0852",
+        "fallthrough_successor": "0x0855",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x53"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps one self-loop instruction to distinguish it from the initial PC stop"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0852-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0852-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278192210,
+          "CYCLE": 2,
+          "D_00D8": 19,
+          "ACC": 0,
+          "PSW": 0,
+          "ADCON0": 19
+        },
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x0852",
+        "observed_pc": "0x0852",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0852",
+        "single_step": 1,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x53"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF000852",
+            "CYCLE": 2,
+            "D_00D8": 19,
+            "ACC": 0,
+            "PSW": 0,
+            "ADCON0": 19
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x0852; simulator snapshot observed 0x0852.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0852-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0852-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-branch-detail-20261030\\openj7_TIMER1-BRANCH-07B2-TO-07C1.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "C8C69AD7C674B13C573B10A3D1098E62152A411446E2268AAAC2FF345C8DD990",
+        "log_sha256": "F1C4F4C31A05A32F33339C4FFC2DC4DDA1B436D9D6F8E53FE63D51D18EAC9D39",
+        "project_sha256": "357330AC41EF71E4D80CE7D104446FDDD747597D217F42CAA2EBC7188BEC54F0",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-branch-detail-20261030\\openj7_TIMER1-BRANCH-07B2-TO-07C1.uvopt",
+        "project_options_sha256": "98D088C12FBE5B7FBCAEBF322F41D59E174C13E33775EBCACD7C81651C4AFD54"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FN061D-BB_0885-TAKEN",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": "BB_0885->0x0885",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0x0885",
+        "instruction": "JB bit 0xDC,0x0885",
+        "selected_outcome": "taken",
+        "branch_successor": "0x0885",
+        "fallthrough_successor": "0x0888",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x03"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ]
+        },
+        "interpretation": "single-steps one self-loop instruction to distinguish it from the initial PC stop"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0885-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0885-TAKEN.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278192261,
+          "CYCLE": 2,
+          "D_00D8": 19,
+          "ACC": 0,
+          "PSW": 0,
+          "ADCON0": 19
+        },
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0x0885",
+        "observed_pc": "0x0885",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x0885",
+        "single_step": 1,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [
+            {
+              "name": "ADCON1",
+              "value": "0x03"
+            },
+            {
+              "name": "ADDATL",
+              "value": "0x00"
+            }
+          ],
+          "set_port": []
+        },
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF000885",
+            "CYCLE": 2,
+            "D_00D8": 19,
+            "ACC": 0,
+            "PSW": 0,
+            "ADCON0": 19
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0x0885; simulator snapshot observed 0x0885.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0885-TAKEN.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\package2-timer1-adc-trigger-confirmed\\j7esa_v0.4.9_CFG-MOD00_FN061D-BB_0885-TAKEN.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-branch-detail-20261030\\openj7_TIMER1-BRANCH-07B2-TO-07C1.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "85A073C2DB1E69EF90BC4693CC541068CCDBBEA602B2F5EAF264A9FEF696CD00",
+        "log_sha256": "F3FD9A9B03711BE7B090BA4938B5ADAA1D834CB879833178BB0FA99F82AAC173",
+        "project_sha256": "357330AC41EF71E4D80CE7D104446FDDD747597D217F42CAA2EBC7188BEC54F0",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-branch-detail-20261030\\openj7_TIMER1-BRANCH-07B2-TO-07C1.uvopt",
+        "project_options_sha256": "98D088C12FBE5B7FBCAEBF322F41D59E174C13E33775EBCACD7C81651C4AFD54"
+      }
+    }
+  ],
+  "count": 2,
+  "status": "measured"
+}

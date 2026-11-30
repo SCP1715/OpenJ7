@@ -1,0 +1,29 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-POWER-QUAL-NATURAL-50M-CAP-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-004",
+      "start": "reset",
+      "configured_clock_mhz": 16,
+      "run_cycles": 50000000,
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPL", "DPH", "IEN0", "IEN1", "IEN2", "IEN3"],
+        "ram": [
+          { "space": "I", "start": "0x00", "length": 5 },
+          { "space": "I", "start": "0x64", "length": 2 },
+          { "space": "X", "start": "0xF804", "length": 1 },
+          { "space": "X", "start": "0xF87C", "length": 1 }
+        ]
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+        "purpose": "Capture the natural reset power-qualification retry counters at the 50-million-state endpoint used by the stack probe.",
+        "limitation": "A single default-input simulator endpoint does not prove external voltage, ADC calibration, physical reset threshold, or wall time."
+      }
+    }
+  ]
+}

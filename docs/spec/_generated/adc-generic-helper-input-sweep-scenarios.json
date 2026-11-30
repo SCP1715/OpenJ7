@@ -1,0 +1,116 @@
+{
+  "schema": "openj7-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "ADC-READ-HELPER-AN1-LOW-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "start": "reset",
+      "start_pc": "0xAE83",
+      "configured_clock_mhz": 16,
+      "set_sfr": [
+        { "name": "B", "value": "0x01" }
+      ],
+      "set_vtreg": [
+        { "name": "AIN1", "value": 0.0 }
+      ],
+      "breakpoints": ["0xAE93"],
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 0,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 0,
+          "ADDATL": 0,
+          "I:0x28": 0
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "ADCON0", "ADCON1", "ADDATH", "ADDATL"],
+        "ram": [
+          { "space": "I", "start": "0x28", "length": 1 }
+        ]
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-AN1-MID-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "start": "reset",
+      "start_pc": "0xAE83",
+      "configured_clock_mhz": 16,
+      "set_sfr": [
+        { "name": "B", "value": "0x01" }
+      ],
+      "set_vtreg": [
+        { "name": "AIN1", "value": 2.5 }
+      ],
+      "breakpoints": ["0xAE93"],
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 127,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 127,
+          "ADDATL": 192,
+          "I:0x28": 0
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "ADCON0", "ADCON1", "ADDATH", "ADDATL"],
+        "ram": [
+          { "space": "I", "start": "0x28", "length": 1 }
+        ]
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-AN1-HIGH-20261031",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "start": "reset",
+      "start_pc": "0xAE83",
+      "configured_clock_mhz": 16,
+      "set_sfr": [
+        { "name": "B", "value": "0x01" }
+      ],
+      "set_vtreg": [
+        { "name": "AIN1", "value": 5.0 }
+      ],
+      "breakpoints": ["0xAE93"],
+      "stimulus": {
+        "profile": "debugger-seeded entry at the generic ADC helper; stop before RET",
+        "requested_adc_config": "0x01",
+        "analog_input": "C509-L simulator AIN1",
+        "expected_snapshot": {
+          "ACC": 255,
+          "B": 1,
+          "ADCON0": 1,
+          "ADCON1": 1,
+          "ADDATH": 255,
+          "ADDATL": 192,
+          "I:0x28": 0
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "ADCON0", "ADCON1", "ADDATH", "ADDATL"],
+        "ram": [
+          { "space": "I", "start": "0x28", "length": 1 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+dtc,mask,sensor_id,asm_symbols,asm_condition,c_dependency,status
+0601,60DA.7,0,RAM_22.7;RAM_22,Ни прямого bit writer в ASM ни writer bit 17 в reachable BIN не найдено,Нужно замкнуть косвенные записи IDATA; отсутствие пока не доказано,unconfirmed_asm_producer
+1171,60DB.1,0,RAM_23.1;RAM_23,Ни прямого bit writer в ASM ни writer bit 19 в reachable BIN не найдено,Нужно замкнуть косвенные записи IDATA; нельзя подставлять другой датчик,unconfirmed_asm_producer
+1172,60DC.1,0,RAM_24.1;RAM_24,Ни прямого bit writer в ASM ни writer bit 21 в reachable BIN не найдено,Нужно замкнуть косвенные записи IDATA; нельзя подставлять другой датчик,unconfirmed_asm_producer
+1600,60DD.1,0,RAM_25.1;RAM_2D,Нет прямого bit writer bit 29; INIT_S0 не является доказательством автомата иммобилайзера,Нужно найти естественный producer ответа и таймера в выбранной версии J7ESA,unconfirmed_asm_producer
+3999,60DD.2,0,RAM_25.2;code_23B;code_1C3,Сбой автомата интервалов RAM5; снятие при квалифицированном переходе 3 -> 4,Перенос INT6 с двумя виртуальными CCU-зубьями и правилами пропуска короткого интервала,requires_state_port
+0172,60DD.4,0,code_A7D3;F810h;F8A6h,NB correction <= B0; F810.7; byte-wrap counter >=63h; CLR_ADAPT_FUEL,Перенос NB автомата с инициализацией и сбросом противоположного счётчика; предел текущего C-корректора не эквивалентен,requires_state_port
+0171,60DD.5,0,code_A7ED;F810h;F89Fh,NB correction >=50h; F810.7; byte-wrap counter >=64h; CLR_ADAPT_FUEL,Перенос NB автомата с инициализацией и сбросом противоположного счётчика; предел текущего C-корректора не эквивалентен,requires_state_port
+0337,5FAD.2,0,code_3B2A;F9B1;F9B3;F9B4;F9B5,Пусковые gates; накопительный ADC03 фильтр; byte-wrap выдержка >5FA7; P1.3=1,Требуются реальные reset retention gates RAM22.6 и F9C2.1 а также producer RAM26.6,requires_state_port
+0338,5FAD.3,0,code_3B2A;F9B1;F9B3;F9B4;F9B5,Тот же автомат; P1.3=0,Требуются реальные reset retention gates RAM22.6 и F9C2.1 а также producer RAM26.6,requires_state_port
+1513,5FAD.5,0,F9C2;DIAG_SSM,DIAG_SSM формирует бит 4; прямой writer бита 5 не подтверждён,Нужно замкнуть косвенные XDATA writers; P6 не доказывает отдельное КЗ на землю,unconfirmed_asm_producer
+1509,5FAD.6,0,F9C2;DIAG_SSM,DIAG_SSM формирует бит 4; прямой writer бита 6 не подтверждён,Нужно замкнуть косвенные XDATA writers; P6 не доказывает перегрузку,unconfirmed_asm_producer
+0300,5FAD.7,0,FA82;FAA1;F9C2,Найдены startup и clear но не естественный producer misfire,Нельзя смешивать J7ESA с отсутствующим tools/j7es-reference из SPEC-misfire-001,unconfirmed_asm_producer
+0301,5FB2.4,0,FA82;FAA1;F9C6,Маска и сериализация не доказывают детектор пропусков первого цилиндра,Требуется естественный producer и доказанная lane -> cylinder связь,unconfirmed_asm_producer
+0302,5FB2.5,0,FA82;FAA1;F9C6,Маска и сериализация не доказывают детектор пропусков второго цилиндра,Требуется естественный producer и доказанная lane -> cylinder связь,unconfirmed_asm_producer
+0303,5FB2.6,0,FA82;FAA1;F9C6,Маска и сериализация не доказывают детектор пропусков третьего цилиндра,Требуется естественный producer и доказанная lane -> cylinder связь,unconfirmed_asm_producer
+0304,5FB2.7,0,FA82;FAA1;F9C6,Маска и сериализация не доказывают детектор пропусков четвёртого цилиндра,Требуется естественный producer и доказанная lane -> cylinder связь,unconfirmed_asm_producer

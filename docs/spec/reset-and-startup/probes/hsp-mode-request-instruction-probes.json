@@ -1,0 +1,110 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG1-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xE853",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [1]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "accepted-argument-sets-request-bit",
+        "breakpoint": "0xE85F",
+        "expected_snapshot": {
+          "PC": "0xFF00E85F", "I:0x03": 1, "I:0x91": 165,
+          "ACC": 165, "PSW": 0
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check that R3=1 ORs bit 7 into IDATA[0x91] and returns carry clear.",
+        "limitation": "The helper entry and R3 are debugger-seeded; caller dispatch, frame validation, response completion, foreground consumption and physical transport are not tested."
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG0-CONTROL-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xE853",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [0]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "zero-argument-rejected",
+        "breakpoint": "0xE861",
+        "expected_snapshot": {
+          "PC": "0xFF00E861", "I:0x03": 0, "I:0x91": 37,
+          "ACC": 1, "PSW": 129
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check that R3=0 preserves IDATA[0x91] and sets carry.",
+        "limitation": "The helper entry and R3 are debugger-seeded; no caller or protocol transaction is exercised."
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-REQUEST-ARG2-CONTROL-01",
+      "function_id": "MOD00_FNE853",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xE853",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [2]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "non-one-argument-rejected",
+        "breakpoint": "0xE861",
+        "expected_snapshot": {
+          "PC": "0xFF00E861", "I:0x03": 2, "I:0x91": 37,
+          "ACC": 3, "PSW": 128
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; direct reference-BIN entry at PROC_MSG_IOLI_HSP 0xE853, register bank 0",
+        "purpose": "Check that R3=2 preserves IDATA[0x91] and sets carry.",
+        "limitation": "The helper entry and R3 are debugger-seeded; only the local predicate is tested."
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "openj7-candidate-emulator-results/v1",
+  "status": "built_not_run",
+  "candidate": {
+    "source_tree": "OpenJ7 current workspace",
+    "build_command": "make BUILD_DIR=build-iter7-c-candidate all",
+    "ihx": "build-iter7-c-candidate/openj7-stage3-calibration.ihx",
+    "rom_used_bytes": 6657,
+    "rom_capacity_bytes": 65536,
+    "rom_used_percent": 10.16,
+    "bin": "build-iter7-c-candidate/openj7.bin",
+    "bin_sha256": "D099D3D7ED747DB670657572329883F1F4B56AE7F76FE82A1EE6E967BA050BA5",
+    "map_symbols": {
+      "g_injector_pulse_ticks": {"space": "DSEG", "address": "0x001E", "width_bytes": 2},
+      "g_ignition_advance_ticks": {"space": "DSEG", "address": "0x0026", "width_bytes": 2}
+    }
+  },
+  "emulator_control_probe": {
+    "tool": "tools/spec-extract/emu.py / Keil C509-L Simulator",
+    "exit_code": 0,
+    "work_directory": "C:/OpenJ7RefSimProbe/iter7-candidate-load-check",
+    "snapshot_after_one_instruction": {
+      "CYCLE": 2,
+      "D_001E": 0,
+      "D_001F": 0,
+      "D_0026": 0,
+      "D_0027": 0
+    },
+    "is_test_vector_result": false
+  },
+  "measured": false,
+  "reason": "Firmware builds, but there is no parameterized emulator stimulus/readout for these five scenarios. The existing OPENJ7_SMOKE_TEST hardcodes one vector; normal sensor reads require calibrated AIN and crank-capture event profiles. No C source was changed.",
+  "scenarios": {
+    "idle-850": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}},
+    "medium-load-3000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}},
+    "wide-open-6000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}},
+    "cold-start-200": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}},
+    "cutoff-7000": {"status": "blocked", "outputs": {"injector_ticks": null, "ignition_ticks": null}}
+  }
+}

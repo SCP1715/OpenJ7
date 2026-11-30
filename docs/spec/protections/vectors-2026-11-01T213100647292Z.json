@@ -1,0 +1,127 @@
+{
+  "module": "MOD10",
+  "status": "draft",
+  "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "reference_bin_vectors": [
+    {
+      "id": "KNOCK-MASK-OR-PUBLISH-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded EX0 mask publication preserves unrelated pending bit"
+    },
+    {
+      "id": "KNOCK-CORR-REPEAT-EVENT-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded update-routine state transition"
+    },
+    {
+      "id": "KNOCK-CORR-RECOVERY-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded recovery-counter boundary"
+    },
+    {
+      "id": "KNOCK-CORR-SECONDARY-STATE-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded dual-state update and limit"
+    },
+    {
+      "id": "KNOCK-CORR-NOISE-CAP-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded noise-status fallback"
+    },
+    {
+      "id": "KNOCK-CORR-SECONDARY-RECOVERY-ROLLOVER-01",
+      "oracle_status": "measured",
+      "evidence": "debugger-seeded secondary countdown rollover"
+    }
+  ],
+  "source_oracle_examples_not_run": [
+    {
+      "id": "MOD10-ORACLE-LC-CANDIDATE-MIN-01",
+      "initial": {"primary_threshold": "0xA0", "selected_candidate": "0x70"},
+      "expected": {"secondary_threshold": "0x70"},
+      "condition": "source candidate is below the primary limit",
+      "provenance": "J7ESA byte-oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-LC-CANDIDATE-MIN-02",
+      "initial": {"primary_threshold": "0x70", "selected_candidate": "0xA0"},
+      "expected": {"secondary_threshold": "0x70"},
+      "condition": "source candidate is above the primary limit",
+      "provenance": "J7ESA byte-oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-STABLE-STRICT-01",
+      "initial": {"stable_count": 6, "CODE[0x5FDB]": 7, "all_seven_predicates": true},
+      "expected": {"inhibit_cleared": false},
+      "condition": "post-increment count equals threshold",
+      "provenance": "source branch oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-STABLE-STRICT-02",
+      "initial": {"stable_count": 7, "CODE[0x5FDB]": 7, "all_seven_predicates": true},
+      "expected": {"inhibit_cleared": true},
+      "condition": "strict count > threshold is met",
+      "provenance": "source branch oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-ACCUMULATOR-SAT-01",
+      "initial": {"lane_sum": "0xFFEE", "increment": "0x0030"},
+      "expected": {"lane_sum": "0xFFFF"},
+      "condition": "16-bit saturating lane accumulation",
+      "provenance": "source arithmetic oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-QUARTER-01",
+      "initial": {"raw_aggregate": "0x0123"},
+      "expected": {"quarter_aggregate": "0x0048"},
+      "condition": "separate integer truncation floor(raw/4)",
+      "provenance": "integer oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-GATE-01",
+      "initial": {"XDATA[0xFA81]": "0xFF", "XDATA[0xFA0B]": "0x00", "XDATA[0xFA1F]": "0x01"},
+      "expected": {"lane_gate": "0x01"},
+      "condition": "FA81 AND (FA0B OR FA1F)",
+      "provenance": "source bitwise oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-MISFIRE-GATE-02",
+      "initial": {"XDATA[0xFA81]": "0xFE", "XDATA[0xFA0B]": "0x00", "XDATA[0xFA1F]": "0x01"},
+      "expected": {"lane_gate": "0x00"},
+      "condition": "requested low gate bit is masked off by FA81",
+      "provenance": "source bitwise oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD10-ORACLE-SCOPE-UNION-01",
+      "initial": {"overrev": "per-cylinder channels {0,2}", "launch_control": "per-cylinder channels {1,2}"},
+      "expected": {"suppressed_channels": [0, 1, 2]},
+      "condition": "both active; valid mapping; union of independent channel sets",
+      "provenance": "OpenJ7 requirement oracle; not source behavior or emulator run"
+    },
+    {
+      "id": "MOD10-ORACLE-SCOPE-FALLBACK-01",
+      "initial": {"overrev": "per-cylinder", "phase_or_mapping_valid": false},
+      "expected": {"suppressed_channels": "all", "fallback_reason_published": true},
+      "condition": "any active per-cylinder request without a valid map",
+      "provenance": "OpenJ7 safety requirement oracle; not emulator run"
+    }
+  ],
+  "unrun_dynamic_acceptance": [
+    "reset-started selection of both J7ESA knock acquisition branches",
+    "HIP9011 configuration, ADC7 baseline boundaries and event-selector sample",
+    "external-counter marker sequence, Timer 0 capture and scale",
+    "per-channel threshold/noise update, fractional carry and global adaptation",
+    "high/low noise hysteresis, low-noise aggregate counter and reset/recovery",
+    "knock event through correction state to scheduled compare and measured spark",
+    "knock correction consumer into mixture target under its natural gate",
+    "J7ESA cutoff natural threshold producer, entry, release and all-injector effect",
+    "LC independent arming/exit, secondary-threshold interaction and recovery",
+    "all four independent scope combinations and simultaneous-trigger union",
+    "per-cylinder channel mapping validity and global fallback under lost phase",
+    "J7ES seven stability predicates and strict inhibit-release threshold",
+    "J7ES six sampling predicates, selector cadence and four lane boundary routes",
+    "J7ES batch wrap, saturating aggregation, both thresholds and decay/reset paths",
+    "status publication and event-mask effect without asserting cylinder identity",
+    "C509 worst-case code, RAM, interrupt and timing budget for selected detector"
+  ]
+}

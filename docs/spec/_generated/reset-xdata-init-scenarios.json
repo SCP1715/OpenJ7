@@ -1,0 +1,74 @@
+{
+  "schema": "openj7-reset-xdata-init-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "RESET-XDATA-FD00-FILL-ZERO-SEED-01",
+      "function_id": "MOD00_FNAE94",
+      "spec_item": "SPEC-reset-053",
+      "start": "reset",
+      "start_pc": "0xAE94",
+      "set_ram": [
+        { "space": "X", "address": "0xFD00", "bytes": [0] }
+      ],
+      "breakpoints": ["0xAE9F"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "X", "start": "0xFD00", "length": 256 }
+        ]
+      },
+      "stimulus": {
+        "profile": "reset-started direct-entry helper probe",
+        "interpretation": "Checks the full byte range after one helper invocation; initial seed is overwritten."
+      }
+    },
+    {
+      "id": "RESET-XDATA-FD00-FILL-FF-SEED-01",
+      "function_id": "MOD00_FNAE94",
+      "spec_item": "SPEC-reset-053",
+      "start": "reset",
+      "start_pc": "0xAE94",
+      "set_ram": [
+        { "space": "X", "address": "0xFD00", "bytes": [255] }
+      ],
+      "breakpoints": ["0xAE9F"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "X", "start": "0xFD00", "length": 256 }
+        ]
+      },
+      "stimulus": {
+        "profile": "reset-started direct-entry helper probe",
+        "interpretation": "Checks the full byte range after one helper invocation; initial seed is overwritten."
+      }
+    },
+    {
+      "id": "RESET-XDATA-FD00-FILL-55-SEED-01",
+      "function_id": "MOD00_FNAE94",
+      "spec_item": "SPEC-reset-053",
+      "start": "reset",
+      "start_pc": "0xAE94",
+      "set_ram": [
+        { "space": "X", "address": "0xFD00", "bytes": [85] }
+      ],
+      "breakpoints": ["0xAE9F"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "DPL", "DPH", "PSW"],
+        "ram": [
+          { "space": "X", "start": "0xFD00", "length": 256 }
+        ]
+      },
+      "stimulus": {
+        "profile": "reset-started direct-entry helper probe",
+        "interpretation": "Checks the full byte range after one helper invocation; initial seed is overwritten."
+      }
+    }
+  ]
+}

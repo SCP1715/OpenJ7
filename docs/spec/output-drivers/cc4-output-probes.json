@@ -1,0 +1,95 @@
+{
+  "schema": "openj7-function-probe-batch/v1",
+  "scenarios": [
+    {
+      "id": "OUTPUT-PORT-LATCH-CLEAR-KEIL-20261103",
+      "function_id": "MOD00_FNB238",
+      "spec_item": "SPEC-output-008",
+      "start_pc": "0xB238",
+      "breakpoints": ["0xB246"],
+      "set_sfr": [
+        {"name": "P5", "value": "0xFF"},
+        {"name": "P9", "value": "0xFF"}
+      ],
+      "snapshot": {"sfr": ["P5", "P9"]}
+    },
+    {
+      "id": "OUTPUT-SERIAL-SHIFT-KEIL-20261103-00",
+      "function_id": "MOD00_FNDFBD",
+      "spec_item": "SPEC-output-009",
+      "start_pc": "0xDFBD",
+      "breakpoints": ["0xDFC8"],
+      "set_sfr": [
+        {"name": "ACC", "value": "0x00"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "P5", "value": "0xFF"}
+      ],
+      "snapshot": {"sfr": ["ACC", "PSW", "P5"], "ram": [{"space": "D", "start": "0x03", "length": 1}]}
+    },
+    {
+      "id": "OUTPUT-SERIAL-SHIFT-KEIL-20261103-A5",
+      "function_id": "MOD00_FNDFBD",
+      "spec_item": "SPEC-output-009",
+      "start_pc": "0xDFBD",
+      "breakpoints": ["0xDFC8"],
+      "set_sfr": [
+        {"name": "ACC", "value": "0xA5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "P5", "value": "0x55"}
+      ],
+      "snapshot": {"sfr": ["ACC", "PSW", "P5"], "ram": [{"space": "D", "start": "0x03", "length": 1}]}
+    },
+    {
+      "id": "OUTPUT-SERIAL-SHIFT-KEIL-20261103-FF",
+      "function_id": "MOD00_FNDFBD",
+      "spec_item": "SPEC-output-009",
+      "start_pc": "0xDFBD",
+      "breakpoints": ["0xDFC8"],
+      "set_sfr": [
+        {"name": "ACC", "value": "0xFF"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "P5", "value": "0x00"}
+      ],
+      "snapshot": {"sfr": ["ACC", "PSW", "P5"], "ram": [{"space": "D", "start": "0x03", "length": 1}]}
+    },
+    {
+      "id": "OUTPUT-PORT-SERIALIZE-KEIL-20261103-00",
+      "function_id": "MOD00_FN47CE",
+      "spec_item": "SPEC-output-010",
+      "start_pc": "0x47CE",
+      "breakpoints": ["0x4824"],
+      "set_sfr": [
+        {"name": "B", "value": "0x00"},
+        {"name": "P1", "value": "0x55"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "snapshot": {"sfr": ["B", "P1", "PSW"]}
+    },
+    {
+      "id": "OUTPUT-PORT-SERIALIZE-KEIL-20261103-A5",
+      "function_id": "MOD00_FN47CE",
+      "spec_item": "SPEC-output-010",
+      "start_pc": "0x47CE",
+      "breakpoints": ["0x4824"],
+      "set_sfr": [
+        {"name": "B", "value": "0xA5"},
+        {"name": "P1", "value": "0xAA"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "snapshot": {"sfr": ["B", "P1", "PSW"]}
+    },
+    {
+      "id": "OUTPUT-PORT-SERIALIZE-KEIL-20261103-FF",
+      "function_id": "MOD00_FN47CE",
+      "spec_item": "SPEC-output-010",
+      "start_pc": "0x47CE",
+      "breakpoints": ["0x4824"],
+      "set_sfr": [
+        {"name": "B", "value": "0xFF"},
+        {"name": "P1", "value": "0x00"},
+        {"name": "PSW", "value": "0x00"}
+      ],
+      "snapshot": {"sfr": ["B", "P1", "PSW"]}
+    }
+  ]
+}

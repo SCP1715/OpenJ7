@@ -1,0 +1,106 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EX6-P1.3-REQUEST-ADMISSION-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started C509-L Keil simulation, with the pin pulse scheduled one state before the previously measured first foreground-entry boundary.",
+        "purpose": "Check whether a near-entry simulated P1.3 pulse is admitted by the reset-started EX6 setup.",
+        "limitation": "The pulse timing is aligned to a prior simulator trace, not a physical ECU time measurement; this probe does not establish recurring cadence, HSP path selection, or UART queue interleaving."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-ADMISSION-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-ADMISSION-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278190187,
+          "CYCLE": 23735778,
+          "IEN0": 157,
+          "IEN1": 96,
+          "IRCON": 65,
+          "P1": 255
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [
+            {
+              "name": "P1",
+              "value": "0xFF"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x006B",
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00006B",
+            "CYCLE": 23735778,
+            "IEN0": 157,
+            "IEN1": 96,
+            "IRCON": 65,
+            "P1": 255
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00006B for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-ADMISSION-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-P1_3-REQUEST-ADMISSION-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "C919DD938A57BA0FE0BF3EA5E129554A620C421F8D6A6815E1C02F18D8D943AB",
+        "log_sha256": "DC03526445575A89A1421BCCCB666336A5CCF4434D05478E2EC41163FEB669FB",
+        "project_sha256": "994969325DF610BD280A1F0B42D1BD1CA29E8735F7662F2770D3B74423F16233",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvopt",
+        "project_options_sha256": "3062F3EF26E391EAF92BF4E1E083626CC890AA852A696A0A069174DF91D4988A",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-REQUEST-ADMISSION-01.uvproj",
+        "staged_project_sha256": "BBAB5C466DD87B04DEC8E57C8073B939682BE76AF988E7BBCAAEFADC47B717DA",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-P1_3-REQUEST-ADMISSION-01.uvopt",
+        "staged_project_options_sha256": "8F67D14B40ACED4684C2E80B9615566E1E69C115850790EBD0D74E74407C82DD"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

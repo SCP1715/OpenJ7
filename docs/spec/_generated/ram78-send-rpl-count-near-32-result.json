@@ -1,0 +1,704 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "id": "RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01",
+        "function_id": "MOD00_FNDF24",
+        "function_ids": [
+          "MOD00_FNDF24",
+          "MOD00_FN061D",
+          "MOD00_FN00DB",
+          "MOD07_FN01"
+        ],
+        "spec_item": "SPEC-reset-007",
+        "spec_items": [
+          "SPEC-reset-005",
+          "SPEC-reset-007",
+          "SPEC-reset-035",
+          "SPEC-diagnostics-002"
+        ],
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "set_vtreg": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "serial0_input": {
+          "initial_delay": 18589110,
+          "bytes": [
+            "0x84",
+            "0x10",
+            "0xF1",
+            "0x81",
+            "0x00",
+            "0x00",
+            "0x00",
+            "0x06"
+          ],
+          "gaps_after": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ]
+        },
+        "tracepoints": [
+          {
+            "id": "ct1-vector",
+            "address": "0x00DB",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "address": "0x061D",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                },
+                {
+                  "space": "I",
+                  "start": "0x2F"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-entry",
+            "address": "0xD1E1",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                },
+                {
+                  "space": "I",
+                  "start": "0x2F"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-first-read-complete",
+            "address": "0xD1E3",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-second-read",
+            "address": "0xD1E8",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          }
+        ],
+        "breakpoints": [
+          "0xD1EF",
+          "0xD1F7",
+          "0xD1FA"
+        ],
+        "run_cycles": 30000000,
+        "snapshot": {
+          "pc": true,
+          "cycle": true,
+          "sfr": [
+            "SP",
+            "IEN0",
+            "IEN3"
+          ],
+          "ram": [
+            {
+              "space": "I",
+              "start": "0x78"
+            },
+            {
+              "space": "I",
+              "start": "0x2F"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "spec_items": [
+        "SPEC-reset-005",
+        "SPEC-reset-007",
+        "SPEC-reset-035",
+        "SPEC-diagnostics-002"
+      ],
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\j7esa_v0.4.9_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\j7esa_v0.4.9_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278243823,
+          "CYCLE": 23768762,
+          "I_0078": 20,
+          "I_002F": 57,
+          "SP": 197,
+          "IEN0": 157,
+          "IEN3": 0
+        },
+        "checkpoints": [],
+        "tracepoints": [
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23706219,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23707174,
+              "I_0078": 1,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23708505,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23708719,
+              "I_0078": 0,
+              "I_002F": 5,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23709840,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23711172,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23711394,
+              "I_0078": 0,
+              "I_002F": 5,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23712507,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "ct1-vector",
+            "values": {
+              "PC": 4278190299,
+              "STATES": 23713838,
+              "I_0078": 0,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23714070,
+              "I_0078": 1,
+              "I_002F": 5,
+              "IEN3": 8
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23716746,
+              "I_0078": 0,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23719422,
+              "I_0078": 1,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23722098,
+              "I_0078": 2,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23724775,
+              "I_0078": 3,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23727452,
+              "I_0078": 4,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23730126,
+              "I_0078": 5,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23732802,
+              "I_0078": 6,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23735478,
+              "I_0078": 7,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23738154,
+              "I_0078": 8,
+              "I_002F": 9,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23740830,
+              "I_0078": 9,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23743507,
+              "I_0078": 10,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23746182,
+              "I_0078": 11,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23748859,
+              "I_0078": 12,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23751534,
+              "I_0078": 13,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23754211,
+              "I_0078": 14,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23756886,
+              "I_0078": 15,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23759563,
+              "I_0078": 16,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23762238,
+              "I_0078": 17,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23764915,
+              "I_0078": 18,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "values": {
+              "PC": 4278191645,
+              "STATES": 23767592,
+              "I_0078": 19,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "send-rpl-entry",
+            "values": {
+              "PC": 4278243809,
+              "STATES": 23768752,
+              "I_0078": 20,
+              "I_002F": 57,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "send-rpl-first-read-complete",
+            "values": {
+              "PC": 4278243811,
+              "STATES": 23768753,
+              "I_0078": 20,
+              "IEN3": 0
+            }
+          },
+          {
+            "id": "send-rpl-second-read",
+            "values": {
+              "PC": 4278243816,
+              "STATES": 23768757,
+              "I_0078": 20,
+              "IEN3": 0
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xD1EF",
+          "0xD1F7",
+          "0xD1FA"
+        ],
+        "run_cycles": 30000000,
+        "serial0_input": {
+          "initial_delay": 18589110,
+          "bytes": [
+            "0x84",
+            "0x10",
+            "0xF1",
+            "0x81",
+            "0x00",
+            "0x00",
+            "0x00",
+            "0x06"
+          ],
+          "gaps_after": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ]
+        },
+        "tracepoints": [
+          {
+            "id": "ct1-vector",
+            "address": "0x00DB",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "timer1-vector",
+            "address": "0x061D",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                },
+                {
+                  "space": "I",
+                  "start": "0x2F"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-entry",
+            "address": "0xD1E1",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                },
+                {
+                  "space": "I",
+                  "start": "0x2F"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-first-read-complete",
+            "address": "0xD1E3",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          },
+          {
+            "id": "send-rpl-second-read",
+            "address": "0xD1E8",
+            "snapshot": {
+              "ram": [
+                {
+                  "space": "I",
+                  "start": "0x78"
+                }
+              ],
+              "sfr": [
+                "IEN3"
+              ]
+            }
+          }
+        ]
+      },
+      "function_ids": [
+        "MOD00_FNDF24",
+        "MOD00_FN061D",
+        "MOD00_FN00DB",
+        "MOD07_FN01"
+      ],
+      "observations": [
+        {
+          "checkpoint": "reset-started checkpoint",
+          "values": {
+            "PC": "0xFF00D1EF",
+            "CYCLE": 23768762,
+            "I_0078": 20,
+            "I_002F": 57,
+            "SP": 197,
+            "IEN0": 157,
+            "IEN3": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run with simulator analog input(s) AIN0=5.0 V and no debugger RAM/SFR/port writes reached PC=0xFF00D1EF.",
+        "This records only the selected Keil VTREG stimulus; it does not identify a physical signal or qualify voltage, board behavior, or ECU timing."
+      ],
+      "limitations": [
+        "Configured analog VTREG values are simulator stimuli, not calibrated sensor/battery voltages or identified board signals; the result does not qualify physical startup behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\j7esa_v0.4.9_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\j7esa_v0.4.9_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "75DE9D2529CB20A1F3C32E09636E9026BDBCF03D50E6FE12C6DE477FC4F32A74",
+        "log_sha256": "62465BA78186C10033B4BC07E5751FB71B79AC4608AAF8DE022FDA72C89D825E",
+        "project_sha256": "57B6AEFAD5DD34FE60031335FC4767A5CFD4C3007733A23B09FC5447CEDA557B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvopt",
+        "project_options_sha256": "91508C7E3AB64E614443A85C2A98519CA5884F4FA94BEC5C76E9D12F23E60C8D",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\openj7_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.uvproj",
+        "staged_project_sha256": "78C2B419EDEAAFFEB458B887351552C82C860C916B80F94A82E52C5337D1388E",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\ram78-send-rpl-count-near-32-20261101\\openj7_RESET-RAM78-SEND-RPL-COUNT-NEAR-32-01.uvopt",
+        "staged_project_options_sha256": "9740424FF680B52623A19BC8638C4C9665E98FF77C305ACFEAB8451485E9917F"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

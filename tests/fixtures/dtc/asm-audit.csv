@@ -1,0 +1,19 @@
+dtc,mask,sensor_id,asm_symbols,asm_condition,c_dependency,status
+1612,60DA.5,1,RAM_22.5;F9B0;code_410B,IP0.6 и старый маркер != 55; снятие через 60 секунд,HAL_Init и HAL_Watchdog_Request_Clean_Reset; снимок 51; uCsim PASS,connected_checkpoint
+0601,60DA.7,0,RAM_22,Полный прямой инвентарь RAM22 не содержит setter бита 7; byte writers только ноль и AND,Требуется доказать отсутствие косвенного producer либо получить его исходник; проверка ROM не выдумывается,unconfirmed_asm_producer
+1171,60DB.1,0,RAM_23,Прямой setter RAM23.1 не найден в 22 ASM файлах,Косвенные записи не доказаны отсутствующими; нет права подставлять другой датчик,unconfirmed_asm_producer
+1172,60DC.1,0,RAM_24,Прямой setter RAM24.1 не найден в 22 ASM файлах,Косвенные записи не доказаны отсутствующими; нет права подставлять другой датчик,unconfirmed_asm_producer
+1600,60DD.1,0,INIT_S0;RAM_25;RAM_2D,Прежняя ссылка code_C1B9 относится к INIT_S0; RAM2D.0..4 не имеют прямых bit consumers,Ранее заявленный автомат иммобилайзера не подтверждён в выбранном source snapshot,unconfirmed_asm_producer
+3999,60DD.2,0,RAM_25.2;code_23B;code_1C3,Сбой автомата INT6 RAM5; снятие после квалифицированного перехода 3 -> 4,Нужны автомат интервалов и CCU virtual edges; rpm==0 не является заменой,requires_state_port
+0172,60DD.4,0,code_A7D3;F810h;F8A6h,NB коррекция <= B0; квалификация F810.7; счётчик >=63h; CLR_ADAPT_FUEL,Нужно перенести NB автомат и его abort/reset; предел correction из C не эквивалентен,requires_state_port
+0171,60DD.5,0,code_A7ED;F810h;F89Fh,NB коррекция >=50; квалификация F810.7; счётчик >=64h; CLR_ADAPT_FUEL,Нужно перенести NB автомат и его abort/reset; предел correction из C не эквивалентен,requires_state_port
+0505,60DD.7,1,ADAPT_SSM;code_ABB4;F986;F84A;RPM_XX,Окно 128; задержки 60EF/60F5; TWAT>=608A; speed==0; abs(saturated DELTA_RPM_XX)>=20; 12 окон,Кандидат idle_update_control_diagnostic и слот 59; uCsim PASS; production не линкуется; не объявлен готовым,ported_pending_rom
+0337,5FAD.2,0,code_3B2A;F9B1;F9B2;F9B3;F9B4;5FA7,Полный gate пуска; накопительный фильтр ADC03; выдержка >5FA7; P1.3=1,Нужны reset retention flags и RAM26.6; существующая приближённая ветвь 0335 не перенос 0337,requires_state_port
+0338,5FAD.3,0,code_3B2A;F9B1;F9B2;F9B3;F9B4;5FA7,Та же цепочка; P1.3=0,Нужны reset retention flags и RAM26.6; существующая приближённая ветвь 0335 не перенос 0338,requires_state_port
+1513,5FAD.5,0,F9C2;DIAG_SSM,DIAG_SSM формирует бит 4 для общего отказа; прямой writer бита 5 не найден,Нельзя классифицировать P6 как отдельное КЗ без ASM подтверждения,unconfirmed_asm_producer
+1509,5FAD.6,0,F9C2;DIAG_SSM,DIAG_SSM формирует бит 4 для общего отказа; прямой writer бита 6 не найден,Нельзя классифицировать P6 как перегрузку без ASM подтверждения,unconfirmed_asm_producer
+0300,5FAD.7,0,FA82;FAA1;F9C2,Найдены startup/clear и маска; естественный misfire producer не подтверждён,Источник tools/j7es-reference из SPEC-misfire-001 отсутствует; не смешивать с J7ESA,unconfirmed_asm_producer
+0301,5FB2.4,0,FA82;FAA1;F9C6,Сериализация DTC не доказывает детектор или lane -> cylinder mapping,Нет подтверждённого естественного producer; SPEC-misfire-002,unconfirmed_asm_producer
+0302,5FB2.5,0,FA82;FAA1;F9C6,Сериализация DTC не доказывает детектор или lane -> cylinder mapping,Нет подтверждённого естественного producer; SPEC-misfire-002,unconfirmed_asm_producer
+0303,5FB2.6,0,FA82;FAA1;F9C6,Сериализация DTC не доказывает детектор или lane -> cylinder mapping,Нет подтверждённого естественного producer; SPEC-misfire-002,unconfirmed_asm_producer
+0304,5FB2.7,0,FA82;FAA1;F9C6,Сериализация DTC не доказывает детектор или lane -> cylinder mapping,Нет подтверждённого естественного producer; SPEC-misfire-002,unconfirmed_asm_producer

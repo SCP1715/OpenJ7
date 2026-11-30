@@ -1,0 +1,161 @@
+{
+  "schema": "openj7-manual-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "RESET-UPPER-IDATA-SELECTOR-0",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x03BC",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x08"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x27", "bytes": [0]},
+        {"space": "D", "address": "0x40", "bytes": [0]},
+        {"space": "D", "address": "0x7D", "bytes": [0]},
+        {"space": "D", "address": "0x10", "bytes": [238, 238, 238, 238, 238, 238, 238, 238]},
+        {"space": "I", "address": "0x80", "bytes": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]}
+      ],
+      "breakpoints": ["0x042B"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW", "SP", "IEN0"],
+        "ram": [
+          {"space": "D", "start": "0x10", "length": 8},
+          {"space": "D", "start": "0x40", "length": 4},
+          {"space": "I", "start": "0x80", "length": 16}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded local selector mapping; Launch offset disabled",
+        "expected_snapshot": {
+          "D:0x40": "0x00",
+          "D:0x43": "0x00",
+          "D:0x14..0x17": ["0xA8", "0xA9", "0xAA", "0xAB"],
+          "D:0x10..0x13": ["0xEE", "0xEE", "0xEE", "0xEE"]
+        }
+      }
+    },
+    {
+      "id": "RESET-UPPER-IDATA-SELECTOR-1",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x03BC",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x08"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x27", "bytes": [0]},
+        {"space": "D", "address": "0x40", "bytes": [1]},
+        {"space": "D", "address": "0x7D", "bytes": [0]},
+        {"space": "D", "address": "0x10", "bytes": [238, 238, 238, 238, 238, 238, 238, 238]},
+        {"space": "I", "address": "0x80", "bytes": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]}
+      ],
+      "breakpoints": ["0x042B"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW", "SP", "IEN0"],
+        "ram": [
+          {"space": "D", "start": "0x10", "length": 8},
+          {"space": "D", "start": "0x40", "length": 4},
+          {"space": "I", "start": "0x80", "length": 16}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded local selector mapping; Launch offset disabled",
+        "expected_snapshot": {
+          "D:0x40": "0x01",
+          "D:0x43": "0x01",
+          "D:0x10..0x13": ["0xAC", "0xAD", "0xAE", "0xAF"],
+          "D:0x14..0x17": ["0xEE", "0xEE", "0xEE", "0xEE"]
+        }
+      }
+    },
+    {
+      "id": "RESET-UPPER-IDATA-SELECTOR-2",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x03BC",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x08"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x27", "bytes": [0]},
+        {"space": "D", "address": "0x40", "bytes": [2]},
+        {"space": "D", "address": "0x7D", "bytes": [0]},
+        {"space": "D", "address": "0x10", "bytes": [238, 238, 238, 238, 238, 238, 238, 238]},
+        {"space": "I", "address": "0x80", "bytes": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]}
+      ],
+      "breakpoints": ["0x042B"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW", "SP", "IEN0"],
+        "ram": [
+          {"space": "D", "start": "0x10", "length": 8},
+          {"space": "D", "start": "0x40", "length": 4},
+          {"space": "I", "start": "0x80", "length": 16}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded local selector mapping; Launch offset disabled",
+        "expected_snapshot": {
+          "D:0x40": "0x02",
+          "D:0x43": "0x02",
+          "D:0x14..0x17": ["0xA0", "0xA1", "0xA2", "0xA3"],
+          "D:0x10..0x13": ["0xEE", "0xEE", "0xEE", "0xEE"]
+        }
+      }
+    },
+    {
+      "id": "RESET-UPPER-IDATA-SELECTOR-3",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x03BC",
+      "set_sfr": [
+        {"name": "PSW", "value": "0x18"},
+        {"name": "ACC", "value": "0x08"},
+        {"name": "IEN0", "value": "0x00"}
+      ],
+      "set_ram": [
+        {"space": "D", "address": "0x27", "bytes": [0]},
+        {"space": "D", "address": "0x40", "bytes": [3]},
+        {"space": "D", "address": "0x7D", "bytes": [0]},
+        {"space": "D", "address": "0x10", "bytes": [238, 238, 238, 238, 238, 238, 238, 238]},
+        {"space": "I", "address": "0x80", "bytes": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]}
+      ],
+      "breakpoints": ["0x042B"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW", "SP", "IEN0"],
+        "ram": [
+          {"space": "D", "start": "0x10", "length": 8},
+          {"space": "D", "start": "0x40", "length": 4},
+          {"space": "I", "start": "0x80", "length": 16}
+        ]
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded local selector mapping; Launch offset disabled",
+        "expected_snapshot": {
+          "D:0x40": "0x03",
+          "D:0x43": "0x03",
+          "D:0x10..0x13": ["0xA4", "0xA5", "0xA6", "0xA7"],
+          "D:0x14..0x17": ["0xEE", "0xEE", "0xEE", "0xEE"]
+        }
+      }
+    }
+  ]
+}

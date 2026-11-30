@@ -1,0 +1,72 @@
+{
+  "schema": "openj7-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "RESET-HIP-ADC-STARTED-CONVERSION",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "start": "reset",
+      "start_pc": "0x1C10",
+      "breakpoints": ["0x1C19"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ADCON0", "ADCON1", "ADDATL", "ADDATH", "PSW"]
+      },
+      "stimulus": {
+        "profile": "reference-BIN segment starting before ADC setup",
+        "expected_snapshot": {
+          "PC": "0xFF001C19"
+        }
+      }
+    },
+    {
+      "id": "RESET-HIP-ADC-IDLE-CONTROL",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "start": "reset",
+      "start_pc": "0x1C16",
+      "set_sfr": [{"name": "ADCON0", "value": "0x00"}],
+      "breakpoints": ["0x1C19"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ADCON0", "ADCON1", "ADDATL", "ADDATH", "PSW"]
+      },
+      "stimulus": {
+        "profile": "debugger-seeded idle control at ADC-busy branch",
+        "expected_snapshot": {
+          "PC": "0xFF001C19",
+          "ADCON0": "0x00"
+        }
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNDF24-BB_1C16-NATURAL-TAKEN",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-021",
+      "branch": "BB_1C16->0x1C16",
+      "start": "reset",
+      "start_pc": "0x1C10",
+      "checkpoint_sequence": [
+        {"id": "before-branch", "breakpoint": "0x1C16"},
+        {"id": "after-one-poll", "breakpoint": "0x1C16"}
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{"space": "D", "start": "0xD8", "length": 6}],
+        "sfr": ["ADCON0", "ADCON1", "ADDATL", "ADDATH", "PSW"]
+      },
+      "stimulus": {
+        "profile": "conversion started by the preceding reference-BIN instructions",
+        "instruction_pc": "0x1C16",
+        "instruction": "JB bit 0xDC,0x1C16",
+        "selected_outcome": "taken",
+        "branch_successor": "0x1C16",
+        "fallthrough_successor": "0x1C19",
+        "interpretation": "after the conversion-start sequence, one busy poll should return to the branch PC"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "scenarios": [
+    {
+      "id": "FOREGROUND-SELECT-C0-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF004282",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [9, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "enter foreground selector before reading CODE[0x5F63]=0x1E; F8AD starts at 9 so incremented value equals floor(0x1E/3)",
+        "interpretation": "instruction-boundary probe of all selector arithmetic under register bank 0; not evidence of natural caller state or cadence",
+        "expected_snapshot": {
+          "D:0x01": "0x1E",
+          "I:0xC0..0xC2": ["0x00", "0x22", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x0A", "0x11"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "D", "start": "0x01", "length": 1 },
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "FOREGROUND-SELECT-C1-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF004282",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [14, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "enter foreground selector before reading CODE[0x5F63]=0x1E; F8AD starts at 14 so incremented value equals the half-value",
+        "interpretation": "instruction-boundary probe of all selector arithmetic under register bank 0; not evidence of natural caller state or cadence",
+        "expected_snapshot": {
+          "D:0x01": "0x1E",
+          "I:0xC0..0xC2": ["0x11", "0x00", "0x33"],
+          "X:0xF8AD..0xF8AE": ["0x0F", "0x22"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "D", "start": "0x01", "length": 1 },
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    },
+    {
+      "id": "FOREGROUND-SELECT-C2-SEEDED",
+      "spec_item": "SPEC-reset-005",
+      "start": "reset",
+      "start_pc": "0xFF004282",
+      "set_ram": [
+        { "space": "I", "address": "0xC0", "bytes": [17, 34, 51] },
+        { "space": "X", "address": "0xF8AD", "bytes": [29, 238] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x42BA"],
+      "stimulus": {
+        "debugger_seed": "enter foreground selector before reading CODE[0x5F63]=0x1E; F8AD starts at 29 so incremented value equals the original byte",
+        "interpretation": "instruction-boundary probe of all selector arithmetic under register bank 0; not evidence of natural caller state or cadence",
+        "expected_snapshot": {
+          "D:0x01": "0x1E",
+          "I:0xC0..0xC2": ["0x11", "0x22", "0x00"],
+          "X:0xF8AD..0xF8AE": ["0x00", "0x33"],
+          "PSW": "0x00",
+          "PC": "0xFF0042BA"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["PSW"],
+        "ram": [
+          { "space": "D", "start": "0x01", "length": 1 },
+          { "space": "I", "start": "0xC0", "length": 3 },
+          { "space": "X", "start": "0xF8AD", "length": 2 }
+        ]
+      }
+    }
+  ]
+}

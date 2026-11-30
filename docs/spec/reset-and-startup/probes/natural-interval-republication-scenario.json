@@ -1,0 +1,88 @@
+{
+  "id": "RESET-NATURAL-COMPARE-INTERVAL-REPEAT-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-007",
+  "spec_items": ["SPEC-reset-036", "SPEC-reset-037"],
+  "start": "reset",
+  "configured_clock_mhz": 16,
+  "checkpoint_sequence": [
+    {
+      "id": "first-interval-producer-entry",
+      "breakpoint": "0x3E1D",
+      "expected_snapshot": {
+        "PC": "0xFF003E1D",
+        "I_0000": "0xA6",
+        "I_0001": "0x03",
+        "I_0044": "0x00",
+        "I_0045": "0x00",
+        "IEN2": "0x00",
+        "IRCON1": "0x00",
+        "CMEN": "0x00",
+        "P4": "0xFF"
+      }
+    },
+    {
+      "id": "first-interval-published",
+      "breakpoint": "0x3E21",
+      "expected_snapshot": {
+        "PC": "0xFF003E21",
+        "I_0000": "0xA6",
+        "I_0001": "0x03",
+        "I_0044": "0xA6",
+        "I_0045": "0x03",
+        "IEN2": "0x00",
+        "IRCON1": "0x00",
+        "CMEN": "0x00",
+        "P4": "0xFF"
+      }
+    },
+    {
+      "id": "next-interval-producer-entry",
+      "breakpoint": "0x3E1D",
+      "expected_snapshot": {
+        "PC": "0xFF003E1D",
+        "I_0000": "0xA6",
+        "I_0001": "0x03",
+        "I_0044": "0xA6",
+        "I_0045": "0x03",
+        "IEN2": "0x00",
+        "IRCON1": "0x00",
+        "CMEN": "0x00",
+        "P4": "0xFF"
+      }
+    },
+    {
+      "id": "next-interval-published",
+      "breakpoint": "0x3E21",
+      "expected_snapshot": {
+        "PC": "0xFF003E21",
+        "I_0000": "0xA6",
+        "I_0001": "0x03",
+        "I_0044": "0xA6",
+        "I_0045": "0x03",
+        "IEN2": "0x00",
+        "IRCON1": "0x00",
+        "CMEN": "0x00",
+        "P4": "0xFF"
+      }
+    }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": [
+      "SP", "PSW", "IEN0", "IEN2", "IRCON1", "T2CON",
+      "CML4", "CMH4", "CML5", "CMH5", "CML6", "CMH6",
+      "CML7", "CMH7", "CMEN", "P4"
+    ],
+    "ram": [
+      { "space": "I", "start": "0x00", "length": 2 },
+      { "space": "I", "start": "0x44", "length": 2 }
+    ]
+  },
+  "stimulus": {
+    "profile": "Reset-started Keil C509-L reference-BIN execution with CLOCK(16000000) and no RAM, SFR, port, or analog debugger writes.",
+    "purpose": "Check whether the foreground compare-interval producer naturally executes again, and capture its before/after pair and adjacent compare state on both passes.",
+    "limitation": "Keil STATES is approximate and not ECU wall time. Reaching both passes does not prove a compare match, engine-running path, or physical output."
+  }
+}

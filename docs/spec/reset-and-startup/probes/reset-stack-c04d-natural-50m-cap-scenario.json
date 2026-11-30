@@ -1,0 +1,50 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-STACK-C04D-NATURAL-50M-CAP-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "configured_clock_mhz": 16,
+      "breakpoints": ["0xC04D"],
+      "run_cycles": 50000000,
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "DPL", "DPH", "IEN0", "IEN1", "IEN2", "IEN3"],
+        "ram": [
+          { "space": "I", "start": "0x64", "length": 2 },
+          { "space": "I", "start": "0xC8", "length": 8 }
+        ]
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with default simulator inputs and no debugger RAM/SFR/port/analog writes.",
+        "purpose": "Repeat the bounded natural reset trace at fifty million Keil CPU states, verify its endpoint, and watch the static reset-root candidate at 0xC04D.",
+        "expected_snapshot": {
+          "PC": "0xFF002E2F",
+          "CYCLE": 50000000,
+          "SP": "0xC3",
+          "PSW": "0x82",
+          "DPL": "0x04",
+          "DPH": "0xF8",
+          "IEN0": "0x1D",
+          "IEN1": "0x40",
+          "IEN2": "0x00",
+          "IEN3": "0x00",
+          "I:0x64": 88,
+          "I:0x65": 88,
+          "I:0xC8": 1,
+          "I:0xC9": 67,
+          "I:0xCA": 248,
+          "I:0xCB": 3,
+          "I:0xCC": 255,
+          "I:0xCD": 14,
+          "I:0xCE": 1,
+          "I:0xCF": 167
+        },
+        "limitation": "One default-input simulator profile only; even a reached breakpoint would not establish global stack high-water, alternate-input reachability, interrupt overlap, physical timing, or source-to-image provenance."
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "scenarios": [
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "start": "reset",
+      "start_pc": "0xA7A2",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "X", "address": "0xFD20", "bytes": [0] },
+        { "space": "X", "address": "0xF85F", "bytes": [16] }
+      ],
+      "set_sfr": [{ "name": "B", "value": "0x10" }],
+      "breakpoints": ["0xA7D1"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы индекс, нулевая ячейка и положительная коррекция; проверить локальный writer до CODE[0x5F01] gate. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x01",
+          "X:0xF88C": "0x01",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["B"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "X", "start": "0xFD20" },
+          { "space": "X", "start": "0xF88C" },
+          { "space": "X", "start": "0xF88E" },
+          { "space": "X", "start": "0xF889" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "start": "reset",
+      "start_pc": "0xA7A2",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "X", "address": "0xFD20", "bytes": [85] },
+        { "space": "X", "address": "0xF85F", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "B", "value": "0x00" }],
+      "breakpoints": ["0xA7D1"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы ненулевая ячейка и нулевая коррекция; проверить, что writer сохраняет ячейку. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x55",
+          "X:0xF88C": "0x55",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["B"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "X", "start": "0xFD20" },
+          { "space": "X", "start": "0xF88C" },
+          { "space": "X", "start": "0xF88E" },
+          { "space": "X", "start": "0xF889" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "start": "reset",
+      "start_pc": "0xA7A2",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "X", "address": "0xFD20", "bytes": [1] },
+        { "space": "X", "address": "0xF85F", "bytes": [255] }
+      ],
+      "set_sfr": [{ "name": "B", "value": "0xFF" }],
+      "breakpoints": ["0xA7D1"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы отрицательная знаковая коррекция и ячейка 1; проверить шаг вниз до 0. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x00",
+          "X:0xF88C": "0x00",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["B"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "X", "start": "0xFD20" },
+          { "space": "X", "start": "0xF88C" },
+          { "space": "X", "start": "0xF88E" },
+          { "space": "X", "start": "0xF889" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "start": "reset",
+      "start_pc": "0xA7A2",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "X", "address": "0xFD20", "bytes": [255] },
+        { "space": "X", "address": "0xF85F", "bytes": [16] }
+      ],
+      "set_sfr": [{ "name": "B", "value": "0x10" }],
+      "breakpoints": ["0xA7D1"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы положительная коррекция и ячейка FF; проверить верхнее насыщение. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0xFF",
+          "X:0xF88C": "0xFF",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["B"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "X", "start": "0xFD20" },
+          { "space": "X", "start": "0xF88C" },
+          { "space": "X", "start": "0xF88E" },
+          { "space": "X", "start": "0xF889" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED",
+      "function_id": "MOD00_FN4882",
+      "spec_item": "SPEC-mixture-002",
+      "start": "reset",
+      "start_pc": "0xA7A2",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "X", "address": "0xFD20", "bytes": [0] },
+        { "space": "X", "address": "0xF85F", "bytes": [255] }
+      ],
+      "set_sfr": [{ "name": "B", "value": "0xFF" }],
+      "breakpoints": ["0xA7D1"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы отрицательная коррекция и нулевая ячейка; проверить нижнее насыщение. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF00A7D1",
+          "I:0x6A": "0x20",
+          "X:0xFD20": "0x00",
+          "X:0xF88C": "0x00",
+          "X:0xF88E": "0x20",
+          "X:0xF889": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["B"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "X", "start": "0xFD20" },
+          { "space": "X", "start": "0xF88C" },
+          { "space": "X", "start": "0xF88E" },
+          { "space": "X", "start": "0xF889" }
+        ]
+      }
+    }
+  ]
+}

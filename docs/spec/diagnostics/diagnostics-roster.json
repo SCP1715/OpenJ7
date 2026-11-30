@@ -1,0 +1,1672 @@
+{
+  "schema": "openj7-diagnostics-roster/v1",
+  "date": "2026-11-03",
+  "status": "reviewed",
+  "scope_definition": "Base diagnostics roster plus the separately tracked K-line diagnostic call-graph subtree; overlaps between this roster and can-kline-roster are references to the same CFG functions.",
+  "generated_from": [
+    "docs/spec/_generated/tier-assignment.json",
+    "docs/spec/_generated/completeness-current.json"
+  ],
+  "counts": {
+    "identified_cfg_functions": 71,
+    "A-core": 61,
+    "A-helper": 10,
+    "reviewed_or_locked": 71,
+    "pending": 0,
+    "spec_linked": 71
+  },
+  "functions": {
+    "MOD00_FN0105": {
+      "function_id": "MOD00_FN0105",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": [
+        "crank-sync",
+        "reset-and-startup",
+        "sensors",
+        "timer"
+      ],
+      "module_assignment_evidence": [
+        "SPEC-diagnostics-007",
+        "SPEC-reset-038",
+        "SPEC-reset-039",
+        "SPEC-reset-040",
+        "SPEC-reset-041",
+        "SPEC-reset-042",
+        "SPEC-reset-043",
+        "SPEC-reset-044",
+        "mention:diagnostics/SPEC.md",
+        "mention:reset-and-startup/SPEC.md",
+        "roster:crank-sync/scope-audit.json",
+        "roster:reset-and-startup/reset-roster.json",
+        "roster:sensors/sensors-roster.json",
+        "roster:timer/timer-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 5,
+        "entry_seeded": 218,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNB247": {
+      "function_id": "MOD00_FNB247",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:all-direct-callers-same-module:MOD00_FNB255",
+        "SPEC-diagnostics-012"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 5,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNB255": {
+      "function_id": "MOD00_FNB255",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:READ_DIAG_DA10"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-033"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FNB255-P9-00-EXIT-01",
+        "DIAG-FNB255-P9-7F-EXIT-01",
+        "DIAG-FNB255-P9-80-EXIT-01"
+      ]
+    },
+    "MOD00_FNB284": {
+      "function_id": "MOD00_FNB284",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:DIAG_SSM"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 14,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-025"
+      ],
+      "branch_probe_vector_count": 14,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNB2CB": {
+      "function_id": "MOD00_FNB2CB",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:DIAG_DEVICE"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 66,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-034"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNB2CB-BB_B2CB-TAKEN",
+        "CFG-MOD00_FNB2CB-BB_B2CB-FALLTHROUGH",
+        "CFG-MOD00_FNB2CB-BB_B2E7-TAKEN"
+      ]
+    },
+    "MOD00_FNB6F4": {
+      "function_id": "MOD00_FNB6F4",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:DIAG_DD_NOISE_ERROR"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 14,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-026"
+      ],
+      "branch_probe_vector_count": 14,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNB765": {
+      "function_id": "MOD00_FNB765",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:DIAG_DD"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 16,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-027"
+      ],
+      "branch_probe_vector_count": 16,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNC019": {
+      "function_id": "MOD00_FNC019",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:START_RPL",
+        "SPEC-diagnostics-011"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNC045": {
+      "function_id": "MOD00_FNC045",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:SET_RPL_ROM"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 2,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-017"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FNC045-BANK0-01"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FNC045-SEEDED-01"
+      ]
+    },
+    "MOD00_FNC05C": {
+      "function_id": "MOD00_FNC05C",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": [
+        "ram-calibration"
+      ],
+      "module_assignment_evidence": [
+        "source-symbol:COPY_XRAM",
+        "SPEC-ram-008"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNC069": {
+      "function_id": "MOD00_FNC069",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:SET_RPL_ROM_R2",
+        "SPEC-diagnostics-014"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNC07E": {
+      "function_id": "MOD00_FNC07E",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": [
+        "ram-calibration"
+      ],
+      "module_assignment_evidence": [
+        "source-symbol:SET_RPL_RAM_PTR",
+        "SPEC-diagnostics-016"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNC097": {
+      "function_id": "MOD00_FNC097",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": [
+        "ram-calibration"
+      ],
+      "module_assignment_evidence": [
+        "source-symbol:SET_RPL_XRAM_W_PTR"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-035"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNC097-BB_C09B-TAKEN",
+        "CFG-MOD00_FNC097-BB_C09B-FALLTHROUGH",
+        "CFG-MOD00_FNC097-BB_C0AF-TAKEN"
+      ]
+    },
+    "MOD00_FNC0C2": {
+      "function_id": "MOD00_FNC0C2",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": [
+        "ram-calibration"
+      ],
+      "module_assignment_evidence": [
+        "source-symbol:SET_RPL_XRAM_PTR"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-036"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FNC0C2-ACC80-NONZERO-01",
+        "CFG-MOD00_FNC0C2-BB_C0C6-TAKEN",
+        "CFG-MOD00_FNC0C2-BB_C0C6-FALLTHROUGH"
+      ]
+    },
+    "MOD00_FNC0EF": {
+      "function_id": "MOD00_FNC0EF",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FIND_ERROR",
+        "SPEC-diagnostics-013"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNC156": {
+      "function_id": "MOD00_FNC156",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:CLR_ERROR_STATUS"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 10,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-028"
+      ],
+      "branch_probe_vector_count": 10,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNCBBC": {
+      "function_id": "MOD00_FNCBBC",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:CHK_MSG"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 10,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-029"
+      ],
+      "branch_probe_vector_count": 10,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNCBFE": {
+      "function_id": "MOD00_FNCBFE",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:PROC_MSG"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-030"
+      ],
+      "branch_probe_vector_count": 4,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNCC26": {
+      "function_id": "MOD00_FNCC26",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:PROC_MSG_ERR"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-031"
+      ],
+      "branch_probe_vector_count": 8,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FNCC75": {
+      "function_id": "MOD00_FNCC75",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:CLR_MSG",
+        "SPEC-diagnostics-015"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNCC84": {
+      "function_id": "MOD00_FNCC84",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": [
+        "reset-and-startup"
+      ],
+      "module_assignment_evidence": [
+        "mention:diagnostics/SPEC.md",
+        "mention:reset-and-startup/SPEC.md"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 28,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-037"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNCC84-BB_CC84-TAKEN",
+        "CFG-MOD00_FNCC84-BB_CC84-FALLTHROUGH",
+        "CFG-MOD00_FNCC84-BB_CC92-TAKEN"
+      ]
+    },
+    "MOD00_FNCE75": {
+      "function_id": "MOD00_FNCE75",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_REI"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-038"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FNE75-BIT2F-E0-01",
+        "CFG-MOD00_FNCE75-BB_CE78-TAKEN",
+        "CFG-MOD00_FNCE75-BB_CE78-FALLTHROUGH"
+      ]
+    },
+    "MOD00_FNCE8C": {
+      "function_id": "MOD00_FNCE8C",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RDBLI"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 18,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-039"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNCE8C-BB_CE8F-TAKEN",
+        "CFG-MOD00_FNCE8C-BB_CE8F-FALLTHROUGH",
+        "CFG-MOD00_FNCE8C-BB_CE92-TAKEN"
+      ]
+    },
+    "MOD00_FNCEFB": {
+      "function_id": "MOD00_FNCEFB",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_IOCBLI"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 34,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-040"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNCEFB-BB_CEFE-TAKEN",
+        "CFG-MOD00_FNCEFB-BB_CEFE-FALLTHROUGH",
+        "CFG-MOD00_FNCEFB-BB_CF04-TAKEN"
+      ]
+    },
+    "MOD00_FNCFC4": {
+      "function_id": "MOD00_FNCFC4",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_WDBLI"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-032"
+      ],
+      "branch_probe_vector_count": 6,
+      "branch_probe_kind": "isolated conditional-instruction edges"
+    },
+    "MOD00_FND11A": {
+      "function_id": "MOD00_FND11A",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_REI_"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 20,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-041"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FND11A-BB_D11A-TAKEN",
+        "CFG-MOD00_FND11A-BB_D11A-FALLTHROUGH",
+        "CFG-MOD00_FND11A-BB_D127-TAKEN"
+      ]
+    },
+    "MOD00_FND1E1": {
+      "function_id": "MOD00_FND1E1",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:SEND_RPL"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-042"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FND1E1-BB_D1E1-TAKEN",
+        "CFG-MOD00_FND1E1-BB_D1E1-FALLTHROUGH",
+        "CFG-MOD00_FND1E1-BB_D1E8-TAKEN"
+      ]
+    },
+    "MOD00_FND251": {
+      "function_id": "MOD00_FND251",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:all-direct-callers-same-module:MOD00_FND1E1"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-043"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND251-BIT2F-E0-01",
+        "CFG-MOD00_FND251-BB_D251-TAKEN",
+        "CFG-MOD00_FND251-BB_D251-FALLTHROUGH"
+      ]
+    },
+    "MOD00_FND28B": {
+      "function_id": "MOD00_FND28B",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RLI_ASS"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-018"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND28B-BANK0-01",
+        "DIAG-FND28B-BANK0-02",
+        "DIAG-FND28B-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND28B-SEEDED-01",
+        "DIAG-FND28B-SEEDED-02",
+        "DIAG-FND28B-SEEDED-03"
+      ]
+    },
+    "MOD00_FND2D6": {
+      "function_id": "MOD00_FND2D6",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RLI_EOL"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-019"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND2D6-BANK0-01",
+        "DIAG-FND2D6-BANK0-02",
+        "DIAG-FND2D6-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND2D6-SEEDED-01",
+        "DIAG-FND2D6-SEEDED-02",
+        "DIAG-FND2D6-SEEDED-03"
+      ]
+    },
+    "MOD00_FND3A2": {
+      "function_id": "MOD00_FND3A2",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RLI_BSN"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-020"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND3A2-BANK0-01",
+        "DIAG-FND3A2-BANK0-02",
+        "DIAG-FND3A2-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND3A2-SEEDED-01",
+        "DIAG-FND3A2-SEEDED-02",
+        "DIAG-FND3A2-SEEDED-03"
+      ]
+    },
+    "MOD00_FND3CD": {
+      "function_id": "MOD00_FND3CD",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RLI_ESN"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-021"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND3CD-BANK0-01",
+        "DIAG-FND3CD-BANK0-02",
+        "DIAG-FND3CD-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND3CD-SEEDED-01",
+        "DIAG-FND3CD-SEEDED-02",
+        "DIAG-FND3CD-SEEDED-03"
+      ]
+    },
+    "MOD00_FND3F8": {
+      "function_id": "MOD00_FND3F8",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RLI_MD"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-022"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND3F8-BANK0-01",
+        "DIAG-FND3F8-BANK0-02",
+        "DIAG-FND3F8-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND3F8-SEEDED-01",
+        "DIAG-FND3F8-SEEDED-02",
+        "DIAG-FND3F8-SEEDED-03"
+      ]
+    },
+    "MOD00_FND423": {
+      "function_id": "MOD00_FND423",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_REI_VIN"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-023"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND423-BANK0-01",
+        "DIAG-FND423-BANK0-02",
+        "DIAG-FND423-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND423-SEEDED-01",
+        "DIAG-FND423-SEEDED-02",
+        "DIAG-FND423-SEEDED-03"
+      ]
+    },
+    "MOD00_FND44E": {
+      "function_id": "MOD00_FND44E",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_REI_RSC"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-024"
+      ],
+      "canonical_contract_vectors": [
+        "DIAG-FND44E-BANK0-01",
+        "DIAG-FND44E-BANK0-02",
+        "DIAG-FND44E-BANK0-03"
+      ],
+      "exploratory_noncanonical_vectors": [
+        "DIAG-FND44E-SEEDED-01",
+        "DIAG-FND44E-SEEDED-02",
+        "DIAG-FND44E-SEEDED-03"
+      ]
+    },
+    "MOD00_FND967": {
+      "function_id": "MOD00_FND967",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_WMBA"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 18,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-044"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FND967-BB_D96A-TAKEN",
+        "CFG-MOD00_FND967-BB_D96A-FALLTHROUGH",
+        "CFG-MOD00_FND967-BB_D970-TAKEN"
+      ]
+    },
+    "MOD00_FNDA50": {
+      "function_id": "MOD00_FNDA50",
+      "tier": "A-helper",
+      "status": "reviewed",
+      "spec_status": "reviewed",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "source-symbol:FMT_RPL_RDBLI_NEW_PARAM"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-045"
+      ],
+      "canonical_contract_vectors": [
+        "CFG-MOD00_FNDA50-BB_DA50-TAKEN",
+        "CFG-MOD00_FNDA50-BB_DA50-FALLTHROUGH",
+        "CFG-MOD00_FNDA50-BB_DA6F-TAKEN"
+      ]
+    },
+    "MOD00_FNE727": {
+      "function_id": "MOD00_FNE727",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "SPEC-diagnostics-010",
+        "mention:diagnostics/SPEC.md"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      }
+    },
+    "MOD00_FNCFEF": {
+      "function_id": "MOD00_FNCFEF",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-protocol-subtree"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-046"
+      ],
+      "branch_probe_vector_count": 4
+    },
+    "MOD00_FNDB94": {
+      "function_id": "MOD00_FNDB94",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-047"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNDBC1": {
+      "function_id": "MOD00_FNDBC1",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-048"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNDBEE": {
+      "function_id": "MOD00_FNDBEE",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-049"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNDC20": {
+      "function_id": "MOD00_FNDC20",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-050"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNDC52": {
+      "function_id": "MOD00_FNDC52",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-051"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNDC7F": {
+      "function_id": "MOD00_FNDC7F",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-command-parser"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-052"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNCDE8": {
+      "function_id": "MOD00_FNCDE8",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-protocol-subtree"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-053"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FNCE33": {
+      "function_id": "MOD00_FNCE33",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-protocol-subtree"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 10,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-054"
+      ],
+      "branch_probe_vector_count": 10
+    },
+    "MOD00_FND676": {
+      "function_id": "MOD00_FND676",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-response-consumers"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-055"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FND6B9": {
+      "function_id": "MOD00_FND6B9",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-response-consumers"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-056"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FND6FC": {
+      "function_id": "MOD00_FND6FC",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-response-consumers"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-057"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FND73B": {
+      "function_id": "MOD00_FND73B",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "callgraph:kline-response-consumers"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-058"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FNCD10": {
+      "function_id": "MOD00_FNCD10",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-060"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FNCD27": {
+      "function_id": "MOD00_FNCD27",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-061"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FNCD4B": {
+      "function_id": "MOD00_FNCD4B",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-062"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FNCDA1": {
+      "function_id": "MOD00_FNCDA1",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-063"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FNCDC9": {
+      "function_id": "MOD00_FNCDC9",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-064"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FND01D": {
+      "function_id": "MOD00_FND01D",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-065"
+      ],
+      "branch_probe_vector_count": 0
+    },
+    "MOD00_FND8E0": {
+      "function_id": "MOD00_FND8E0",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 16,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-076"
+      ],
+      "branch_probe_vector_count": 16
+    },
+    "MOD00_FND1FB": {
+      "function_id": "MOD00_FND1FB",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-067"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FND20C": {
+      "function_id": "MOD00_FND20C",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-068"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FND321": {
+      "function_id": "MOD00_FND321",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-069"
+      ],
+      "branch_probe_vector_count": 0
+    },
+    "MOD00_FND365": {
+      "function_id": "MOD00_FND365",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-070"
+      ],
+      "branch_probe_vector_count": 0
+    },
+    "MOD00_FND77E": {
+      "function_id": "MOD00_FND77E",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-071"
+      ],
+      "branch_probe_vector_count": 4
+    },
+    "MOD00_FND7C5": {
+      "function_id": "MOD00_FND7C5",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-072"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FND7F8": {
+      "function_id": "MOD00_FND7F8",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 8,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-073"
+      ],
+      "branch_probe_vector_count": 8
+    },
+    "MOD00_FND82D": {
+      "function_id": "MOD00_FND82D",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 4,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-074"
+      ],
+      "branch_probe_vector_count": 4
+    },
+    "MOD00_FND881": {
+      "function_id": "MOD00_FND881",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 12,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-075"
+      ],
+      "branch_probe_vector_count": 12
+    },
+    "MOD00_FNDA2D": {
+      "function_id": "MOD00_FNDA2D",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-077"
+      ],
+      "branch_probe_vector_count": 0
+    },
+    "MOD00_FNDCAC": {
+      "function_id": "MOD00_FNDCAC",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-078"
+      ],
+      "branch_probe_vector_count": 0
+    },
+    "MOD00_FNC049": {
+      "function_id": "MOD00_FNC049",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 3,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-059"
+      ],
+      "branch_probe_vector_count": 3
+    },
+    "MOD00_FND04E": {
+      "function_id": "MOD00_FND04E",
+      "tier": "A-core",
+      "status": "reviewed",
+      "spec_status": "locked",
+      "already_in": null,
+      "module_assignment_evidence": [
+        "roster:can-kline-roster.json"
+      ],
+      "spec_linked": true,
+      "vector_profiles": {
+        "reset_started": 0,
+        "reset_started_seeded": 0,
+        "entry_seeded": 6,
+        "unclassified": 0
+      },
+      "spec_items": [
+        "SPEC-diagnostics-066"
+      ],
+      "branch_probe_vector_count": 6
+    }
+  },
+  "next_batch_candidates": [
+    "MOD00_FNCD10",
+    "MOD00_FNCD27",
+    "MOD00_FNCD4B",
+    "MOD00_FNCDA1",
+    "MOD00_FNCDC9",
+    "MOD00_FND01D",
+    "MOD00_FND8E0",
+    "MOD00_FND1FB",
+    "MOD00_FND20C",
+    "MOD00_FND321",
+    "MOD00_FND365",
+    "MOD00_FND77E",
+    "MOD00_FND7C5",
+    "MOD00_FND7F8",
+    "MOD00_FND82D",
+    "MOD00_FND881",
+    "MOD00_FNDA2D",
+    "MOD00_FNDCAC",
+    "MOD00_FNC049",
+    "MOD00_FND04E"
+  ],
+  "completion_evidence": {
+    "spec_items": "SPEC-diagnostics-033..058",
+    "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "measurement_profile": "entry-seeded/reference BIN; no natural caller or full wire-protocol claim",
+    "measured_function_vectors": 328,
+    "branch_probe_vectors": 325,
+    "conditional_branch_outcomes": 322,
+    "additional_branch_probe_vectors": 3,
+    "function_checkpoint_vectors": 3
+  }
+}

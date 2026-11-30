@@ -1,0 +1,694 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-019",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L session; after PC 0x1951 inject marker 0x55, bank-0 R0=0x2D, and IDATA[0x2D]=0xFF.",
+        "purpose": "Verify that marker-match skips the local R0 assignment and the following indirect zero store uses the incoming bank-0 R0 target.",
+        "limitation": "Both marker and R0 are debugger-injected; this proves the instruction path and target dependence, not the natural warm-reset register value or hardware retention."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\j7esa_v0.4.9_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\j7esa_v0.4.9_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278196592,
+          "CYCLE": 867970,
+          "I_0000": 45,
+          "I_002D": 0,
+          "I_00AB": 0,
+          "X_F8C2": 85,
+          "ACC": 0,
+          "PSW": 128,
+          "SP": 195
+        },
+        "checkpoints": [
+          {
+            "id": "before-marker-read",
+            "values": {
+              "PC": 4278196561,
+              "CYCLE": 814497,
+              "I_0000": 0,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 0,
+              "ACC": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "before-marker-branch",
+            "values": {
+              "PC": 4278196567,
+              "CYCLE": 814502,
+              "I_0000": 45,
+              "I_002D": 255,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "ACC": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "marker-match-target",
+            "values": {
+              "PC": 4278196584,
+              "CYCLE": 814504,
+              "I_0000": 45,
+              "I_002D": 255,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "ACC": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "before-indirect-clear",
+            "values": {
+              "PC": 4278196591,
+              "CYCLE": 867969,
+              "I_0000": 45,
+              "I_002D": 255,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "ACC": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          },
+          {
+            "id": "after-indirect-clear",
+            "values": {
+              "PC": 4278196592,
+              "CYCLE": 867970,
+              "I_0000": 45,
+              "I_002D": 0,
+              "I_00AB": 0,
+              "X_F8C2": 85,
+              "ACC": 0,
+              "PSW": 128,
+              "SP": 195
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 5,
+        "observed_count": 5,
+        "checkpoints": [
+          {
+            "id": "before-marker-read",
+            "expected_pc": "0x1951",
+            "observed_pc": "0x1951",
+            "matches": true
+          },
+          {
+            "id": "before-marker-branch",
+            "expected_pc": "0x1957",
+            "observed_pc": "0x1957",
+            "matches": true
+          },
+          {
+            "id": "marker-match-target",
+            "expected_pc": "0x1968",
+            "observed_pc": "0x1968",
+            "matches": true
+          },
+          {
+            "id": "before-indirect-clear",
+            "expected_pc": "0x196F",
+            "observed_pc": "0x196F",
+            "matches": true
+          },
+          {
+            "id": "after-indirect-clear",
+            "expected_pc": "0x1970",
+            "observed_pc": "0x1970",
+            "matches": true
+          }
+        ],
+        "matches": true
+      },
+      "snapshot_validation": {
+        "checks": {},
+        "matches": true,
+        "checkpoint_checks": {
+          "before-marker-read": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196561
+                ],
+                "observed": [
+                  4278196561
+                ],
+                "matches": true
+              },
+              "X:0xF8C2": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0x2D": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "before-marker-branch": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196567
+                ],
+                "observed": [
+                  4278196567
+                ],
+                "matches": true
+              },
+              "X:0xF8C2": {
+                "expected": [
+                  85
+                ],
+                "observed": [
+                  85
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  45
+                ],
+                "observed": [
+                  45
+                ],
+                "matches": true
+              },
+              "I:0x2D": {
+                "expected": [
+                  255
+                ],
+                "observed": [
+                  255
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "marker-match-target": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196584
+                ],
+                "observed": [
+                  4278196584
+                ],
+                "matches": true
+              },
+              "X:0xF8C2": {
+                "expected": [
+                  85
+                ],
+                "observed": [
+                  85
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  45
+                ],
+                "observed": [
+                  45
+                ],
+                "matches": true
+              },
+              "I:0x2D": {
+                "expected": [
+                  255
+                ],
+                "observed": [
+                  255
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "before-indirect-clear": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196591
+                ],
+                "observed": [
+                  4278196591
+                ],
+                "matches": true
+              },
+              "X:0xF8C2": {
+                "expected": [
+                  85
+                ],
+                "observed": [
+                  85
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  45
+                ],
+                "observed": [
+                  45
+                ],
+                "matches": true
+              },
+              "I:0x2D": {
+                "expected": [
+                  255
+                ],
+                "observed": [
+                  255
+                ],
+                "matches": true
+              },
+              "I:0xAB": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          },
+          "after-indirect-clear": {
+            "checks": {
+              "PC": {
+                "expected": [
+                  4278196592
+                ],
+                "observed": [
+                  4278196592
+                ],
+                "matches": true
+              },
+              "X:0xF8C2": {
+                "expected": [
+                  85
+                ],
+                "observed": [
+                  85
+                ],
+                "matches": true
+              },
+              "I:0x00": {
+                "expected": [
+                  45
+                ],
+                "observed": [
+                  45
+                ],
+                "matches": true
+              },
+              "I:0x2D": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "I:0xAB": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "ACC": {
+                "expected": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "matches": true
+              },
+              "PSW": {
+                "expected": [
+                  128
+                ],
+                "observed": [
+                  128
+                ],
+                "matches": true
+              }
+            },
+            "matches": true
+          }
+        }
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": [
+            {
+              "checkpoint": "before-marker-read",
+              "actions": {
+                "set_ram": [
+                  {
+                    "space": "X",
+                    "address": "0xF8C2",
+                    "bytes": [
+                      85
+                    ]
+                  },
+                  {
+                    "space": "I",
+                    "address": "0x00",
+                    "bytes": [
+                      45
+                    ]
+                  },
+                  {
+                    "space": "I",
+                    "address": "0x2D",
+                    "bytes": [
+                      255
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "before-marker-read",
+            "breakpoint": "0x1951",
+            "expected_snapshot": {
+              "PC": "0xFF001951",
+              "X:0xF8C2": "0x00",
+              "I:0x00": "0x00",
+              "I:0x2D": "0x00",
+              "PSW": "0x80"
+            },
+            "actions_after_snapshot": {
+              "set_ram": [
+                {
+                  "space": "X",
+                  "address": "0xF8C2",
+                  "bytes": [
+                    85
+                  ]
+                },
+                {
+                  "space": "I",
+                  "address": "0x00",
+                  "bytes": [
+                    45
+                  ]
+                },
+                {
+                  "space": "I",
+                  "address": "0x2D",
+                  "bytes": [
+                    255
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "before-marker-branch",
+            "breakpoint": "0x1957",
+            "expected_snapshot": {
+              "PC": "0xFF001957",
+              "X:0xF8C2": "0x55",
+              "I:0x00": "0x2D",
+              "I:0x2D": "0xFF",
+              "ACC": "0x00",
+              "PSW": "0x80"
+            }
+          },
+          {
+            "id": "marker-match-target",
+            "breakpoint": "0x1968",
+            "expected_snapshot": {
+              "PC": "0xFF001968",
+              "X:0xF8C2": "0x55",
+              "I:0x00": "0x2D",
+              "I:0x2D": "0xFF",
+              "ACC": "0x00",
+              "PSW": "0x80"
+            }
+          },
+          {
+            "id": "before-indirect-clear",
+            "breakpoint": "0x196F",
+            "expected_snapshot": {
+              "PC": "0xFF00196F",
+              "X:0xF8C2": "0x55",
+              "I:0x00": "0x2D",
+              "I:0x2D": "0xFF",
+              "I:0xAB": "0x00",
+              "ACC": "0x00",
+              "PSW": "0x80"
+            }
+          },
+          {
+            "id": "after-indirect-clear",
+            "breakpoint": "0x1970",
+            "expected_snapshot": {
+              "PC": "0xFF001970",
+              "X:0xF8C2": "0x55",
+              "I:0x00": "0x2D",
+              "I:0x2D": "0x00",
+              "I:0xAB": "0x00",
+              "ACC": "0x00",
+              "PSW": "0x80"
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "before-marker-read",
+          "values": {
+            "PC": "0xFF001951",
+            "CYCLE": 814497,
+            "I_0000": 0,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 0,
+            "ACC": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "before-marker-branch",
+          "values": {
+            "PC": "0xFF001957",
+            "CYCLE": 814502,
+            "I_0000": 45,
+            "I_002D": 255,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "ACC": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "marker-match-target",
+          "values": {
+            "PC": "0xFF001968",
+            "CYCLE": 814504,
+            "I_0000": 45,
+            "I_002D": 255,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "ACC": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "before-indirect-clear",
+          "values": {
+            "PC": "0xFF00196F",
+            "CYCLE": 867969,
+            "I_0000": 45,
+            "I_002D": 255,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "ACC": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        },
+        {
+          "checkpoint": "after-indirect-clear",
+          "values": {
+            "PC": "0xFF001970",
+            "CYCLE": 867970,
+            "I_0000": 45,
+            "I_002D": 0,
+            "I_00AB": 0,
+            "X_F8C2": 85,
+            "ACC": 0,
+            "PSW": 128,
+            "SP": 195
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started session matched all 5 requested PC checkpoints; debugger actions were injected after 1 checkpoint(s).",
+        "Captured state after injection is debugger-seeded evidence and does not prove natural marker retention or branch reachability.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "The session began at reset, but checkpoint state was debugger-injected; later observations do not establish natural marker retention, branch reachability, or hardware reset behavior.",
+        "Keil STATES is approximate and is not converted to ECU wall time without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\j7esa_v0.4.9_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\j7esa_v0.4.9_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "648E2E233C1CBCD8DB1B2111F0241183962A859996E04A5CA4E8D46DAED9271C",
+        "log_sha256": "9E203B4D274FEB9E3B208519A75145DED6EF0906EDCD8D55865D406EFBED8A60",
+        "project_sha256": "527A0D49AA4ACDE8BA2A898F7335474FBAC09CD89660720AFBB602C1B4BA7B69",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-device-package2-20261030\\openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvopt",
+        "project_options_sha256": "6C8B6BD26EF3EDF28728E3D00FF32E8B6E64D6DCF1598DDDEDD7BE5B428837AD",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\openj7_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.uvproj",
+        "staged_project_sha256": "D55C8685DA8FC0D80D2815856942591902E3CD74A078AFF9C98D26ED84C875D3",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\reset-marker-match-r0-target-injected-20261030\\openj7_RESET-MARKER-MATCH-R0-TARGET-INJECTED-20261030.uvopt",
+        "staged_project_options_sha256": "423FE4A6DC06820F750B97A6FEA0B8136BE1393F1AE18281AE4AD38FFB1B491E"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

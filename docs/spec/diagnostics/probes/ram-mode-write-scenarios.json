@@ -1,0 +1,116 @@
+[
+  {
+    "id": "DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01",
+    "function_id": "MOD00_FNE727",
+    "spec_item": "SPEC-diagnostics-010",
+    "branch": null,
+    "start": "reset",
+    "start_pc": "0xE727",
+    "set_ram": [
+      {"space": "I", "address": "0x03", "bytes": [0]},
+      {"space": "I", "address": "0xC4", "bytes": [48, 231]},
+      {"space": "X", "address": "0xF832", "bytes": [165]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "PSW", "value": "0x80"},
+      {"name": "DPSEL", "value": "0x00"},
+      {"name": "ACC", "value": "0x55"}
+    ],
+    "breakpoints": ["0xE730"],
+    "stimulus": {
+      "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+      "expected_snapshot": {
+        "PC": "0xFF00E730", "SP": "0xC3", "PSW": "0x00",
+        "ACC": "0x00", "DPH": "0xF8", "DPL": "0x32",
+        "DPSEL": "0x00", "X:0xF832": "0x00"
+      }
+    },
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC", "DPH", "DPL", "DPSEL"],
+      "ram": [
+        {"space": "I", "start": "0x03", "length": 1},
+        {"space": "I", "start": "0xC4", "length": 2},
+        {"space": "X", "start": "0xF832", "length": 1}
+      ]
+    }
+  },
+  {
+    "id": "DIAG-RAM-MODE-WRITE-ONE-SEEDED-01",
+    "function_id": "MOD00_FNE727",
+    "spec_item": "SPEC-diagnostics-010",
+    "branch": null,
+    "start": "reset",
+    "start_pc": "0xE727",
+    "set_ram": [
+      {"space": "I", "address": "0x03", "bytes": [1]},
+      {"space": "I", "address": "0xC4", "bytes": [48, 231]},
+      {"space": "X", "address": "0xF832", "bytes": [90]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "PSW", "value": "0x80"},
+      {"name": "DPSEL", "value": "0x00"},
+      {"name": "ACC", "value": "0x55"}
+    ],
+    "breakpoints": ["0xE730"],
+    "stimulus": {
+      "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+      "expected_snapshot": {
+        "PC": "0xFF00E730", "SP": "0xC3", "PSW": "0x01",
+        "ACC": "0x01", "DPH": "0xF8", "DPL": "0x32",
+        "DPSEL": "0x00", "X:0xF832": "0x01"
+      }
+    },
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC", "DPH", "DPL", "DPSEL"],
+      "ram": [
+        {"space": "I", "start": "0x03", "length": 1},
+        {"space": "I", "start": "0xC4", "length": 2},
+        {"space": "X", "start": "0xF832", "length": 1}
+      ]
+    }
+  },
+  {
+    "id": "DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01",
+    "function_id": "MOD00_FNE727",
+    "spec_item": "SPEC-diagnostics-010",
+    "branch": null,
+    "start": "reset",
+    "start_pc": "0xE727",
+    "set_ram": [
+      {"space": "I", "address": "0x03", "bytes": [165]},
+      {"space": "I", "address": "0xC4", "bytes": [48, 231]},
+      {"space": "X", "address": "0xF832", "bytes": [255]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC5"},
+      {"name": "PSW", "value": "0x80"},
+      {"name": "DPSEL", "value": "0x00"},
+      {"name": "ACC", "value": "0x55"}
+    ],
+    "breakpoints": ["0xE730"],
+    "stimulus": {
+      "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+      "expected_snapshot": {
+        "PC": "0xFF00E730", "SP": "0xC3", "PSW": "0x00",
+        "ACC": "0xA5", "DPH": "0xF8", "DPL": "0x32",
+        "DPSEL": "0x00", "X:0xF832": "0xA5"
+      }
+    },
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC", "DPH", "DPL", "DPSEL"],
+      "ram": [
+        {"space": "I", "start": "0x03", "length": 1},
+        {"space": "I", "start": "0xC4", "length": 2},
+        {"space": "X", "start": "0xF832", "length": 1}
+      ]
+    }
+  }
+]

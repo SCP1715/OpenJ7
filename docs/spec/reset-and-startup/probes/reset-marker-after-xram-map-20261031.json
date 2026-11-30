@@ -1,0 +1,51 @@
+{
+  "id": "RESET-MARKER-AFTER-XRAM-MAP-20261031",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "set_ram": [
+    {
+      "space": "I",
+      "address": "0x00",
+      "bytes": [45]
+    },
+    {
+      "space": "I",
+      "address": "0x2D",
+      "bytes": [255]
+    }
+  ],
+  "checkpoint_sequence": [
+    {
+      "id": "internal-xram-enabled",
+      "breakpoint": "0x1935",
+      "actions_after_snapshot": {
+        "set_ram": [
+          {
+            "space": "X",
+            "address": "0xF8C2",
+            "bytes": [85]
+          }
+        ]
+      }
+    },
+    { "id": "before-marker-read", "breakpoint": "0x1951" },
+    { "id": "before-marker-branch", "breakpoint": "0x1957" },
+    { "id": "marker-match-target", "breakpoint": "0x1968" },
+    { "id": "before-indirect-store", "breakpoint": "0x196F" },
+    { "id": "after-indirect-store", "breakpoint": "0x1970" }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      { "space": "I", "start": "0x00", "length": 1 },
+      { "space": "I", "start": "0x2D", "length": 1 },
+      { "space": "I", "start": "0xAB", "length": 1 },
+      { "space": "X", "start": "0xF8C2", "length": 1 },
+      { "space": "X", "start": "0xF9C2", "length": 1 }
+    ],
+    "sfr": ["PSW", "SP"]
+  },
+  "purpose": "After reset code enables the C509-L internal XRAM window, seed its marker and verify the reset marker-match branch against a bank-0 R0 value set before execution. This tests the conditional simulator path, not natural warm-reset retention or target-board behavior."
+}

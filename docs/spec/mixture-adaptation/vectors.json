@@ -1,0 +1,152 @@
+{
+  "module": "MOD09",
+  "status": "draft",
+  "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "reference_bin_vectors": [
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-FROM-ZERO-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-mixture-002",
+      "evidence": "При index=0x20, cell=0x00 и correction=0x10 остановка PC 0xFF00A7D1 показывает cell/F88C=0x01, F88E=0x20, F889=0x00; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-ZERO-CORRECTION-UNCHANGED-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-mixture-002",
+      "evidence": "При index=0x20, cell=0x55 и correction=0x00 остановка PC 0xFF00A7D1 показывает cell/F88C=0x55, F88E=0x20, F889=0x00; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-TO-ZERO-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-mixture-002",
+      "evidence": "При index=0x20, cell=0x01 и correction=0xFF остановка PC 0xFF00A7D1 показывает cell/F88C=0x00, F88E=0x20, F889=0x00; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-POSITIVE-SATURATE-FF-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-mixture-002",
+      "evidence": "При index=0x20, cell=0xFF и correction=0x10 остановка PC 0xFF00A7D1 показывает cell/F88C=0xFF, F88E=0x20, F889=0x00; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-NB-INDEXED-NEGATIVE-SATURATE-ZERO-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-mixture-002",
+      "evidence": "При index=0x20, cell=0x00 и correction=0xFF остановка PC 0xFF00A7D1 показывает cell/F88C=0x00, F88E=0x20, F889=0x00; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-POSITIVE-DELTA-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-adaptation-002",
+      "evidence": "При accumulator=0x20, old_cell=0x10, new_cell=0x08 Keil C509-L остановился на PC 0xFF0043B0 с IDATA[0x6E]=0x28; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-NEGATIVE-DELTA-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-adaptation-002",
+      "evidence": "При accumulator=0x20, old_cell=0x08, new_cell=0x10 Keil C509-L остановился на PC 0xFF0043B0 с IDATA[0x6E]=0x18; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-POSITIVE-WRAP-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-adaptation-002",
+      "evidence": "При accumulator=0xFF и разности old_cell−new_cell=+2 Keil C509-L остановился на PC 0xFF0043B0 с IDATA[0x6E]=0x01; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-NEGATIVE-WRAP-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-adaptation-002",
+      "evidence": "При accumulator=0x00 и разности old_cell−new_cell=−1 Keil C509-L остановился на PC 0xFF0043B0 с IDATA[0x6E]=0xFF; полный снимок в generated trace."
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-ZERO-DELTA-UNCHANGED-SEEDED",
+      "oracle_status": "measured",
+      "spec_item": "SPEC-adaptation-002",
+      "evidence": "При accumulator=0x77 и равных old_cell/new_cell Keil C509-L остановился на PC 0xFF0043B0 с IDATA[0x6E]=0x77; полный снимок в generated trace."
+    }
+  ],
+  "source_oracle_examples_not_run": [
+    {
+      "id": "MOD09-ORACLE-GRID-CELL-01",
+      "initial": {"u_q4": "0x20", "v_q4": "0x30", "XDATA[0xFD32]": "0x5A"},
+      "expected": {"lookup": "0x5A"},
+      "condition": "both fractional nibbles are zero; direct-cell route",
+      "provenance": "integer/source oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-GRID-HALF-01",
+      "initial": {
+        "u_q4": "0x28", "v_q4": "0x38",
+        "XDATA[0xFD32]": 10, "XDATA[0xFD33]": 20,
+        "XDATA[0xFD42]": 30, "XDATA[0xFD43]": 40
+      },
+      "expected": {"weighted_sum": 6400, "lookup": 25},
+      "condition": "both fractional coordinates equal 8; floor(sum/256)",
+      "provenance": "integer/source oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-GRID-FRACTION-EDGE-01",
+      "initial": {
+        "u_q4": "0x2F", "v_q4": "0x3F",
+        "XDATA[0xFD32]": 10, "XDATA[0xFD33]": 20,
+        "XDATA[0xFD42]": 30, "XDATA[0xFD43]": 40
+      },
+      "expected": {"weighted_sum": 9760, "lookup": 38},
+      "condition": "both fractions equal 15; floor(sum/256)",
+      "provenance": "integer/source oracle only; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-PAGE-CLEAR-01",
+      "initial": {"XDATA[0xFD00..0xFDFF]": "arbitrary bytes"},
+      "expected": {"XDATA[0xFD00..0xFDFF]": "256 bytes of 0x80"},
+      "condition": "shared page-clear helper completes normally",
+      "provenance": "source loop bound and value; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-COEFF-CLAMP-HIGH-01",
+      "initial": {"lookup": "0xE0", "signed_accumulator": "0x30"},
+      "expected": {"published": "0xF0"},
+      "condition": "adaptation enabled; positive signed addition overflows byte",
+      "provenance": "source integer oracle; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-COEFF-CLAMP-LOW-01",
+      "initial": {"lookup": "0x20", "signed_accumulator": "0xD0"},
+      "expected": {"published": "0x0F"},
+      "condition": "adaptation enabled; negative signed addition underflows",
+      "provenance": "source integer oracle; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-WB-INPUT-WINDOW-01",
+      "initial": {"wideband_byte": "0x0A"},
+      "expected": {"accepted": true},
+      "condition": "lower inclusive boundary",
+      "provenance": "source branch oracle; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-WB-INPUT-WINDOW-02",
+      "initial": {"wideband_byte": "0xEF"},
+      "expected": {"accepted": true},
+      "condition": "upper inclusive boundary",
+      "provenance": "source branch oracle; not run against reference BIN"
+    },
+    {
+      "id": "MOD09-ORACLE-WB-INPUT-WINDOW-03",
+      "initial": {"wideband_byte": "0xF0"},
+      "expected": {"accepted": false},
+      "condition": "first value above upper boundary",
+      "provenance": "source branch oracle; not run against reference BIN"
+    }
+  ],
+  "unrun_dynamic_acceptance": [
+    "reset-started activation of the narrowband caller and every independent gate",
+    "first-entry, coordinate stability equality, saturated counter and both movement directions",
+    "temperature, center-delay and accumulated-correction boundary branches",
+    "wideband acquisition from controlled AIN through the selected ADC request and table to 0xFF40",
+    "wideband input edges 0x09/0x0A/0xEF/0xF0 and target error 0/1/4/5",
+    "query counter pre-decrement, reload, sensitivity threshold and delayed update",
+    "competing writer order on the learned page and concurrent lookup consistency",
+    "page-clear call causes and data lifetime over reset/mode transition",
+    "page lookup through the natural fuel-duration consumer and final scheduled output",
+    "physical sensor identity, engineering AFR scale and board/image compatibility"
+  ]
+}

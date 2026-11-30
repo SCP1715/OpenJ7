@@ -1,0 +1,215 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "CFG-MOD00_FNB08E-BB_B08E-TAKEN",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "branch": "BB_B08E->0xB0A0",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xB095",
+        "instruction": "JC 0xB0A0",
+        "selected_outcome": "taken",
+        "branch_successor": "0xB0A0",
+        "fallthrough_successor": "0xB097",
+        "interpretation": "checks the descending-table branch; direct carry seed is not natural table-path evidence"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.log",
+        "batch_id": "03c7fa2aaeee"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235296,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 128
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0xB0A0",
+        "observed_pc": "0xB0A0",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB095",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                128
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB0A0"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B0A0",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 128
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0xB0A0; simulator snapshot observed 0xB0A0.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\throttle-fill-caller-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B18BE64F9242182DF5E229020B48EC3DAD8B0B7157C4F874E5C043FD26155C5F",
+        "log_sha256": "471C4C692DCD50D2FD8F3FA3F31E68903D24DDF4AC3CC21E254846505C611065",
+        "project_sha256": "AC5F06AD15B1AA90344D52387E1D9AC3F0F44A2A2A4EFA5F03BD724B47E2AAB6",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\throttle-fill-caller-probe.uvopt",
+        "project_options_sha256": "510E90D54964E6BDE2A915B5A20FA6AAD58169BA96D18CD8FEF92E08605CA638",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\openj7_batch-03c7fa2aaeee.uvproj",
+        "staged_project_sha256": "8011FBAB50E6D46B229C87BA2D0CE425553124B4C95C0379F8B85F875F3D9CEF",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\openj7_batch-03c7fa2aaeee.uvopt",
+        "staged_project_options_sha256": "D6562DD2D31538776F3F09B87017C1BD56CE434AB5165873E3FC6070AA7A490A"
+      }
+    },
+    {
+      "id": "CFG-MOD00_FNB08E-BB_B08E-FALLTHROUGH",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "branch": "BB_B08E->0xB097",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "isolated conditional-instruction probe",
+        "instruction_pc": "0xB095",
+        "instruction": "JC 0xB0A0",
+        "selected_outcome": "fallthrough",
+        "branch_successor": "0xB0A0",
+        "fallthrough_successor": "0xB097",
+        "interpretation": "checks the increasing/equal-table branch; direct carry seed is not natural table-path evidence"
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.log",
+        "batch_id": "03c7fa2aaeee"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278235287,
+          "CYCLE": 2,
+          "ACC": 0,
+          "PSW": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "branch_validation": {
+        "expected_pc": "0xB097",
+        "observed_pc": "0xB097",
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xB095",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0xD0",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xB097"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00B097",
+            "CYCLE": 2,
+            "ACC": 0,
+            "PSW": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Expected CFG successor 0xB097; simulator snapshot observed 0xB097.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\j7esa_v0.4.9_branch_batch_03c7fa2aaeee.log",
+        "project": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\throttle-fill-caller-probe.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B18BE64F9242182DF5E229020B48EC3DAD8B0B7157C4F874E5C043FD26155C5F",
+        "log_sha256": "471C4C692DCD50D2FD8F3FA3F31E68903D24DDF4AC3CC21E254846505C611065",
+        "project_sha256": "AC5F06AD15B1AA90344D52387E1D9AC3F0F44A2A2A4EFA5F03BD724B47E2AAB6",
+        "project_options": "C:\\OpenJ7RefSimProbe\\vector-scenarios\\throttle-fill-caller-probe.uvopt",
+        "project_options_sha256": "510E90D54964E6BDE2A915B5A20FA6AAD58169BA96D18CD8FEF92E08605CA638",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\openj7_batch-03c7fa2aaeee.uvproj",
+        "staged_project_sha256": "8011FBAB50E6D46B229C87BA2D0CE425553124B4C95C0379F8B85F875F3D9CEF",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\load-fuel-2d-interpolation-20261102\\openj7_batch-03c7fa2aaeee.uvopt",
+        "staged_project_options_sha256": "D6562DD2D31538776F3F09B87017C1BD56CE434AB5165873E3FC6070AA7A490A"
+      }
+    }
+  ],
+  "count": 2,
+  "status": "measured"
+}

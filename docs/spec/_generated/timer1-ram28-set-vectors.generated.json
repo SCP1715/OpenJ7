@@ -1,0 +1,203 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "изолированная проверка установки RAM_28.3 после принятого результата первой ветви Timer 1",
+        "expected_snapshot": {
+          "D:0x28": 8
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278192223,
+          "CYCLE": 1,
+          "D_0028": 8
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x28": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x085D",
+        "single_step": 1,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF00085F",
+            "CYCLE": 1,
+            "D_0028": 8
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00085F for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-PRIMARY-ACCEPT-LATCH-SET-SEEDED.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "10DCEAB01379470251CE12E5420B0A25E1BAF327D8FA06606FAA8ACF2DBA6F42",
+        "log_sha256": "8FC980CED7C74E3A86D7B39F69EA6E9C77D24E6EF1809304F4B6A2B658FECF36",
+        "project_sha256": "5C90DA41AEAEE1A2CC4DF68522298538EE94AFB4C1DAD858B17220839106BC32",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvopt",
+        "project_options_sha256": "CCA2FFB2DF9B3AD43BF8B838897F137A352899369001B21EDB95FC50F44335AB"
+      }
+    },
+    {
+      "id": "TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-014",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "interpretation": "изолированная проверка установки RAM_28.3 после принятого результата альтернативной ветви Timer 1",
+        "expected_snapshot": {
+          "D:0x28": 8
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278192271,
+          "CYCLE": 1,
+          "D_0028": 8
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "D:0x28": {
+            "expected": [
+              8
+            ],
+            "observed": [
+              8
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0x088D",
+        "single_step": 1,
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "D",
+              "address": "0x28",
+              "bytes": [
+                0
+              ]
+            }
+          ],
+          "set_sfr": [],
+          "set_port": []
+        },
+        "breakpoints": []
+      },
+      "observations": [
+        {
+          "checkpoint": "post single-step instruction",
+          "values": {
+            "PC": "0xFF00088F",
+            "CYCLE": 1,
+            "D_0028": 8
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00088F for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\ram28-latch-accepted-step-20261030\\j7esa_v0.4.9_TIMER1-ADC-ALT-ACCEPT-LATCH-SET-SEEDED.log",
+        "project": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "7A15F9B05BD7BC84D9B3F2A02F8C8B07586F0350578C3ECAAE206372E64A1BE8",
+        "log_sha256": "635B3CEA4BEEF2DE2DCB613167D7954E24809F29653789DC984978F05B686848",
+        "project_sha256": "5C90DA41AEAEE1A2CC4DF68522298538EE94AFB4C1DAD858B17220839106BC32",
+        "project_options": "C:\\OpenJ7RefSimProbe\\package2-timer1-rest-branch-tests\\openj7_CFG-MOD00_FN061D-BB_0855-FALLTHROUGH.uvopt",
+        "project_options_sha256": "CCA2FFB2DF9B3AD43BF8B838897F137A352899369001B21EDB95FC50F44335AB"
+      }
+    }
+  ],
+  "count": 2,
+  "status": "measured"
+}

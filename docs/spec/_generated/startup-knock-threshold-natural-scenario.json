@@ -1,0 +1,26 @@
+{
+  "id": "STARTUP-KNOCK-THRESHOLD-NATURAL-RESET-01",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "configured_clock_mhz": 12,
+  "run_cycles": 10000000,
+  "breakpoints": ["0x1B9F"],
+  "stimulus": {
+    "debugger_state_writes": "none; reset and execution breakpoint only",
+    "steps": ["RESET; execute through retained-marker handling and initial knock-threshold calculation"],
+    "sample": "PC, approximate Keil STATES, CODE-derived seed, intermediate noise pair, published threshold pairs, and HIP9011 gate state"
+  },
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "sfr": ["ACC", "PSW", "P1", "ADCON0", "ADCON1", "ADDATH", "ADDATL"],
+    "ram": [
+      {"space": "I", "start": "0x01", "length": 1},
+      {"space": "I", "start": "0x28", "length": 1},
+      {"space": "X", "start": "0xF934", "length": 2},
+      {"space": "X", "start": "0xFA92", "length": 2},
+      {"space": "X", "start": "0xF9D1", "length": 2}
+    ]
+  }
+}

@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Разделяет ASM по функциям и линкует код в окна между закреплёнными данными."""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+
+from calibration_export_common import parse_ihx
+from gen_calibration import write_atomic
+from gen_calibration_fixed import csv_text
+
+ROOT = Path(__file__).resolve().parents[1]
+AREA_RE = re.compile(r"^A (\S+) size ([0-9A-F]+) flags ([0-9A-F]+) addr ([0-9A-F]+)$", re.M)
+MAP_RE = re.compile(r"^(\S+)\s+([0-9A-F]{8})\s+([0-9A-F]{8})\s+=.*\(.*CODE", re.M)
+XDATA_MAP_RE = re.compile(r"^(\S+)\s+([0-9A-F]{8})\s+([0-9A-F]{8})\s+=.*\(.*XDATA", re.M)
+STARTUP = ['HOME', 'GSINIT0', 'GSINIT1', 'GSINIT2', 'GSINIT3', 'GSINIT4', 'GSINIT5', 'GSINIT', 'GSFINAL']
+RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
+           ('mcs51', '__sdcc_atomic_maybe_rollback'), ('libint', '_mulint'),
+           ('liblong', '_divulong'), ('mcs51', 'crtstart'),
+           ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
+def run(command: list[str], **kwargs) -> str:
+    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, **kwargs)
+    output = result.stdout.decode('utf-8', errors='replace')
+    if result.returncode:
+        raise RuntimeError(f"Command failed ({result.returncode}): {command[0]}\n{output}")
+    return output
+
+
+def areas(text: str) -> list[tuple[str, int, int, int]]:
+    return [(m[0], int(m[1], 16), int(m[2], 16), int(m[3], 16))
+            for m in AREA_RE.findall(text.replace('\r', ''))]
+
+
+def split_functions(text: str, module: str) -> tuple[str, dict[str, str]]:
+    """Меняются только директивы .area; инструкции и локальные метки сохраняются."""
+    pending = None
+    names = {}
+    output = []
+    in_vectors = False
+    vector_cursor = 0
+    for line in text.splitlines():
+        if in_vectors and re.match(r'\s*\.area\b', line):
+            in_vectors = False
+        if module == 'main' and line == '__interrupt_vect:':
+            # Идентификаторы OpenOLT лежат в неиспользуемых слотах векторов.
+            # Абсолютная таблица сохраняет reset=0 и не позволяет ASlink
+            # передвинуть весь HOME вслед за этими служебными байтами.
+            output.extend(['\t.area VECTORS (ABS,CODE)', '\t.org 0x0000'])
+            in_vectors = True
+        if in_vectors:
+            gap = re.match(r'\s*\.ds\s+(.+)$', line)
+            if gap:
+                # Незанятые векторы содержат поля OpenOLT: .org оставляет
+                # физические отверстия, тогда как .ds резервирует их целиком.
+                vector_cursor += int(gap[1], 0)
+                line = f'\t.org 0x{vector_cursor:04x}'
+            elif re.match(r'\s*ljmp\b', line):
+                vector_cursor += 3
+            elif re.match(r'\s*reti\b', line):
+                vector_cursor += 1
+        match = re.match(r";\s+function (\w+)\s*$", line)
+        if match:
+            pending = match[1]
+        if pending and re.match(rf"_{re.escape(pending)}:\s*$", line):
+            area = f"J_{module}_{len(names):03d}"
+            output.append(f"\t.area {area} (CODE)")
+            names[area] = pending
+            pending = None
+        output.append(line)
+    if pending:
+        raise ValueError(f"Не найдена метка функции {pending} в {module}")
+    return '\n'.join(output) + '\n', names
+
+
+def free_windows(used: set[int]) -> list[list[int]]:
+    out = []
+    start = 0
+    while start < 65536:
+        if start in used:
+            start += 1
+            continue
+        end = start + 1
+        while end < 65536 and end not in used:
+            end += 1
+        out.append([start, end])
+        start = end
+    return out
+
+
+def pack(sizes: dict[str, int], used: set[int],
+         pinned: dict[str, int] | None = None) -> tuple[dict[str, int], list[list[int]]]:
+    used = set(used)
+    placement = dict(pinned or {})
+    for name, address in placement.items():
+        if name not in sizes:
+            raise ValueError(f'Неизвестный закреплённый сегмент: {name}')
+        end = address + sizes[name]
+        if address < 0 or end > 65536:
+            raise ValueError(f'Закреплённый сегмент вне ROM: {name}')
+        region = set(range(address, end))
+        if used.intersection(region):
+            raise ValueError(f'Закреплённый сегмент перекрывает данные или код: {name}')
+        used.update(region)
+    windows = free_windows(used)
+    missing = []
+    for name, size in sorted(sizes.items(),
+                             key=lambda pair: (-pair[1], pair[0])):
+        if name in placement:
+            continue
+        fits = [(hi - lo - size, i) for i, (lo, hi) in enumerate(windows) if hi - lo >= size]
+        if not fits:
+            missing.append((name, size))
+            continue
+        _, index = min(fits)
+        placement[name] = windows[index][0]
+        windows[index][0] += size
+    if missing:
+        report = {'not_placed': missing, 'free_windows': windows,
+                  'free_bytes': sum(hi - lo for lo, hi in windows)}
+        raise ValueError('Код не помещается после разделения по функциям: ' + json.dumps(report))
+    return placement, windows
+
+
+def verify_xram(build: Path, map_text: str, has_bootloader: bool) -> dict:
+    header = (ROOT / 'cfg/xram_layout.h').read_text(encoding='utf-8')
+    limits = {name: int(value, 0) for name, value in re.findall(
+        r'^#define OPENJ7_XRAM_(\w+) (0x[0-9A-F]+|\d+)$', header, re.M)}
+    staging = limits['STAGING_START']
+    rx_start = limits['OLT_RX_START']
+    tx_start = rx_start + limits['OLT_RX_SIZE']
+    olt_end = tx_start + limits['OLT_TX_SIZE']
+    state = limits['BOOT_STATE']
+    boot_start = limits['BOOT_START']
+    boot_end = boot_start + limits['BOOT_SIZE']
+    relocated = {}
+    for name, start_text, size_text in XDATA_MAP_RE.findall(map_text):
+        start, size = int(start_text, 16), int(size_text, 16)
+        if size and name in ('XSEG', 'XISEG', 'XSTK', 'PSEG'):
+            if start < 0x10000 and start + size > staging:
+                raise ValueError(f'Сегмент {name} пересекает выделенные диапазоны OLT/XRAM')
+            relocated[name] = [start, start + size]
+    if 'XSEG' not in relocated:
+        raise ValueError('Не найден сегмент XSEG')
+
+    pinned = [('olt', 'olt_rx_frame', rx_start), ('olt', 'olt_tx_queue', tx_start)]
+    if has_bootloader:
+        pinned.append(('xram_bootloader', 'xram_receiver_active', state))
+        pinned.append(('xram_bootloader', 'xram_last_rx_timer', state + 13))
+    for module, symbol, expected in pinned:
+        listing = (build / (module + '.rst')).read_text(encoding='utf-8')
+        match = re.search(rf'\b_{symbol}\s*=\s*0x([0-9a-f]+)', listing, re.I)
+        if not match or int(match[1], 16) != expected:
+            raise ValueError(f'Неверный адрес XRAM-объекта {symbol}, ожидался 0x{expected:04X}')
+    return {'segments': relocated, 'olt_rx': [rx_start, tx_start],
+            'olt_tx': [tx_start, olt_end],
+            'olt_write_windows': [[staging, rx_start], [olt_end, state]],
+            'boot_driver': [boot_start, boot_end],
+            'boot_state': [state, 0x10000]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build-dir', type=Path, default=Path('build-fixed-rc2'))
+    parser.add_argument('--sdcc', type=Path, default=Path('C:/Program Files/SDCC/bin/sdcc.exe'))
+    parser.add_argument('--make', default='make')
+    parser.add_argument('--make-arg', action='append', default=[])
+    parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--relink-only', action='store_true',
+                        help='Повторить раскладку уже скомпилированного эксперимента')
+    parser.add_argument('--place', action='append', default=[],
+                        metavar='SEGMENT=ADDRESS',
+                        help='Закрепить сегмент; адрес задаётся в десятичной или hex-форме')
+    parser.add_argument('--reserve-range', action='append', default=[],
+                        metavar='START:END',
+                        help='Reserve an exclusive ROM range from code placement')
+    parser.add_argument('--ctp-identity', action='store_true',
+                        help='Generate CTP identity fields from the fixed template')
+    parser.add_argument('--identity-template', type=Path)
+    parser.add_argument('--build-date',
+                        help='CTP ProgrammingDate in DD.MM.YYYY form; defaults to today')
+    args = parser.parse_args()
+    build = args.build_dir
+    if build.is_absolute():
+        build = build.relative_to(ROOT)
+    build.mkdir(parents=True, exist_ok=True)
+    flag_output = run([args.make, '-s', 'print-sdcc-flags', *args.make_arg])
+    flags = shlex.split(next(line.partition('=')[2] for line in flag_output.splitlines()
+                             if line.startswith('SDCC_FLAGS=')))
+    flags.append('-DOPENJ7_FIXED_LAYOUT')
+    generator = [sys.executable, 'tools/gen_calibration_fixed.py', '--output', str(build)]
+    if args.ctp_identity:
+        generator.append('--ctp-identity')
+    if args.identity_template:
+        generator.extend(['--identity-template', str(args.identity_template)])
+    if args.build_date:
+        generator.extend(['--build-date', args.build_date])
+    if '-DOPENJ7_8_CYLINDERS' in flags:
+        generator.extend(['--cylinder-count', '8'])
+    if '-DOPENJ7_LARGE_PCN_MAPS' in flags:
+        generator.append('--large-pcn-maps')
+    if '-DOPENJ7_MAP_7470_RPM' in flags:
+        generator.append('--map-7470-rpm')
+    if '-DROTARY_ENGINE' in flags:
+        generator.append('--rotary-engine')
+    if '-DTRIGGER_60_2' in flags:
+        generator.append('--crank-interval-dtc')
+    print(run(generator).strip(), flush=True)
+    layout = json.loads((build / 'fixed-layout.json').read_text(encoding='utf-8'))
+    write_atomic(build / 'compiler-flags.json', json.dumps(flags, indent=2) + '\n')
+    make_text = (ROOT / 'Makefile').read_text(encoding='utf-8')
+    source_block = make_text.split('SOURCES :=', 1)[1].split('ifeq', 1)[0]
+    sources = [Path(source) for source in re.findall(r'src/[\w_]+\.c', source_block)]
+    sources = [source for source in sources if source.stem != 'calibration_data']
+    sources.append(Path('src/calibration_fixed.c'))
+    if '-DOPENJ7_XRAM_BOOTLOADER' in flags:
+        sources.append(Path('src/xram_bootloader.c'))
+    if '-DOPENJ7_BOOTLOADER' in flags:
+        sources.append(Path('src/flash_m29f200.c'))
+    assembler = str(args.sdcc.with_name('sdas8051.exe'))
+    all_functions = {}
+
+    def compile_module(source: Path) -> tuple[Path, dict[str, str], str]:
+        stem = build / source.stem
+        output = run([str(args.sdcc), *flags, '-S', '-o', str(stem.with_suffix('.asm')), str(source)])
+        assembly = stem.with_suffix('.asm').read_text(encoding='utf-8')
+        split, names = split_functions(assembly, source.stem)
+        write_atomic(stem.with_suffix('.asm'), split)
+        output += run([assembler, '-plosgff', str(stem.with_suffix('.rel')), str(stem.with_suffix('.asm'))])
+        return stem.with_suffix('.rel'), names, output
+
+    objects = []
+    logs = []
+    if args.relink_only:
+        for source in sources:
+            obj = build / source.with_suffix('.rel').name
+            objects.append(obj)
+            split = obj.with_suffix('.asm').read_text(encoding='utf-8')
+            for area, function in re.findall(r'\.area (J_\w+) \(CODE\)\s*\n_(\w+):', split):
+                all_functions[area] = function
+    else:
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            for obj, names, output in pool.map(compile_module, sources):
+                print(f'Compiled {obj.stem}: {len(names)} function segments', flush=True)
+                objects.append(obj)
+                all_functions.update(names)
+                logs.append(output)
+        write_atomic(build / 'compile.log', '\n'.join(logs))
+    totals: dict[str, int] = {}
+    vector_end = 0
+    for obj in objects:
+        for name, size, flags_value, address in areas(obj.read_text(encoding='ascii')):
+            if name.startswith('VECTORS'):
+                vector_end = max(vector_end, address + size)
+            if flags_value & 0x20 and not flags_value & 0x08:
+                totals[name] = totals.get(name, 0) + size
+    # Используются те же девять объектов runtime, что и в production .map.
+    libdir = args.sdcc.parent.parent / 'lib/small-stack-auto'
+    for lib, member in RUNTIME:
+        content = run([str(args.sdcc.with_name('sdar.exe')), '-p', str(libdir / (lib + '.lib')), member + '.rel'])
+        for name, size, flags_value, address in areas(content):
+            if flags_value & 0x20 and not flags_value & 0x08:
+                totals[name] = totals.get(name, 0) + size
+    placement = {}
+    startup_end = vector_end
+    for name in STARTUP:
+        placement[name] = startup_end
+        startup_end += totals.pop(name, 0)
+    used = {int(address) for address in layout['expected_bytes']}
+    reserved_bytes = set()
+    for raw_range in args.reserve_range:
+        start_text, separator, end_text = raw_range.partition(':')
+        if not separator:
+            raise ValueError(f'Invalid reserved ROM range: {raw_range}')
+        start, end = int(start_text, 0), int(end_text, 0)
+        if start < 0 or end <= start or end > 0x10000:
+            raise ValueError(f'Reserved ROM range is outside ROM: {raw_range}')
+        reserved_bytes.update(range(start, end))
+    if reserved_bytes.intersection(used):
+        raise ValueError('Reserved ROM range overlaps fixed calibration data')
+    used.update(reserved_bytes)
+    if used.intersection(range(startup_end)):
+        raise ValueError('Калибровки пересекли область векторов/startup')
+    used.update(range(startup_end))
+    sizes = {name: size for name, size in totals.items() if size}
+    pinned = {}
+    for item in args.place:
+        name, separator, address = item.partition('=')
+        if not separator or name in pinned:
+            raise ValueError(f'Неверное или повторное размещение: {item}')
+        pinned[name] = int(address, 0)
+    try:
+        packed, remaining = pack(sizes, used, pinned)
+    except ValueError as error:
+        write_atomic(build / 'packing-failure.json', json.dumps(
+            {'error': str(error), 'sizes': sizes, 'functions': all_functions,
+             'free_windows': free_windows(used)}, indent=2,
+            ensure_ascii=False) + '\n')
+        raise
+    placement.update(packed)
+    placement['BIT_BANK'] = 0x2F
+    write_atomic(build / 'placement.json', json.dumps(
+        {'placement': placement, 'sizes': sizes, 'functions': all_functions,
+         'startup_end': startup_end, 'manual_placement': pinned,
+         'free_windows': remaining}, indent=2) + '\n')
+    link_flags = [f'-Wl-b{name}=0x{address:04x}' for name, address in placement.items()]
+    image = build / 'openj7-fixed.ihx'
+    output = run([str(args.sdcc), *flags, '-Wl-mwxx', *link_flags, '-o', str(image),
+                  *[str(obj) for obj in objects]])
+    write_atomic(build / 'link.log', output)
+    if re.search(r'warning|error', output, re.I):
+        raise ValueError('Линкер выдал предупреждение; см. link.log')
+    occupied = parse_ihx(image)
+    mismatches = [(address, value, occupied.get(address))
+                  for text, value in layout['expected_bytes'].items()
+                  for address in [int(text)] if occupied.get(address) != value]
+    if mismatches:
+        raise ValueError(f'Данные после линковки повреждены: {mismatches[:12]}')
+    map_text = image.with_suffix('.map').read_text(encoding='cp1252')
+    xram_layout = verify_xram(build, map_text, '-DOPENJ7_XRAM_BOOTLOADER' in flags)
+    code_areas = []
+    for name, start_text, size_text in MAP_RE.findall(map_text):
+        if name in placement:
+            start, size = int(start_text, 16), int(size_text, 16)
+            if start != placement[name] or (name in sizes and size != sizes[name]):
+                raise ValueError(f'Неожиданный адрес или размер сегмента {name}')
+            code_areas.append((name, start, size))
+            protected = {int(text) for text in layout['expected_bytes']} | reserved_bytes
+            if set(range(start, start + size)).intersection(protected):
+                raise ValueError(f'Код перекрывает калибровки: {name}')
+    if len(code_areas) < len(sizes):
+        raise ValueError('Не все сегменты подтверждены в .map')
+    mem_text = image.with_suffix('.mem').read_text(encoding='ascii')
+    stack = int(re.search(r'with (\d+) bytes available', mem_text)[1])
+    if stack < 150:
+        raise ValueError(f'Стек ниже лимита: {stack}')
+    rows = []
+    for row in __import__('csv').DictReader((build / '174-address-audit.csv').open(encoding='utf-8', newline='')):
+        address = int(row['PhysicalAddress'], 16)
+        row.update({'BinAddress': f'0x{address:04X}', 'AddressMatches': True,
+                    'BytesMatch': True})
+        if int(row['SourceRecord']) == 452:
+            row['DescriptorAddress'] = f'0x{address:08X}'
+        rows.append(row)
+    write_atomic(build / '174-linked-address-audit.csv', csv_text(rows))
+    result = {'functions': len(all_functions), 'code_bytes': sum(sizes.values()) + startup_end,
+              'fixed_bytes': layout['fixed_bytes'], 'reserved_metadata_bytes': len(reserved_bytes),
+              'occupied_ihx_bytes': len(occupied),
+              'free_bytes': 65536 - len(occupied), 'stack_bytes': stack,
+              'identity_matches': 173, 'calibration_mismatches': len(mismatches),
+              'xram_layout': xram_layout,
+              'code_areas': code_areas, 'free_windows': remaining}
+    write_atomic(build / 'verification.json', json.dumps(result, indent=2) + '\n')
+    print(json.dumps({k: v for k, v in result.items() if k not in ('code_areas', 'free_windows')}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

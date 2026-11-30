@@ -1,0 +1,281 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-HSP-UART-INTERLEAVE-AFTER-ZERO-COUNT-LOAD-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xCB9D",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [0]},
+        {"space": "I", "address": "0x51", "bytes": [0]},
+        {"space": "I", "address": "0x78", "bytes": [68]},
+        {"space": "I", "address": "0xC4", "bytes": [16, 1, 0, 0, 0, 5]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPL", "value": "0xE0"},
+        {"name": "DPH", "value": "0xF8"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "SP", "value": "0xC9"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "old-zero-count-loaded",
+          "breakpoint": "0xCB9F",
+          "expected_snapshot": {"PC": "0xFF00CB9F", "ACC": 0, "I:0x51": 0},
+          "actions_after_snapshot": {
+            "set_ram": [
+              {"space": "I", "address": "0x2F", "bytes": [0]},
+              {"space": "I", "address": "0x51", "bytes": [9]},
+              {"space": "I", "address": "0x78", "bytes": [0]},
+              {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+            ],
+            "set_sfr": [
+              {"name": "DPSEL", "value": "0x07"},
+              {"name": "DPL", "value": "0xD0"},
+              {"name": "DPH", "value": "0xF8"},
+              {"name": "DPSEL", "value": "0x05"}
+            ]
+          }
+        },
+        {
+          "id": "stale-zero-takes-completion-path",
+          "breakpoint": "0xCBB3",
+          "expected_snapshot": {
+            "PC": "0xFF00CBB3",
+            "I:0x2F": 3,
+            "I:0x51": 9,
+            "I:0x78": 0
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "DPSEL", "DPL", "DPH"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x51", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; UART0 branch starts at reference PC 0xCB9D with a debugger-seeded post-prologue stack",
+        "purpose": "After UART loads an old zero count, inject the modeled HSP publication state at PC 0xCB9F and observe whether the stale accumulator still selects queue completion while RAM_51 is 9.",
+        "limitation": "The HSP queue/pointer update is injected by debugger checkpoint actions, not executed by a nested EX6 ISR. This tests one UART instruction window and its local consequence only; it does not prove natural preemption, HSP cadence, or wire behavior."
+      }
+    },
+    {
+      "id": "RESET-HSP-UART-INTERLEAVE-AFTER-NONZERO-JZ-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xCB9D",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [0]},
+        {"space": "I", "address": "0x51", "bytes": [1]},
+        {"space": "I", "address": "0xC4", "bytes": [16, 1, 0, 0, 0, 5]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]},
+        {"space": "X", "address": "0xF8E0", "bytes": [17]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPL", "value": "0xE0"},
+        {"name": "DPH", "value": "0xF8"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "SP", "value": "0xC9"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "nonzero-jz-already-accepted",
+          "breakpoint": "0xCBA1",
+          "expected_snapshot": {"PC": "0xFF00CBA1", "ACC": 1, "I:0x51": 1},
+          "actions_after_snapshot": {
+            "set_ram": [
+              {"space": "I", "address": "0x2F", "bytes": [0]},
+              {"space": "I", "address": "0x51", "bytes": [9]},
+              {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+            ],
+            "set_sfr": [
+              {"name": "DPSEL", "value": "0x07"},
+              {"name": "DPL", "value": "0xD0"},
+              {"name": "DPH", "value": "0xF8"},
+              {"name": "DPSEL", "value": "0x05"}
+            ]
+          }
+        },
+        {
+          "id": "consumer-reads-new-packet-pointer",
+          "breakpoint": "0xCBB3",
+          "expected_snapshot": {
+            "PC": "0xFF00CBB3",
+            "I:0x51": 8,
+            "DPSEL": 7,
+            "DPL": 209,
+            "DPH": 248
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "DPSEL", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x51", "length": 1}]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; UART0 branch starts at reference PC 0xCB9D with a debugger-seeded post-prologue stack and old bank-7 pointer 0xF8E0",
+        "purpose": "After a nonzero count branch has been taken but before MOVX, inject the modeled HSP count and bank-7 pointer, then observe the resumed consumer step.",
+        "limitation": "The producer state is debugger-injected at PC 0xCBA1; no nested EX6 handler executes. This local checkpoint probe is not natural concurrency or wire evidence."
+      }
+    },
+    {
+      "id": "RESET-HSP-UART-INTERLEAVE-AFTER-MOVX-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xCB9D",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [0]},
+        {"space": "I", "address": "0x51", "bytes": [1]},
+        {"space": "I", "address": "0xC4", "bytes": [16, 1, 0, 0, 0, 5]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]},
+        {"space": "X", "address": "0xF8E0", "bytes": [17]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPL", "value": "0xE0"},
+        {"name": "DPH", "value": "0xF8"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "SP", "value": "0xC9"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "old-byte-loaded-from-ordinary-pointer",
+          "breakpoint": "0xCBA5",
+          "expected_snapshot": {
+            "PC": "0xFF00CBA5",
+            "ACC": 17,
+            "I:0x51": 1,
+            "DPL": 224,
+            "DPH": 248,
+            "DPSEL": 7
+          },
+          "actions_after_snapshot": {
+            "set_ram": [
+              {"space": "I", "address": "0x2F", "bytes": [0]},
+              {"space": "I", "address": "0x51", "bytes": [9]},
+              {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+            ],
+            "set_sfr": [
+              {"name": "DPSEL", "value": "0x07"},
+              {"name": "DPL", "value": "0xD0"},
+              {"name": "DPH", "value": "0xF8"},
+              {"name": "DPSEL", "value": "0x07"}
+            ]
+          }
+        },
+        {
+          "id": "old-byte-resumes-new-queue",
+          "breakpoint": "0xCBB3",
+          "expected_snapshot": {
+            "PC": "0xFF00CBB3",
+            "I:0x51": 8,
+            "DPSEL": 7,
+            "DPL": 209,
+            "DPH": 248
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "DPSEL", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x51", "length": 1}]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; UART0 branch starts at reference PC 0xCB9D with old data at bank-7 DPTR 0xF8E0",
+        "purpose": "Load one old byte, inject the modeled HSP pointer/count between MOVX and S0BUF, then check post-consumer count and pointer state.",
+        "limitation": "Queue publication and pointer replacement are debugger-injected at PC 0xCBA5, not executed by EX6. S0BUF readback is not used to infer the transmitted byte or line waveform."
+      }
+    },
+    {
+      "id": "RESET-HSP-UART-INTERLEAVE-AFTER-DEC-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xCB9D",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [0]},
+        {"space": "I", "address": "0x51", "bytes": [1]},
+        {"space": "I", "address": "0xC4", "bytes": [16, 1, 0, 0, 0, 5]},
+        {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]},
+        {"space": "X", "address": "0xF8E0", "bytes": [17]}
+      ],
+      "set_sfr": [
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPL", "value": "0xE0"},
+        {"name": "DPH", "value": "0xF8"},
+        {"name": "DPSEL", "value": "0x05"},
+        {"name": "SP", "value": "0xC9"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "ordinary-count-decremented",
+          "breakpoint": "0xCBAA",
+          "expected_snapshot": {
+            "PC": "0xFF00CBAA",
+            "I:0x51": 0,
+            "DPL": 225,
+            "DPH": 248,
+            "DPSEL": 7
+          },
+          "actions_after_snapshot": {
+            "set_ram": [
+              {"space": "I", "address": "0x2F", "bytes": [0]},
+              {"space": "I", "address": "0x51", "bytes": [9]},
+              {"space": "X", "address": "0xF8D0", "bytes": [165, 90, 1, 16, 1, 170, 221, 187, 204]}
+            ],
+            "set_sfr": [
+              {"name": "DPSEL", "value": "0x07"},
+              {"name": "DPL", "value": "0xD0"},
+              {"name": "DPH", "value": "0xF8"},
+              {"name": "DPSEL", "value": "0x07"}
+            ]
+          }
+        },
+        {
+          "id": "new-count-survives-to-return",
+          "breakpoint": "0xCBB3",
+          "expected_snapshot": {
+            "PC": "0xFF00CBB3",
+            "I:0x51": 9,
+            "DPSEL": 7,
+            "DPL": 208,
+            "DPH": 248
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "DPSEL", "DPL", "DPH"],
+        "ram": [{"space": "I", "start": "0x51", "length": 1}]
+      },
+      "stimulus": {
+        "profile": "C509-L Keil simulator; UART0 branch starts at reference PC 0xCB9D with old data at bank-7 DPTR 0xF8E0",
+        "purpose": "After the ordinary count has been decremented, inject the modeled HSP publication before the UART branch exits and inspect the surviving count/pointer.",
+        "limitation": "Queue publication and pointer replacement are debugger-injected at PC 0xCBAA, not executed by EX6. This local test does not prove natural concurrency or wire output."
+      }
+    }
+  ]
+}

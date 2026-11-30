@@ -1,0 +1,4114 @@
+{
+  "schema": "openj7-measured-function-batch/v1",
+  "function_id": "MOD00_FNC045",
+  "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "matched": 22,
+  "vectors": [
+    {
+      "id": "DIAG-FNC045-SEEDED-01",
+      "function_id": "MOD00_FNC045",
+      "spec_item": "SPEC-diagnostics-017",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xC045",
+        "stop_pc": "0xC049",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=12, R4=34",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                52
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                18
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278239305,
+          "CYCLE": 4,
+          "I_0004": 52,
+          "I_0051": 0,
+          "I_00A9": 18,
+          "X_F600": 0,
+          "X_F601": 0,
+          "X_F602": 0,
+          "X_F603": 0,
+          "X_F604": 0,
+          "X_F605": 0,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 18,
+          "DPL": 52,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xC049",
+        "CYCLE": "0x4",
+        "I_0004": "0x34",
+        "I_0051": "0x0",
+        "I_00A9": "0x12",
+        "X_F600": "0x0",
+        "X_F601": "0x0",
+        "X_F602": "0x0",
+        "X_F603": "0x0",
+        "X_F604": "0x0",
+        "X_F605": "0x0",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0x12",
+        "DPL": "0x34",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x0"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00C049",
+        "observed_stop_pc": "0xFF00C049",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xC045",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                18
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                52
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                18
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xC049"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.621014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND28B-SEEDED-01",
+      "function_id": "MOD00_FND28B",
+      "spec_item": "SPEC-diagnostics-018",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD28B",
+        "stop_pc": "0xD2D5",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244053,
+          "CYCLE": 1208,
+          "I_0004": 68,
+          "I_0051": 37,
+          "I_00A9": 17,
+          "X_F600": 128,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 32,
+          "X_F604": 97,
+          "X_F605": 34,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 36,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 68
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD2D5",
+        "CYCLE": "0x4B8",
+        "I_0004": "0x44",
+        "I_0051": "0x25",
+        "I_00A9": "0x11",
+        "X_F600": "0x80",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x20",
+        "X_F604": "0x61",
+        "X_F605": "0x22",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x24",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x44"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D2D5",
+        "observed_stop_pc": "0xFF00D2D5",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD28B",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD2D5"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.623016+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND28B-SEEDED-02",
+      "function_id": "MOD00_FND28B",
+      "spec_item": "SPEC-diagnostics-018",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD28B",
+        "stop_pc": "0xD2D5",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244053,
+          "CYCLE": 1208,
+          "I_0004": 188,
+          "I_0051": 37,
+          "I_00A9": 66,
+          "X_F600": 128,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 32,
+          "X_F604": 97,
+          "X_F605": 105,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 36,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 188
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD2D5",
+        "CYCLE": "0x4B8",
+        "I_0004": "0xBC",
+        "I_0051": "0x25",
+        "I_00A9": "0x42",
+        "X_F600": "0x80",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x20",
+        "X_F604": "0x61",
+        "X_F605": "0x69",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x24",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0xBC"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D2D5",
+        "observed_stop_pc": "0xFF00D2D5",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD28B",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD2D5"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.625014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND28B-SEEDED-03",
+      "function_id": "MOD00_FND28B",
+      "spec_item": "SPEC-diagnostics-018",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD28B",
+        "stop_pc": "0xD2D5",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244053,
+          "CYCLE": 1208,
+          "I_0004": 157,
+          "I_0051": 37,
+          "I_00A9": 165,
+          "X_F600": 128,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 32,
+          "X_F604": 97,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 36,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 157
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD2D5",
+        "CYCLE": "0x4B8",
+        "I_0004": "0x9D",
+        "I_0051": "0x25",
+        "I_00A9": "0xA5",
+        "X_F600": "0x80",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x20",
+        "X_F604": "0x61",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x24",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x9D"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D2D5",
+        "observed_stop_pc": "0xFF00D2D5",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD28B",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD2D5"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.627015+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND2D6-SEEDED-01",
+      "function_id": "MOD00_FND2D6",
+      "spec_item": "SPEC-diagnostics-019",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD2D6",
+        "stop_pc": "0xD320",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244128,
+          "CYCLE": 799,
+          "I_0004": 57,
+          "I_0051": 26,
+          "I_00A9": 17,
+          "X_F600": 128,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 21,
+          "X_F604": 97,
+          "X_F605": 34,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 25,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 57
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD320",
+        "CYCLE": "0x31F",
+        "I_0004": "0x39",
+        "I_0051": "0x1A",
+        "I_00A9": "0x11",
+        "X_F600": "0x80",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x15",
+        "X_F604": "0x61",
+        "X_F605": "0x22",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x19",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x39"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D320",
+        "observed_stop_pc": "0xFF00D320",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD2D6",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD320"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.630015+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND2D6-SEEDED-02",
+      "function_id": "MOD00_FND2D6",
+      "spec_item": "SPEC-diagnostics-019",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD2D6",
+        "stop_pc": "0xD320",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244128,
+          "CYCLE": 799,
+          "I_0004": 177,
+          "I_0051": 26,
+          "I_00A9": 66,
+          "X_F600": 128,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 21,
+          "X_F604": 97,
+          "X_F605": 105,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 25,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 177
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD320",
+        "CYCLE": "0x31F",
+        "I_0004": "0xB1",
+        "I_0051": "0x1A",
+        "I_00A9": "0x42",
+        "X_F600": "0x80",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x15",
+        "X_F604": "0x61",
+        "X_F605": "0x69",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x19",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0xB1"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D320",
+        "observed_stop_pc": "0xFF00D320",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD2D6",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD320"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.633036+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND2D6-SEEDED-03",
+      "function_id": "MOD00_FND2D6",
+      "spec_item": "SPEC-diagnostics-019",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD2D6",
+        "stop_pc": "0xD320",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244128,
+          "CYCLE": 799,
+          "I_0004": 146,
+          "I_0051": 26,
+          "I_00A9": 165,
+          "X_F600": 128,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 21,
+          "X_F604": 97,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 0,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 25,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 146
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD320",
+        "CYCLE": "0x31F",
+        "I_0004": "0x92",
+        "I_0051": "0x1A",
+        "I_00A9": "0xA5",
+        "X_F600": "0x80",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x15",
+        "X_F604": "0x61",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x0",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x19",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x92"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D320",
+        "observed_stop_pc": "0xFF00D320",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD2D6",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD320"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.635015+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3A2-SEEDED-01",
+      "function_id": "MOD00_FND3A2",
+      "spec_item": "SPEC-diagnostics-020",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3A2",
+        "stop_pc": "0xD3CC",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244300,
+          "CYCLE": 463,
+          "I_0004": 20,
+          "I_0051": 19,
+          "I_00A9": 17,
+          "X_F600": 137,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 34,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 20,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 18,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 20
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3CC",
+        "CYCLE": "0x1CF",
+        "I_0004": "0x14",
+        "I_0051": "0x13",
+        "I_00A9": "0x11",
+        "X_F600": "0x89",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x22",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x14",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x12",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x14"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3CC",
+        "observed_stop_pc": "0xFF00D3CC",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3A2",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3CC"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.638014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3A2-SEEDED-02",
+      "function_id": "MOD00_FND3A2",
+      "spec_item": "SPEC-diagnostics-020",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3A2",
+        "stop_pc": "0xD3CC",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244300,
+          "CYCLE": 463,
+          "I_0004": 140,
+          "I_0051": 19,
+          "I_00A9": 66,
+          "X_F600": 137,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 105,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 140,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 18,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 140
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3CC",
+        "CYCLE": "0x1CF",
+        "I_0004": "0x8C",
+        "I_0051": "0x13",
+        "I_00A9": "0x42",
+        "X_F600": "0x89",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x69",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x8C",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x12",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x8C"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3CC",
+        "observed_stop_pc": "0xFF00D3CC",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3A2",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3CC"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.640013+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3A2-SEEDED-03",
+      "function_id": "MOD00_FND3A2",
+      "spec_item": "SPEC-diagnostics-020",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3A2",
+        "stop_pc": "0xD3CC",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244300,
+          "CYCLE": 463,
+          "I_0004": 109,
+          "I_0051": 19,
+          "I_00A9": 165,
+          "X_F600": 137,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 231,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 0,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 18,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 109
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3CC",
+        "CYCLE": "0x1CF",
+        "I_0004": "0x6D",
+        "I_0051": "0x13",
+        "I_00A9": "0xA5",
+        "X_F600": "0x89",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0xE7",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x0",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x12",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x6D"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3CC",
+        "observed_stop_pc": "0xFF00D3CC",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3A2",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3CC"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.642014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3CD-SEEDED-01",
+      "function_id": "MOD00_FND3CD",
+      "spec_item": "SPEC-diagnostics-021",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3CD",
+        "stop_pc": "0xD3F7",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244343,
+          "CYCLE": 351,
+          "I_0004": 20,
+          "I_0051": 15,
+          "I_00A9": 17,
+          "X_F600": 137,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 34,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 20,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 14,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 20
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3F7",
+        "CYCLE": "0x15F",
+        "I_0004": "0x14",
+        "I_0051": "0xF",
+        "I_00A9": "0x11",
+        "X_F600": "0x89",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x22",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x14",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xE",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x14"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3F7",
+        "observed_stop_pc": "0xFF00D3F7",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3CD",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3F7"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.644015+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3CD-SEEDED-02",
+      "function_id": "MOD00_FND3CD",
+      "spec_item": "SPEC-diagnostics-021",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3CD",
+        "stop_pc": "0xD3F7",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244343,
+          "CYCLE": 351,
+          "I_0004": 140,
+          "I_0051": 15,
+          "I_00A9": 66,
+          "X_F600": 137,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 105,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 140,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 14,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 140
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3F7",
+        "CYCLE": "0x15F",
+        "I_0004": "0x8C",
+        "I_0051": "0xF",
+        "I_00A9": "0x42",
+        "X_F600": "0x89",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x69",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x8C",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xE",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x8C"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3F7",
+        "observed_stop_pc": "0xFF00D3F7",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3CD",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3F7"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.646014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3CD-SEEDED-03",
+      "function_id": "MOD00_FND3CD",
+      "spec_item": "SPEC-diagnostics-021",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3CD",
+        "stop_pc": "0xD3F7",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244343,
+          "CYCLE": 351,
+          "I_0004": 109,
+          "I_0051": 15,
+          "I_00A9": 165,
+          "X_F600": 137,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 231,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 0,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 14,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 109
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD3F7",
+        "CYCLE": "0x15F",
+        "I_0004": "0x6D",
+        "I_0051": "0xF",
+        "I_00A9": "0xA5",
+        "X_F600": "0x89",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0xE7",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x0",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xE",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x6D"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D3F7",
+        "observed_stop_pc": "0xFF00D3F7",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3CD",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD3F7"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.647014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3F8-SEEDED-01",
+      "function_id": "MOD00_FND3F8",
+      "spec_item": "SPEC-diagnostics-022",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3F8",
+        "stop_pc": "0xD422",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244386,
+          "CYCLE": 239,
+          "I_0004": 23,
+          "I_0051": 11,
+          "I_00A9": 17,
+          "X_F600": 140,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 34,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 23,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 10,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 23
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD422",
+        "CYCLE": "0xEF",
+        "I_0004": "0x17",
+        "I_0051": "0xB",
+        "I_00A9": "0x11",
+        "X_F600": "0x8C",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x22",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x17",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xA",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x17"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D422",
+        "observed_stop_pc": "0xFF00D422",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3F8",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD422"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.649014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3F8-SEEDED-02",
+      "function_id": "MOD00_FND3F8",
+      "spec_item": "SPEC-diagnostics-022",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3F8",
+        "stop_pc": "0xD422",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244386,
+          "CYCLE": 239,
+          "I_0004": 143,
+          "I_0051": 11,
+          "I_00A9": 66,
+          "X_F600": 140,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 105,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 143,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 10,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 143
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD422",
+        "CYCLE": "0xEF",
+        "I_0004": "0x8F",
+        "I_0051": "0xB",
+        "I_00A9": "0x42",
+        "X_F600": "0x8C",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0x69",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x8F",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xA",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x8F"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D422",
+        "observed_stop_pc": "0xFF00D422",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3F8",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD422"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.651014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND3F8-SEEDED-03",
+      "function_id": "MOD00_FND3F8",
+      "spec_item": "SPEC-diagnostics-022",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD3F8",
+        "stop_pc": "0xD422",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244386,
+          "CYCLE": 239,
+          "I_0004": 112,
+          "I_0051": 11,
+          "I_00A9": 165,
+          "X_F600": 140,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 97,
+          "X_F604": 231,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 10,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 112
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD422",
+        "CYCLE": "0xEF",
+        "I_0004": "0x70",
+        "I_0051": "0xB",
+        "I_00A9": "0xA5",
+        "X_F600": "0x8C",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x61",
+        "X_F604": "0xE7",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0xA",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x70"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D422",
+        "observed_stop_pc": "0xFF00D422",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD3F8",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD422"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.653014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND423-SEEDED-01",
+      "function_id": "MOD00_FND423",
+      "spec_item": "SPEC-diagnostics-023",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD423",
+        "stop_pc": "0xD44D",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244429,
+          "CYCLE": 855,
+          "I_0004": 245,
+          "I_0051": 33,
+          "I_00A9": 17,
+          "X_F600": 149,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 34,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 32,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 245
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD44D",
+        "CYCLE": "0x357",
+        "I_0004": "0xF5",
+        "I_0051": "0x21",
+        "I_00A9": "0x11",
+        "X_F600": "0x95",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0x22",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x20",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0xF5"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D44D",
+        "observed_stop_pc": "0xFF00D44D",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD423",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD44D"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.655014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND423-SEEDED-02",
+      "function_id": "MOD00_FND423",
+      "spec_item": "SPEC-diagnostics-023",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD423",
+        "stop_pc": "0xD44D",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244429,
+          "CYCLE": 855,
+          "I_0004": 109,
+          "I_0051": 33,
+          "I_00A9": 66,
+          "X_F600": 149,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 105,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 32,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 109
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD44D",
+        "CYCLE": "0x357",
+        "I_0004": "0x6D",
+        "I_0051": "0x21",
+        "I_00A9": "0x42",
+        "X_F600": "0x95",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0x69",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x20",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x6D"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D44D",
+        "observed_stop_pc": "0xFF00D44D",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD423",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD44D"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.657014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND423-SEEDED-03",
+      "function_id": "MOD00_FND423",
+      "spec_item": "SPEC-diagnostics-023",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD423",
+        "stop_pc": "0xD44D",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244429,
+          "CYCLE": 855,
+          "I_0004": 78,
+          "I_0051": 33,
+          "I_00A9": 165,
+          "X_F600": 149,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 231,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 0,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 32,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 78
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD44D",
+        "CYCLE": "0x357",
+        "I_0004": "0x4E",
+        "I_0051": "0x21",
+        "I_00A9": "0xA5",
+        "X_F600": "0x95",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0xE7",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x20",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0x4E"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D44D",
+        "observed_stop_pc": "0xFF00D44D",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD423",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD44D"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.658014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND44E-SEEDED-01",
+      "function_id": "MOD00_FND44E",
+      "spec_item": "SPEC-diagnostics-024",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD44E",
+        "stop_pc": "0xD478",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=11, R4=22",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244472,
+          "CYCLE": 575,
+          "I_0004": 87,
+          "I_0051": 23,
+          "I_00A9": 17,
+          "X_F600": 137,
+          "X_F601": 17,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 34,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 87,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 22,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 87
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD478",
+        "CYCLE": "0x23F",
+        "I_0004": "0x57",
+        "I_0051": "0x17",
+        "I_00A9": "0x11",
+        "X_F600": "0x89",
+        "X_F601": "0x11",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0x22",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0x57",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x16",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0x57"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D478",
+        "observed_stop_pc": "0xFF00D478",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD44E",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                17
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                34
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD478"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.661014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND44E-SEEDED-02",
+      "function_id": "MOD00_FND44E",
+      "spec_item": "SPEC-diagnostics-024",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD44E",
+        "stop_pc": "0xD478",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=42, R4=69",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244472,
+          "CYCLE": 575,
+          "I_0004": 207,
+          "I_0051": 23,
+          "I_00A9": 66,
+          "X_F600": 137,
+          "X_F601": 66,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 105,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 207,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 22,
+          "SP": 197,
+          "PSW": 0,
+          "ACC": 207
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD478",
+        "CYCLE": "0x23F",
+        "I_0004": "0xCF",
+        "I_0051": "0x17",
+        "I_00A9": "0x42",
+        "X_F600": "0x89",
+        "X_F601": "0x42",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0x69",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0xCF",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x16",
+        "SP": "0xC5",
+        "PSW": "0x0",
+        "ACC": "0xCF"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D478",
+        "observed_stop_pc": "0xFF00D478",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD44E",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                66
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                105
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD478"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.663014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    },
+    {
+      "id": "DIAG-FND44E-SEEDED-03",
+      "function_id": "MOD00_FND44E",
+      "spec_item": "SPEC-diagnostics-024",
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "path_kind": "seeded direct-entry function outcome",
+      "stimulus": {
+        "entry_pc": "0xD44E",
+        "stop_pc": "0xD478",
+        "selected_outcome": "direct-entry function body to final RET; seed A9=A5, R4=E7",
+        "debugger_seed": {
+          "direct_bytes": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "snapshot_after": {
+        "values": {
+          "PC": 4278244472,
+          "CYCLE": 575,
+          "I_0004": 176,
+          "I_0051": 23,
+          "I_00A9": 165,
+          "X_F600": 137,
+          "X_F601": 165,
+          "X_F602": 16,
+          "X_F603": 90,
+          "X_F604": 231,
+          "X_F605": 231,
+          "X_F606": 0,
+          "X_F607": 0,
+          "X_F608": 0,
+          "X_F609": 0,
+          "X_F60A": 112,
+          "X_F60B": 0,
+          "X_F60C": 0,
+          "X_F60D": 0,
+          "X_F60E": 109,
+          "X_F60F": 0,
+          "X_F610": 0,
+          "X_F611": 0,
+          "X_F612": 109,
+          "X_F613": 0,
+          "X_F614": 0,
+          "X_F615": 0,
+          "X_F616": 176,
+          "X_F617": 0,
+          "DPSEL": 7,
+          "DPH": 246,
+          "DPL": 22,
+          "SP": 197,
+          "PSW": 1,
+          "ACC": 176
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "observed": {
+        "PC": "0xD478",
+        "CYCLE": "0x23F",
+        "I_0004": "0xB0",
+        "I_0051": "0x17",
+        "I_00A9": "0xA5",
+        "X_F600": "0x89",
+        "X_F601": "0xA5",
+        "X_F602": "0x10",
+        "X_F603": "0x5A",
+        "X_F604": "0xE7",
+        "X_F605": "0xE7",
+        "X_F606": "0x0",
+        "X_F607": "0x0",
+        "X_F608": "0x0",
+        "X_F609": "0x0",
+        "X_F60A": "0x70",
+        "X_F60B": "0x0",
+        "X_F60C": "0x0",
+        "X_F60D": "0x0",
+        "X_F60E": "0x6D",
+        "X_F60F": "0x0",
+        "X_F610": "0x0",
+        "X_F611": "0x0",
+        "X_F612": "0x6D",
+        "X_F613": "0x0",
+        "X_F614": "0x0",
+        "X_F615": "0x0",
+        "X_F616": "0xB0",
+        "X_F617": "0x0",
+        "DPSEL": "0x7",
+        "DPH": "0xF6",
+        "DPL": "0x16",
+        "SP": "0xC5",
+        "PSW": "0x1",
+        "ACC": "0xB0"
+      },
+      "outcome_validation": {
+        "expected_stop_pc": "0xFF00D478",
+        "observed_stop_pc": "0xFF00D478",
+        "matches": true
+      },
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xD44E",
+        "configured_clock_mhz": null,
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0xA9",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0x04",
+              "bytes": [
+                231
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x00"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x07"
+            }
+          ]
+        },
+        "breakpoints": [
+          "0xD478"
+        ]
+      },
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\j7esa_v0.4.9_branch_batch_306040ac53fb.log",
+        "project": "C:\\OpenJ7RefSimProbe\\diag-close-batch-20261103b\\openj7_batch-306040ac53fb.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "9B0A4D78816335DD26A3E445654D2C9B0A91A93B7D4E1D04283B1ADA214F628A",
+        "log_sha256": "BF902C3A44F32EAAC2F92D3C5325AF787FDDA4A3F9321ED1ED636CCA262D35DC",
+        "project_sha256": "CD0D97D49D6A73C0C6AB035734E9580B188C39B74EBB5FBA0BE83DC86575F79E"
+      },
+      "oracle_status": "measured",
+      "measured_at_utc": "2026-11-02T20:51:53.665014+00:00",
+      "limitations": [
+        "Debugger-seeded direct-entry BIN probe; natural caller reachability is not established.",
+        "Keil STATES is an emulator count, not ECU wall time."
+      ]
+    }
+  ]
+}

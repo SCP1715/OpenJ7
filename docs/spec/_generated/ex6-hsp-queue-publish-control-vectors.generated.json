@@ -1,0 +1,110 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01",
+      "function_id": "MOD00_FN0105",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started C509-L control run without a P1.3 pulse, using the pinned reference image's own configuration/state.",
+        "purpose": "Check whether the HSP queue-count publication instruction is reached without the injected EX6 event.",
+        "limitation": "The simulator result does not establish physical signal timing or behavior on a target ECU."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278198576,
+          "CYCLE": 23735776,
+          "I_0026": 0,
+          "I_002F": 1,
+          "I_0051": 0,
+          "IEN0": 157,
+          "IEN1": 96,
+          "IRCON": 65
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [
+            {
+              "name": "P1",
+              "value": "0xFF"
+            }
+          ],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0x0333",
+          "0x2130"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF002130",
+            "CYCLE": 23735776,
+            "I_0026": 0,
+            "I_002F": 1,
+            "I_0051": 0,
+            "IEN0": 157,
+            "IEN1": 96,
+            "IRCON": 65
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF002130 for requested CFG successor unspecified.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "B0F30D6A7659D40C2BF58811C99C069DFF62C5BEFDD85C0A2403FD69F486E92F",
+        "log_sha256": "50161AA0EA14BF692174248D9E3FB03B4211A3F0E81E6D32D260F2B1E15D59C3",
+        "project_sha256": "994969325DF610BD280A1F0B42D1BD1CA29E8735F7662F2770D3B74423F16233",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\startup-map-edge-20261030\\openj7_STARTUP-CALIBRATION-MAP-UPPER-END-VTREG-EXPLORAT.uvopt",
+        "project_options_sha256": "3062F3EF26E391EAF92BF4E1E083626CC890AA852A696A0A069174DF91D4988A",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.uvproj",
+        "staged_project_sha256": "7A4B7BD65DAF7077F5372A084A386EB5A2B9EDE3C67772984AB9C2A9A008507F",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-EX6-HSP-QUEUE-PUBLISH-CONTROL-01.uvopt",
+        "staged_project_options_sha256": "1EE244890202BCC55100190B00F63FC745A45DE74D1E26373AE3EBD69CB36171"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "measured"
+}

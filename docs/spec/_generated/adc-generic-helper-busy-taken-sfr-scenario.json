@@ -1,0 +1,37 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNAE83-BB_AE8B-TAKEN",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-001",
+      "branch": "BB_AE8B->0xAE8B",
+      "start": "reset",
+      "start_pc": "0xAE8B",
+      "single_step": 1,
+      "set_sfr": [
+        { "name": "ADCON0", "value": "0x10" }
+      ],
+      "breakpoints": [],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "PSW", "ADCON0"],
+        "ram": []
+      },
+      "stimulus": {
+        "profile": "изолированная проверка busy-ветви через именованный SFR",
+        "instruction_pc": "0xAE8B",
+        "instruction": "JB ADCON0.4,0xAE8B",
+        "selected_outcome": "taken",
+        "branch_successor": "0xAE8B",
+        "fallthrough_successor": "0xAE8E",
+        "debugger_seed": {
+          "direct_bytes": [],
+          "sfr": [{ "name": "ADCON0", "value": "0x10" }]
+        },
+        "interpretation": "single-step одной ветви JB; debugger seed не доказывает генерацию busy аппаратурой АЦП"
+      }
+    }
+  ]
+}

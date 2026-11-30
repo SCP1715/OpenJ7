@@ -1,0 +1,100 @@
+{
+  "schema": "openj7-function-probe-scenarios/v1",
+  "function_id": "MOD00_FNC019",
+  "spec_item": "SPEC-diagnostics-011",
+  "scenarios": [
+    {
+      "id": "DIAG-START-RPL-DPSEL-01",
+      "function_id": "MOD00_FNC019",
+      "spec_item": "SPEC-diagnostics-011",
+      "selected_outcome": "complete; preserve selected DPSEL and clear selected RAM_2F bits",
+      "start": "reset",
+      "start_pc": "0xC019",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [47, 192]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x78", "bytes": [170]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x01"},
+        {"name": "DPH", "value": "0x12"},
+        {"name": "DPL", "value": "0x34"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0xC02F"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "DPH", "DPL", "S0CON"],
+        "ports": []
+      }
+    },
+    {
+      "id": "DIAG-START-RPL-DPSEL-02",
+      "function_id": "MOD00_FNC019",
+      "spec_item": "SPEC-diagnostics-011",
+      "selected_outcome": "complete; preserve selected DPSEL and clear selected RAM_2F bits",
+      "start": "reset",
+      "start_pc": "0xC019",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [47, 192]},
+        {"space": "I", "address": "0x2F", "bytes": [0]},
+        {"space": "I", "address": "0x78", "bytes": [90]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x03"},
+        {"name": "DPH", "value": "0x56"},
+        {"name": "DPL", "value": "0x78"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0xC02F"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "DPH", "DPL", "S0CON"],
+        "ports": []
+      }
+    },
+    {
+      "id": "DIAG-START-RPL-DPSEL-03",
+      "function_id": "MOD00_FNC019",
+      "spec_item": "SPEC-diagnostics-011",
+      "selected_outcome": "complete; preserve selected DPSEL and clear selected RAM_2F bits",
+      "start": "reset",
+      "start_pc": "0xC019",
+      "set_ram": [
+        {"space": "I", "address": "0xC4", "bytes": [47, 192]},
+        {"space": "I", "address": "0x2F", "bytes": [255]},
+        {"space": "I", "address": "0x78", "bytes": [255]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC5"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "DPSEL", "value": "0x07"},
+        {"name": "DPH", "value": "0x9A"},
+        {"name": "DPL", "value": "0xBC"},
+        {"name": "S0CON", "value": "0x00"}
+      ],
+      "breakpoints": ["0xC02F"],
+      "snapshot": {
+        "ram": [
+          {"space": "I", "start": "0xC4", "length": 2},
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1}
+        ],
+        "sfr": ["SP", "PSW", "DPSEL", "DPH", "DPL", "S0CON"],
+        "ports": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "scenarios": [
+    {
+      "id": "ADAPT-ACCUMULATOR-POSITIVE-DELTA-SEEDED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-adaptation-002",
+      "start": "reset",
+      "start_pc": "0x43A5",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "I", "address": "0x6E", "bytes": [32] },
+        { "space": "I", "address": "0x02", "bytes": [16] }
+      ],
+      "set_sfr": [
+        { "name": "ACC", "value": "0x20" },
+        { "name": "B", "value": "0x08" },
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x43B0"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы индекс, старый байт 0x10, новый байт 0x08 и аккумулятор 0x20; проверить локальный fold старой/новой ячейки. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF0043B0",
+          "I:0x6A": "0x20",
+          "I:0x6E": "0x28",
+          "ACC": "0x28"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "I", "start": "0x6E" },
+          { "space": "I", "start": "0x02" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-NEGATIVE-DELTA-SEEDED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-adaptation-002",
+      "start": "reset",
+      "start_pc": "0x43A5",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "I", "address": "0x6E", "bytes": [32] },
+        { "space": "I", "address": "0x02", "bytes": [8] }
+      ],
+      "set_sfr": [
+        { "name": "ACC", "value": "0x20" },
+        { "name": "B", "value": "0x10" },
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x43B0"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы старый байт 0x08, новый байт 0x10 и аккумулятор 0x20; проверить отрицательную разность по модулю 256. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF0043B0",
+          "I:0x6A": "0x20",
+          "I:0x6E": "0x18",
+          "ACC": "0x18"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "I", "start": "0x6E" },
+          { "space": "I", "start": "0x02" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-POSITIVE-WRAP-SEEDED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-adaptation-002",
+      "start": "reset",
+      "start_pc": "0x43A5",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "I", "address": "0x6E", "bytes": [255] },
+        { "space": "I", "address": "0x02", "bytes": [2] }
+      ],
+      "set_sfr": [
+        { "name": "ACC", "value": "0x20" },
+        { "name": "B", "value": "0x00" },
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x43B0"],
+      "stimulus": {
+        "interpretation": "Отладчиком задан аккумулятор 0xFF и положительная разность 2; проверить переполнение байта с переходом к 0x01. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF0043B0",
+          "I:0x6E": "0x01",
+          "ACC": "0x01"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "I", "start": "0x6E" },
+          { "space": "I", "start": "0x02" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-NEGATIVE-WRAP-SEEDED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-adaptation-002",
+      "start": "reset",
+      "start_pc": "0x43A5",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "I", "address": "0x6E", "bytes": [0] },
+        { "space": "I", "address": "0x02", "bytes": [0] }
+      ],
+      "set_sfr": [
+        { "name": "ACC", "value": "0x20" },
+        { "name": "B", "value": "0x01" },
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x43B0"],
+      "stimulus": {
+        "interpretation": "Отладчиком задан аккумулятор 0x00 и разность −1; проверить wrap к 0xFF. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF0043B0",
+          "I:0x6E": "0xFF",
+          "ACC": "0xFF"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "I", "start": "0x6E" },
+          { "space": "I", "start": "0x02" }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-ACCUMULATOR-ZERO-DELTA-UNCHANGED-SEEDED",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-adaptation-002",
+      "start": "reset",
+      "start_pc": "0x43A5",
+      "set_ram": [
+        { "space": "I", "address": "0x6A", "bytes": [32] },
+        { "space": "I", "address": "0x6E", "bytes": [119] },
+        { "space": "I", "address": "0x02", "bytes": [85] }
+      ],
+      "set_sfr": [
+        { "name": "ACC", "value": "0x20" },
+        { "name": "B", "value": "0x55" },
+        { "name": "PSW", "value": "0x00" }
+      ],
+      "breakpoints": ["0x43B0"],
+      "stimulus": {
+        "interpretation": "Отладчиком заданы равные старая/новая ячейки; проверить неизменность накопителя. Это не естественный вызов обучения.",
+        "expected_snapshot": {
+          "PC": "0xFF0043B0",
+          "I:0x6E": "0x77",
+          "ACC": "0x77"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW"],
+        "ram": [
+          { "space": "I", "start": "0x6A" },
+          { "space": "I", "start": "0x6E" },
+          { "space": "I", "start": "0x02" }
+        ]
+      }
+    }
+  ]
+}

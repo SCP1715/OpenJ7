@@ -1,0 +1,113 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-HSP-MODE-DISPATCH-SELECTOR-72-01",
+      "function_id": "MOD00_FNDADE",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xDB46",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [1]},
+        {"space": "I", "address": "0x04", "bytes": [114]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "selector-72-accepted-at-parent-continuation",
+        "breakpoint": "0xDB50",
+        "expected_snapshot": {
+          "PC": "0xFF00DB50", "I:0x03": 1, "I:0x04": 114,
+          "I:0x91": 165, "ACC": 165, "PSW": 0, "SP": 195
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC", "SP"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 2},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN internal dispatcher PC 0xDB46",
+        "purpose": "Execute the R4=0x72 parent branch, actual LCALL to the HSP helper, and carry-clear return path with R3=1.",
+        "limitation": "The dispatcher entry and input registers are seeded. The outer request/frame parser, response completion and UART wire are not executed."
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-DISPATCH-SELECTOR-72-REJECT-01",
+      "function_id": "MOD00_FNDADE",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xDB46",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [0]},
+        {"space": "I", "address": "0x04", "bytes": [114]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "selector-72-rejected-at-parent-error-path",
+        "breakpoint": "0xDB53",
+        "expected_snapshot": {
+          "PC": "0xFF00DB53", "I:0x03": 0, "I:0x04": 114,
+          "I:0x91": 37, "ACC": 1, "PSW": 129, "SP": 195
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC", "SP"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 2},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN internal dispatcher PC 0xDB46",
+        "purpose": "Execute the R4=0x72 parent branch and actual helper call with R3=0; verify carry routes to the error path without changing IDATA[0x91].",
+        "limitation": "The dispatcher entry and input registers are seeded. This is not an end-to-end diagnostic request or a transport test."
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-DISPATCH-SELECTOR-72-ARG2-01",
+      "function_id": "MOD00_FNDADE",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0xDB46",
+      "set_ram": [
+        {"space": "I", "address": "0x03", "bytes": [2]},
+        {"space": "I", "address": "0x04", "bytes": [114]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "selector-72-argument-2-routes-to-parent-error",
+        "breakpoint": "0xDB53",
+        "expected_snapshot": {
+          "PC": "0xFF00DB53", "I:0x03": 2, "I:0x04": 114,
+          "I:0x91": 37, "SP": 195
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "ACC", "SP"],
+        "ram": [
+          {"space": "I", "start": "0x03", "length": 2},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN internal dispatcher PC 0xDB46",
+        "purpose": "Execute the R4=0x72 parent call with R3=2; verify the non-one argument is rejected, leaves IDATA[0x91] unchanged, and reaches the parent error continuation.",
+        "limitation": "The dispatcher entry and input registers are seeded. This is not an end-to-end diagnostic request or a transport test."
+      }
+    }
+  ]
+}

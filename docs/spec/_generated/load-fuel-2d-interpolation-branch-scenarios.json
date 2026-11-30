@@ -1,0 +1,29 @@
+{
+  "schema": "openj7-branch-probe-scenarios/v1",
+  "scenarios": [
+    {
+      "id": "CFG-MOD00_FNB08E-BB_B08E-TAKEN",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "branch": "BB_B08E->0xB0A0",
+      "start": "reset",
+      "start_pc": "0xB095",
+      "set_ram": [{"space": "D", "address": "0xD0", "bytes": [128]}],
+      "breakpoints": ["0xB0A0"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "PSW"], "ram": []},
+      "stimulus": {"profile": "isolated conditional-instruction probe", "instruction_pc": "0xB095", "instruction": "JC 0xB0A0", "selected_outcome": "taken", "branch_successor": "0xB0A0", "fallthrough_successor": "0xB097", "interpretation": "checks the descending-table branch; direct carry seed is not natural table-path evidence"}
+    },
+    {
+      "id": "CFG-MOD00_FNB08E-BB_B08E-FALLTHROUGH",
+      "function_id": "MOD00_FNB08E",
+      "spec_item": "SPEC-load-009",
+      "branch": "BB_B08E->0xB097",
+      "start": "reset",
+      "start_pc": "0xB095",
+      "set_ram": [{"space": "D", "address": "0xD0", "bytes": [0]}],
+      "breakpoints": ["0xB097"],
+      "snapshot": {"pc": true, "cycle": true, "sfr": ["ACC", "PSW"], "ram": []},
+      "stimulus": {"profile": "isolated conditional-instruction probe", "instruction_pc": "0xB095", "instruction": "JC 0xB0A0", "selected_outcome": "fallthrough", "branch_successor": "0xB0A0", "fallthrough_successor": "0xB097", "interpretation": "checks the increasing/equal-table branch; direct carry seed is not natural table-path evidence"}
+    }
+  ]
+}

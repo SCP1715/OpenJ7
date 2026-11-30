@@ -1,0 +1,26 @@
+{
+  "schema": "openj7-function-probe-batch/v1",
+  "scenarios": [
+    {
+      "id": "OUTPUT-SET-VARIANT-KEIL-20261103-HIGH-BYTE",
+      "function_id": "MOD00_FNE815",
+      "spec_item": "SPEC-output-012",
+      "start_pc": "0xE815",
+      "breakpoints": ["0xE852"],
+      "set_ram": [
+        {"space": "D", "address": "0x2B", "bytes": [0]},
+        {"space": "X", "address": "0xF843", "bytes": [128]},
+        {"space": "X", "address": "0xF9A7", "bytes": [0]}
+      ],
+      "set_sfr": [{"name": "P6", "value": "0x00"}, {"name": "B", "value": "0x00"}],
+      "snapshot": {
+        "sfr": ["P6", "B"],
+        "ram": [
+          {"space": "D", "start": "0x2B", "length": 1},
+          {"space": "X", "start": "0xF843", "length": 1},
+          {"space": "X", "start": "0xF9A7", "length": 1}
+        ]
+      }
+    }
+  ]
+}

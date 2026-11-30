@@ -1,0 +1,148 @@
+{
+  "scenarios": [
+    {
+      "id": "LOAD-16X16-EXACT-REFERENCE-01",
+      "function_id": "MOD00_FNB00A",
+      "spec_item": "SPEC-load-013",
+      "start": "reset",
+      "start_pc": "0xFF00B00A",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [165, 90, 0, 0, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xA7" },
+        { "name": "DPH", "value": "0x99" }
+      ],
+      "breakpoints": ["0xB023"],
+      "stimulus": {
+        "interpretation": "Exact point at origin of reference surface MOD05_TBL03 at 0x99A7; both low-nibble fractions are zero.",
+        "expected_snapshot": {
+          "PC": "0xFF00B023",
+          "ACC": "0x3C",
+          "DPL": "0xA7",
+          "DPH": "0x99",
+          "D:0x00": "0xA5",
+          "D:0x01": "0x5A",
+          "D:0x02": "0x00",
+          "D:0x03": "0x00",
+          "D:0x04": "0x00"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 6 }]
+      }
+    },
+    {
+      "id": "LOAD-16X16-X-FRACTION-REFERENCE-01",
+      "function_id": "MOD00_FNB00A",
+      "spec_item": "SPEC-load-013",
+      "start": "reset",
+      "start_pc": "0xFF00B00A",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 56, 0, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xA7" },
+        { "name": "DPH", "value": "0x99" }
+      ],
+      "breakpoints": ["0xB06B"],
+      "stimulus": {
+        "interpretation": "x index 3 with fraction 8/16, y index 0 with no fraction; weighted result for MOD05_TBL03 cells is 0x2B00.",
+        "expected_snapshot": {
+          "PC": "0xFF00B06B",
+          "ACC": "0x2B",
+          "DPL": "0xA7",
+          "DPH": "0x99",
+          "D:0x00": "0x00",
+          "D:0x01": "0x14",
+          "D:0x02": "0x08",
+          "D:0x03": "0x10",
+          "D:0x04": "0x03"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 6 }]
+      }
+    },
+    {
+      "id": "LOAD-16X16-Y-FRACTION-REFERENCE-01",
+      "function_id": "MOD00_FNB00A",
+      "spec_item": "SPEC-load-013",
+      "start": "reset",
+      "start_pc": "0xFF00B00A",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 0, 72, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xA7" },
+        { "name": "DPH", "value": "0x99" }
+      ],
+      "breakpoints": ["0xB06B"],
+      "stimulus": {
+        "interpretation": "x index 0 with no fraction, y index 4 with fraction 8/16; weighted result for MOD05_TBL03 cells is 0x4700.",
+        "expected_snapshot": {
+          "PC": "0xFF00B06B",
+          "ACC": "0x47",
+          "DPL": "0xA7",
+          "DPH": "0x99",
+          "D:0x00": "0x00",
+          "D:0x01": "0x24",
+          "D:0x02": "0x00",
+          "D:0x03": "0x08",
+          "D:0x04": "0x40"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 6 }]
+      }
+    },
+    {
+      "id": "LOAD-16X16-BILINEAR-REFERENCE-01",
+      "function_id": "MOD00_FNB00A",
+      "spec_item": "SPEC-load-013",
+      "start": "reset",
+      "start_pc": "0xFF00B00A",
+      "set_ram": [
+        { "space": "D", "address": "0x00", "bytes": [0, 0, 53, 71, 0, 0] }
+      ],
+      "set_sfr": [
+        { "name": "PSW", "value": "0x00" },
+        { "name": "DPL", "value": "0xA7" },
+        { "name": "DPH", "value": "0x99" }
+      ],
+      "breakpoints": ["0xB06B"],
+      "stimulus": {
+        "interpretation": "x index 3/fraction 5 and y index 4/fraction 7; four MOD05_TBL03 cells yield weighted sum 0x46A3.",
+        "expected_snapshot": {
+          "PC": "0xFF00B06B",
+          "ACC": "0x46",
+          "DPL": "0xA7",
+          "DPH": "0x99",
+          "D:0x00": "0xA3",
+          "D:0x01": "0x2B",
+          "D:0x02": "0x05",
+          "D:0x03": "0x09",
+          "D:0x04": "0x43"
+        }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "D", "start": "0x00", "length": 6 }]
+      }
+    }
+  ]
+}

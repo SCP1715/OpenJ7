@@ -1,0 +1,3485 @@
+{
+  "schema": "openj7-reference-bin-vector/v1",
+  "module_id": "MOD07",
+  "oracle_kind": "reference-bin-emulator-only",
+  "emulator": {
+    "product": "Keil µVision Simulator",
+    "version": "5.38.0",
+    "cpu_model": "C509-L",
+    "configured_clock_mhz": 12,
+    "clock_warning": "The top-level 12 MHz is the default for earlier vectors; each vector may override it. Configured simulator clock is not a measurement of the ECU board oscillator. T values are simulator steps, not milliseconds."
+  },
+  "reference_image": {
+    "path": "C:/OpenJ7RefSimProbe/j7esa_reference.hex",
+    "sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+    "bin_path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+    "encoding": "Intel HEX"
+  },
+  "snapshot_policy": "This reset-started vector encodes complete IDATA 0x00..0x7F and XDATA 0xF700..0xF810 snapshots, sampled ports/SFRs, and the UART VTREGs. Other entries are selected-field captures; uncaptured values are not implied to be zero.",
+  "function_attribution_policy": "function_id names the primary tested routine; optional function_ids lists additional internal function anchors whose execution is guaranteed by this same trace. Attribution does not imply full branch coverage.",
+  "vectors": [
+    {
+      "id": "DIAG-LEN-01-reset-started-full-snapshot",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "checkpoint": "PC=0xFF002E2F",
+        "xdata_seed": {},
+        "configured_clock_mhz": 12
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          17,
+          34,
+          51,
+          68
+        ],
+        "steps_after_each_byte": 1000
+      },
+      "snapshot_before": {
+        "SFR": {
+          "S0CON": "50",
+          "S0BUF": "00",
+          "S0RELL": "D0",
+          "S0RELH": "03",
+          "PCON": "80",
+          "ADCON0": "C0",
+          "PRSC": "D5"
+        },
+        "ports": {
+          "P0": "FF",
+          "P1": "1C",
+          "P2": "00",
+          "P3": "39"
+        },
+        "S0IN": "FFFF",
+        "S0OUT": "0000",
+        "IDATA_0x00_0x7F_hex": "1A800016AD00000000000000000000000FC011EB2DC02FEB0000000000000000197200080000008002381A0104000001DCFF640000000000000000000E030F0300000000A6031400003C006814000C0080000000000000000000FF00000000008062020058580000FFFF000000000080000018000000000000000000020000",
+        "IDATA_sha256": "B63C0A1C68D73417D3AC6EC65A0B134E523B255391F3A65EE37241342586270D",
+        "XDATA_range": {
+          "from": "0xF700",
+          "to_inclusive": "0xF810",
+          "default_byte": "00",
+          "overrides": {
+            "0xF800": "0204170020020002",
+            "0xF808": "00003C0000000000",
+            "0xF810": "00"
+          }
+        },
+        "XDATA_sha256": "C3C1F4764EB351BBD23B88974E62E39B6B43E79CC18E7D23748A2E00B06DE9BB"
+      },
+      "stimulus_trace": {
+        "scon_after_bytes_11_22_33": "0x44",
+        "fourth_byte_pending": true,
+        "scon_after_fourth_input_attempt": "0x44",
+        "s0in_after_fourth_input_attempt": "0x0044"
+      },
+      "snapshot_after": {
+        "SFR": {
+          "S0CON": "44",
+          "S0BUF": "00",
+          "S0RELL": "D0",
+          "S0RELH": "03",
+          "PCON": "80",
+          "ADCON0": "C0",
+          "PRSC": "D5"
+        },
+        "ports": {
+          "P0": "FF",
+          "P1": "1C",
+          "P2": "00",
+          "P3": "39"
+        },
+        "S0IN": "0044",
+        "S0OUT": "0000",
+        "IDATA_0x00_0x7F_hex": "1A8000078B00000000000000000000000FC011EB2DC02FEB0000000000000000197200080000008002381A0104000089DCFF640000000000000000000E030F0300000000A6031400003C006814000C0080000000000000000000FF00000000008062020058580000FFFF000000000080000018030000000000000000020300",
+        "IDATA_sha256": "5C3D5423515ADC5610148C8D8EE7921C0CC32F986748EF2898E0D8F99ED7A2C2",
+        "XDATA_range": {
+          "from": "0xF700",
+          "to_inclusive": "0xF810",
+          "default_byte": "00",
+          "overrides": {
+            "0xF800": "0204170011223302",
+            "0xF808": "00003C0000000000",
+            "0xF810": "00"
+          }
+        },
+        "XDATA_sha256": "F07A788B311436B4B43E6EBFB6E6447DD7AA3B54DD565BC4C615CEDB550F81FC"
+      },
+      "coverage": [
+        "default three-byte receive boundary",
+        "pending fourth byte",
+        "relevant ports/SFRs and RAM deltas"
+      ],
+      "trace": {
+        "ini": "diag-rx-full-snapshot.ini",
+        "ini_sha256": "8D65F6179FDC567FCAA25BCF1D0D8D055CE6805AC3911B3A42D81F7F6FAF2B9B",
+        "log": "diag-rx-full-snapshot.log",
+        "log_sha256": "2525A7887D842DB005E91EBB6059D6DF0A99D72C1BE047B80CA3A7C9FB5EBE36"
+      },
+      "limitations": [
+        "Snapshot is complete for IDATA and XDATA ranges declared here and sampled ports/SFRs, not a complete C509 peripheral trace.",
+        "No ISR entry PC or instruction-cycle timing was captured."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-01-default-three-byte-boundary",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "checkpoint": "PC=0xFF002E2F",
+        "xdata_seed": {},
+        "uart0_receive_enabled": true
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          17,
+          34,
+          51,
+          68
+        ],
+        "steps_after_each_first_three_bytes": 1000
+      },
+      "observed": {
+        "accepted_before_completion": 3,
+        "scon_before": "0x54",
+        "scon_after": "0x44",
+        "fourth_byte_pending": true,
+        "s0out": "0x0000"
+      },
+      "coverage": [
+        "default expected-count branch",
+        "receive-complete transition"
+      ],
+      "trace": {
+        "ini": "diag-frame-length-control-probe.ini",
+        "ini_sha256": "048CBA76EC70B753CA59229C80CC68348409B8DB916066F8A714075B6E098EEB",
+        "log": "diag-frame-length-control-probe.log",
+        "log_sha256": "70F7503CE7D75FD807165CCCF880DB54C873FD3B9FFB05B62B124A7737FF745E"
+      },
+      "limitations": [
+        "Payload is not shown to be a valid diagnostic request.",
+        "The log samples selected XDATA/SFR values, not a full before/after machine snapshot."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-01-nonzero-length-field",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {
+          "0xF700": "0x00",
+          "0xF701": "0x02"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102
+        ]
+      },
+      "observed": {
+        "accepted_before_completion": 5,
+        "scon_before": "0x54",
+        "scon_after": "0x44",
+        "sixth_byte_pending": true
+      },
+      "coverage": [
+        "zero low field, high bit clear, second-field length"
+      ],
+      "trace": {
+        "ini": "diag-frame-length-field-probe.ini",
+        "ini_sha256": "EB26AE1698EB91E1F9DFD789F195647085107D9B3D0E9FE784CC03693C996EB3",
+        "log": "diag-frame-length-field-probe.log",
+        "log_sha256": "EC010B142F43BC7F30018F9118360BD95C472640546D45BF8B302555378207A6"
+      },
+      "limitations": [
+        "Seeded selector state; not a naturally generated header."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-02-nonzero-low-field",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {
+          "0xF700": "0x05",
+          "0xF701": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ]
+      },
+      "observed": {
+        "accepted_before_completion": 7,
+        "scon_before": "0x54",
+        "scon_after": "0x44",
+        "eighth_byte_pending": true
+      },
+      "coverage": [
+        "nonzero low-field, high bit clear"
+      ],
+      "trace": {
+        "ini": "diag-frame-length-lowfield-probe.ini",
+        "ini_sha256": "85319066370FB552793F5E53474758F809A6F18C356EB539CF3824D74065C76A",
+        "log": "diag-frame-length-lowfield-probe.log",
+        "log_sha256": "7D94CC377DB21548B073D1A2B43BCEAC9C85BFE0B0309E584DC0F5A97A55248D"
+      },
+      "limitations": [
+        "Seeded selector state; not a naturally generated header."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-02-nonzero-low-field-high-bit",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {
+          "0xF700": "0x85",
+          "0xF701": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_byte_count": 10,
+        "pattern": "sequential test bytes; see INI"
+      },
+      "observed": {
+        "accepted_before_completion": 9,
+        "scon_before": "0x54",
+        "scon_after": "0x44",
+        "following_byte_pending": true
+      },
+      "coverage": [
+        "nonzero low-field, high bit set"
+      ],
+      "trace": {
+        "ini": "diag-frame-length-highbit-probe.ini",
+        "ini_sha256": "21B17F729619A7AFFF901589B1297F0AC51990E95E42792C6F7A60D48393827D",
+        "log": "diag-frame-length-highbit-probe.log",
+        "log_sha256": "2C99DD35E1991EDEE67ED704A87E4D267ABF907EB662DB17AA82B102462279AA"
+      },
+      "limitations": [
+        "Seeded selector state; byte pattern and checkpoints are retained in the INI/log pair."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-02-zero-low-field-high-bit",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {
+          "0xF700": "0x80",
+          "0xF703": "0x03"
+        }
+      },
+      "stimulus": {
+        "uart0_byte_count": 9,
+        "pattern": "sequential test bytes; see INI"
+      },
+      "observed": {
+        "accepted_before_completion": 8,
+        "scon_before": "0x54",
+        "scon_after": "0x44",
+        "ninth_byte_pending": true
+      },
+      "coverage": [
+        "zero low field, high bit set, fourth-field length"
+      ],
+      "trace": {
+        "ini": "diag-frame-length-zero-low-highbit-probe.ini",
+        "ini_sha256": "891E8FD21196F100D3699B57FBE063E78F762820210D433AF972ED1934DAF307",
+        "log": "diag-frame-length-zero-low-highbit-probe.log",
+        "log_sha256": "7E9FE2942551CBEF9CDF3C144207A0F18689299DF993544159FDC44FB174C4B0"
+      },
+      "limitations": [
+        "Seeded selector state; not a naturally generated header."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-03-payload-first-byte-class-control",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "independent reset runs",
+        "xdata_seed": {}
+      },
+      "stimulus": {
+        "first_uart0_byte_by_run": [
+          1,
+          2,
+          64,
+          128,
+          63,
+          255
+        ]
+      },
+      "observed": {
+        "accepted_before_completion_per_run": 3,
+        "fourth_byte_pending_per_run": true,
+        "scon_after": "0x44"
+      },
+      "coverage": [
+        "payload values with low-field and high-bit patterns do not alter default boundary"
+      ],
+      "trace": {
+        "ini": "diag-first-byte-class-probe.ini",
+        "ini_sha256": "A1D4956C9DCAB3BA56409169463D185B9772E257BDF50D8F412514B18A708ABD",
+        "log": "diag-first-byte-class-probe.log",
+        "log_sha256": "B5B21ACB3EED484F9E01CBC10B0BE154E2641BB3C4F38924CA08C38A8736DBAF"
+      },
+      "limitations": [
+        "This only establishes independence from payload byte 1 under the default selector state."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-04-interbyte-gap-10000000-steps",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-002",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {}
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          2,
+          17,
+          34,
+          51
+        ],
+        "steps_after_second_byte_before_third": 10000000
+      },
+      "observed": {
+        "scon_during_gap": "0x54",
+        "scon_after_third_byte": "0x44",
+        "accepted_before_completion": 3
+      },
+      "coverage": [
+        "no receive disable observed during this one idle interval"
+      ],
+      "trace": {
+        "ini": "diag-interbyte-idle-gap-probe.ini",
+        "ini_sha256": "67D7F1406FF3CB56C3BB80089FA0EB35591339D562E96DE296826D0F2BA4D833",
+        "log": "diag-interbyte-idle-gap-probe.log",
+        "log_sha256": "EEFCDCB0A27FD1E8C9068765CF09585ABE835D123722B0CFC0B5D190CDAD913E"
+      },
+      "limitations": [
+        "Simulator steps are not wall-clock time; this does not establish a general timeout."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-05-no-automatic-rearm-in-tested-window",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-002",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "xdata_seed": {},
+        "first_block_bytes": [
+          17,
+          34,
+          51
+        ]
+      },
+      "stimulus": {
+        "steps_after_block": 10000000,
+        "fourth_uart0_byte": 68,
+        "steps_after_fourth_byte": 10000000
+      },
+      "observed": {
+        "scon_after_block": "0x44",
+        "scon_after_both_windows": "0x44",
+        "fourth_byte_pending": true,
+        "s0out": "0x0000",
+        "xdata_0xF804_sequence": [
+          "0x11",
+          "0x26",
+          "0x08"
+        ]
+      },
+      "coverage": [
+        "receive remains disabled in the tested post-block window",
+        "periodic state byte changes"
+      ],
+      "trace": {
+        "ini": "diag-receive-rearm-window-probe.ini",
+        "ini_sha256": "7D66383F4E5DCBBE949738292836065CA4142D555C873A07B3CCBBEB300F9E67",
+        "log": "diag-receive-rearm-window-probe.log",
+        "log_sha256": "204B038D9295A9265E49FA27B133CC73B1760EBEF7D8A6AB0C72FE489D693A93"
+      },
+      "limitations": [
+        "The meaning/cadence of the changing XDATA byte is unknown.",
+        "No conclusion beyond the tested simulator intervals."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-06-reset-reenables-receive",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-002",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset; complete a block; reset again",
+        "checkpoint_after_reset": "PC=0xFF002E2F"
+      },
+      "stimulus": {
+        "before_reset_uart0_bytes": [
+          17,
+          34,
+          51,
+          68
+        ],
+        "after_reset_uart0_bytes": [
+          85
+        ]
+      },
+      "observed": {
+        "scon_before_reset": "0x44",
+        "fourth_byte_pending_before_reset": true,
+        "scon_after_reset": "0x54",
+        "post_reset_byte_consumed": true,
+        "xdata_at_0xF804_after_byte": "0x55"
+      },
+      "coverage": [
+        "reset recovery of receiver"
+      ],
+      "trace": {
+        "ini": "diag-reset-rearm-probe.ini",
+        "ini_sha256": "53083BFD9206CFFE2CA59D0252F5BDD5A41FDD786B69366F634EFED3211F21C3",
+        "log": "diag-reset-rearm-probe.log",
+        "log_sha256": "FBB0F3B3E024E8780B3A9B695E36AB21A3D4B771D3952CC94BCA6094A8CB991C"
+      },
+      "limitations": [
+        "Reset restores receiver; this does not prove session-level recovery or a valid response."
+      ]
+    },
+    {
+      "id": "DIAG-LEN-07-uart-register-snapshot",
+      "function_id": "MOD07_FN07",
+      "spec_item": "SPEC-diagnostics-008",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "checkpoint": "PC=0xFF002E2F",
+        "configured_clock_mhz": 12
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          17,
+          34,
+          51
+        ]
+      },
+      "observed": {
+        "startup": {
+          "S0CON": "0x50",
+          "S0REL": "0x03D0",
+          "ADCON0": "0xC0",
+          "PCON": "0x80",
+          "PRSC": "0xD5"
+        },
+        "after_block": {
+          "S0CON": "0x44",
+          "other_sampled_registers_unchanged": true
+        }
+      },
+      "coverage": [
+        "startup register setup",
+        "receive-disable state after completion"
+      ],
+      "trace": {
+        "ini": "diag-uart-register-snapshot-probe.ini",
+        "ini_sha256": "F8664C8D3436FC91F4AC71D433947B675A418C7E17DBF58D4DD1749FCFD375D2",
+        "log": "diag-uart-register-snapshot-probe.log",
+        "log_sha256": "6329E896A2D307168DADF59AC91EA05511B4659DE9A70C3485C9D52111F3E40F"
+      },
+      "limitations": [
+        "No physical UART pin waveform, measured oscillator, or OpenJ7 implementation result."
+      ]
+    },
+    {
+      "id": "UART0-TX-01-coarse-three-byte-buffer",
+      "function_id": "MOD07_FN05",
+      "spec_item": "SPEC-diagnostics-006",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset then seeded debugger state",
+        "xdata": {
+          "0xF700": "0xA5",
+          "0xF701": "0x5A",
+          "0xF702": "0xC3"
+        },
+        "internal_ram": {
+          "0x51": "0x03"
+        },
+        "DPTR": "0xF700",
+        "S0CON": "0x52",
+        "IE": "0x90",
+        "S0TIME": 1
+      },
+      "stimulus": {
+        "simulator_steps": [
+          100,
+          1000,
+          1000
+        ]
+      },
+      "observed": {
+        "first_checkpoint": {
+          "S0OUT": "0x0000",
+          "S0BUF": "0xA5",
+          "count": 2
+        },
+        "later_sampled_S0OUT": [
+          "0xA5",
+          "0xC3"
+        ],
+        "final_S0BUF": "0xC3",
+        "final_count": 0,
+        "final_S0CON": "0x50"
+      },
+      "coverage": [
+        "nonempty queued transmit",
+        "TX completion and count decrement"
+      ],
+      "trace": {
+        "ini": "uart-tx-multibyte-probe.ini",
+        "ini_sha256": "25573835B2CE67DB4B3E9FA59C5DB1594340ED00145B2B19749AD64C85DC71C8",
+        "log": "uart-tx-multibyte-probe.log",
+        "log_sha256": "28025FF41E7A4648D92FB10FFA750AFCDB9DEE56D426E75B0BCAC46A4B0919FB"
+      },
+      "limitations": [
+        "Coarse checkpoints do not resolve the middle-byte completion time/order.",
+        "The transmit buffer is seeded; this is not a naturally built diagnostic response."
+      ]
+    },
+    {
+      "id": "UART0-TX-02-timed-three-byte-order",
+      "function_id": "MOD07_FN05",
+      "spec_item": "SPEC-diagnostics-006",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset then seeded debugger state",
+        "xdata": {
+          "0xF700": "0xA5",
+          "0xF701": "0x5A",
+          "0xF702": "0xC3"
+        },
+        "internal_ram": {
+          "0x51": "0x03"
+        },
+        "DPTR": "0xF700",
+        "S0CON": "0x52",
+        "IE": "0x90",
+        "S0TIME": 1
+      },
+      "stimulus": {
+        "initial_steps": 100,
+        "sampling_interval_steps": 200
+      },
+      "observed": {
+        "S0OUT_completion_order": [
+          "0xA5",
+          "0x5A",
+          "0xC3"
+        ],
+        "S0BUF_progression": [
+          "0xA5",
+          "0x5A",
+          "0xC3"
+        ],
+        "count_after_final_byte": 0
+      },
+      "coverage": [
+        "multi-byte transmit ordering",
+        "timed completion branch"
+      ],
+      "trace": {
+        "ini": "uart-tx-multibyte-timed-probe.ini",
+        "ini_sha256": "6A25C111CD5E6F4581B440CD07C89886BEBF39EC02F25988995E26FC2A28E91A",
+        "log": "uart-tx-multibyte-timed-probe.log",
+        "log_sha256": "11C40856629A0887A747497E303388F954DD2AE046FC23C1973B04A2B56B49D0"
+      },
+      "limitations": [
+        "Seeded transport path only; the peer protocol and physical waveform are not tested."
+      ]
+    },
+    {
+      "id": "UART0-TX-03-empty-queue",
+      "function_id": "MOD07_FN05",
+      "spec_item": "SPEC-diagnostics-006",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset then seeded debugger state",
+        "xdata": {
+          "0xF700": "0xA5"
+        },
+        "internal_ram": {
+          "0x51": "0x00",
+          "0x2F": "0x00"
+        },
+        "DPTR": "0xF700",
+        "S0CON": "0x52",
+        "IE": "0x90",
+        "S0TIME": 1
+      },
+      "stimulus": {
+        "simulator_steps": 10000
+      },
+      "observed": {
+        "S0CON_before_after": [
+          "0x52",
+          "0x50"
+        ],
+        "S0BUF_after": "0x00",
+        "count_after": 0,
+        "S0OUT_before_after": [
+          "0x0000",
+          "0x0000"
+        ],
+        "xdata_0xF700_after": "0xA5"
+      },
+      "coverage": [
+        "empty-queue branch",
+        "no byte emitted"
+      ],
+      "trace": {
+        "ini": "phase1txzero.ini",
+        "ini_sha256": "55C4CC4516C8F6E33E909781F60919648383A08F8E3B8A7822DF675EAEE32D1F",
+        "log": "tx-zero-count.log",
+        "log_sha256": "A520AFC514E3C55C34F95CBEEE4C514C9B59A23469FFFF665CA6606606CD57EE"
+      },
+      "limitations": [
+        "Directly seeded ISR/queue state; not an end-to-end response scenario."
+      ]
+    },
+    {
+      "id": "DIAG-CANDIDATE-FRAMES-01-reset-default-control",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "xdata": {
+          "0xF700": "0x00",
+          "0xF701": "0x00"
+        },
+        "internal_ram": {
+          "0x26": "0x00",
+          "0x2F": "0x01"
+        }
+      },
+      "stimulus": {
+        "candidate_sequences": [
+          [
+            "0x81",
+            "0x10",
+            "0x00",
+            "0x81",
+            "0x12"
+          ],
+          [
+            "0x84",
+            "0x10",
+            "0xF1",
+            "0x30",
+            "0x0F",
+            "0x06",
+            "0x01",
+            "0xCB"
+          ]
+        ],
+        "steps_between_bytes": 1000,
+        "steps_after_each_sequence": 10000
+      },
+      "observed": {
+        "pending_receive_count_after_first_sequence": 3,
+        "receive_state_after_both": "0x2F=0x89",
+        "mode_flag": "0x00",
+        "S0OUT": "0x0000",
+        "XDATA_0xF700_0xF710": "unchanged zero selector window",
+        "first_three_payload_bytes_at_0xF804_0xF806": [
+          "0x82",
+          "0x10",
+          "0x00"
+        ]
+      },
+      "coverage": [
+        "reset-default zero-selector length boundary",
+        "candidate sequences do not establish a natural command or response"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-natural-session-probe.ini",
+        "ini_sha256": "5F8487B63EFFD896DD30B58D35C12321E01DC600C190F4A16C74A95EBC72B25C",
+        "log": "phase1diag20261029/diag-hsp-natural-session-probe.log",
+        "log_sha256": "E54FFBEBF2B9D499479A633E37CC5067F898D0C86DA6F7AC14A0703DD8170AAB"
+      },
+      "limitations": [
+        "These candidate byte sequences are not established valid frames. With the reset-default selector window zero, only the first three bytes were received before RX stopped; the run cannot reject a profile that requires prior selector state."
+      ]
+    },
+    {
+      "id": "HSP-MODE-00-reset-default-control",
+      "function_id": "MOD07_FN08",
+      "spec_item": "SPEC-diagnostics-009",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "internal_ram": {
+          "0x26": "0x00",
+          "0x2F": "0x01",
+          "0x7E": "0x00",
+          "0x7A": "0x00"
+        },
+        "xdata": {
+          "0xF88F": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0xEE",
+          "0x55"
+        ],
+        "steps_between_bytes": 1000
+      },
+      "observed": {
+        "mode_flag": "0x00 throughout",
+        "pending_marker": [
+          "0x00",
+          "0x01",
+          "0x02"
+        ],
+        "route_state_0x2F": [
+          "0x01",
+          "0x01",
+          "0x85"
+        ],
+        "xdata_0xF88F": "0x00"
+      },
+      "coverage": [
+        "reset-default mode-off control",
+        "EE/55 remains on ordinary receive route"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-active-macro-probe.ini",
+        "ini_sha256": "F87C5E6EB66A9B53BDCF821C33CDBD1A4944F52D477259B65C91835171B58836",
+        "log": "phase1diag20261029/diag-hsp-active-macro-probe.log",
+        "log_sha256": "215C9F81135ACC9B8B5FAEF1517577CA66ED72C6F305DAFC2E3C24D9D19F46B5",
+        "segment": "first reset-started case"
+      },
+      "limitations": [
+        "Confirms only the default mode-off branch; it does not test natural mode activation or a public protocol."
+      ]
+    },
+    {
+      "id": "HSP-MODE-01-ee-payload-write",
+      "function_id": "MOD07_FN08",
+      "spec_item": "SPEC-diagnostics-009",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps, then debugger-seeded mode flag",
+        "internal_ram": {
+          "0x26": "0x80",
+          "0x2F": "0x01",
+          "0x7E": "0x00",
+          "0x7A": "0x00"
+        },
+        "xdata": {
+          "0xF88F": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0xEE",
+          "0x55"
+        ],
+        "steps_between_bytes": 1000
+      },
+      "observed": {
+        "pending_marker": [
+          "0x00",
+          "0x01",
+          "0x00"
+        ],
+        "mode_flag": "0x80 throughout",
+        "status_0x7A": [
+          "0x00",
+          "0x08"
+        ],
+        "xdata_0xF88F": "0x55"
+      },
+      "coverage": [
+        "EE prefix",
+        "non-88 payload storage",
+        "status bit set"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-seeded-mode-probe.ini",
+        "ini_sha256": "24838ADC6B203CA50B48C88837C3D468BD0A63B9E54C8C81735F2AA69882D901",
+        "log": "phase1diag20261029/diag-hsp-seeded-mode-probe.log",
+        "log_sha256": "C821F2282204BC2AD967F9193348A58AEC33A0BC9BA8105C468311115869F2F6",
+        "segment": "first reset-started case"
+      },
+      "limitations": [
+        "Mode flag is explicitly seeded after reset; field scale, authorization, downstream effect, ISR-PC/cycles, and natural reachability remain open."
+      ]
+    },
+    {
+      "id": "HSP-MODE-01-ee-88-exit",
+      "function_id": "MOD07_FN08",
+      "spec_item": "SPEC-diagnostics-009",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "separate reset, 10,000,000 simulator steps, then debugger-seeded mode flag",
+        "internal_ram": {
+          "0x26": "0x80",
+          "0x2F": "0x01",
+          "0x7E": "0x00",
+          "0x7A": "0x00"
+        },
+        "xdata": {
+          "0xF88F": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0xEE",
+          "0x88"
+        ],
+        "steps_between_bytes": 1000
+      },
+      "observed": {
+        "pending_marker": [
+          "0x00",
+          "0x01",
+          "0x00"
+        ],
+        "mode_flag": [
+          "0x80",
+          "0x00"
+        ],
+        "status_0x7A": "0x00",
+        "xdata_0xF88F": "0x00"
+      },
+      "coverage": [
+        "EE prefix",
+        "88 exits seeded mode",
+        "no payload write"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-seeded-mode-probe.ini",
+        "ini_sha256": "24838ADC6B203CA50B48C88837C3D468BD0A63B9E54C8C81735F2AA69882D901",
+        "log": "phase1diag20261029/diag-hsp-seeded-mode-probe.log",
+        "log_sha256": "C821F2282204BC2AD967F9193348A58AEC33A0BC9BA8105C468311115869F2F6",
+        "segment": "second reset-started case"
+      },
+      "limitations": [
+        "Mode flag is explicitly seeded after reset; this does not establish the natural command that enables the mode or a wire protocol."
+      ]
+    },
+    {
+      "id": "HSP-MODE-02-receive-gate-closed",
+      "function_id": "MOD07_FN08",
+      "spec_item": "SPEC-diagnostics-009",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps, then debugger-seeded mode and closed receive gate",
+        "internal_ram": {
+          "0x26": "0x80",
+          "0x2F": "0x00",
+          "0x7E": "0x00",
+          "0x7A": "0x00"
+        },
+        "xdata": {
+          "0xF88F": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0xEE"
+        ],
+        "steps_after_byte": 1000
+      },
+      "observed": {
+        "receive_gate": "0x00",
+        "mode_flag": "0x80",
+        "pending_marker": "0x00",
+        "status_0x7A": "0x00",
+        "xdata_0xF88F": "0x00"
+      },
+      "coverage": [
+        "outer receive-gate closed branch",
+        "no marker or payload write"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-gate-branches.ini",
+        "ini_sha256": "4AB6B5A427A399E02A9CBFC96D4C1E9F2C1ACBFF5B5B705AB0E67228AD6ED92B",
+        "log": "phase1diag20261029/diag-hsp-gate-branches.log",
+        "log_sha256": "FA2F723459988632A8A411577D14DC93D7C4BB636106DD9C7E547B64A1A9F661",
+        "segment": "first reset-started case"
+      },
+      "limitations": [
+        "Mode and gate state are debugger-seeded; this does not establish natural mode or gate control."
+      ]
+    },
+    {
+      "id": "HSP-MODE-03-non-prefix-byte",
+      "function_id": "MOD07_FN08",
+      "spec_item": "SPEC-diagnostics-009",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "separate reset, 10,000,000 simulator steps, then debugger-seeded mode",
+        "internal_ram": {
+          "0x26": "0x80",
+          "0x2F": "0x01",
+          "0x7E": "0x00",
+          "0x7A": "0x00"
+        },
+        "xdata": {
+          "0xF88F": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x55"
+        ],
+        "steps_after_byte": 1000
+      },
+      "observed": {
+        "receive_gate": "0x01",
+        "mode_flag": "0x80",
+        "pending_marker": "0x00",
+        "status_0x7A": "0x00",
+        "xdata_0xF88F": "0x00"
+      },
+      "coverage": [
+        "pending marker clear and first byte not EE",
+        "no payload write"
+      ],
+      "trace": {
+        "ini": "phase1diag20261029/diag-hsp-gate-branches.ini",
+        "ini_sha256": "4AB6B5A427A399E02A9CBFC96D4C1E9F2C1ACBFF5B5B705AB0E67228AD6ED92B",
+        "log": "phase1diag20261029/diag-hsp-gate-branches.log",
+        "log_sha256": "FA2F723459988632A8A411577D14DC93D7C4BB636106DD9C7E547B64A1A9F661",
+        "segment": "second reset-started case"
+      },
+      "limitations": [
+        "Mode is debugger-seeded; this does not establish natural mode entry or protocol meaning."
+      ]
+    },
+    {
+      "id": "DIAG-INTERBYTE-01-seeded-eal-ct1-endpoint-unchanged",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "checkpoint_pc": "0xFF002E2F",
+        "before_seed": {
+          "IEN0": "0x1D",
+          "S0CON": "0x50",
+          "IEN3": "0x00",
+          "CT1CON": "0x43",
+          "IDATA[0x78]": "0x00"
+        }
+      },
+      "stimulus": {
+        "debugger_seed": {
+          "IEN0": "0x9D (set EAL only)"
+        },
+        "uart0_byte": "0x02",
+        "simulator_steps_after_injection": 1045000
+      },
+      "observed": {
+        "after_receive": {
+          "S0IN": "0xFFFF (consumed)",
+          "IEN0": "0x9D",
+          "S0CON": "0x54",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x78]": "0x00"
+        },
+        "after_gap": {
+          "S0IN": "0xFFFF",
+          "IEN0": "0x9D",
+          "S0CON": "0x54",
+          "IEN3": "0x08",
+          "CT1CON": "0x43 (CT1F=0)",
+          "IDATA[0x78]": "0x00",
+          "S0OUT": "0x0000"
+        }
+      },
+      "coverage": [
+        "At the selected reset-started checkpoint EAL is clear; after explicitly setting EAL, UART RX consumes the byte and sets IEN3=0x08, so ECT1=IEN3.3 is enabled in the C509-L map",
+        "The final snapshot has CT1F=0, IDATA[0x78]=0 and REN0 still enabled; intermediate CT1F/vector events were not traced"
+      ],
+      "trace": {
+        "ini": "diag-interbyte-timeout-package20261029/diag-interbyte-timeout-seeded.ini",
+        "ini_sha256": "4214A8C27BD59F6362E4BE6EAFD23BFA075F4F689249C7760F7137EF15AA9284",
+        "log": "diag-interbyte-timeout-package20261029/diag-interbyte-timeout-seeded-longgap.log",
+        "log_sha256": "BBFD6803C25D87BA11BF9E2982E8EC35664E03F91A8F2085454F0242F593D2E4"
+      },
+      "limitations": [
+        "EAL is debugger-seeded, not a natural-session trace.",
+        "Keil T-step count is not a measured wall-time interval. The C509-L mapped-SFR set has no live CT1 counter register; CT1RELL/CT1RELH expose reload only.",
+        "The final CT1F=0 snapshot cannot exclude a transient overflow between snapshots. The probe confirms the local ECT1 enable write but does not trace entry to vector 0x00DB or qualify timeout timing on a physical ECU."
+      ]
+    },
+    {
+      "id": "DIAG-INTERBYTE-02-reset-started-ct1-vector-entry",
+      "function_id": "MOD00_FN00DB",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN00DB"
+      ],
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-001",
+        "SPEC-diagnostics-002",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "before_uart": {
+          "PC": "0xFF00ADB9",
+          "IEN0": "0x9D",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "keil_T_steps_between_bytes": 1000,
+        "breakpoints": [
+          "0xFF0000DB",
+          "0xFF00DB46",
+          "0xFF00DB50"
+        ],
+        "resume_once_after_first_vector_stop": true,
+        "followup_keil_T_steps_after_breakpoints_cleared": 1045000
+      },
+      "observed": {
+        "after_first_byte_at_vector_before_isr_body": {
+          "PC": "0xFF0000DB",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x78]": "0x00"
+        },
+        "next_vector_stop_after_resume": {
+          "PC": "0xFF0000DB",
+          "IDATA[0x78]": "0x01"
+        },
+        "after_followup_steps": {
+          "PC": "0xFF00ADB9",
+          "IEN0": "0x9D",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x78]": "0xD7",
+          "S0OUT": "0x0000"
+        }
+      },
+      "coverage": [
+        "A reset-started UART stimulus with no debugger RAM/SFR/port seeds reaches the reference-BIN CT1 vector at 0x00DB under the selected Keil C509-L profile.",
+        "At the first breakpoint the ISR body has not incremented IDATA[0x78]; after resumption, the next vector stop observes 0x01.",
+        "The long-run byte value is an 8-bit endpoint only; it is not an exact overflow count or wall-time measurement."
+      ],
+      "limitations": [
+        "The breakpoint pauses and changes execution timing; this run did not complete a valid diagnostic response (S0OUT remained zero). Use DIAG-INTERBYTE-03 for the unpaused full-frame control.",
+        "S0IN assignments and AIN0 are simulator stimuli, not physical UART/pin waveforms or calibrated sensor voltage.",
+        "Keil T steps are approximate simulator steps. The live CT1 counter has no mapped-SFR readback, and IDATA[0x78] is an 8-bit shared byte that may wrap or be changed by other handlers.",
+        "This does not qualify physical cadence, the 0x28 timeout threshold, REN0 re-arm, or a fitted ECU."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-natural-observation.ini",
+        "ini_sha256": "79E662EF28DD7B8DAD0D4B7C9C0A78FC777CEBD8C89587F4C28989D9E672D674",
+        "log": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-natural-observation.log",
+        "log_sha256": "E428F68E1B91D314BF36C1A24FBD63F8A824EF2682DC130F9C57C1144E6637ED",
+        "project": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-natural-observation.uvproj",
+        "project_sha256": "57B6AEFAD5DD34FE60031335FC4767A5CFD4C3007733A23B09FC5447CEDA557B",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-natural-observation.uvopt",
+        "project_options_sha256": "91508C7E3AB64E614443A85C2A98519CA5884F4FA94BEC5C76E9D12F23E60C8D",
+        "project_source": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/openj7_natural-hsp-ingress-confirm.uvproj",
+        "project_source_sha256": "2C5C929ECEC3CF8B777DFDF78EA1BAE7C2FCF849AAAE71D1BC6CE730BE0DB95B",
+        "project_source_options": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/openj7_natural-hsp-ingress-confirm.uvopt",
+        "project_source_options_sha256": "E3F8ED12F10699850E15169341CD7B0AD277843B90A6139B5ACE8D804E5F70FF",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/serial-output.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-03-reset-started-full-frame-control",
+      "function_id": "MOD07_FN01",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN00DB"
+      ],
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-001",
+        "SPEC-diagnostics-002",
+        "SPEC-diagnostics-004",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_image_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "before_uart": {
+          "PC": "0xFF00ADB9",
+          "IEN0": "0x9D",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x00",
+          "S0CON": "0x50"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "keil_T_steps_between_bytes": 1000,
+        "followup_keil_T_steps": [
+          1045000,
+          10000000
+        ]
+      },
+      "observed": {
+        "after_first_byte": {
+          "PC": "0xFF00ADBD",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x78]": "0x02",
+          "S0CON": "0x54"
+        },
+        "after_full_frame": {
+          "PC": "0xFF00ADB9",
+          "IEN0": "0x9D",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x00",
+          "S0CON": "0x44",
+          "S0OUT": "0x0000"
+        },
+        "after_1045000_steps": {
+          "PC": "0xFF00ADB9",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x00",
+          "S0CON": "0x44",
+          "S0OUT": "0x0000"
+        },
+        "later_idle_checkpoint": {
+          "PC": "0xFF00212D",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x07",
+          "S0CON": "0x54",
+          "S0OUT": "0x00A5"
+        },
+        "captured_S0OUT_stream": [
+          "0x00",
+          "0x00",
+          "0x83",
+          "0xF1",
+          "0x10",
+          "0x7F",
+          "0x81",
+          "0x21",
+          "0xA5"
+        ]
+      },
+      "coverage": [
+        "The unpaused reset-started control follows a full UART0 VTREG candidate frame; the counter is observed nonzero after the first byte and at zero after frame completion, followed by the captured response stream.",
+        "This run complements DIAG-INTERBYTE-02: it preserves the unpaused route but does not breakpoint-observe the CT1 vector address."
+      ],
+      "limitations": [
+        "Keil T steps and VTREG byte assignments do not model calibrated UART wire timing or ECU wall time.",
+        "The count is shared and 8-bit; sparse endpoint snapshots do not identify each writer or exact overflow count.",
+        "The byte sequence is a tested reference-image candidate, not proof of an external public protocol identity or physical ECU behavior."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-natural-route-control.ini",
+        "ini_sha256": "63B57EB82190863C084C61C37AEB9E7D4592AE271CAC86BCEB55111481E30565",
+        "log": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-natural-route-control.log",
+        "log_sha256": "56BDC7798389D30A7A65F08B1E7156D40E4A7BA46BA9276255402F889C4CFC9A",
+        "project": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-natural-route-control.uvproj",
+        "project_sha256": "BABE36A8179501982C9252DD475C2CCDB18F611D7C76FFB500AED77C336AAFEB",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-natural-route-control.uvopt",
+        "project_options_sha256": "B625E6D5477F06C74A7AE4F0ED89572AB461A5C075D2A4B4788C501D49BDFC12",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/serial-route-control.slog",
+        "serial_output_sha256": "189D193B324E3FC31FABAF4395DECEE7A89AF03B690F35103A099F5EC8209AAF",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-04-reset-started-single-byte-gap-state",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-002",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "before_uart": {
+          "IEN0": "0x9D",
+          "TCON": "0xC5",
+          "TMOD": "0x15",
+          "TH1": "0x7D",
+          "TL1": "0xF2",
+          "IDATA[0x46]": "0x14",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x92]": "0x00"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84"
+        ],
+        "cumulative_keil_T_steps_after_byte": [
+          1000,
+          11000,
+          31000,
+          81000,
+          181000,
+          1181000
+        ]
+      },
+      "observed": [
+        {
+          "steps": 1000,
+          "IEN0": "0xDD",
+          "TCON": "0x45",
+          "TMOD": "0x15",
+          "TH1": "0xFE",
+          "TL1": "0x4A",
+          "IDATA[0x46]": "0x13",
+          "IDATA[0x78]": "0x02",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x92]": "0x00"
+        },
+        {
+          "steps": 11000,
+          "IEN0": "0x9D",
+          "TCON": "0x45",
+          "TH1": "0xFC",
+          "TL1": "0xF7",
+          "IDATA[0x46]": "0x0E",
+          "IDATA[0x78]": "0x0C",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x92]": "0x00"
+        },
+        {
+          "steps": 31000,
+          "IEN0": "0x9D",
+          "TCON": "0x45",
+          "TH1": "0xFF",
+          "TL1": "0x79",
+          "IDATA[0x46]": "0x05",
+          "IDATA[0x78]": "0x1F",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x92]": "0x00"
+        },
+        {
+          "steps": 81000,
+          "IEN0": "0xDD",
+          "TCON": "0x45",
+          "TH1": "0xFD",
+          "TL1": "0xD7",
+          "IDATA[0x46]": "0x01",
+          "IDATA[0x78]": "0x12",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x92]": "0x00"
+        },
+        {
+          "steps": 181000,
+          "IEN0": "0x9D",
+          "TCON": "0x45",
+          "TH1": "0xFF",
+          "TL1": "0xA9",
+          "IDATA[0x46]": "0x0E",
+          "IDATA[0x78]": "0x41",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x92]": "0x00"
+        },
+        {
+          "steps": 1181000,
+          "IEN0": "0x9D",
+          "TCON": "0x45",
+          "TH1": "0xFD",
+          "TL1": "0x8E",
+          "IDATA[0x46]": "0x14",
+          "IDATA[0x78]": "0x1B",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x92]": "0x00",
+          "S0CON": "0x44",
+          "S0OUT": "0x0000"
+        }
+      ],
+      "coverage": [
+        "The one-byte reset-started run records Timer-1 SFR and shared-RAM state at sparse simulator checkpoints; the 8-bit counter and mode flags change during the interval."
+      ],
+      "limitations": [
+        "The samples are sparse; they do not attribute every counter update/reset to one writer or prove the exact 0x28/0x14 transition path.",
+        "No full frame or response was completed; this is not a public diagnostic timing result.",
+        "Keil T steps are approximate simulator steps and must not be converted to ECU wall time; the values do not qualify a matched physical board."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-timer1-interrupt-status.ini",
+        "ini_sha256": "DC89EDC1F2FD1DD41292C7BDC937B157C7910EE9D232922FBD5C4080F73D7CB9",
+        "log": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/ct1-timer1-interrupt-status.log",
+        "log_sha256": "ADD74DF82C945A457483186A9BD1BB2355B5468C3B7568E8875747305A87192D",
+        "project": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-timer1-interrupt-status.uvproj",
+        "project_sha256": "257CE9642E736DDBC6C7791201F576372E7E4B457FA323CCB47335F31C74D010",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/openj7_ct1-timer1-interrupt-status.uvopt",
+        "project_options_sha256": "5C7A2EED650BF47F10DB47407937D4F991BDD05C206D211654E7B60DD98B6858",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-natural-observation-20261101/serial-timer1-status.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-RX-00-eal-clear-pending-byte",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "checkpoint_pc": "0xFF002E2F",
+        "configured_clock_mhz": 12,
+        "before_input": {
+          "IEN0": "0x1D (EAL=0)",
+          "S0CON": "0x50",
+          "S0IN": "0xFFFF"
+        }
+      },
+      "stimulus": {
+        "uart0_vtreg_byte": "0x84",
+        "S0TIME": 0,
+        "simulator_steps_after_input": 100000
+      },
+      "observed": {
+        "IEN0": "0x1D",
+        "S0CON": "0x55 (RI0=1, REN0 remains set)",
+        "S0IN": "0x0084 (still pending)",
+        "IDATA[0x7E]": "0x00",
+        "XDATA[0xF700]": "0x00",
+        "S0OUT": "0x0000"
+      },
+      "coverage": [
+        "With EAL clear, RI0 becomes pending but the receive ISR does not move the byte into the XDATA buffer"
+      ],
+      "trace": {
+        "ini": "natural-reset-command-package2-20261029/natural-reset-no-eal-control.ini",
+        "ini_sha256": "DC6E4540E40237AF3E90EF2F1693827760D90B1301EC53AB763DC8AB4913AD3B",
+        "log": "natural-reset-command-package2-20261029/natural-reset-no-eal-control.log",
+        "log_sha256": "99D265416FC0BD7AFCB03D194E790CD2E4D97107C27961A5BA8ACCA5E0724077"
+      },
+      "limitations": [
+        "This isolates the reset-started EAL-clear gate in Keil C509-L; it is not a physical serial-pin test or a command/parser test."
+      ]
+    },
+    {
+      "id": "DIAG-RX-01-paced-eight-byte-buffer",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "checkpoint_pc": "0xFF002E2F",
+        "configured_clock_mhz": 12,
+        "before_seed": {
+          "IEN0": "0x1D",
+          "S0CON": "0x50",
+          "S0IN": "0xFFFF"
+        }
+      },
+      "stimulus": {
+        "debugger_seed": {
+          "IEN0": "0x1D -> 0x9D (EAL only)"
+        },
+        "S0TIME": 0,
+        "uart0_bytes": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "simulator_steps_after_each_byte": 1000,
+        "simulator_steps_after_final_byte": 10000000,
+        "breakpoints_after_receive": [
+          "0xFF0058F5",
+          "0xFF00D519",
+          "0xFF00CC84"
+        ],
+        "breakpoint_address_validation": "These source-derived addresses have not been mapped to matching functions in this reference HEX; no-hit cannot establish that the paths were skipped.",
+        "simulator_steps_after_breakpoints": 10000000,
+        "single_step_after_breakpoint_run": 20
+      },
+      "observed": {
+        "IEN0": "0x9D",
+        "S0CON": "0x44 (REN0 cleared at receive boundary)",
+        "IDATA[0x2F]": "0x09 (message-pending bit 3 remains set; TX-pending bit 4 clear)",
+        "IDATA[0x7E]": "0x08",
+        "IDATA[0x91]": "0x00",
+        "XDATA[0xF700..0xF707]": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "XDATA[0xF600..0xF607]": "all zero",
+        "PC_after_breakpoint_run": "0xFF002E2F; no breakpoint stop was observed at the three configured addresses",
+        "S0IN": "0x0000 at final checkpoint",
+        "S0OUT": "0x0000"
+      },
+      "coverage": [
+        "After debugger-setting EAL, all eight VTREG bytes reach the receive buffer and the receiver disables at count 8",
+        "Bytes 84 10 F1 81 00 00 00 06 satisfy the pinned source's fixed-eight-byte header/length/additive-checksum predicates: the sum of the first seven bytes is 0x06",
+        "No breakpoint stop was observed at three configured source-derived addresses during the additional 10,000,000 simulator steps; the addresses are not yet mapped to functions in this reference HEX, so this is not proof of skipped foreground/parser paths; no response was observed"
+      ],
+      "trace": {
+        "ini": "natural-reset-command-package2-20261029/natural-session-dispatch.ini",
+        "ini_sha256": "B55CBFCD371B94D85E4E3FD4490953076DF376D1853416227FB4280BC88131CD",
+        "log": "natural-reset-command-package2-20261029/natural-session-dispatch.log",
+        "log_sha256": "09336F0779DC5AE0B815781915F7134420CC8589B6AD3EEC6BDE18C2EF4CBF7C",
+        "project": "natural-reset-command-package2-20261029/natural-session-dispatch.uvproj",
+        "project_sha256": "147D8B6AD00ABB93875A807AC464EE06BD2462F56A163A142B7AC5BAD480398C",
+        "project_options_sha256": "C2E956A4EA2C1A194F001E442276BBDD41B71B635FAD8592EB1168EE928D4D52",
+        "serial_output": "natural-reset-command-package2-20261029/serial-output-dispatch.txt",
+        "serial_output_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "limitations": [
+        "EAL is debugger-seeded, so this is not a natural reset-started command exchange.",
+        "S0TIME=0 is an instantaneous VTREG stimulus, not a serial waveform or baud/timing test.",
+        "The source predicates are independent of this emulator observation. The configured foreground/parser breakpoint addresses are not mapped to functions in this reference HEX, so their no-hit cannot establish whether those paths ran; candidate acceptance/rejection remains unknown.",
+        "Only the final PC was sampled; the identical address does not show that execution was stationary between samples. Response completion, reset-writer reachability, and external protocol identity remain untested."
+      ]
+    },
+    {
+      "id": "DIAG-RX-02-buffered-frame-no-scheduler-stop",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-001",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset, 10,000,000 simulator steps",
+        "checkpoint_pc": "0xFF002E2F",
+        "configured_clock_mhz": 12,
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+        "before_rx": {
+          "IEN0": "0x1D",
+          "IDATA[0x29]": "0x38",
+          "IDATA[0x28]": "0x02"
+        }
+      },
+      "stimulus": {
+        "debugger_seed": {
+          "IEN0": "0x1D -> 0x9D (EAL only)"
+        },
+        "S0TIME": 0,
+        "uart0_bytes": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "simulator_steps_after_each_byte": 1000,
+        "after_receive": "Write IDATA[0x29]=0x39, setting scheduler bit 0 while preserving the observed other bits 0x38; continue for 10,000,000 steps.",
+        "breakpoints": [
+          "0xFF00212D",
+          "0xFF0058F5",
+          "0xFF00D519",
+          "0xFF00CC84"
+        ],
+        "address_validation": {
+          "0xFF00212D": "Reference HEX bytes at code offset 0x212D are 30 48 FD: JNB bit address 0x48 (IDATA[0x29].0), relative -3; this is the image's scheduler wait loop.",
+          "other_breakpoints": "The source-derived addresses 0x58F5, 0xD519 and 0xCC84 have not been mapped to matching functions in this reference HEX; their no-hit result is not evidence that those paths were skipped."
+        }
+      },
+      "observed": {
+        "after_receive": {
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x7E]": "0x08",
+          "IDATA[0x91]": "0x00",
+          "IDATA[0x29]": "0x38",
+          "XDATA[0xF700..0xF707]": [
+            "0x84",
+            "0x10",
+            "0xF1",
+            "0x81",
+            "0x00",
+            "0x00",
+            "0x00",
+            "0x06"
+          ]
+        },
+        "after_scheduler_seed_and_run": {
+          "PC": "0xFF002E2F",
+          "IDATA[0x29]": "0x39",
+          "IDATA[0x28]": "0x0A",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x7E]": "0x08",
+          "IDATA[0x91]": "0x00",
+          "IDATA[0x51]": "0x00",
+          "S0OUT": "0x0000"
+        },
+        "breakpoint_stops_observed": [],
+        "sampling_limit": "Only final PC/state were sampled after the run; this is not a continuous PC or latch trace."
+      },
+      "coverage": [
+        "The receive buffer and endpoint latch value 0x39 remain visible after the run; no stop was recorded at the HEX-verified scheduler gate 0xFF00212D.",
+        "The endpoint latch value does not show whether it was transiently consumed and re-set. Source-derived foreground/parser addresses were not mapped to this BIN, so their no-hit does not establish path absence."
+      ],
+      "trace": {
+        "ini": "natural-reset-command-package2-20261029/scheduler-release-after-rx.ini",
+        "ini_sha256": "5AC1CCD905184328748334D7988E3DAC5414FC9038FB2F8C6F26265E100DAAEA",
+        "log": "natural-reset-command-package2-20261029/scheduler-release-after-rx-verified-212d.log",
+        "log_sha256": "B15BD9BC0C0C369DBE76DC9F001E2970F75563E165B058762078DB09BB42EA22",
+        "project": "scheduler-release-after-rx-package2-20261029/scheduler-release-after-rx.uvproj",
+        "project_sha256": "EBBE04B1081F8AB1C300AA3DF52DCEC4BDBC44A30250BE88EB9A0B75C09DBE52",
+        "project_options_sha256": "61B33E3537B64040353B4D8E0033123E23669BE4FF0302FA3E54926399A26526",
+        "serial_output": "natural-reset-command-package2-20261029/serial-output-scheduler-release-verified-212d.txt",
+        "serial_output_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920"
+      },
+      "limitations": [
+        "EAL and the scheduler bit are debugger-seeded; this is not natural scheduler delivery or a physical UART test.",
+        "The scheduler seed was applied by writing the byte from 0x38 to 0x39 after confirming 0x38 was unchanged by receive; it preserves the other observed byte bits but is not an atomic firmware update.",
+        "Matching endpoint PC values do not establish that execution was halted or stationary between samples; no instruction-level PC trace was collected.",
+        "The pending endpoint latch does not establish whether it was transiently consumed and re-set during the interval.",
+        "No response, command acceptance, external protocol identity, or reset-writer reachability is established."
+      ]
+    },
+    {
+      "id": "DIAG-FLOW-02-reset-started-session-reset-and-watchdog-cause",
+      "function_id": "MOD07_FN03",
+      "function_ids": [
+        "MOD02_FN01",
+        "MOD02_FN04",
+        "MOD00_FNCC84"
+      ],
+      "spec_item": "SPEC-diagnostics-004",
+      "spec_items": [
+        "SPEC-diagnostics-001",
+        "SPEC-diagnostics-005",
+        "SPEC-diagnostics-006",
+        "SPEC-reset-004"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 12,
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+        "virtual_input": {
+          "AIN0": "5.0; simulator input only"
+        },
+        "initial_checkpoint": {
+          "PC": "0xFF00212D",
+          "IEN0": "0x9D",
+          "XDATA[0xF80D]": "0xFF"
+        },
+        "debugger_ram_or_sfr_seeds": [],
+        "restored_breakpoints": "Cleared with BK * before reset stimulus; breakpoints below are observation stops only."
+      },
+      "stimulus": {
+        "S0TIME": 0,
+        "simulator_steps_after_each_uart0_byte": 1000,
+        "frames": [
+          {
+            "name": "session-open candidate",
+            "bytes": [
+              "0x84",
+              "0x10",
+              "0xF1",
+              "0x81",
+              "0x00",
+              "0x00",
+              "0x00",
+              "0x06"
+            ]
+          },
+          {
+            "name": "reset-command candidate",
+            "bytes": [
+              "0x84",
+              "0x10",
+              "0xF1",
+              "0x11",
+              "0x00",
+              "0x00",
+              "0x00",
+              "0x96"
+            ]
+          }
+        ],
+        "breakpoints": [
+          "0xFF00CC84",
+          "0xFF00CD0F",
+          "0xFF0045BF",
+          "0xFF00DF40"
+        ],
+        "between_frames": "Clear all breakpoints; continue 100,000 simulator steps, then deliver the second frame."
+      },
+      "observed": {
+        "session_open": {
+          "at_PC_0xFF00CC84": {
+            "IDATA[0xAA]": "0x81",
+            "IDATA[0x91]": "0x00",
+            "IDATA[0x2F]": "0x09",
+            "IDATA[0x7E]": "0x08",
+            "IDATA[0x51]": "0x00"
+          },
+          "at_PC_0xFF00CD0F": {
+            "IDATA[0xAA]": "0x81",
+            "IDATA[0x91]": "0x00",
+            "IDATA[0x2F]": "0x39",
+            "IDATA[0x7E]": "0x08",
+            "IDATA[0x51]": "0x07"
+          },
+          "after_100000_steps": {
+            "PC": "0xFF004429",
+            "IDATA[0xAA]": "0x81",
+            "IDATA[0x2F]": "0x23",
+            "IDATA[0x7E]": "0x00",
+            "IDATA[0x51]": "0x00",
+            "S0OUT": "0x003F"
+          },
+          "serial_output_bytes": [
+            "0x83",
+            "0xF1",
+            "0x10",
+            "0xC1",
+            "0x6B",
+            "0x8F",
+            "0x3F"
+          ],
+          "first_record_checksum": "Sum of first six bytes modulo 256 is 0x3F, matching the seventh byte."
+        },
+        "reset_command": {
+          "at_PC_0xFF0045BF_before_release": {
+            "IP0": "0x34",
+            "IDATA[0xAA]": "0x11",
+            "IDATA[0x91]": "0x20",
+            "IDATA[0x2F]": "0x39",
+            "IDATA[0x7E]": "0x08",
+            "IDATA[0x51]": "0x05",
+            "WDTREL": "0xE2",
+            "XDATA[0xF9B0]": "0x00"
+          },
+          "watchdog_reset_at_PC_0xFF00DF40": {
+            "IP0": "0x40",
+            "DPTR": "0x0007",
+            "WDTREL": "0x00",
+            "IDATA[0xAA]": "0x11",
+            "IDATA[0x2F]": "0x23",
+            "XDATA[0xF9B0]": "0x55",
+            "simulator_message": "Watchdog Timer Reset occured"
+          },
+          "after_startup_at_PC_0xFF00212D": {
+            "IP0": "0x34",
+            "DPTR": "0xF8D1",
+            "IDATA[0xAA]": "0x00",
+            "IDATA[0x2F]": "0x01",
+            "WDTREL": "0xE2",
+            "XDATA[0xF9B0]": "0x00"
+          },
+          "complete_serial_output_bytes": [
+            "0x83",
+            "0xF1",
+            "0x10",
+            "0xC1",
+            "0x6B",
+            "0x8F",
+            "0x3F",
+            "0x81",
+            "0xF1",
+            "0x10",
+            "0x51",
+            "0xD3",
+            "0x00",
+            "0x00"
+          ],
+          "second_serial_sequence_interpretation": "Not established; retain bytes as captured, without assigning service semantics or checksum validity."
+        }
+      },
+      "coverage": [
+        "Reset-started UART0 VTREG input traverses the observed 0x81 and 0x11 command route without debugger RAM/SFR seeds; the session-open response stream and its additive checksum are observed.",
+        "The active-session 0x11 route reaches the watchdog reset vector with IP0=0x40 and XDATA[0xF9B0]=0x55, then startup is observed at 0x212D with IP0=0x34.",
+        "This closes the natural ingress/dispatch/reset-cause portion for this simulator/image path, not the complete public diagnostic protocol."
+      ],
+      "limitations": [
+        "AIN0=5.0 is a simulator VTREG stimulus selected to leave the low-voltage wait path; it does not establish a physical voltage or board mapping.",
+        "S0TIME=0 and byte-wise S0IN assignments are instantaneous VTREG stimuli; 1,000 simulator steps are not a measured baud interval, wire waveform, K-Line timing, or wall-clock duration.",
+        "The first byte stream has a valid additive checksum, but its external protocol identity is not established. The second seven-byte output sequence is uninterpreted and no complete close/reconnect, negative-control, RAM read/write, or SMS_v3 exchange was captured.",
+        "IP0=0x40 is sampled at the reference image's reset dispatch address in Keil C509-L; it does not qualify physical reset timing, watchdog tolerance, or target hardware."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/natural-reset-request-cause-clean-20261029/natural-reset-request-cause-20261029.ini",
+        "ini_sha256": "BDD3DC14EC13389DACE1E808CDCA5B062F48B3DBB72A24AF5AFA96059A1E2F3F",
+        "log": "C:/OpenJ7RefSimProbe/natural-reset-request-cause-20261029/natural-reset-request-cause.log",
+        "log_sha256": "253C5B1BF32AA228F80980996FD5019D8C6D6A0B81A54F97F6E68F37B253FCA1",
+        "project": "C:/OpenJ7RefSimProbe/natural-reset-request-cause-clean-20261029/natural-command-high-an0.uvproj",
+        "project_sha256": "7F3ECC570FEF2A2F2FCF045CC90DC64C3EE6AB11BC21481D3F2331656D6645E0",
+        "project_options": "C:/OpenJ7RefSimProbe/natural-reset-request-cause-clean-20261029/natural-command-high-an0.uvopt",
+        "project_options_sha256": "D393717BCC47EE1AFBC05E196652395DB9EC1EE50611407DB7D224D622A0C150",
+        "serial_output": "C:/OpenJ7RefSimProbe/natural-reset-request-cause-20261029/serial-output.txt",
+        "serial_output_sha256": "75C7E437A0A1277A126CFCDE0ED35173AB1817F2809BE65CC5A178854C454912",
+        "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920"
+      }
+    },
+    {
+      "id": "DIAG-HSP-01-reset-started-selector-72-ingress",
+      "function_id": "MOD00_FNDADE",
+      "function_ids": [
+        "MOD00_FNDADE"
+      ],
+      "spec_item": "SPEC-diagnostics-009",
+      "spec_items": [
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "virtual_input": {
+          "AIN0": "5.0 V simulator VTREG; selected to pass the low-voltage wait path",
+          "UART0": "Keil S0IN/S0OUT VTREG window"
+        },
+        "debugger_ram_or_sfr_seeds": [],
+        "reset_started_session": true,
+        "restored_breakpoints": "Breakpoints are observation stops only; no PC/RAM/SFR/port state was seeded."
+      },
+      "stimulus": {
+        "startup_simulator_steps": 10000000,
+        "session_open_frame": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "hsp_mode_request_frame_candidate": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x30",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x28"
+        ],
+        "simulator_steps_after_each_uart0_byte": 1000,
+        "requested_dedicated_pause_before_second_frame_T_budget_simulator_steps": 100000,
+        "interframe_stimulus_accounting": {
+          "requested_session_frame_observation_T_budgets_simulator_steps": [
+            10000000,
+            10000000,
+            10000000
+          ],
+          "sum_of_requested_keil_T_budgets_between_frames_simulator_steps": 30100000
+        },
+        "breakpoints": [
+          "0xFF00CC84",
+          "0xFF00CD0F",
+          "0xFF0045BF",
+          "0xFF00DB46",
+          "0xFF00DB50",
+          "0xFF00DB53"
+        ],
+        "checksum_note": "The two input frames have additive byte-sum checks 0x06 and 0x28 respectively; this does not identify an external protocol."
+      },
+      "observed": {
+        "hsp_dispatch_entry_at_PC_0xFF00DB46": {
+          "STATES": "0x016DF3EC",
+          "PSW": "0x02",
+          "R3": "0x01",
+          "R4": "0x72",
+          "IDATA[0x2F]": "0x69",
+          "IDATA[0x91]": "0x00",
+          "IDATA[0xAA]": "0x30",
+          "XDATA[0xF704..0xF706]": [
+            "0x72",
+            "0x01",
+            "0x00"
+          ]
+        },
+        "accepted_mode_selector_at_PC_0xFF00DB50": {
+          "STATES": "0x016DF3FF",
+          "STATES_delta_from_dispatch_entry": 19,
+          "PSW": "0x03",
+          "R3": "0x01",
+          "R4": "0x72",
+          "IDATA[0x2F]": "0x69",
+          "IDATA[0x91]": "0x80",
+          "IDATA[0xAA]": "0x30"
+        },
+        "captured_S0OUT_stream": [
+          "0x00",
+          "0x00",
+          "0x83",
+          "0xF1",
+          "0x10",
+          "0x7F",
+          "0x81",
+          "0x21",
+          "0xA5"
+        ],
+        "S0OUT_at_accepted_mode_selector": "0x00A5"
+      },
+      "coverage": [
+        "Reset-started UART0 VTREG traffic reaches the reference-BIN HSP selector dispatch without debugger RAM/SFR seeds.",
+        "At DB46 the request arguments are R3=1 and R4=0x72; at DB50 the accepted path has set IDATA[0x91].7.",
+        "The measured DB46-to-DB50 delta is 19 approximate Keil STATES in the configured 16 MHz C509-L simulator profile."
+      ],
+      "limitations": [
+        "The bytes identify only the tested reference-image path; external standard/service identity is not established.",
+        "S0IN assignments are simulator stimuli with 1,000 simulator steps between bytes, not a measured baud rate, electrical waveform, K-Line timing, or ECU wall time.",
+        "This ingress-only vector stops at the accepted selector continuation. DIAG-HSP-02 captures the resulting reference-image reply and simulator UART output for the same candidate bytes, but neither vector establishes public protocol identity, a complete HSP exchange, physical wire timing, or Timer-1 re-arm.",
+        "AIN0=5.0 is a simulator VTREG setting, not a physical sensor voltage or board mapping."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/hsp-natural-ingress-confirm.ini",
+        "ini_sha256": "EDF65862C30E25ACED2E7B57DDE2CF7CBF477E57EEEAE63A199A28D0D7495664",
+        "log": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/probe-confirm.log",
+        "log_sha256": "342C1493DE782FD5C4349CA5F88C9CE7D7A5B671679E085784B51B25085F1704",
+        "project": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/openj7_natural-hsp-ingress-confirm.uvproj",
+        "project_sha256": "2C5C929ECEC3CF8B777DFDF78EA1BAE7C2FCF849AAAE71D1BC6CE730BE0DB95B",
+        "project_options": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/openj7_natural-hsp-ingress-confirm.uvopt",
+        "project_options_sha256": "E3F8ED12F10699850E15169341CD7B0AD277843B90A6139B5ACE8D804E5F70FF",
+        "serial_output": "C:/OpenJ7RefSimProbe/hsp-natural-ingress-20261101/serial-output-confirm.slog",
+        "serial_output_sha256": "189D193B324E3FC31FABAF4395DECEE7A89AF03B690F35103A099F5EC8209AAF",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); simulator C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-HSP-02-reset-started-selector-reply-and-tx",
+      "function_id": "MOD00_FNDADE",
+      "function_ids": [
+        "MOD00_FNDADE"
+      ],
+      "spec_item": "SPEC-diagnostics-009",
+      "spec_items": [
+        "SPEC-diagnostics-004",
+        "SPEC-diagnostics-005",
+        "SPEC-diagnostics-006",
+        "SPEC-diagnostics-009",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "virtual_input": {
+          "AIN0": "5.0 V simulator VTREG; selected to pass the low-voltage wait path",
+          "UART0": "Keil S0IN/S0OUT VTREG window"
+        },
+        "debugger_ram_or_sfr_seeds": [],
+        "reset_started_session": true,
+        "restored_breakpoints": "Breakpoints are observation stops only; no PC/RAM/SFR/port state was seeded."
+      },
+      "stimulus": {
+        "startup_simulator_steps": 10000000,
+        "session_open_frame": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "mode_request_frame_candidate": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x30",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x28"
+        ],
+        "simulator_steps_after_each_uart0_byte": 1000,
+        "requested_dedicated_pause_before_second_frame_T_budget_simulator_steps": 100000,
+        "interframe_stimulus_accounting": {
+          "requested_session_frame_observation_T_budgets_simulator_steps": [
+            10000000,
+            10000000,
+            10000000
+          ],
+          "sum_of_requested_keil_T_budgets_between_frames_simulator_steps": 30100000
+        },
+        "post_reply_simulator_steps": 10000000,
+        "breakpoints": [
+          "0xFF00CC84",
+          "0xFF00CD0F",
+          "0xFF0045BF",
+          "0xFF00DB46",
+          "0xFF00DB50",
+          "0xFF00DB5B",
+          "0xFF00DCD6",
+          "0xFF00D4EB"
+        ],
+        "checksum_note": "Input sums are 0x06 and 0x28. The observed eight-byte reply sum is 0x268, whose low byte is the captured checksum 0x68; this does not identify an external protocol."
+      },
+      "observed": {
+        "accepted_selector_at_PC_0xFF00DB50": {
+          "STATES": "0x016DF3FF",
+          "PSW": "0x03",
+          "R3": "0x01",
+          "R4": "0x72",
+          "IDATA[0x91]": "0x80",
+          "IDATA[0xAA]": "0x30"
+        },
+        "reply_buffer_ready_at_PC_0xFF00DCD6": {
+          "STATES": "0x016DF475",
+          "S0CON": "0x44",
+          "S0BUF": "0xA5",
+          "XDATA[0xF600..0xF607]": [
+            "0x84",
+            "0xF1",
+            "0x10",
+            "0x70",
+            "0x72",
+            "0x01",
+            "0x00",
+            "0x68"
+          ],
+          "IDATA[0x51]": "0x08",
+          "IDATA[0x2F]": "0x69",
+          "IDATA[0x78]": "0x0E",
+          "IDATA[0x91]": "0x80"
+        },
+        "after_TX_at_PC_0xFF00212D": {
+          "STATES": "0x029444B1",
+          "S0CON": "0x54",
+          "S0BUF": "0x68",
+          "IDATA[0x51]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x91]": "0x00",
+          "S0OUT": "0x0068"
+        },
+        "stable_without_more_input_after_additional_10000000_steps": {
+          "STATES": "0x03BA9147",
+          "PC": "0xFF00212D",
+          "S0CON": "0x54",
+          "S0BUF": "0x68",
+          "IDATA[0x51]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x91]": "0x00"
+        },
+        "captured_S0OUT_stream": [
+          "0x00",
+          "0x00",
+          "0x83",
+          "0xF1",
+          "0x10",
+          "0x7F",
+          "0x81",
+          "0x21",
+          "0xA5",
+          "0x84",
+          "0xF1",
+          "0x10",
+          "0x70",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x68"
+        ],
+        "reply_frame_candidate": [
+          "0x84",
+          "0xF1",
+          "0x10",
+          "0x70",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x68"
+        ],
+        "reply_checksum": "Sum of first seven reply bytes modulo 256 is 0x68."
+      },
+      "coverage": [
+        "In this reset-started reference-BIN/Keil profile, the candidate selector reaches the accepted path, constructs the listed eight-byte reply in XDATA, and the complete reply appears in the S0OUT VTREG stream.",
+        "After the output stream, TX count IDATA[0x51] is zero, S0CON receive enable is restored (0x54), and the temporary IDATA[0x91].7 request is clear; the same state remains at the later no-input checkpoint.",
+        "The S0OUT bytes are simulator observations, not a measured electrical UART/K-Line waveform or an identified public protocol exchange."
+      ],
+      "limitations": [
+        "The candidate request and response bytes are reference-image observations; they do not establish a standard HSP/SMS_v3/OpenOLT service identity or acceptance rules.",
+        "S0IN assignments with 1,000 simulator steps between bytes and S0OUT VTREG capture do not measure baud, UART bit timing, K-Line electrical behavior, ECU wall time, or physical TX completion timing.",
+        "The trace observes completed buffer drain and restored receive-enable state, but does not establish the exact TX-completion ISR PC, natural Timer-1 re-arm state transition, a full high-speed exchange, reconnect/recovery, or board applicability.",
+        "AIN0=5.0 is a simulator VTREG input only; it is not a measured board voltage or sensor mapping."
+      ],
+      "trace": {
+        "ini": "C:/OpenJ7RefSimProbe/hsp-response-lifecycle-confirm-20261101/hsp-natural-response.ini",
+        "ini_sha256": "BC5F9284DB2BEBDE4EE0D918CC2871E1E329FFBABFB1505F2F349D852F1EDB24",
+        "log": "C:/OpenJ7RefSimProbe/hsp-response-lifecycle-confirm-20261101/trace.log",
+        "log_sha256": "16C0EC532CDF9F608A16844C200DEED4631E9F40BB8D0E818BF9CBD0CC5B2463",
+        "project": "C:/OpenJ7RefSimProbe/hsp-response-lifecycle-confirm-20261101/openj7_hsp-response-lifecycle-confirm-20261101.uvproj",
+        "project_sha256": "9B56253D519AA37207F0ED827A561E352575534F97691A5619F353459FFE19F8",
+        "project_options": "C:/OpenJ7RefSimProbe/hsp-response-lifecycle-confirm-20261101/openj7_hsp-response-lifecycle-confirm-20261101.uvopt",
+        "project_options_sha256": "F543ACDF7BF3B3B9B243FAB200980D0EA7C360125A35511CB603A4E452724F31",
+        "serial_output": "C:/OpenJ7RefSimProbe/hsp-response-lifecycle-confirm-20261101/serial-output.slog",
+        "serial_output_sha256": "D4AF90D55736CF390A472AA031ECF54E36C4517A3592E4EF06D0C3597C7C6855",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); simulator C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-HSP-03-reset-started-selector-post-tx-tail-state",
+      "function_id": "MOD00_FNDADE",
+      "function_ids": [
+        "MOD00_FNDADE"
+      ],
+      "spec_item": "SPEC-reset-007",
+      "spec_items": [
+        "SPEC-diagnostics-004",
+        "SPEC-diagnostics-005",
+        "SPEC-diagnostics-006",
+        "SPEC-diagnostics-009",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "virtual_input": {
+          "AIN0": "5.0 V simulator VTREG",
+          "UART0": "Keil S0IN/S0OUT VTREG window"
+        },
+        "debugger_ram_or_sfr_seeds": [],
+        "reset_started_session": true,
+        "restored_breakpoints": "Observation stops only; no PC/RAM/SFR/port state was seeded."
+      },
+      "stimulus": {
+        "startup_simulator_steps": 10000000,
+        "session_open_frame": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x81",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x06"
+        ],
+        "mode_request_frame_candidate": [
+          "0x84",
+          "0x10",
+          "0xF1",
+          "0x30",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x28"
+        ],
+        "simulator_steps_after_each_uart0_byte": 1000,
+        "requested_dedicated_pause_before_second_frame_T_budget_simulator_steps": 100000,
+        "interframe_stimulus_accounting": {
+          "requested_session_frame_observation_T_budgets_simulator_steps": [
+            10000000,
+            10000000,
+            10000000
+          ],
+          "sum_of_requested_keil_T_budgets_between_frames_simulator_steps": 30100000
+        },
+        "checkpoint_waits_simulator_steps": [
+          {
+            "checkpoint": "after session-open frame: 0xFF00CC84",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "after session-open continuation: 0xFF00CD0F",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "after session-open continuation: 0xFF0045BF",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "before selector frame",
+            "steps": 100000
+          },
+          {
+            "checkpoint": "after selector frame: 0xFF00DB46",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "after accepted selector: 0xFF00DB50",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "after selector continuation: 0xFF00DB5B",
+            "steps": 100000
+          },
+          {
+            "checkpoint": "after reply-buffer service: 0xFF00DCD6",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "after TX: 0xFF00212D",
+            "steps": 10000000
+          },
+          {
+            "checkpoint": "idle stability checkpoint: 0xFF00212D",
+            "steps": 10000000
+          }
+        ],
+        "breakpoints": [
+          "0xFF00CC84",
+          "0xFF00CD0F",
+          "0xFF0045BF",
+          "0xFF00DB46",
+          "0xFF00DB50",
+          "0xFF00DB5B",
+          "0xFF00DCD6",
+          "0xFF00D4EB"
+        ],
+        "checksum_note": "The observed reply is 84 F1 10 70 72 01 00 68; the low byte of the first-seven-byte sum is 0x68. This does not identify an external protocol."
+      },
+      "observed": {
+        "reply_buffer_ready_at_PC_0xFF00DCD6": {
+          "S0CON": "0x44",
+          "XDATA[0xF600..0xF607]": [
+            "0x84",
+            "0xF1",
+            "0x10",
+            "0x70",
+            "0x72",
+            "0x01",
+            "0x00",
+            "0x68"
+          ],
+          "IDATA[0x51]": "0x08",
+          "IDATA[0x91]": "0x80",
+          "IDATA[0x92]": "0x00",
+          "IDATA[0xA8]": "0xD0",
+          "S0RELL": "0xD0"
+        },
+        "after_TX_at_PC_0xFF00212D": {
+          "STATES": "0x029444B1",
+          "S0CON": "0x54",
+          "S0BUF": "0x68",
+          "IDATA[0x51]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x91]": "0x00",
+          "IDATA[0x92]": "0xFA",
+          "IDATA[0xA8]": "0xD0",
+          "S0RELL": "0xD0",
+          "SP": "0xC3",
+          "S0OUT": "0x0068"
+        },
+        "stable_without_more_input_after_additional_10000000_steps": {
+          "STATES": "0x03BA9147",
+          "PC": "0xFF00212D",
+          "S0CON": "0x54",
+          "S0BUF": "0x68",
+          "IDATA[0x51]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x91]": "0x00",
+          "IDATA[0x92]": "0xFA",
+          "S0OUT": "0x0068"
+        },
+        "captured_S0OUT_stream": [
+          "0x00",
+          "0x00",
+          "0x83",
+          "0xF1",
+          "0x10",
+          "0x7F",
+          "0x81",
+          "0x21",
+          "0xA5",
+          "0x84",
+          "0xF1",
+          "0x10",
+          "0x70",
+          "0x72",
+          "0x01",
+          "0x00",
+          "0x68"
+        ]
+      },
+      "coverage": [
+        "This reset-started reference-BIN/Keil rerun captures IDATA[0x92]=0xFA at the observed TX-complete state and again after a further 10,000,000 simulator steps without input; the candidate reply is fully present in S0OUT.",
+        "At reply construction and TX-complete checkpoints, IDATA[0xA8] and S0RELL both read 0xD0. This is a state observation for this one simulator path, not proof of a general re-arm transaction.",
+        "The result narrows the observed terminal state for this candidate route only; it does not establish the exact transition history of IDATA[0x92], an external service identity, or physical transmission."
+      ],
+      "limitations": [
+        "The candidate request/reply are reference-image observations and do not establish standard HSP/SMS_v3/OpenOLT service identity or acceptance rules.",
+        "Keil S0IN/S0OUT VTREGs and simulator steps do not measure UART baud, electrical K-Line behavior, ECU wall time, physical TX completion, or board applicability.",
+        "The probe does not identify the exact TX-completion ISR, prove general Timer-1 re-arm behavior, cover reconnect/recovery, or establish natural inter-context timing outside this observed route.",
+        "AIN0=5.0 is a simulator VTREG setting, not a measured board voltage or sensor mapping."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/hsp-response-completion-20261101/hsp-response-completion.ini",
+        "ini_sha256": "F103B84608D53DFD01533E07C7563DC9F77323CE170B6CBFCFADF09EA986969E",
+        "log": "C:/OpenJ7RefSimProbe/hsp-response-completion-20261101/trace.log",
+        "log_sha256": "A1CEDCD7BDD0A9464F8DC7F790E100E430A97D21C94D1EEFDEC8E7E98E785955",
+        "project": "C:/OpenJ7RefSimProbe/hsp-response-completion-20261101/openj7_hsp-response-completion-20261101.uvproj",
+        "project_sha256": "00BBC38499BFCFC6E2275ED0454E3DE2365C850DCD9E4DD07B1D1CB3E194CB5C",
+        "project_options": "C:/OpenJ7RefSimProbe/hsp-response-completion-20261101/openj7_hsp-response-completion-20261101.uvopt",
+        "project_options_sha256": "B93BA161A91CEE323CCCD070A78EFB69CA66E666BBE7D5257F2077A2CA649FFE",
+        "serial_output": "C:/OpenJ7RefSimProbe/hsp-response-completion-20261101/serial-output.slog",
+        "serial_output_sha256": "D4AF90D55736CF390A472AA031ECF54E36C4517A3592E4EF06D0C3597C7C6855",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "runner": "Keil uVision CLI (-j0 -d -t Simulator); simulator C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-05-reset-started-0x28-timeout-threshold",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-diagnostics-002",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN061D"
+      ],
+      "spec_items": [
+        "SPEC-diagnostics-002",
+        "SPEC-reset-005",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4",
+        "before_uart": {
+          "PC": "0xFF00ADB9",
+          "IEN0": "0x9D",
+          "TCON": "0xC5",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x00",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x50"
+        }
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84"
+        ],
+        "cumulative_keil_T_steps_after_byte": [
+          1000,
+          6000,
+          11000,
+          16000,
+          21000,
+          26000,
+          31000,
+          36000,
+          36500,
+          37000,
+          37500,
+          38000,
+          38500,
+          39000,
+          39500,
+          40000,
+          40500,
+          41000,
+          41500,
+          42000,
+          42500,
+          43000,
+          43500,
+          44000,
+          44500,
+          45000
+        ],
+        "debugger_breakpoints": "none"
+      },
+      "observed": {
+        "after_36000_steps": {
+          "IDATA[0x78]": "0x24",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54"
+        },
+        "after_40500_steps": {
+          "IDATA[0x78]": "0x28",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54"
+        },
+        "after_41000_steps": {
+          "IDATA[0x78]": "0x00",
+          "IEN3": "0x00",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        },
+        "after_41500_steps": {
+          "IDATA[0x78]": "0x00",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        },
+        "after_45000_steps": {
+          "IDATA[0x78]": "0x02",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        },
+        "serial_output_bytes": [
+          "0x00",
+          "0x00"
+        ]
+      },
+      "coverage": [
+        "A reset-started one-byte run reaches IDATA[0x78]=0x28 with no RAM/SFR/port debugger writes.",
+        "Within the next 500 Keil T-steps, the observed state is IDATA[0x78]=0, IEN3.3=0, REN0=0 (S0CON=0x44), and RAM_2F.3=1; CT1CON changes from 0x43 to 0x4B by the following 500-step checkpoint.",
+        "This supports natural reachability and the local software timeout reaction in this reference-BIN/Keil C509-L profile."
+      ],
+      "limitations": [
+        "The checkpoints bracket transitions; they do not reveal exact instruction order or convert Keil T-steps to ECU wall time.",
+        "A single incomplete UART byte does not qualify a public diagnostic wire profile or general RX re-arm/reconnect behavior.",
+        "No physical board, UART waveform, crystal tolerance, or fitted BIN/ECU pairing was measured."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/ct1-natural-observation-20261101/ct1-natural-gap-edge.ini",
+        "ini_sha256": "7AF118E349804186446FB166CAA6D3CC396E50C4AA777996A2D980BC74F50475",
+        "log": "C:/OpenJ7RefSimProbe/ct1-gap-edge-20261101/ct1-natural-gap-edge.log",
+        "log_sha256": "FD1523E17FD2EF9C0743DE9CADEAF733C025F966C25E3F378F1627A27438E561",
+        "project": "C:/OpenJ7RefSimProbe/ct1-gap-edge-20261101/openj7_ct1-gap-edge.uvproj",
+        "project_sha256": "72B0B8FC19D14D4CFFBC6380201A52C75F89B73264EF55292EC58E6A4194456E",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-gap-edge-20261101/openj7_ct1-gap-edge.uvopt",
+        "project_options_sha256": "B10C5485CCAB54589FC5DC0A9CF0C302C5BECF35F10966F306BDB5F139B1B198",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-gap-edge-20261101/ct1-natural-gap-edge.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "cli_log_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-06-reset-started-timeout-and-disabled-window",
+      "function_id": "MOD00_FN061D",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN061D"
+      ],
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-002",
+        "SPEC-reset-005",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4"
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84"
+        ],
+        "cumulative_keil_T_steps_after_byte": [
+          1000,
+          6000,
+          11000,
+          16000,
+          21000,
+          26000,
+          31000,
+          36000,
+          41000,
+          46000,
+          51000,
+          56000,
+          61000,
+          66000,
+          71000,
+          76000,
+          81000,
+          86000,
+          91000
+        ],
+        "debugger_breakpoints": "none"
+      },
+      "observed": {
+        "after_41000_steps": {
+          "IDATA[0x78]": "0x28",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54"
+        },
+        "after_46000_steps": {
+          "IDATA[0x78]": "0x02",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        },
+        "after_81000_steps": {
+          "IDATA[0x78]": "0x13",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        },
+        "after_91000_steps": {
+          "IDATA[0x78]": "0x17",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44"
+        }
+      },
+      "coverage": [
+        "In this reset-started command/checkpoint sequence the 0x28 state is followed by RX disable and ECT1 clear; RX remains disabled through the 91,000-step checkpoint.",
+        "IDATA[0x78] later rises from 0x02 to 0x17 while IEN3.3 stays clear and REN0 stays clear; do not treat its post-timeout value as a retained elapsed-time measurement or attribute every later write to CT1."
+      ],
+      "limitations": [
+        "Keil T steps and debugger-query partitioning are simulator controls, not ECU wall time; another observation script gives a different state at the same nominal cumulative T count.",
+        "No second UART byte is injected in this vector, so it does not itself test re-arm.",
+        "No physical board, UART waveform, or fitted BIN/ECU pairing was measured."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/ct1-natural-observation-20261101/ct1-natural-timeout-rearm.ini",
+        "ini_sha256": "C57DCB882F34B1293440031189EC7A3BE700EB1244B443F0D17300FA70A2FDB1",
+        "log": "C:/OpenJ7RefSimProbe/ct1-timeout-rearm-20261101/ct1-natural-timeout-rearm.log",
+        "log_sha256": "2BF1E74D36AFD1DA85F89964A6E2605B5F3B28A3911DFEA4DC1E30779B86DDA0",
+        "project": "C:/OpenJ7RefSimProbe/ct1-timeout-rearm-20261101/openj7_ct1-timeout-rearm.uvproj",
+        "project_sha256": "46F69E4FCB527B6D3E50A9D6F48F061A2EE246646E58B44BAB714E976B88D5EE",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-timeout-rearm-20261101/openj7_ct1-timeout-rearm.uvopt",
+        "project_options_sha256": "A7E819D4312D285B9E0E17AADB51BDF66AEA290C65D639AAD26689AB3C9F5D56",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-timeout-rearm-20261101/ct1-natural-timeout-rearm.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "runner": "Keil µVision 5.38.0 CLI (-j0 -d -tSimulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-07-alternate-snapshot-script-does-not-time-out",
+      "function_id": "MOD00_FN061D",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN061D"
+      ],
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-002",
+        "SPEC-reset-005",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4"
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84",
+          "0x84"
+        ],
+        "first_byte_checkpoints_after_byte": [
+          1000,
+          41000,
+          46000,
+          91000
+        ],
+        "second_byte_injected_after_first_byte_checkpoint": 91000,
+        "second_byte_checkpoints_after_injection": [
+          0,
+          1000,
+          6000
+        ],
+        "debugger_breakpoints": "none"
+      },
+      "observed": {
+        "after_41000_steps": {
+          "IDATA[0x78]": "0x28",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54"
+        },
+        "after_46000_steps": {
+          "IDATA[0x78]": "0x2C",
+          "IEN3": "0x08",
+          "CT1CON": "0x43",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54"
+        },
+        "after_91000_steps_before_second_byte": {
+          "IDATA[0x78]": "0x57",
+          "IEN3": "0x08",
+          "IDATA[0x2F]": "0x01",
+          "S0CON": "0x54",
+          "S0IN": "0xFFFF",
+          "IDATA[0x7E]": "0x01"
+        },
+        "after_second_byte_plus_1000_steps": {
+          "IDATA[0x78]": "0x01",
+          "IEN3": "0x08",
+          "IDATA[0x2F]": "0x05",
+          "S0CON": "0x54",
+          "S0IN": "0xFFFF",
+          "IDATA[0x7E]": "0x02",
+          "XDATA[0xF700]": "0x84"
+        },
+        "after_second_byte_plus_6000_steps": {
+          "IDATA[0x78]": "0x05",
+          "IEN3": "0x08",
+          "IDATA[0x2F]": "0x05",
+          "S0CON": "0x54",
+          "S0IN": "0xFFFF",
+          "IDATA[0x7E]": "0x02",
+          "XDATA[0xF700]": "0x84"
+        }
+      },
+      "coverage": [
+        "This alternate checkpoint/query sequence did not reproduce the timeout seen in DIAG-INTERBYTE-05/06: at 46,000 steps the receive gate remained enabled and RAM_78 was 0x2C.",
+        "At 91,000 steps the second simulator UART byte was consumed and the receive count advanced from one to two. This is not evidence of post-timeout re-arm because the timeout state was absent in this run."
+      ],
+      "limitations": [
+        "The command and snapshot schedule differs from DIAG-INTERBYTE-05/06; the reason for the divergent state is not isolated, so do not infer a physical timeout bound from either T count.",
+        "The simulator VTREG byte is not a physical UART waveform and this vector does not test recovery after REN0 is cleared.",
+        "No physical board, UART waveform, or fitted BIN/ECU pairing was measured."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/ct1-natural-observation-20261101/ct1-natural-post-timeout-byte.ini",
+        "ini_sha256": "8B40C6BA17AEABAAF536DCE8AB3AB35AC15ADEAAB8716D342F015D4EF4807A40",
+        "log": "C:/OpenJ7RefSimProbe/ct1-post-timeout-byte-20261101/ct1-natural-post-timeout-byte.log",
+        "log_sha256": "F9C85D490830DBEF2C111698EF50A91266E8678D9B6ACDB7C692952563568507",
+        "project": "C:/OpenJ7RefSimProbe/ct1-post-timeout-byte-20261101/openj7_ct1-timeout-rearm.uvproj",
+        "project_sha256": "1E5BA2409B45C88BAF7A15B742FEB414D5B89CB651C9EBE89AC37D77A2EF0358",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-post-timeout-byte-20261101/openj7_ct1-timeout-rearm.uvopt",
+        "project_options_sha256": "4EC63A5C5E986004729EDB3BBFBABA185FCE07D1A257DF6DBAB70390993F723B",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-post-timeout-byte-20261101/ct1-natural-post-timeout-byte.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "runner": "Keil µVision 5.38.0 CLI (-j0 -d -tSimulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-08-timeout-byte-remains-pending-with-ren0-clear",
+      "function_id": "MOD00_FN061D",
+      "function_ids": [
+        "MOD07_FN01",
+        "MOD00_FN061D"
+      ],
+      "spec_item": "SPEC-diagnostics-002",
+      "spec_items": [
+        "SPEC-diagnostics-002",
+        "SPEC-reset-005",
+        "SPEC-reset-007",
+        "SPEC-reset-010"
+      ],
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "debugger_state_writes": "none to RAM, SFR, or ports; AIN0=5.0 V is a simulator VTREG input",
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "reference_hex_sha256": "72A4B2F9D41B56C5C5C11B30FFFC50B862C75A874992F9F87C6C5A6FCE28FAB4"
+      },
+      "stimulus": {
+        "first_uart_byte": "0x84",
+        "first_byte_sequence": "same reset-started checkpoint stream as DIAG-INTERBYTE-05 through 45,000 Keil T-steps",
+        "second_uart_byte": "0x84",
+        "second_byte_injected_after_first_byte_steps": 45000,
+        "second_byte_checkpoints_after_injection": [
+          0,
+          1000,
+          6000
+        ],
+        "debugger_breakpoints": "none"
+      },
+      "observed": {
+        "before_second_byte": {
+          "IDATA[0x78]": "0x02",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x2F]": "0x09",
+          "S0CON": "0x44",
+          "S0IN": "0x0000",
+          "IDATA[0x7E]": "0x01",
+          "XDATA[0xF700]": "0x84"
+        },
+        "immediately_after_second_byte": {
+          "S0IN": "0x0084",
+          "IDATA[0x7E]": "0x01",
+          "S0CON": "0x44"
+        },
+        "after_second_byte_plus_1000_steps": {
+          "IEN0": "0xDD",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x02",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x7E]": "0x01",
+          "XDATA[0xF700]": "0x84",
+          "S0CON": "0x44",
+          "S0IN": "0x0084"
+        },
+        "after_second_byte_plus_6000_steps": {
+          "IEN0": "0x9D",
+          "IEN3": "0x00",
+          "CT1CON": "0x4B",
+          "IDATA[0x78]": "0x04",
+          "IDATA[0x2F]": "0x09",
+          "IDATA[0x7E]": "0x01",
+          "XDATA[0xF700]": "0x84",
+          "S0CON": "0x44",
+          "S0IN": "0x0084"
+        }
+      },
+      "coverage": [
+        "After the same detailed gap-edge script as DIAG-INTERBYTE-05, the timeout state is present at 45,000 steps. A second VTREG byte remains pending for the next 6,000 simulator steps while REN0=0, IEN3.3=0, S0CON=0x44, and the receive count/buffer do not advance.",
+        "This confirms no RX acceptance/re-arm in this tested reference-BIN/Keil route after the observed timeout state."
+      ],
+      "limitations": [
+        "The test establishes a simulator-local no-rearm window only; it does not identify a later re-arm path or convert Keil T steps to physical duration.",
+        "A pending S0IN VTREG is not an electrical UART waveform; no physical board or fitted BIN/ECU pairing was measured."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/ct1-natural-observation-20261101/ct1-natural-timeout-recovery-edge.ini",
+        "ini_sha256": "7CF0E30AAD32C0811F1771B9C3470DBA6903C1CBC0B5508A5E4FE98B2FF5CB63",
+        "log": "C:/OpenJ7RefSimProbe/ct1-timeout-recovery-edge-20261101/ct1-natural-timeout-recovery-edge.log",
+        "log_sha256": "54A51BDA6DEF9D1FA8F85C33797CE8B7C319D5B6F8AC659F165B85DB959BD264",
+        "project": "C:/OpenJ7RefSimProbe/ct1-timeout-recovery-edge-20261101/openj7_ct1-gap-edge.uvproj",
+        "project_sha256": "4A7CF8C7A85205AEE44B0BE69F6FA2DD653C4C600FCE5E1D3A078440337A0555",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-timeout-recovery-edge-20261101/openj7_ct1-gap-edge.uvopt",
+        "project_options_sha256": "E084DFAE4CD8D6807118F52C7F045DBC350FAF9BDE77F4AF20C47F60AAB095B1",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-timeout-recovery-edge-20261101/ct1-natural-timeout-recovery-edge.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "runner": "Keil µVision 5.38.0 CLI (-j0 -d -tSimulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-INTERBYTE-09-coarse-trace-replay-is-identical",
+      "function_id": "MOD07_FN01",
+      "spec_item": "SPEC-diagnostics-002",
+      "source": "reference-bin-emulator",
+      "preconditions": {
+        "start": "reset",
+        "configured_clock_mhz": 16,
+        "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+        "compared_reference_trace_id": "DIAG-INTERBYTE-04-reset-started-single-byte-gap-state"
+      },
+      "stimulus": {
+        "uart0_bytes": [
+          "0x84"
+        ],
+        "cumulative_keil_T_steps_after_byte": [
+          1000,
+          11000,
+          31000,
+          81000,
+          181000,
+          1181000
+        ],
+        "comparison": "replayed the same coarse EVAL/checkpoint stream; only output LOG/SLOG paths and project copies differ"
+      },
+      "observed": {
+        "captured_eval_value_pairs_match": 72,
+        "mismatched_pairs": 0,
+        "captured_checkpoint_values_match": true,
+        "serial_output_sha256_match": true
+      },
+      "coverage": [
+        "The earlier sparse trace is repeatable under an identical command/checkpoint stream in the same Keil profile.",
+        "This does not make different checkpoint schedules equivalent: DIAG-INTERBYTE-06 and 07 have different states at nominally comparable cumulative T counts."
+      ],
+      "limitations": [
+        "Replay establishes command-stream repeatability, not that Keil T values represent wall time or that the path matches physical ECU hardware.",
+        "The raw checkpoint set does not include IEN3 or CT1CON before the final snapshot."
+      ],
+      "trace": {
+        "ini": "docs/spec/diagnostics/probes/ct1-natural-observation-20261101/ct1-natural-timeout-replay.ini",
+        "ini_sha256": "14E0CF79202332A20A6B217A57D65A8A8459499AF056642C340691A6CE65EA7D",
+        "log": "C:/OpenJ7RefSimProbe/ct1-timeout-replay-20261101/ct1-timer1-interrupt-status-replay.log",
+        "log_sha256": "FE57BCD000ECECF14A6FAFD25A1A3F55B31EFFD1C7A98242B16F2DC715C390FF",
+        "project": "C:/OpenJ7RefSimProbe/ct1-timeout-replay-20261101/openj7_ct1-timeout-replay.uvproj",
+        "project_sha256": "534EB31D4F3DBC7E7DE7C7FF9B519DC3DA4A6F99B65C60AA37CDA59B28AC576E",
+        "project_options": "C:/OpenJ7RefSimProbe/ct1-timeout-replay-20261101/openj7_ct1-timeout-replay.uvopt",
+        "project_options_sha256": "D81827D7251FD930117707219413B199EB3779902630AC7D8CCD21DCB9E7AD37",
+        "serial_output": "C:/OpenJ7RefSimProbe/ct1-timeout-replay-20261101/serial-timer1-status-replay.slog",
+        "serial_output_sha256": "96A296D224F285C67BEE93C30F8A309157F0DAA35DC5B87E410B78630A09CFC7",
+        "runner": "Keil µVision 5.38.0 CLI (-j0 -d -tSimulator), C509-L, configured clock 16 MHz, exit code 0"
+      }
+    },
+    {
+      "id": "DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01",
+      "function_id": "MOD00_FNE727",
+      "spec_item": "SPEC-diagnostics-010",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+        "expected_snapshot": {
+          "PC": "0xFF00E730",
+          "SP": "0xC3",
+          "PSW": "0x00",
+          "ACC": "0x00",
+          "DPH": "0xF8",
+          "DPL": "0x32",
+          "DPSEL": "0x00",
+          "X:0xF832": "0x00"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249264,
+          "CYCLE": 8,
+          "I_0003": 0,
+          "I_00C4": 48,
+          "I_00C5": 231,
+          "X_F832": 0,
+          "SP": 195,
+          "PSW": 0,
+          "ACC": 0,
+          "DPH": 248,
+          "DPL": 50,
+          "DPSEL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278249264
+            ],
+            "observed": [
+              4278249264
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "matches": true
+          },
+          "DPSEL": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF832": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE727",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                48,
+                231
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                165
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x80"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xE730"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00E730",
+            "CYCLE": 8,
+            "I_0003": 0,
+            "I_00C4": 48,
+            "I_00C5": 231,
+            "X_F832": 0,
+            "SP": 195,
+            "PSW": 0,
+            "ACC": 0,
+            "DPH": 248,
+            "DPL": 50,
+            "DPSEL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00E730 for requested CFG successor None.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "4071A510BF2462335EE1082EE4FA4DB2E2F9E67218BFC679F7DFB3D634F1EF77",
+        "log_sha256": "F098C2D09B55145323E2B9729C986E42FA1A591867296494FA484B4E0550AC40",
+        "project_sha256": "57B6AEFAD5DD34FE60031335FC4767A5CFD4C3007733A23B09FC5447CEDA557B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvopt",
+        "project_options_sha256": "91508C7E3AB64E614443A85C2A98519CA5884F4FA94BEC5C76E9D12F23E60C8D",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.uvproj",
+        "staged_project_sha256": "E1C27C5768286B0C65B8F3EDD51AB99C828125B2E66518CFC340288C40AF0241",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-ZERO-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "4DFE426883F8E489D6820DACAA23F62727FB1DAF65F3302B3F63A3A526A2491F"
+      }
+    },
+    {
+      "id": "DIAG-RAM-MODE-WRITE-ONE-SEEDED-01",
+      "function_id": "MOD00_FNE727",
+      "spec_item": "SPEC-diagnostics-010",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+        "expected_snapshot": {
+          "PC": "0xFF00E730",
+          "SP": "0xC3",
+          "PSW": "0x01",
+          "ACC": "0x01",
+          "DPH": "0xF8",
+          "DPL": "0x32",
+          "DPSEL": "0x00",
+          "X:0xF832": "0x01"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249264,
+          "CYCLE": 8,
+          "I_0003": 1,
+          "I_00C4": 48,
+          "I_00C5": 231,
+          "X_F832": 1,
+          "SP": 195,
+          "PSW": 1,
+          "ACC": 1,
+          "DPH": 248,
+          "DPL": 50,
+          "DPSEL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278249264
+            ],
+            "observed": [
+              4278249264
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "matches": true
+          },
+          "DPSEL": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF832": {
+            "expected": [
+              1
+            ],
+            "observed": [
+              1
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE727",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                1
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                48,
+                231
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                90
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x80"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xE730"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00E730",
+            "CYCLE": 8,
+            "I_0003": 1,
+            "I_00C4": 48,
+            "I_00C5": 231,
+            "X_F832": 1,
+            "SP": 195,
+            "PSW": 1,
+            "ACC": 1,
+            "DPH": 248,
+            "DPL": 50,
+            "DPSEL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00E730 for requested CFG successor None.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "E76C75BCB5A3A9E5C1E4D8DE19DEDEAB72B402C368F72EA7C96687FD29D5D0ED",
+        "log_sha256": "D588E9E73FF1CCE488227E1F8332B8BD035992588B2CB59F4FA8D1E0EE7A9F8E",
+        "project_sha256": "57B6AEFAD5DD34FE60031335FC4767A5CFD4C3007733A23B09FC5447CEDA557B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvopt",
+        "project_options_sha256": "91508C7E3AB64E614443A85C2A98519CA5884F4FA94BEC5C76E9D12F23E60C8D",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.uvproj",
+        "staged_project_sha256": "220E9C723DF262B3E759B0B22BEA311D18F9B94AC1EF28877B1DEEDA93912235",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-ONE-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "93D96523ECEAB0F52BBD4A2294C4167CC601C74C7F949C1C2B422EFF6E9B2800"
+      }
+    },
+    {
+      "id": "DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01",
+      "function_id": "MOD00_FNE727",
+      "spec_item": "SPEC-diagnostics-010",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Debugger-seeded direct entry; bank 0, carry preset, stack frame returns to 0xE730.",
+        "expected_snapshot": {
+          "PC": "0xFF00E730",
+          "SP": "0xC3",
+          "PSW": "0x00",
+          "ACC": "0xA5",
+          "DPH": "0xF8",
+          "DPL": "0x32",
+          "DPSEL": "0x00",
+          "X:0xF832": "0xA5"
+        }
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278249264,
+          "CYCLE": 8,
+          "I_0003": 165,
+          "I_00C4": 48,
+          "I_00C5": 231,
+          "X_F832": 165,
+          "SP": 195,
+          "PSW": 0,
+          "ACC": 165,
+          "DPH": 248,
+          "DPL": 50,
+          "DPSEL": 0
+        },
+        "checkpoints": [],
+        "snapshot_complete": true
+      },
+      "snapshot_validation": {
+        "checks": {
+          "PC": {
+            "expected": [
+              4278249264
+            ],
+            "observed": [
+              4278249264
+            ],
+            "matches": true
+          },
+          "SP": {
+            "expected": [
+              195
+            ],
+            "observed": [
+              195
+            ],
+            "matches": true
+          },
+          "PSW": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "ACC": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          },
+          "DPH": {
+            "expected": [
+              248
+            ],
+            "observed": [
+              248
+            ],
+            "matches": true
+          },
+          "DPL": {
+            "expected": [
+              50
+            ],
+            "observed": [
+              50
+            ],
+            "matches": true
+          },
+          "DPSEL": {
+            "expected": [
+              0
+            ],
+            "observed": [
+              0
+            ],
+            "matches": true
+          },
+          "X:0xF832": {
+            "expected": [
+              165
+            ],
+            "observed": [
+              165
+            ],
+            "matches": true
+          }
+        },
+        "matches": true
+      },
+      "oracle_status": "measured",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": "0xE727",
+        "single_step": 0,
+        "configured_clock_mhz": null,
+        "simulator_analog_inputs": [],
+        "debugger_state_writes": {
+          "set_ram": [
+            {
+              "space": "I",
+              "address": "0x03",
+              "bytes": [
+                165
+              ]
+            },
+            {
+              "space": "I",
+              "address": "0xC4",
+              "bytes": [
+                48,
+                231
+              ]
+            },
+            {
+              "space": "X",
+              "address": "0xF832",
+              "bytes": [
+                255
+              ]
+            }
+          ],
+          "set_sfr": [
+            {
+              "name": "SP",
+              "value": "0xC5"
+            },
+            {
+              "name": "PSW",
+              "value": "0x80"
+            },
+            {
+              "name": "DPSEL",
+              "value": "0x00"
+            },
+            {
+              "name": "ACC",
+              "value": "0x55"
+            }
+          ],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [
+          "0xE730"
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "instruction probe breakpoint",
+          "values": {
+            "PC": "0xFF00E730",
+            "CYCLE": 8,
+            "I_0003": 165,
+            "I_00C4": 48,
+            "I_00C5": 231,
+            "X_F832": 165,
+            "SP": 195,
+            "PSW": 0,
+            "ACC": 165,
+            "DPH": 248,
+            "DPL": 50,
+            "DPSEL": 0
+          }
+        }
+      ],
+      "coverage": [
+        "Simulator snapshot reached PC=0xFF00E730 for requested CFG successor None.",
+        "Debugger-seeded instruction-level oracle only; this does not establish natural subsystem reachability."
+      ],
+      "limitations": [
+        "PC/register/RAM state is debugger-seeded at an instruction boundary; this is not a reset-started system-path test.",
+        "Keil STATES is an approximate simulator count, not ECU wall time."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\j7esa_v0.4.9_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.log",
+        "project": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "EB455C1E0A452ECA093E3129B4BF4E3D813481F29238D3347464DCF620818213",
+        "log_sha256": "127D7CD315E268608B037A9C40AC1DCBE2098F9D7C1C3F21AEB665FBBFEC57E1",
+        "project_sha256": "57B6AEFAD5DD34FE60031335FC4767A5CFD4C3007733A23B09FC5447CEDA557B",
+        "project_options": "C:\\OpenJ7RefSimProbe\\ct1-natural-observation-20261101\\openj7_ct1-natural-observation.uvopt",
+        "project_options_sha256": "91508C7E3AB64E614443A85C2A98519CA5884F4FA94BEC5C76E9D12F23E60C8D",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.uvproj",
+        "staged_project_sha256": "6899DE4A076C4DA991782939615E2ABFBAF5E22C969ACEAF463C5263537B6237",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\diag-mode-write-20261101\\openj7_DIAG-RAM-MODE-WRITE-PATTERN-SEEDED-01.uvopt",
+        "staged_project_options_sha256": "EE0C16CE26FC948807E9102B499D5810992C51A289F150F75E5F8DC524280DE4"
+      }
+    }
+  ]
+}

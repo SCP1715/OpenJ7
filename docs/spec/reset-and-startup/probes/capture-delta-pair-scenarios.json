@@ -1,0 +1,174 @@
+[
+  {
+    "id": "RESET-EX6-CAPTURE-DELTA-FIRST-SAMPLE-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-007",
+    "branch": "no-previous-capture-seeds-baseline-only",
+    "start": "reset",
+    "start_pc": "0x0382",
+    "set_ram": [
+      {"space": "I", "address": "0x26", "bytes": [0]},
+      {"space": "I", "address": "0x28", "bytes": [0]},
+      {"space": "I", "address": "0x36", "bytes": [52, 18]},
+      {"space": "I", "address": "0x38", "bytes": [165, 90]},
+      {"space": "I", "address": "0x1A", "bytes": [239]},
+      {"space": "I", "address": "0x1B", "bytes": [190]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded entry before the EX6 prior-sample gate; verifies baseline seeding without publishing a delta.",
+      "expected_snapshot": {
+        "PC": "0xFF000397", "PSW": "0x18", "I:0x26": "0x04",
+        "I:0x28": "0x00", "I:0x36": "0xEF", "I:0x37": "0xBE",
+        "I:0x38": "0xA5", "I:0x39": "0x5A"
+      }
+    },
+    "breakpoints": ["0x0397"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x26", "length": 1},
+        {"space": "I", "start": "0x28", "length": 1},
+        {"space": "I", "start": "0x36", "length": 4}
+      ]
+    },
+    "notes": [
+      "The entry PC and input state are debugger-seeded; this is not evidence of natural capture timing.",
+      "The simulator is stopped before the following ignition-counter instruction."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CAPTURE-DELTA-POSITIVE-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-007",
+    "branch": "capture-delta-no-low-byte-borrow",
+    "start": "reset",
+    "start_pc": "0x0382",
+    "set_ram": [
+      {"space": "I", "address": "0x26", "bytes": [4]},
+      {"space": "I", "address": "0x28", "bytes": [0]},
+      {"space": "I", "address": "0x36", "bytes": [52, 18]},
+      {"space": "I", "address": "0x38", "bytes": [165, 90]},
+      {"space": "I", "address": "0x1A", "bytes": [68]},
+      {"space": "I", "address": "0x1B", "bytes": [18]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded previous and current CC3 samples 0x1234→0x1244.",
+      "expected_snapshot": {
+        "PC": "0xFF000397", "PSW": "0x18", "I:0x26": "0x04",
+        "I:0x28": "0x40", "I:0x36": "0x44", "I:0x37": "0x12",
+        "I:0x38": "0x10", "I:0x39": "0x00"
+      }
+    },
+    "breakpoints": ["0x0397"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x26", "length": 1},
+        {"space": "I", "start": "0x28", "length": 1},
+        {"space": "I", "start": "0x36", "length": 4}
+      ]
+    },
+    "notes": [
+      "The entry PC and samples are debugger-seeded; this verifies local arithmetic only.",
+      "The valid-sample bit is set only after both delta bytes have been stored."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CAPTURE-DELTA-BORROW-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-007",
+    "branch": "capture-delta-propagates-low-byte-borrow",
+    "start": "reset",
+    "start_pc": "0x0382",
+    "set_ram": [
+      {"space": "I", "address": "0x26", "bytes": [4]},
+      {"space": "I", "address": "0x28", "bytes": [0]},
+      {"space": "I", "address": "0x36", "bytes": [255, 18]},
+      {"space": "I", "address": "0x38", "bytes": [165, 90]},
+      {"space": "I", "address": "0x1A", "bytes": [1]},
+      {"space": "I", "address": "0x1B", "bytes": [19]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded previous and current CC3 samples 0x12FF→0x1301; low-byte borrow must propagate to the high-byte subtraction.",
+      "expected_snapshot": {
+        "PC": "0xFF000397", "PSW": "0x18", "I:0x26": "0x04",
+        "I:0x28": "0x40", "I:0x36": "0x01", "I:0x37": "0x13",
+        "I:0x38": "0x02", "I:0x39": "0x00"
+      }
+    },
+    "breakpoints": ["0x0397"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x26", "length": 1},
+        {"space": "I", "start": "0x28", "length": 1},
+        {"space": "I", "start": "0x36", "length": 4}
+      ]
+    },
+    "notes": [
+      "The entry PC and samples are debugger-seeded; this does not establish event cadence.",
+      "The result checks the 16-bit low-first subtract-with-borrow sequence."
+    ]
+  },
+  {
+    "id": "RESET-EX6-CAPTURE-DELTA-WRAP-SEEDED-01",
+    "function_id": "MOD00_FN0105",
+    "spec_item": "SPEC-reset-007",
+    "branch": "capture-delta-wraps-modulo-65536",
+    "start": "reset",
+    "start_pc": "0x0382",
+    "set_ram": [
+      {"space": "I", "address": "0x26", "bytes": [4]},
+      {"space": "I", "address": "0x28", "bytes": [0]},
+      {"space": "I", "address": "0x36", "bytes": [254, 255]},
+      {"space": "I", "address": "0x38", "bytes": [165, 90]},
+      {"space": "I", "address": "0x1A", "bytes": [3]},
+      {"space": "I", "address": "0x1B", "bytes": [0]}
+    ],
+    "set_sfr": [
+      {"name": "SP", "value": "0xC3"},
+      {"name": "PSW", "value": "0x18"}
+    ],
+    "stimulus": {
+      "profile": "Debugger-seeded previous and current CC3 samples 0xFFFE→0x0003.",
+      "expected_snapshot": {
+        "PC": "0xFF000397", "PSW": "0xD8", "I:0x26": "0x04",
+        "I:0x28": "0x40", "I:0x36": "0x03", "I:0x37": "0x00",
+        "I:0x38": "0x05", "I:0x39": "0x00"
+      }
+    },
+    "breakpoints": ["0x0397"],
+    "snapshot": {
+      "pc": true,
+      "cycle": true,
+      "sfr": ["SP", "PSW", "ACC"],
+      "ram": [
+        {"space": "I", "start": "0x26", "length": 1},
+        {"space": "I", "start": "0x28", "length": 1},
+        {"space": "I", "start": "0x36", "length": 4}
+      ]
+    },
+    "notes": [
+      "The entry PC and samples are debugger-seeded; modulo wrap here is not a timebase calibration.",
+      "The sample delta is interpreted as unsigned modulo 65536."
+    ]
+  }
+]

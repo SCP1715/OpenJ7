@@ -1,0 +1,49 @@
+{
+  "module": "MOD06",
+  "status": "draft",
+  "reference_bin_sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B",
+  "reference_hex_sha256": "E4BB92E8B7D09486CEFEAA3F4BCE2DF4970BAE14DBFBFA687F5561997DC8E920",
+  "reference_bin_vectors": [],
+  "source_oracle_examples_not_run": [
+    {"id": "MOD06-ORACLE-DIV12-01", "input_pair": "0x0003", "expected_pair": "0x0004", "operation": "floor(4*P/3) modulo 65536"},
+    {"id": "MOD06-ORACLE-DIV12-02", "input_pair": "0x000C", "expected_pair": "0x0010", "operation": "floor(4*P/3) modulo 65536"},
+    {"id": "MOD06-ORACLE-DIV12-03", "input_pair": "0xBFFF", "expected_pair": "0xFFFE", "operation": "floor(4*P/3) modulo 65536"},
+    {"id": "MOD06-ORACLE-DIV12-04", "input_pair": "0xC000", "expected_pair": "0x0000", "operation": "floor(4*P/3) modulo 65536"},
+    {"id": "MOD06-ORACLE-DIV12-05", "input_pair": "0xFFFF", "expected_pair": "0x5554", "operation": "floor(4*P/3) modulo 65536"},
+    {
+      "id": "MOD06-ORACLE-EVENT-RECORD-01",
+      "status": "not-run",
+      "scope": "isolated source-oracle for the record-builder continuation after the selected dwell byte is available; no startup/caller reachability claim",
+      "inputs": {
+        "dwell_t": "0x00",
+        "direct_0x54": "0x00",
+        "direct_0x62": "0x8C",
+        "selected_correction_pair": "0x0000",
+        "bit_address_0x53": 0,
+        "bit_address_0x5D": 0,
+        "Options_bit_5": 0,
+        "XDATA_0xFAA6": "0x00",
+        "IDATA_0xAC_to_0xAF": ["0x00", "0x00", "0x00", "0x00"],
+        "CODE_0x5ED0_indices": {"0": "0x11", "26": "0x22", "56": "0x33"},
+        "direct_0x03": "0xA3",
+        "direct_0x01": "0x5C"
+      },
+      "expected": {
+        "intermediate_pair_IDATA_0x44_0x45": "0x0000",
+        "intermediate_pair_XDATA_0xFF58_0xFF59": "0x0000",
+        "XDATA_0xF800": "0x01",
+        "XDATA_0xF801": "0x00",
+        "bit_address_0x3D": 1,
+        "IDATA_0x80_to_0x8F": ["19", "22", "A3", "5C", "37", "33", "A3", "5C", "19", "22", "A3", "5C", "37", "33", "A3", "5C"]
+      },
+      "derivation": "u clamps to 6; 6/6 gives quotient 1 and remainder 0. K=0x8C, so 0x90-K=4; the low branch adjusts each base before row selection, yielding rows 26 and 56. The loop emits the same pair of four-byte records twice."
+    }
+  ],
+  "unrun_dynamic_acceptance": [
+    "reset-started fuel demand through natural writers, duration maps, lower bound and disable gate",
+    "normal, selective-pair and common-start compare paths with RMAP/bank snapshots",
+    "normal and emergency ignition selection through scheduler event slots",
+    "dwell-map lookup through event generation and calibrated output timing",
+    "stop and re-arm followed by the first naturally scheduled event"
+  ]
+}

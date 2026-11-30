@@ -1,0 +1,240 @@
+{
+  "scenarios": [
+    {
+      "id": "RESET-UART-REARM-BELOW-COUNT-14-SEEDED-01",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-010",
+      "branch": "response-counter-increments-to-13-not-14",
+      "start": "reset",
+      "start_pc": "0x067B",
+      "configured_clock_mhz": 16,
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x78", "bytes": [18]},
+        {"space": "I", "address": "0x91", "bytes": [165]},
+        {"space": "I", "address": "0x92", "bytes": [0]},
+        {"space": "I", "address": "0xA8", "bytes": [243]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x40"},
+        {"name": "S0RELL", "value": "0xD0"},
+        {"name": "S0RELH", "value": "0x03"},
+        {"name": "IEN0", "value": "0x00"},
+        {"name": "IEN3", "value": "0x00"},
+        {"name": "TCON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "after-response-counter-test",
+          "breakpoint": "0x06BB",
+          "expected_snapshot": {
+            "PC": "0xFF0006BB",
+            "I:0x2F": "0x02",
+            "I:0x78": "0x13",
+            "I:0x91": "0xA5",
+            "I:0x92": "0x00",
+            "I:0xA8": "0xF3",
+            "S0CON": "0x40",
+            "S0RELL": "0xD0",
+            "S0RELH": "0x03"
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "S0CON", "S0RELL", "S0RELH", "IEN0", "IEN3"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "purpose": "Measure the non-equal response-counter successor without executing an interrupt source.",
+        "limitation": "Debugger-seeded entry at the Timer-1 instruction boundary; this is not a natural RX/TX lifecycle or a wire-timing test."
+      }
+    },
+    {
+      "id": "RESET-UART-REARM-FIRST-COUNT-01-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-010",
+      "branch": "response-counter-equals-14-and-92-advances-to-1",
+      "start": "reset",
+      "start_pc": "0x067B",
+      "configured_clock_mhz": 16,
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x78", "bytes": [19]},
+        {"space": "I", "address": "0x91", "bytes": [165]},
+        {"space": "I", "address": "0x92", "bytes": [0]},
+        {"space": "I", "address": "0xA8", "bytes": [243]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x40"},
+        {"name": "S0RELL", "value": "0xD0"},
+        {"name": "S0RELH", "value": "0x03"},
+        {"name": "IEN0", "value": "0x00"},
+        {"name": "IEN3", "value": "0x00"},
+        {"name": "TCON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "after-first-response-rearm",
+          "breakpoint": "0x06BB",
+          "expected_snapshot": {
+            "PC": "0xFF0006BB",
+            "I:0x2F": "0x02",
+            "I:0x78": "0x00",
+            "I:0x91": "0x00",
+            "I:0x92": "0x01",
+            "I:0xA8": "0xF3",
+            "S0CON": "0x50",
+            "S0RELL": "0xF3",
+            "S0RELH": "0x03"
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "S0CON", "S0RELL", "S0RELH", "IEN0", "IEN3"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "purpose": "Measure the first response re-arm: the incremented response subcounter equals 0x14, then the shared response-state byte changes 0 to 1.",
+        "limitation": "Debugger-seeded entry and state; the vector verifies the local BIN transition, not natural TX completion, HSP ingress, or physical UART timing."
+      }
+    },
+    {
+      "id": "RESET-UART-REARM-NONFIRST-COUNT-01-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-010",
+      "branch": "response-counter-equals-14-and-92-advances-to-2",
+      "start": "reset",
+      "start_pc": "0x067B",
+      "configured_clock_mhz": 16,
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x78", "bytes": [19]},
+        {"space": "I", "address": "0x91", "bytes": [165]},
+        {"space": "I", "address": "0x92", "bytes": [1]},
+        {"space": "I", "address": "0xA8", "bytes": [247]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x40"},
+        {"name": "S0RELL", "value": "0xD0"},
+        {"name": "S0RELH", "value": "0x03"},
+        {"name": "IEN0", "value": "0x00"},
+        {"name": "IEN3", "value": "0x00"},
+        {"name": "TCON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "after-nonfirst-response-completion",
+          "breakpoint": "0x06BB",
+          "expected_snapshot": {
+            "PC": "0xFF0006BB",
+            "I:0x2F": "0x02",
+            "I:0x78": "0x00",
+            "I:0x91": "0xA5",
+            "I:0x92": "0x02",
+            "I:0xA8": "0xF7",
+            "S0CON": "0x40",
+            "S0RELL": "0xD0",
+            "S0RELH": "0x03"
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "S0CON", "S0RELL", "S0RELH", "IEN0", "IEN3"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "purpose": "Measure the response-state successor above 1 and verify that it does not use the first-response divisor-transfer arm.",
+        "limitation": "Debugger-seeded entry and state; no natural exchange or physical UART behavior is inferred."
+      }
+    },
+    {
+      "id": "RESET-UART-REARM-EXPIRY-FA-01-SEEDED",
+      "function_id": "MOD00_FN061D",
+      "spec_item": "SPEC-reset-010",
+      "branch": "response-state-92-reaches-expiry-threshold-fa",
+      "start": "reset",
+      "start_pc": "0x067B",
+      "configured_clock_mhz": 16,
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x78", "bytes": [19]},
+        {"space": "I", "address": "0x91", "bytes": [165]},
+        {"space": "I", "address": "0x92", "bytes": [249]},
+        {"space": "I", "address": "0xA8", "bytes": [247]}
+      ],
+      "set_sfr": [
+        {"name": "SP", "value": "0xC3"},
+        {"name": "PSW", "value": "0x00"},
+        {"name": "S0CON", "value": "0x40"},
+        {"name": "S0RELL", "value": "0xD0"},
+        {"name": "S0RELH", "value": "0x03"},
+        {"name": "IEN0", "value": "0x00"},
+        {"name": "IEN3", "value": "0x00"},
+        {"name": "TCON", "value": "0x00"}
+      ],
+      "checkpoint_sequence": [
+        {
+          "id": "after-protocol-expiry-cleanup",
+          "breakpoint": "0x06BB",
+          "expected_snapshot": {
+            "PC": "0xFF0006BB",
+            "I:0x2F": "0x00",
+            "I:0x78": "0x00",
+            "I:0x91": "0x00",
+            "I:0x92": "0xFA",
+            "I:0xA8": "0xD0",
+            "S0CON": "0x50",
+            "S0RELL": "0xD0",
+            "S0RELH": "0x03"
+          }
+        }
+      ],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["SP", "PSW", "ACC", "S0CON", "S0RELL", "S0RELH", "IEN0", "IEN3"],
+        "ram": [
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x78", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1},
+          {"space": "I", "start": "0x92", "length": 1},
+          {"space": "I", "start": "0xA8", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "purpose": "Measure the 0xF9-to-0xFA protocol-state cleanup boundary and the divisor-shadow reset.",
+        "limitation": "Debugger-seeded entry and state; this is not evidence that protocol expiry occurs naturally or at a measured wall-time."
+      }
+    }
+  ]
+}

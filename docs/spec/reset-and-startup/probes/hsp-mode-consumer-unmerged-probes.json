@@ -1,0 +1,81 @@
+{
+  "schema": "openj7-reference-bin-probe-input/v1",
+  "scenarios": [
+    {
+      "id": "RESET-HSP-MODE-CONSUME-SET-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x45BF",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x26", "bytes": [37]},
+        {"space": "I", "address": "0x91", "bytes": [165]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "ACC", "value": "0x66"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "request-bit-consumed-and-mode-activated",
+        "breakpoint": "0x45CE",
+        "expected_snapshot": {
+          "PC": "0xFF0045CE", "I:0x2F": 2, "I:0x26": 165,
+          "I:0x91": 37, "ACC": 37, "PSW": 1, "SP": 195
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "SP", "ACC"],
+        "ram": [
+          {"space": "I", "start": "0x26", "length": 1},
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN PC 0x45BF",
+        "purpose": "Verify request consumption, high-bit clearing and active-mode flag publication.",
+        "limitation": "The entry PC and RAM state are seeded; natural command arrival, response completion, interrupt ordering and physical HSP are not tested."
+      }
+    },
+    {
+      "id": "RESET-HSP-MODE-CONSUME-NO-REQUEST-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "start": "reset",
+      "start_pc": "0x45BF",
+      "set_ram": [
+        {"space": "I", "address": "0x2F", "bytes": [2]},
+        {"space": "I", "address": "0x26", "bytes": [37]},
+        {"space": "I", "address": "0x91", "bytes": [37]}
+      ],
+      "set_sfr": [
+        {"name": "PSW", "value": "0x00"},
+        {"name": "SP", "value": "0xC3"},
+        {"name": "ACC", "value": "0x66"}
+      ],
+      "checkpoint_sequence": [{
+        "id": "completed-response-without-request-preserves-mode",
+        "breakpoint": "0x45CE",
+        "expected_snapshot": {
+          "PC": "0xFF0045CE", "I:0x2F": 2, "I:0x26": 37,
+          "I:0x91": 37, "ACC": 37, "PSW": 1, "SP": 195
+        }
+      }],
+      "snapshot": {
+        "pc": true, "cycle": true, "sfr": ["PSW", "SP", "ACC"],
+        "ram": [
+          {"space": "I", "start": "0x26", "length": 1},
+          {"space": "I", "start": "0x2F", "length": 1},
+          {"space": "I", "start": "0x91", "length": 1}
+        ]
+      },
+      "stimulus": {
+        "profile": "Keil C509-L; debugger-seeded entry at reference-BIN PC 0x45BF",
+        "purpose": "Verify that completion without a pending request preserves both the request and active-mode byte.",
+        "limitation": "The entry PC and RAM state are seeded; no natural UART/session timing is tested."
+      }
+    }
+  ]
+}

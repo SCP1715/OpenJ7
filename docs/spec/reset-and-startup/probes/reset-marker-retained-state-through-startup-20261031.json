@@ -1,0 +1,43 @@
+{
+  "id": "RESET-MARKER-RETAINED-STATE-THROUGH-STARTUP-20261031",
+  "function_id": "MOD00_FNDF24",
+  "spec_item": "SPEC-reset-019",
+  "start": "reset",
+  "set_ram": [
+    {
+      "space": "X",
+      "address": "0xF8C2",
+      "bytes": [85]
+    },
+    {
+      "space": "I",
+      "address": "0x00",
+      "bytes": [45]
+    },
+    {
+      "space": "I",
+      "address": "0x2D",
+      "bytes": [255]
+    }
+  ],
+  "checkpoint_sequence": [
+    { "id": "before-marker-read", "breakpoint": "0x1951" },
+    { "id": "before-marker-branch", "breakpoint": "0x1957" },
+    { "id": "marker-match-target", "breakpoint": "0x1968" },
+    { "id": "before-indirect-store", "breakpoint": "0x196F" },
+    { "id": "after-indirect-store", "breakpoint": "0x1970" }
+  ],
+  "snapshot": {
+    "pc": true,
+    "cycle": true,
+    "ram": [
+      { "space": "I", "start": "0x00", "length": 1 },
+      { "space": "I", "start": "0x2D", "length": 1 },
+      { "space": "I", "start": "0xAB", "length": 1 },
+      { "space": "X", "start": "0xF8C2", "length": 1 },
+      { "space": "X", "start": "0xF9C2", "length": 1 }
+    ],
+    "sfr": ["PSW", "SP"]
+  },
+  "purpose": "Check whether debugger-seeded marker and bank-0 R0 survive the reset startup prelude until the marker branch, then verify the indirect clear target. This is not proof of a naturally occurring warm-reset lifecycle or board behavior."
+}

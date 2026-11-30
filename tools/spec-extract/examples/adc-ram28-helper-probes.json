@@ -1,0 +1,124 @@
+{
+  "scenarios": [
+    {
+      "id": "ADC-READ-HELPER-CLEAR-BIT-SEEDED",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xAE83",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [255] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка очистки бита RAM_28.3 в начале общего ADC-helper",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-JBC-RETRY-SET-SEEDED",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xAE90",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [255] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная JBC-проба общего ADC-helper при установленном RAM_28.3",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "ADC-READ-HELPER-JBC-ACCEPT-CLEAR-SEEDED",
+      "function_id": "MOD00_FNAE83",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xAE90",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [247] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная JBC-проба общего ADC-helper при очищенном RAM_28.3",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "ADC-SELECTOR2-HELPER-CLEAR-BIT-SEEDED",
+      "function_id": "MOD00_FNDCD7",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xDCD7",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [255] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная проверка очистки RAM_28.3 в начале selector-2 ADC-helper",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "ADC-SELECTOR2-HELPER-JBC-RETRY-SET-SEEDED",
+      "function_id": "MOD00_FNDCD7",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xDCE7",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [255] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная JBC-проба selector-2 ADC-helper при установленном RAM_28.3",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    },
+    {
+      "id": "ADC-SELECTOR2-HELPER-JBC-ACCEPT-CLEAR-SEEDED",
+      "function_id": "MOD00_FNDCD7",
+      "spec_item": "SPEC-sensors-013",
+      "start": "reset",
+      "start_pc": "0xDCE7",
+      "single_step": 1,
+      "set_ram": [
+        { "space": "D", "address": "0x28", "bytes": [247] }
+      ],
+      "stimulus": {
+        "interpretation": "изолированная JBC-проба selector-2 ADC-helper при очищенном RAM_28.3",
+        "expected_snapshot": { "D:0x28": 247 }
+      },
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "ram": [{ "space": "D", "start": "0x28", "length": 1 }]
+      }
+    }
+  ]
+}

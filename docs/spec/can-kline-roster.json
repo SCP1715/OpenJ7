@@ -1,0 +1,424 @@
+{
+  "schema": "openj7-can-kline-roster/v1",
+  "date": "2026-11-03",
+  "selected_workstream": "K-line diagnostic protocol",
+  "scope_note": "This roster covers the pending K-line/diagnostic call-graph subtree only. No CAN-specific CFG module or source symbol was identified in the pinned J7ESA source scan; CAN is not inferred from K-line support.",
+  "candidate_comparison": {
+    "eeprom": "0 additional CFG functions identified; the source snapshot contains an EEPROM map note but no separately assigned EEPROM CFG subtree.",
+    "can": "0 CAN-specific CFG functions identified in the current module assignment/source-symbol scan.",
+    "kline_diagnostics": 32,
+    "error_handling_helper": 1,
+    "selection_reason": "The 33 pending functions have the largest evidence-backed roster among the requested remaining areas. The single explicit diagnostic-error helper is included as a separate one-function subpackage."
+  },
+  "split": true,
+  "total_functions": 33,
+  "category_counts": {
+    "A-core": 33,
+    "A-helper": 0,
+    "B": 0,
+    "C": 0
+  },
+  "subpackages": [
+    {
+      "id": "kline-protocol-subtree",
+      "count": 10,
+      "basis": "CFG call-graph membership under the existing diagnostic protocol root; includes one shared caller.",
+      "function_ids": [
+        "MOD00_FNCD10",
+        "MOD00_FNCD27",
+        "MOD00_FNCD4B",
+        "MOD00_FNCDA1",
+        "MOD00_FNCDC9",
+        "MOD00_FNCDE8",
+        "MOD00_FNCE33",
+        "MOD00_FNCFEF",
+        "MOD00_FND01D",
+        "MOD00_FND8E0"
+      ]
+    },
+    {
+      "id": "kline-response-consumers",
+      "count": 14,
+      "basis": "CFG call-graph response-buffer and response-parent relationships.",
+      "function_ids": [
+        "MOD00_FND1FB",
+        "MOD00_FND20C",
+        "MOD00_FND321",
+        "MOD00_FND365",
+        "MOD00_FND676",
+        "MOD00_FND6B9",
+        "MOD00_FND6FC",
+        "MOD00_FND73B",
+        "MOD00_FND77E",
+        "MOD00_FND7C5",
+        "MOD00_FND7F8",
+        "MOD00_FND82D",
+        "MOD00_FND881",
+        "MOD00_FNDA2D"
+      ]
+    },
+    {
+      "id": "kline-command-parser",
+      "count": 7,
+      "basis": "CFG call-graph command-parser subtree.",
+      "function_ids": [
+        "MOD00_FNDB94",
+        "MOD00_FNDBC1",
+        "MOD00_FNDBEE",
+        "MOD00_FNDC20",
+        "MOD00_FNDC52",
+        "MOD00_FNDC7F",
+        "MOD00_FNDCAC"
+      ]
+    },
+    {
+      "id": "kline-dispatch-entry",
+      "count": 1,
+      "basis": "All direct callers are assigned to the diagnostics protocol path.",
+      "function_ids": [
+        "MOD00_FNC049"
+      ]
+    },
+    {
+      "id": "diagnostic-error-helper",
+      "count": 1,
+      "basis": "CFG call-graph diagnostic-error-helper parent relationship.",
+      "function_ids": [
+        "MOD00_FND04E"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "function_id": "MOD00_FNC049",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-dispatch-entry",
+      "status": "closed_SPEC-diagnostics-059"
+    },
+    {
+      "function_id": "MOD00_FNCD10",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-060"
+    },
+    {
+      "function_id": "MOD00_FNCD27",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-061"
+    },
+    {
+      "function_id": "MOD00_FNCD4B",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-062"
+    },
+    {
+      "function_id": "MOD00_FNCDA1",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-063"
+    },
+    {
+      "function_id": "MOD00_FNCDC9",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-064"
+    },
+    {
+      "function_id": "MOD00_FNCDE8",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-053"
+    },
+    {
+      "function_id": "MOD00_FNCE33",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-054"
+    },
+    {
+      "function_id": "MOD00_FNCFEF",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-046"
+    },
+    {
+      "function_id": "MOD00_FND01D",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-065"
+    },
+    {
+      "function_id": "MOD00_FND04E",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "diagnostic-error-helper",
+      "status": "closed_SPEC-diagnostics-066"
+    },
+    {
+      "function_id": "MOD00_FND1FB",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-067"
+    },
+    {
+      "function_id": "MOD00_FND20C",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-068"
+    },
+    {
+      "function_id": "MOD00_FND321",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-069"
+    },
+    {
+      "function_id": "MOD00_FND365",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-070"
+    },
+    {
+      "function_id": "MOD00_FND676",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-055"
+    },
+    {
+      "function_id": "MOD00_FND6B9",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-056"
+    },
+    {
+      "function_id": "MOD00_FND6FC",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-057"
+    },
+    {
+      "function_id": "MOD00_FND73B",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-058"
+    },
+    {
+      "function_id": "MOD00_FND77E",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-071"
+    },
+    {
+      "function_id": "MOD00_FND7C5",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-072"
+    },
+    {
+      "function_id": "MOD00_FND7F8",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-073"
+    },
+    {
+      "function_id": "MOD00_FND82D",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-074"
+    },
+    {
+      "function_id": "MOD00_FND881",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-075"
+    },
+    {
+      "function_id": "MOD00_FND8E0",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-protocol-subtree",
+      "status": "closed_SPEC-diagnostics-076"
+    },
+    {
+      "function_id": "MOD00_FNDA2D",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-response-consumers",
+      "status": "closed_SPEC-diagnostics-077"
+    },
+    {
+      "function_id": "MOD00_FNDB94",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-047"
+    },
+    {
+      "function_id": "MOD00_FNDBC1",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-048"
+    },
+    {
+      "function_id": "MOD00_FNDBEE",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-049"
+    },
+    {
+      "function_id": "MOD00_FNDC20",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-050"
+    },
+    {
+      "function_id": "MOD00_FNDC52",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-051"
+    },
+    {
+      "function_id": "MOD00_FNDC7F",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-052"
+    },
+    {
+      "function_id": "MOD00_FNDCAC",
+      "category": "A-core",
+      "module_assignment": [
+        "diagnostics"
+      ],
+      "subpackage": "kline-command-parser",
+      "status": "closed_SPEC-diagnostics-078"
+    }
+  ],
+  "first_batch_target": {
+    "closed_functions_minimum": 5,
+    "closed_functions_goal": 8,
+    "draft_at_iteration_end": 0,
+    "current_closed": 33
+  },
+  "status": "reviewed",
+  "completion": {
+    "closed": 33,
+    "pending": 0,
+    "draft": 0,
+    "new_spec_ids": [
+      "SPEC-diagnostics-059",
+      "SPEC-diagnostics-060",
+      "SPEC-diagnostics-061",
+      "SPEC-diagnostics-062",
+      "SPEC-diagnostics-063",
+      "SPEC-diagnostics-064",
+      "SPEC-diagnostics-065",
+      "SPEC-diagnostics-066",
+      "SPEC-diagnostics-067",
+      "SPEC-diagnostics-068",
+      "SPEC-diagnostics-069",
+      "SPEC-diagnostics-070",
+      "SPEC-diagnostics-071",
+      "SPEC-diagnostics-072",
+      "SPEC-diagnostics-073",
+      "SPEC-diagnostics-074",
+      "SPEC-diagnostics-075",
+      "SPEC-diagnostics-076",
+      "SPEC-diagnostics-077",
+      "SPEC-diagnostics-078"
+    ]
+  }
+}

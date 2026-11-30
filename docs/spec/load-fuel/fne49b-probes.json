@@ -1,0 +1,249 @@
+{
+  "schema": "openj7-load-fuel-probes/v1",
+  "scenarios": [
+    {
+      "id": "LOAD-DAD-ADD-FIELD-DECREASE-BELOW-THRESHOLD-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [240, 0] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 100] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [
+          { "space": "X", "start": "0xF981", "length": 4 },
+          { "space": "D", "start": "0x0041", "length": 1 },
+          { "space": "D", "start": "0x0047", "length": 2 },
+          { "space": "D", "start": "0x004E", "length": 1 },
+          { "space": "D", "start": "0x0058", "length": 1 }
+        ]
+      },
+      "stimulus": {
+        "interpretation": "Previous pressure 0x0100, current 0x00F0; decreasing difference is below CODE[0x5F1D], so the retained pair is multiplied by CODE[0x5F1F] in Q8.",
+        "expected_snapshot": {
+          "PC": "0xFF00E4F0",
+          "X:0xF981": "0x3C",
+          "X:0xF982": "0x5A",
+          "X:0xF983": "0xF0",
+          "X:0xF984": "0x00"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-DECREASE-AT-THRESHOLD-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [255, 10] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 16] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 100] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "A decrease exactly equal to the raw 0x0501 threshold produces the intermediate delta-minus-one 0x0500, so the retained pair is attenuated rather than cleared.",
+        "expected_snapshot": {
+          "PC": "0xFF00E4F0",
+          "X:0xF981": "0x3C",
+          "X:0xF982": "0x5A",
+          "X:0xF983": "0xFF",
+          "X:0xF984": "0x0A"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-DECREASE-THRESHOLD-PLUS-ONE-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [254, 10] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 16] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "Previous pressure 0x1000, current 0x0AFE; pressure decrease is 0x0502, one above the 0x0501 threshold, and clears the retained pair.",
+        "expected_snapshot": {
+          "PC": "0xFF00E4F9",
+          "X:0xF981": "0x00",
+          "X:0xF982": "0x00",
+          "X:0xF983": "0xFE",
+          "X:0xF984": "0x0A"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-INCREASE-SMALL-ALT-COEFFICIENT-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [16, 1] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [1] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 100] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "A small positive pressure step with RAM[0x41] nonzero bypasses the retained-pair update; the existing 0x6400 value remains unchanged.",
+        "expected_snapshot": {
+          "PC": "0xFF00E57A",
+          "X:0xF981": "0x00",
+          "X:0xF982": "0x64",
+          "X:0xF983": "0x10",
+          "X:0xF984": "0x01"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-INCREASE-AT-THRESHOLD-CALCULATED-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [138, 2] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 0] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF89A", "bytes": [236] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "At positive delta 0x028A, execution enters the calculated path; table factors 0xBE, 0xC2, and 0xF8 yield the Q8 result 0x0161, above the prior 0x0100 pair.",
+        "expected_snapshot": {
+          "PC": "0xFF00E57A",
+          "X:0xF981": "0x61",
+          "X:0xF982": "0x01",
+          "X:0xF983": "0x8A",
+          "X:0xF984": "0x02"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-INCREASE-AT-THRESHOLD-CLAMP-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [138, 2] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [0] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 0] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "At positive delta 0x028A, the calculated increase becomes zero with the zero RPM multiplier, falls below the prior 0x0100 pair, and takes the 0xF4 attenuation route.",
+        "expected_snapshot": {
+          "PC": "0xFF00E57A",
+          "X:0xF981": "0xF4",
+          "X:0xF982": "0x00",
+          "X:0xF983": "0x8A",
+          "X:0xF984": "0x02"
+        }
+      }
+    },
+    {
+      "id": "LOAD-DAD-ADD-FIELD-ZERO-DELTA-DEFAULT-COEFFICIENT-01",
+      "function_id": "MOD00_FNE49B",
+      "spec_item": "SPEC-load-015",
+      "start": "reset",
+      "start_pc": "0xE49B",
+      "set_ram": [
+        { "space": "D", "address": "0x47", "bytes": [0, 1] },
+        { "space": "D", "address": "0x4E", "bytes": [0] },
+        { "space": "D", "address": "0x58", "bytes": [7] },
+        { "space": "D", "address": "0x41", "bytes": [0] },
+        { "space": "X", "address": "0xF983", "bytes": [0, 1] },
+        { "space": "X", "address": "0xF981", "bytes": [0, 100] },
+        { "space": "X", "address": "0xF89A", "bytes": [0] }
+      ],
+      "set_sfr": [{ "name": "PSW", "value": "0x00" }],
+      "breakpoints": ["0xE4F0", "0xE4F9", "0xE57A"],
+      "snapshot": {
+        "pc": true,
+        "cycle": true,
+        "sfr": ["ACC", "B", "PSW", "DPL", "DPH"],
+        "ram": [{ "space": "X", "start": "0xF981", "length": 4 }]
+      },
+      "stimulus": {
+        "interpretation": "With unchanged pressure, RAM[0x41]=0 selects CODE[0x5F1F]; the retained 0x6400 pair is multiplied by Q8 factor 0xE7.",
+        "expected_snapshot": {
+          "PC": "0xFF00E57A",
+          "X:0xF981": "0x3C",
+          "X:0xF982": "0x5A",
+          "X:0xF983": "0x00",
+          "X:0xF984": "0x01"
+        }
+      }
+    }
+  ]
+}

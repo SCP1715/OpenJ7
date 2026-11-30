@@ -1,0 +1,256 @@
+{
+  "schema": "openj7-generated-vectors/v1",
+  "module_id": "UNASSIGNED",
+  "oracle_kind": "reference-bin-emulator-only",
+  "reference_image": {
+    "path": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\j7esa_v0.4.9.bin",
+    "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+  },
+  "vectors": [
+    {
+      "id": "RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01",
+      "function_id": "MOD00_FNDF24",
+      "spec_item": "SPEC-reset-007",
+      "branch": null,
+      "source": "reference-bin-emulator",
+      "reference_image": {
+        "sha256": "64F8E9430E3B0063A4924A96699F10C58A6428F81C8F0CE8F2A009A46B606C7B"
+      },
+      "stimulus": {
+        "profile": "Reset-started Keil C509-L reference-BIN execution at CLOCK(16000000), with simulator VTREG AIN0=5.0 V and no debugger RAM/SFR/port writes.",
+        "purpose": "Observe the same-session Timer-1 ISR write of RAM_29.0 and the common-startup/mainline consumer immediately before it clears the latch.",
+        "limitation": "AIN0 is an uncalibrated simulator input, not a physical battery voltage or board mapping; this local producer/consumer route does not establish all-path stack high-water or hardware timing."
+      },
+      "snapshot_policy": "Only requested simulator fields are recorded; omitted state is unknown.",
+      "emulator_run": {
+        "exit_code": 0,
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.log"
+      },
+      "snapshot_after": {
+        "values": {
+          "PC": 4278191695,
+          "CYCLE": 18573507,
+          "I_0029": 1,
+          "I_0046": 20,
+          "I_0064": 0,
+          "I_0065": 124,
+          "I_00C8": 192,
+          "I_00C9": 0,
+          "I_00CA": 3,
+          "I_00CB": 10,
+          "I_00CC": 248,
+          "I_00CD": 0,
+          "I_00CE": 0,
+          "I_00CF": 0,
+          "SP": 205,
+          "PSW": 0,
+          "DPL": 10,
+          "DPH": 248,
+          "IEN0": 157,
+          "IEN1": 64,
+          "TCON": 69,
+          "TL1": 216,
+          "TH1": 250,
+          "WDTREL": 226
+        },
+        "checkpoints": [
+          {
+            "id": "timer1-latch-writer-post-setb",
+            "values": {
+              "PC": 4278191695,
+              "CYCLE": 18519986,
+              "I_0029": 1,
+              "I_0046": 20,
+              "I_0064": 0,
+              "I_0065": 125,
+              "I_00C8": 192,
+              "I_00C9": 0,
+              "I_00CA": 3,
+              "I_00CB": 10,
+              "I_00CC": 248,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "I_00CF": 0,
+              "SP": 205,
+              "PSW": 0,
+              "DPL": 10,
+              "DPH": 248,
+              "IEN0": 157,
+              "IEN1": 64,
+              "TCON": 69,
+              "TL1": 216,
+              "TH1": 250,
+              "WDTREL": 226
+            }
+          },
+          {
+            "id": "foreground-latch-consumer-pre-clear",
+            "values": {
+              "PC": 4278191695,
+              "CYCLE": 18573507,
+              "I_0029": 1,
+              "I_0046": 20,
+              "I_0064": 0,
+              "I_0065": 124,
+              "I_00C8": 192,
+              "I_00C9": 0,
+              "I_00CA": 3,
+              "I_00CB": 10,
+              "I_00CC": 248,
+              "I_00CD": 0,
+              "I_00CE": 0,
+              "I_00CF": 0,
+              "SP": 205,
+              "PSW": 0,
+              "DPL": 10,
+              "DPH": 248,
+              "IEN0": 157,
+              "IEN1": 64,
+              "TCON": 69,
+              "TL1": 216,
+              "TH1": 250,
+              "WDTREL": 226
+            }
+          }
+        ],
+        "snapshot_complete": true
+      },
+      "checkpoint_validation": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "checkpoints": [
+          {
+            "id": "timer1-latch-writer-post-setb",
+            "expected_pc": "0x064F",
+            "observed_pc": "0x064F",
+            "matches": true
+          },
+          {
+            "id": "foreground-latch-consumer-pre-clear",
+            "expected_pc": "0x2130",
+            "observed_pc": "0x064F",
+            "matches": false
+          }
+        ],
+        "matches": false
+      },
+      "oracle_status": "checkpoint-mismatch",
+      "preconditions": {
+        "start": "reset",
+        "start_pc": null,
+        "single_step": 0,
+        "configured_clock_mhz": 16,
+        "simulator_analog_inputs": [
+          {
+            "name": "AIN0",
+            "value": 5.0
+          }
+        ],
+        "debugger_state_writes": {
+          "set_ram": [],
+          "set_sfr": [],
+          "set_port": [],
+          "checkpoint_actions": []
+        },
+        "checkpoint_control_actions": [],
+        "breakpoints": [],
+        "checkpoint_sequence": [
+          {
+            "id": "timer1-latch-writer-post-setb",
+            "breakpoint": "0x064F"
+          },
+          {
+            "id": "foreground-latch-consumer-pre-clear",
+            "breakpoint": "0x2130"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "checkpoint": "timer1-latch-writer-post-setb",
+          "values": {
+            "PC": "0xFF00064F",
+            "CYCLE": 18519986,
+            "I_0029": 1,
+            "I_0046": 20,
+            "I_0064": 0,
+            "I_0065": 125,
+            "I_00C8": 192,
+            "I_00C9": 0,
+            "I_00CA": 3,
+            "I_00CB": 10,
+            "I_00CC": 248,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "I_00CF": 0,
+            "SP": 205,
+            "PSW": 0,
+            "DPL": 10,
+            "DPH": 248,
+            "IEN0": 157,
+            "IEN1": 64,
+            "TCON": 69,
+            "TL1": 216,
+            "TH1": 250,
+            "WDTREL": 226
+          }
+        },
+        {
+          "checkpoint": "foreground-latch-consumer-pre-clear",
+          "values": {
+            "PC": "0xFF00064F",
+            "CYCLE": 18573507,
+            "I_0029": 1,
+            "I_0046": 20,
+            "I_0064": 0,
+            "I_0065": 124,
+            "I_00C8": 192,
+            "I_00C9": 0,
+            "I_00CA": 3,
+            "I_00CB": 10,
+            "I_00CC": 248,
+            "I_00CD": 0,
+            "I_00CE": 0,
+            "I_00CF": 0,
+            "SP": 205,
+            "PSW": 0,
+            "DPL": 10,
+            "DPH": 248,
+            "IEN0": 157,
+            "IEN1": 64,
+            "TCON": 69,
+            "TL1": 216,
+            "TH1": 250,
+            "WDTREL": 226
+          }
+        }
+      ],
+      "coverage": [
+        "Reset-started run matched all 2 requested PC checkpoints.",
+        "The approximate Keil STATES counter and selected RAM/SFR values are retained at each checkpoint."
+      ],
+      "limitations": [
+        "Configured analog VTREG values are simulator stimuli, not calibrated sensor/battery voltages or identified board signals; the result does not qualify physical startup behavior.",
+        "Keil STATES is approximate and is not converted to milliseconds without a qualified clock/timer model."
+      ],
+      "trace": {
+        "ini": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.ini",
+        "log": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\j7esa_v0.4.9_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.log",
+        "project": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvproj",
+        "runner": "Keil µVision CLI (-j0 -d -t Simulator); exit code 0",
+        "ini_sha256": "963BD45EBE2DEA252615B49F4E6880E765F3963563203C09F9F7B3ADB37F9FEE",
+        "log_sha256": "FDF36422FCB2A77F85E271DE46FAD2F37C633F8298C9C922659077891BEFC479",
+        "project_sha256": "5C7609DC3C6EEFB884DF9F60D4DDA02D25F761A2CDE50ED118E617C0F6118293",
+        "project_options": "C:\\Users\\Милка с Басей\\Desktop\\прошивОчка\\для нейронки\\build\\diagnostics\\OpenJ7\\docs\\spec\\_generated\\emu-runs\\reset-helper-smoke-20261031\\openj7_reset-helper-smoke.uvopt",
+        "project_options_sha256": "278E22602A10B011B5201B8B09F990EF19A56C3EC314F12711C49F8F5AC76D79",
+        "staged_project": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.uvproj",
+        "staged_project_sha256": "406AEF9CC88FAB26E78A666A258BBE257F39047A6A75601FC0F22A96BB668FC5",
+        "staged_project_options": "C:\\OpenJ7RefSimProbe\\openj7_phase1_tooling\\openj7_RESET-TIMER-LATCH-AIN0-5V-WRITER-CONSUMER-01.uvopt",
+        "staged_project_options_sha256": "E3658FE8AB412E8DB4E139A18D13E62E8AEF589B40DA3CC049017EC04A7DEE22"
+      }
+    }
+  ],
+  "count": 1,
+  "status": "incomplete"
+}
