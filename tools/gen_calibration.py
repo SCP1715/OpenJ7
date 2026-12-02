@@ -165,6 +165,9 @@ def generate_header(arrays: list[dict[str, Any]],
         "#ifndef OPENJ7_CALIBRATION_DATA_H",
         "#define OPENJ7_CALIBRATION_DATA_H",
         "",
+        "#if defined(OPENJ7_FIXED_LAYOUT)",
+        '#include "calibration_fixed.h"',
+        "#else",
         '#include "common.h"',
         "",
         "#if defined(__SDCC)",
@@ -199,7 +202,8 @@ def generate_header(arrays: list[dict[str, Any]],
             f"extern OPENJ7_CALIBRATION_ROM const {item['c_type']} "
             f"{item['symbol']}[{item['symbol']}_COUNT];"
         )
-    lines.extend(["", "#endif /* OPENJ7_CALIBRATION_DATA_H */", ""])
+    lines.extend(["", "#endif /* !OPENJ7_FIXED_LAYOUT */",
+                  "#endif /* OPENJ7_CALIBRATION_DATA_H */", ""])
     return "\n".join(lines)
 
 
@@ -222,6 +226,7 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
     lines = [
         '#include "calibration_data.h"',
         "",
+        "#if !defined(OPENJ7_FIXED_LAYOUT)",
         "/* Данные извлечены без изменения raw-ячеек из закреплённого образа.",
         f" * J7ESA BIN SHA-256: {bin_sha}.",
         f" * J7ESA .j7 SHA-256: {j7_sha}.",
@@ -246,6 +251,12 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
             f"OPENJ7_CALIBRATION_ROM const {item['c_type']} "
             f"{item['symbol']}[{item['symbol']}_COUNT] = {{",
         ])
+        if item["symbol"] == "Map_Ignition_Dwell_Paired_16x16":
+            lines.extend([
+                "#if defined(ROTARY_ENGINE)",
+                '#include "../calibration_data/rpd_trailing_delay.inc"',
+                "#else",
+            ])
         values = [format_value(value, item["c_type"])
                   for value in item["values"]]
         if item["symbol"] == "Map_Rpm_Quantizer_256":
@@ -256,12 +267,47 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
             lines.append("    " + ", ".join(values[offset:offset + 12]) + ",")
         if item["symbol"] == "Map_Rpm_Quantizer_256":
             lines.append("#endif")
+        if item["symbol"] == "Map_Ignition_Dwell_Paired_16x16":
+            lines.append("#endif")
         lines.append("};")
         if compile_flag:
             lines.append("#endif")
     for item in custom_arrays:
         variants = item.get("values_by_cylinder_count")
         if variants:
+            if item["symbol"] == "Map_Firing_Order":
+                lines.extend(["", "#if defined(OPENJ7_8_CYLINDERS)"])
+                branch_values = variants["8"]
+                lines.extend([
+                    f"/* {item['name']}; порядок задаётся номерами цилиндров. */",
+                    f"OPENJ7_CALIBRATION_ROM const {item['c_type']} "
+                    f"{item['symbol']}[{item['symbol']}_COUNT] = {{",
+                ])
+                for offset in range(0, len(branch_values), 12):
+                    lines.append("    " + ", ".join(
+                        format_value(value, item["c_type"])
+                        for value in branch_values[offset:offset + 12]) + ",")
+                lines.extend(["};", "#elif defined(ROTARY_ENGINE)"])
+                lines.extend([
+                    f"/* {item['name']}; каналы для профиля РПД. */",
+                    f"OPENJ7_CALIBRATION_ROM const {item['c_type']} "
+                    f"{item['symbol']}[{item['symbol']}_COUNT] = {{",
+                    "    1u, 2u, 3u, 4u,",
+                    "};",
+                    "#else",
+                ])
+                branch_values = variants["4"]
+                lines.extend([
+                    f"/* {item['name']}; порядок задаётся номерами цилиндров. */",
+                    f"OPENJ7_CALIBRATION_ROM const {item['c_type']} "
+                    f"{item['symbol']}[{item['symbol']}_COUNT] = {{",
+                ])
+                for offset in range(0, len(branch_values), 12):
+                    lines.append("    " + ", ".join(
+                        format_value(value, item["c_type"])
+                        for value in branch_values[offset:offset + 12]) + ",")
+                lines.extend(["};", "#endif"])
+                continue
             for cylinder_count in (8, 4):
                 lines.extend(["", "#if defined(OPENJ7_8_CYLINDERS)"
                               if cylinder_count == 8 else "#else"])
@@ -289,7 +335,7 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
         for offset in range(0, len(values), 12):
             lines.append("    " + ", ".join(values[offset:offset + 12]) + ",")
         lines.append("};")
-    lines.append("")
+    lines.extend(["#endif /* !OPENJ7_FIXED_LAYOUT */", ""])
     return "\n".join(lines)
 
 

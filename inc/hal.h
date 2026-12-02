@@ -53,7 +53,20 @@ void HAL_Watchdog_Feed(void);
 extern OPENJ7_XDATA volatile uint8_t g_hal_saved_lambda_threshold_mode;
 void HAL_Powerdown_Store_Checksum(uint8_t run_seconds);
 void HAL_Powerdown_Delay_Sample_Interval(void);
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+/* Fixed-layout встраивает эти три записи и убирает отдельный CALL/RET. */
+__sfr __at (0xC1) HAL_CCEN;
+__sfr __at (0xC4) HAL_CC4EN;
+__sfr __at (0xB1) HAL_SYSCON;
+#define HAL_Powerdown_Begin_Final_Wait() \
+    do { \
+        HAL_CCEN = 0u; \
+        HAL_CC4EN = 0u; \
+        HAL_SYSCON = 0u; \
+    } while (0)
+#else
 void HAL_Powerdown_Begin_Final_Wait(void);
+#endif
 void HAL_Powerdown_Abort_To_Run(void);
 void HAL_Powerdown_Enter_Final(void);
 

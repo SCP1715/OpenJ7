@@ -795,6 +795,7 @@ OPENJ7_CALIBRATION_ROM const uint8_t Map_PCN_Throttle_16x16[Map_PCN_Throttle_16x
 };
 
 #if defined(OPENJ7_LARGE_PCN_MAPS)
+
 /* Поправка ЦН 32х16 по дросселю; .j7 0x00007CF7; BIN CODE[0x7CF7]; 32x16; uint8_t. */
 OPENJ7_CALIBRATION_ROM const uint8_t Map_PCN_Throttle_32x16[Map_PCN_Throttle_32x16_COUNT] = {
     0x8Bu, 0x8Bu, 0x8Bu, 0x8Cu, 0x8Cu, 0x93u, 0x91u, 0x99u, 0x9Du, 0x9Eu, 0xC2u, 0xFFu,
@@ -904,6 +905,7 @@ OPENJ7_CALIBRATION_ROM const uint8_t Map_PCN_Pressure_16x16[Map_PCN_Pressure_16x
 };
 
 #if defined(OPENJ7_LARGE_PCN_MAPS)
+
 /* Поправка ЦН 32х32 по давлению; .j7 0x00009294; BIN CODE[0x9294]; 32x32; uint8_t. */
 OPENJ7_CALIBRATION_ROM const uint8_t Map_PCN_Pressure_32x32[Map_PCN_Pressure_32x32_COUNT] = {
     0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u, 0x80u,
@@ -2767,14 +2769,9 @@ OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_321_smeschenie_rkhkh_
     0x0Au,
 };
 
-/* Статическая производительность форсунки; .j7 0x00005F24; BIN CODE[0x5F24]; 2x1; uint8_t. */
+/* Статическая производительность форсунки (расширенная); .j7 0x00005F24; BIN CODE[0x5F24]; 2x1; uint8_t. */
 OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Injector_Static_Coefficient_Bytes[Calibration_Injector_Static_Coefficient_Bytes_COUNT] = {
     0x01u, 0xB9u,
-};
-
-/* Статическая производительность форсунки (не используется); .j7 0x00006057; BIN CODE[0x6057]; 1x1; uint8_t. */
-OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_325_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya[Calibration_Scalar_J7_325_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya_COUNT] = {
-    0xB9u,
 };
 
 /* Задержка контроля температуры двигателя после пуска; .j7 0x000060B5; BIN CODE[0x60B5]; 1x1; uint8_t. */
@@ -3117,11 +3114,6 @@ OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_426_napryazhenie_otkl
     0x1Au,
 };
 
-/* Время контроля 2 напряжения питания; .j7 0x00005FE6; BIN CODE[0x5FE6]; 1x1; uint8_t. */
-OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_428_vremya_kontrolya_2_napryazheniya_pitaniya[Calibration_Scalar_J7_428_vremya_kontrolya_2_napryazheniya_pitaniya_COUNT] = {
-    0x96u,
-};
-
 /* Задержка отключения питания; .j7 0x00005FF1; BIN CODE[0x5FF1]; 1x1; uint8_t. */
 OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_429_zaderzhka_otklyucheniya_pitaniya[Calibration_Scalar_J7_429_zaderzhka_otklyucheniya_pitaniya_COUNT] = {
     0x06u,
@@ -3392,8 +3384,8 @@ OPENJ7_CALIBRATION_ROM const uint8_t Calibration_Scalar_J7_504_granichnye_oborot
 OPENJ7_CALIBRATION_ROM const uint8_t Map_Firing_Order[Map_Firing_Order_COUNT] = {
     0x01u, 0x08u, 0x04u, 0x03u, 0x06u, 0x05u, 0x07u, 0x02u,
 };
-
 #elif defined(ROTARY_ENGINE)
+/* Порядок работы цилиндров; каналы для профиля РПД. */
 OPENJ7_CALIBRATION_ROM const uint8_t Map_Firing_Order[Map_Firing_Order_COUNT] = {
     1u, 2u, 3u, 4u,
 };

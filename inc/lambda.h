@@ -8,7 +8,13 @@ void Lambda_Set_Inputs(uint8_t rpm_q4, uint8_t throttle_q4,
     uint8_t pressure_q4, uint8_t use_pressure, uint8_t measured_raw,
     uint8_t enabled, uint8_t sample_ready);
 void Lambda_Init(void);
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+extern OPENJ7_BIT g_lambda_learning_enabled;
+#define Lambda_Set_Learning_Enabled(enabled) \
+    (g_lambda_learning_enabled = (uint8_t)((enabled) != 0u))
+#else
 void Lambda_Set_Learning_Enabled(uint8_t enabled);
+#endif
 /* Сохраняет таблицу обучения через транзакционный формат OpenJ7 EEPROM. */
 uint8_t Lambda_Save_Learning(void);
 void Lambda_Reset_Learning(void);

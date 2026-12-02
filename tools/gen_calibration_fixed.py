@@ -12,7 +12,8 @@ from datetime import datetime
 from pathlib import Path
 
 from gen_calibration import load_arrays, read_manifest, write_atomic
-from calibration_export_common import DMRV_CELL_COUNT
+from calibration_export_common import (
+    DMRV_CELL_COUNT, EXCLUDED_CALIBRATION_RECORD_INDICES)
 from gen_j7 import get_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,20 @@ DMRV_TABLE_START = 0xA358
 DMRV_TABLE_BYTES = 512
 # Штатные биты сохраняют свои адреса. В OpenJ7 эти мониторы подключены.
 DTC_ENABLED_BITS = {0x60DA: 0x02, 0x5FAD: 0x01, 0x5FB2: 0x04}
+
+
+def fixed_flag_value(address: int, value: int, large_pcn_maps: bool,
+                     crank_interval_dtc: bool) -> int:
+    if address == 0x5F03:
+        value &= ~(0x08 | 0x10 | 0x80)
+    if address == 0x5F02:
+        value |= 0x10
+        if not large_pcn_maps:
+            value &= ~0x08
+    value |= DTC_ENABLED_BITS.get(address, 0)
+    if address == 0x60DD and crank_interval_dtc:
+        value |= 0x04
+    return value & 0xFF
 
 
 def csv_text(rows: list[dict]) -> str:
@@ -73,6 +88,7 @@ def resolve_audits(paths: list[Path], records: list[dict], items: list[dict]) ->
     """ID старого CTP-обхода смещены после папок; сверяем также имя и тип."""
     by_index = {int(item["record_index"]): item for item in items}
     rows = []
+    excluded_audit_rows = 0
     for path in paths:
         for row in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))):
             name = row["Name"].strip()
@@ -93,14 +109,21 @@ def resolve_audits(paths: list[Path], records: list[dict], items: list[dict]) ->
             if len(candidates) != 1:
                 raise ValueError(f"Не найден исходный дескриптор: {name}")
             record = candidates[0]
-            item = by_index[int(record["index"])]
+            source_index = int(record["index"])
+            if source_index in EXCLUDED_CALIBRATION_RECORD_INDICES:
+                excluded_audit_rows += 1
+                continue
+            item = by_index.get(source_index)
+            if item is None:
+                raise ValueError(f"Запись {source_index} отсутствует в manifest")
             rows.append({"AuditId": row["CalibrationId"],
                          "SourceRecord": item["record_index"], "Name": item["name"],
                          "Symbol": item["symbol"], "DescriptorAddress": item["address"],
                          "PhysicalAddress": item["source_ranges"][0]["address"],
                          "Bytes": item["size_bytes"], "InputCsv": path.name})
-    if len(rows) != 174 or len({row["SourceRecord"] for row in rows}) != 174:
-        raise ValueError("CSV должны однозначно описывать 174 разные записи")
+    expected = 174 - excluded_audit_rows
+    if len(rows) != expected or len({row["SourceRecord"] for row in rows}) != expected:
+        raise ValueError(f"CSV должны однозначно описывать {expected} записей адресного аудита")
     return rows
 
 
@@ -279,14 +302,8 @@ def generate(args: argparse.Namespace) -> dict:
         if record.get("type") == 4:
             for address_text in record.get("address_entries_nonempty", []):
                 address = int(address_text, 16)
-                value = source[address]
-                if address == 0x5F03:
-                    value &= ~(0x08 | 0x10 | 0x80)
-                if address == 0x5F02 and not args.large_pcn_maps:
-                    value &= ~(0x08 | 0x10)
-                value |= DTC_ENABLED_BITS.get(address, 0)
-                if address == 0x60DD and args.crank_interval_dtc:
-                    value |= 0x04
+                value = fixed_flag_value(address, source[address],
+                    args.large_pcn_maps, args.crank_interval_dtc)
                 if address in cells and cells[address] != value:
                     raise ValueError(f"Флаг пересекает карту: 0x{address:04X}")
                 if address not in cells:
@@ -354,9 +371,9 @@ def generate(args: argparse.Namespace) -> dict:
               "rpm_map_input_max": 7470 if args.map_7470_rpm else 10200}
     args.output.mkdir(parents=True, exist_ok=True)
     write_atomic(args.output / "fixed-layout.json", json.dumps(report, indent=2, ensure_ascii=False) + "\n")
-    write_atomic(args.output / "174-address-audit.csv", csv_text(audits))
+    write_atomic(args.output / f"{len(audits)}-address-audit.csv", csv_text(audits))
     print(f"Fixed layout: {len(active)} records, {declarations} absolute arrays, "
-          f"{len(cells)} physical bytes; audits {len(audits)}/174; identity 173/173")
+          f"{len(cells)} physical bytes; address audits {len(audits)}; identity 173/173")
     return report
 
 

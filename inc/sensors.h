@@ -3,6 +3,13 @@
 
 #include "common.h"
 
+/* На 8051 этот тип возвращается через carry; на хосте остаётся байтовым. */
+#if defined(__SDCC)
+typedef __bit Sensors_CTP_Flag;
+#else
+typedef uint8_t Sensors_CTP_Flag;
+#endif
+
 void Sensors_Init(void);
 void Sensors_Reset_RPM_State(void);
 #if defined(TRIGGER_60_2)
@@ -18,7 +25,11 @@ void Sensors_Update_VSS_20ms(void);
 #else
 uint8_t Sensors_Get_VSS_Speed_Index(void);
 #endif
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+#define Sensors_Get_VSS_Speed_Raw() (g_sensor_vss_speed_raw)
+#else
 uint8_t Sensors_Get_VSS_Speed_Raw(void);
+#endif
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 /* В адресной сборке байт CTP фиксирован; чтение без обёртки экономит ROM. */
 #define Sensors_Get_Options_5F02() \
@@ -36,17 +47,41 @@ uint8_t Sensors_Get_Options_5F02(void);
 #else
 uint8_t Sensors_Get_Hardware_6051(void);
 #endif
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+/* В fixed-layout бит Launch читается напрямую из исходного байта CTP. */
+#define Sensors_CTP_Launch_Enabled() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) & 0x10u) != 0u))
+#else
 uint8_t Sensors_CTP_Launch_Enabled(void);
-uint8_t Sensors_CTP_Momentary_Idle_Enabled(void);
+#endif
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+/* Эти флаги читаются только в нескольких местах; прямое чтение убирает
+ * четыре короткие функции, которым негде разместиться между калибровками. */
+#define Sensors_CTP_Momentary_Idle_Enabled() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 0x01u) != 0u))
+#define Sensors_CTP_Has_Oxygen_Sensor() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_6051_CODE_ADDRESS) & 0x01u) != 0u))
+#define Sensors_CTP_Wideband_Lambda_Enabled() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 0x08u) != 0u))
+#define Sensors_CTP_Has_EGT_Sensor() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 0x20u) != 0u))
+#else
+Sensors_CTP_Flag Sensors_CTP_Momentary_Idle_Enabled(void);
+Sensors_CTP_Flag Sensors_CTP_Has_Oxygen_Sensor(void);
+Sensors_CTP_Flag Sensors_CTP_Wideband_Lambda_Enabled(void);
+Sensors_CTP_Flag Sensors_CTP_Has_EGT_Sensor(void);
+#endif
 uint8_t Sensors_CTP_Coil_Paired_Mode_Enabled(void);
-uint8_t Sensors_CTP_Has_Phase_Input(void);
-uint8_t Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void);
-uint8_t Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void);
-uint8_t Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void);
-uint8_t Sensors_CTP_Phased_Start_Enabled(void);
-uint8_t Sensors_CTP_Has_Oxygen_Sensor(void);
-uint8_t Sensors_CTP_Wideband_Lambda_Enabled(void);
-uint8_t Sensors_CTP_Has_EGT_Sensor(void);
+Sensors_CTP_Flag Sensors_CTP_Has_Phase_Input(void);
+Sensors_CTP_Flag Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void);
+Sensors_CTP_Flag Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void);
+Sensors_CTP_Flag Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void);
+Sensors_CTP_Flag Sensors_CTP_Phased_Start_Enabled(void);
 #if defined(__SDCC) || defined(__C51__)
 #define Sensors_CTP_Coil_Paired_Mode_Enabled() \
     ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
@@ -120,6 +155,7 @@ void Sensors_Set_Cam_Status(uint8_t configured, uint8_t valid);
 
 /* Не нормализованные выборки доступны основному циклу и OLT. */
 extern OPENJ7_XDATA volatile uint8_t g_sensor_throttle_raw;
+extern OPENJ7_XDATA volatile uint8_t g_sensor_throttle_adc_average;
 extern OPENJ7_XDATA volatile uint8_t g_sensor_map_raw;
 extern OPENJ7_XDATA volatile uint16_t g_sensor_maf_airflow;
 extern OPENJ7_BIT volatile g_sensor_maf_airflow_valid;

@@ -25,6 +25,14 @@ DMRV_RECORD_INDEX = 452
 DMRV_SOURCE_LOW_BYTE = 0xA358
 DMRV_SOURCE_HIGH_BYTE = 0xA458
 DMRV_CELL_COUNT = 256
+# Запись 325 объединена с полноценным 16-битным полем 324 по адресу 0x5F24.
+# У записи 428 нет runtime-потребителя; её адрес занят RET-трамплином.
+EXCLUDED_CALIBRATION_RECORD_INDICES = {325, 428}
+CALIBRATION_EXCLUSION_REASONS = {
+    325: ("Объединена с записью 324: единое 16-битное поле хранится по "
+          "0x5F24–0x5F25; reader адреса 0x6057 в ASM нет."),
+    428: "Нет runtime-reader; запись удалена из BIN/.j7, по адресу 0x5FE6 размещён кодовый RET-трамплин.",
+}
 # EOI-образ занимает CODE по 0xFFC7; ниже оставляем общий хвост для флагов.
 FLAG_STORAGE_BASE = 0xFFC8
 # Эти ID намеренно используют один физический массив через макросы в C.
@@ -52,8 +60,8 @@ def read_manifest(path: Path, template: Path) -> tuple[dict[str, Any], list[dict
     if sha256(template.read_bytes()) != manifest["j7"]["sha256"].upper():
         raise ValueError("SHA-256 шаблона .j7 не совпадает с manifest")
     items = list(manifest.get("maps", [])) + list(manifest.get("parameters", []))
-    if len(items) != 426:
-        raise ValueError(f"В manifest ожидалось 426 карт/параметров, найдено {len(items)}")
+    if len(items) != 424:
+        raise ValueError(f"В manifest ожидалось 424 карты/параметра, найдено {len(items)}")
     record_ids = [item.get("record_index") for item in items]
     symbols = [item.get("symbol") for item in items]
     if len(set(record_ids)) != len(items) or len(set(symbols)) != len(items):

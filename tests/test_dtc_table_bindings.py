@@ -39,7 +39,7 @@ class DTCBindingsTest(unittest.TestCase):
         codes, _ = current_bindings()
         with (ROOT / 'tests/fixtures/dtc/monitor-bindings.csv').open(encoding='utf-8', newline='') as handle:
             entries = list(csv.DictReader(handle))
-        self.assertEqual(len(entries), 16)
+        self.assertEqual(len(entries), 17)
         inactive = {int(entry['dtc'], 16) for entry in entries if entry['sensor_id'] == '0'}
         self.assertEqual(count, 52)
         # Индексы EEPROM сохраняются у обоих позднее перенесённых мониторов.
@@ -47,6 +47,7 @@ class DTCBindingsTest(unittest.TestCase):
         self.assertEqual({code for slot, code in enumerate(codes)
                           if slot not in runtime}, inactive)
         self.assertEqual(len(runtime) - 5, 49)
+        self.assertEqual(len(inactive), 15)
         self.assertIn('(slot) < DTC_MONITOR_CODE_COUNT', source)
         self.assertIn('DTC_SENSOR_ID(index) == OPENJ7_DTC_SENSOR_NONE', source)
         self.assertIn('DTC_SENSOR_ID(slot) == OPENJ7_DTC_SENSOR_NONE', source)
@@ -59,25 +60,27 @@ class DTCBindingsTest(unittest.TestCase):
             with self.subTest(code=f'{code:04X}', position=position):
                 self.assertEqual(code, int(CTP_CODES[position], 16))
 
-    def test_iteration65_groups_cover_iteration64_remaining_list(self):
+    def test_remaining_list_matches_unimplemented_monitors(self):
         codes, _ = current_bindings()
-        runtime = set(range(52)) | {59}
+        runtime = set(range(52)) | {56, 59}
         with (ROOT / 'tests/fixtures/dtc/remaining-codes.csv').open(
                 encoding='utf-8', newline='') as handle:
             entries = list(csv.DictReader(handle))
-        self.assertEqual(len(entries), 16)
-        self.assertEqual({int(entry['dtc'], 16) for entry in entries},
+        self.assertEqual(len(entries), 15)
+        remaining = {int(entry['dtc'], 16) for entry in entries}
+        self.assertEqual(remaining,
                          {code for slot, code in enumerate(codes) if slot not in runtime})
         with (ROOT / 'tests/fixtures/dtc/monitor-bindings.csv').open(
                 encoding='utf-8', newline='') as handle:
             current = list(csv.DictReader(handle))
-        self.assertEqual({entry['dtc'] for entry in entries},
-                         {entry['dtc'] for entry in current})
+        inactive = {int(entry['dtc'], 16) for entry in current
+                    if entry['sensor_id'] == '0'}
+        self.assertEqual(remaining, inactive)
         self.assertEqual({entry['dtc'] for entry in current
-                          if entry['status'] == 'proved_absent'},
+                          if entry['status'] == 'unconfirmed_asm_producer'},
                          {'0601', '1171', '1172', '1600'})
         self.assertEqual({entry['dtc'] for entry in current
-                          if entry['status'] == 'connected'}, {'3999'})
+                          if entry['status'] == 'connected'}, {'3999', '0505'})
 
     def test_fixed_mask_bytes_keep_original_addresses(self):
         source = (ROOT / 'src/diagnostics.c').read_text(encoding='utf-8')

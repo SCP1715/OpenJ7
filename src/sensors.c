@@ -75,6 +75,7 @@ OPENJ7_XDATA volatile uint8_t g_phase_state;
 OPENJ7_XDATA volatile uint8_t g_teeth_counter;
 OPENJ7_BIT volatile g_cam_sync_valid;
 OPENJ7_XDATA volatile uint8_t g_sensor_throttle_raw;
+OPENJ7_XDATA volatile uint8_t g_sensor_throttle_adc_average;
 static OPENJ7_XDATA uint16_t heater_voltage_filter_q8;
 static OPENJ7_BIT heater_voltage_filter_initialized;
 static OPENJ7_XDATA uint16_t map_pressure_filter_q6;
@@ -1038,6 +1039,7 @@ void Sensors_Init(void)
     g_phase_state = OPENJ7_PHASE_UNKNOWN;
     g_teeth_counter = 0u;
     g_cam_sync_valid = 0u;
+    g_sensor_throttle_adc_average = 0u;
     g_sensor_air_temp_raw = 0u;
     g_sensor_air_temp_valid = 0u;
     g_sensor_vss_speed_q4 = 0u;
@@ -1243,10 +1245,12 @@ uint8_t Sensors_Get_VSS_Speed_Index(void)
 }
 #endif
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 uint8_t Sensors_Get_VSS_Speed_Raw(void)
 {
     return g_sensor_vss_speed_raw;
 }
+#endif
 
 #if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 uint8_t Sensors_Get_Options_5F02(void)
@@ -1262,6 +1266,30 @@ uint8_t Sensors_Get_Hardware_6051(void)
 }
 #endif
 
+/* Адреса CTP фиксированы в CODE; __bit сразу возвращает результат через carry. */
+#if defined(__SDCC)
+Sensors_CTP_Flag Sensors_CTP_Has_Phase_Input(void) __naked
+{
+    __asm
+        mov     dptr,#0x6051
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.5
+        ret
+    __endasm;
+}
+
+Sensors_CTP_Flag Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F03
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.3
+        ret
+    __endasm;
+}
+#else
 uint8_t Sensors_CTP_Has_Phase_Input(void)
 {
     return (uint8_t)((sensor_read_code_byte(
@@ -1273,7 +1301,31 @@ uint8_t Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void)
     return (uint8_t)((sensor_read_code_byte(
         OPENJ7_CTP_FLAG_5F03_CODE_ADDRESS) >> 3) & 1u);
 }
+#endif
 
+#if defined(__SDCC)
+Sensors_CTP_Flag Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F03
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.4
+        ret
+    __endasm;
+}
+
+Sensors_CTP_Flag Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F03
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.7
+        ret
+    __endasm;
+}
+#else
 uint8_t Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void)
 {
     return (uint8_t)((sensor_read_code_byte(
@@ -1285,26 +1337,54 @@ uint8_t Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void)
     return (uint8_t)((sensor_read_code_byte(
         OPENJ7_CTP_FLAG_5F03_CODE_ADDRESS) >> 7) & 1u);
 }
+#endif
 
+#if defined(__SDCC)
+Sensors_CTP_Flag Sensors_CTP_Phased_Start_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x6052
+        clr     a
+        movc    a,@a+dptr
+        rlc     a
+        ret
+    __endasm;
+}
+
+#if !defined(OPENJ7_FIXED_LAYOUT)
+Sensors_CTP_Flag Sensors_CTP_Momentary_Idle_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F00
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.0
+        ret
+    __endasm;
+}
+#endif
+#else
 uint8_t Sensors_CTP_Phased_Start_Enabled(void)
 {
     return (uint8_t)((sensor_read_code_byte(
         OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) >> 7) & 1u);
 }
 
+uint8_t Sensors_CTP_Momentary_Idle_Enabled(void)
+{
+    return (uint8_t)((sensor_read_code_byte(
+        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 1u);
+}
+#endif
+
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 uint8_t Sensors_CTP_Launch_Enabled(void)
 {
     /* FLAGS_INIT переносит CODE[0x6052].4 в Options.4. */
     return (uint8_t)((sensor_read_code_byte(
         OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) >> 4) & 1u);
 }
-
-uint8_t Sensors_CTP_Momentary_Idle_Enabled(void)
-{
-    /* code_77E выбирает моментный РХХ по CODE[0x5F00].0. */
-    return (uint8_t)(sensor_read_code_byte(
-        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 1u);
-}
+#endif
 uint8_t Sensor_Read_AC_Request_Filter_Bit(void)
 {
     uint8_t options_5f03 = sensor_read_code_byte(
@@ -1336,6 +1416,42 @@ uint8_t Sensors_CTP_HIP9011_Enabled(void)
 }
 #endif
 
+#if defined(__SDCC)
+#if !defined(OPENJ7_FIXED_LAYOUT)
+Sensors_CTP_Flag Sensors_CTP_Has_Oxygen_Sensor(void) __naked
+{
+    __asm
+        mov     dptr,#0x6051
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.0
+        ret
+    __endasm;
+}
+
+Sensors_CTP_Flag Sensors_CTP_Wideband_Lambda_Enabled(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F00
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.3
+        ret
+    __endasm;
+}
+
+Sensors_CTP_Flag Sensors_CTP_Has_EGT_Sensor(void) __naked
+{
+    __asm
+        mov     dptr,#0x5F00
+        clr     a
+        movc    a,@a+dptr
+        mov     c,acc.5
+        ret
+    __endasm;
+}
+#endif
+#else
 uint8_t Sensors_CTP_Has_Oxygen_Sensor(void)
 {
     return (uint8_t)(sensor_read_code_byte(
@@ -1362,6 +1478,7 @@ uint8_t Sensors_CTP_Has_EGT_Sensor(void)
     return (uint8_t)((sensor_read_code_byte(
         OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) >> 5) & 1u);
 }
+#endif
 static uint8_t phase_is_synchronized(void)
 {
     return (g_phase_state == OPENJ7_PHASE_SYNCED_CAM
@@ -1632,13 +1749,18 @@ uint8_t Sensors_Take_DPKV_Update(void)
 
 uint8_t Sensors_Take_Crank_Fuel_Event(void)
 {
-    uint8_t slot;
+    uint8_t slot = 0xFFu;
+    uint8_t interrupts_were_enabled =
+        (SENSOR_IEN0 & SENSOR_IEN0_EA) != 0u ? 1u : 0u;
 
-    if (crank_fuel_event_pending == 0u) {
-        return 0xFFu;
+    SENSOR_IEN0 &= (uint8_t)~SENSOR_IEN0_EA;
+    if (crank_fuel_event_pending != 0u) {
+        slot = crank_fuel_event_slot;
+        crank_fuel_event_pending = 0u;
     }
-    slot = crank_fuel_event_slot;
-    crank_fuel_event_pending = 0u;
+    if (interrupts_were_enabled != 0u) {
+        SENSOR_IEN0 |= SENSOR_IEN0_EA;
+    }
     return slot;
 }
 
@@ -1701,11 +1823,13 @@ uint8_t Sensor_Read_Throttle(void)
 {
 #if defined(OPENJ7_SOFTWARE_BENCH)
     if (sensor_bench_override_active != 0u) {
+        g_sensor_throttle_adc_average = sensor_bench_throttle;
         return sensor_bench_throttle;
     }
 #endif
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
     || defined(OPENJ7_DEBUG)
+    g_sensor_throttle_adc_average = smoke_throttle;
     return smoke_throttle;
 #else
     uint8_t sample = (uint8_t)(
@@ -1728,6 +1852,7 @@ uint8_t Sensor_Read_Throttle(void)
     }
     throttle_average_state.pending_sample = sample;
     sample = average_32(&throttle_average_state);
+    g_sensor_throttle_adc_average = sample;
     if (throttle_average_state.position == 0u) {
         if ((uint8_t)(throttle_adaptation_max - throttle_adaptation_min)
                 <= Calibration_Scalar_J7_337_shirina_polosy_adaptatsii_dpdz[0]
@@ -1804,9 +1929,6 @@ uint16_t Sensor_Read_MAP_Pressure(void) __naked
     __asm
         mov     dptr,#_g_sensor_map_raw
         movx    a,@dptr
-        rl      a
-        rl      a
-        anl     a,#0x03
         mov     r7,a
         mov     r6,#0x00
 
@@ -1867,7 +1989,7 @@ sensor_map_pressure_scaled:
 #else
 uint16_t Sensor_Read_MAP_Pressure(void)
 {
-    uint16_t input = (uint16_t)(g_sensor_map_raw >> 6)
+    uint16_t input = (uint16_t)g_sensor_map_raw
         + (uint16_t)Calibration_Scalar_J7_346_smeschenie_kharakteristiki_dad[0];
     uint16_t slope =
         Calibration_Scalar_J7_345_haklon_kharakteristiki_dad[0];

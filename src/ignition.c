@@ -330,8 +330,12 @@ void Ignition_Set_Production_Inputs(uint8_t rpm_q4,
     ignition_coolant_index = coolant_index <
         Map_Ignition_Temperature_Coolant_39_COUNT ? coolant_index :
         (Map_Ignition_Temperature_Coolant_39_COUNT - 1u);
-    ignition_air_index = 0u;
-    ignition_air_correction_enabled = 0u;
+    ignition_air_index = g_sensor_air_temp_code <
+        Map_Ignition_Temperature_Air_39_COUNT
+        ? g_sensor_air_temp_code
+        : (Map_Ignition_Temperature_Air_39_COUNT - 1u);
+    ignition_air_correction_enabled =
+        Sensors_CTP_Has_Air_Temp_Sensor();
     ignition_temperature_inputs_valid = 1u;
     ignition_inputs_valid = 1u;
 }
@@ -551,9 +555,8 @@ void Ignition_Calculate(void)
 
     if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) != 0u
             || Diagnostics_Is_DTC_Active(OPENJ7_DTC_MAF_SENSOR) != 0u) {
-        /* CODE[0x7877] — аварийная карта RPM × cyclic fill.
-         * GTC byte используется как provisional packed coordinate до Stage 4. */
-        load_q4 = g_fuel_output_byte;
+        /* CODE[0x7877] использует координату циклового наполнения GBC_RT. */
+        load_q4 = g_gtc_gbc_coordinate;
         if (Calibration_Map16_Sample(Map_Ignition_Emergency_16x16,
                 ignition_rpm_q4, load_q4, &value) == 0u) {
             return;

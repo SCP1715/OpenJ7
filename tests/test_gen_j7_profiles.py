@@ -14,12 +14,25 @@ from gen_j7 import (  # noqa: E402
     append_openj7_scalar,
     apply_calibration_address_aliases,
     clear_large_pcn_flags,
+    export_excluded_record_indices,
     remove_records,
     select_profile_items,
+)
+from gen_a2l import a2l_storage, raw_limits  # noqa: E402
+from gen_calibration_fixed import fixed_flag_value  # noqa: E402
+from build_ctp_rc2 import CODE_RESERVED_RANGES  # noqa: E402
+from calibration_export_common import (  # noqa: E402
+    EXCLUDED_CALIBRATION_RECORD_INDICES,
 )
 
 
 class GenJ7ProfileTest(unittest.TestCase):
+    def test_fixed_speed_flag_is_enabled_in_production_options(self):
+        self.assertEqual(fixed_flag_value(0x5F02, 0x41, False, False),
+                         0x51)
+        self.assertEqual(fixed_flag_value(0x5F02, 0x49, False, False),
+                         0x51)
+
     @staticmethod
     def _seed_template(record_type, payload_length):
         data = bytearray(b"CTM\x03\x01\x00" + bytes(16))
@@ -87,6 +100,66 @@ class GenJ7ProfileTest(unittest.TestCase):
                          (1.0, 0.0, 0.0, 1.0, 0.0))
         self.assertEqual(output[conversion_offset + 40:conversion_offset + 48],
                          bytes(8))
+
+    def test_injector_static_scalar_324_is_exported_as_uword(self):
+        manifest_path = ROOT / "docs/spec/_generated/calibration_manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        scalar = next(item for item in manifest["parameters"]
+                      if item.get("record_index") == 324)
+        fuel_source = (ROOT / "src/fuel.c").read_text(encoding="utf-8")
+
+        self.assertEqual(scalar["address"], "0x00005F24")
+        self.assertEqual(scalar["size_bytes"], 2)
+        self.assertEqual(scalar["encoding"], "uint16-le")
+        self.assertNotIn(324, EXCLUDED_CALIBRATION_RECORD_INDICES)
+        self.assertEqual(a2l_storage(scalar), "UWORD")
+        self.assertEqual(raw_limits(scalar), (0, 65535))
+        self.assertIn("Calibration_Injector_Static_Coefficient_Bytes[0]",
+                      fuel_source)
+        self.assertIn("Calibration_Injector_Static_Coefficient_Bytes[1]",
+                      fuel_source)
+
+        fixed_exporter = (ROOT / "tools/gen_j7_fixed.py").read_text(
+            encoding="utf-8")
+        self.assertIn("items = manifest['maps'] + manifest['parameters']",
+                      fixed_exporter)
+        self.assertNotIn("UNUSED_TEMPLATE_CALIBRATION_ADDRESSES",
+                         fixed_exporter)
+
+    def test_unread_scalar_428_is_removed_from_exported_j7(self):
+        excluded = export_excluded_record_indices([], set())
+        self.assertIn(428, excluded)
+
+        data = bytearray(b"CTM\x03\x01\x00" + bytes(16))
+        start = len(data)
+        name = "Время контроля 2 напряжения питания".encode("cp1251")
+        payload_offset = start + 69
+        data.extend(bytes([len(name)]))
+        data.extend(name.ljust(64, b"\0"))
+        data.extend(bytes([2, 3]))
+        data.extend((1).to_bytes(2, "little"))
+        data.extend(b"\0")
+        report = {
+            "records": [{
+                "index": 428,
+                "name": "Время контроля 2 напряжения питания",
+                "file_offset": f"0x{start:08X}",
+                "payload_offset": f"0x{payload_offset:08X}",
+                "record_length": 1,
+            }],
+            "record_count": 1,
+        }
+
+        filtered, filtered_report, _ = remove_records(
+            bytes(data), report, excluded)
+
+        self.assertEqual(filtered, bytes(data[:22]))
+        self.assertEqual(filtered_report["records"], [])
+        self.assertEqual(filtered_report["record_count"], 0)
+
+    def test_unread_scalar_428_address_is_available_to_code(self):
+        self.assertFalse(any(start <= 0x5FE6 < end
+                             for start, end in CODE_RESERVED_RANGES))
 
     def test_firing_order_manifest_uses_cylinder_numbers(self):
         manifest_path = ROOT / "docs/spec/_generated/calibration_manifest.json"
@@ -208,8 +281,8 @@ class GenJ7ProfileTest(unittest.TestCase):
         image[0xFFC9] = 0xFF
 
         result = clear_large_pcn_flags(image, flag_rebindings, False)
-        self.assertEqual(image[0xFFC9] & 0x18, 0)
-        self.assertEqual(result["cleared_mask"], "0x18")
+        self.assertEqual(image[0xFFC9] & 0x18, 0x10)
+        self.assertEqual(result["cleared_mask"], "0x08")
 
         image[0xFFC9] = 0x18
         result = clear_large_pcn_flags(image, flag_rebindings, True)

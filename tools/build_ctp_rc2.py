@@ -124,6 +124,8 @@ def main() -> int:
     parser.add_argument("--make", default="make")
     parser.add_argument("--make-arg", action="append", default=[])
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--placement-file", type=Path,
+                        help="JSON с проверенными адресами CODE-сегментов")
     args = parser.parse_args()
 
     build = args.build_dir.resolve()
@@ -137,6 +139,17 @@ def main() -> int:
     if args.build_date:
         fixed_command.extend(("--build-date", args.build_date))
     fixed_command.extend(f"--make-arg={value}" for value in args.make_arg)
+    if args.placement_file:
+        placement_path = args.placement_file
+        if not placement_path.is_absolute():
+            placement_path = ROOT / placement_path
+        placement_data = json.loads(
+            placement_path.read_text(encoding="utf-8"))
+        placement = placement_data.get("placement", placement_data)
+        if not isinstance(placement, dict) or not placement:
+            raise ValueError("Файл размещения не содержит таблицу сегментов")
+        for segment, address in placement.items():
+            fixed_command.extend(("--place", f"{segment}=0x{int(address):04X}"))
     subprocess.run(fixed_command, cwd=ROOT, check=True)
 
     j7_command = [sys.executable, str(ROOT / "tools/gen_j7_fixed.py"),

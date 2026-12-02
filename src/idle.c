@@ -21,7 +21,12 @@ OPENJ7_BIT volatile g_idle_mode_active;
 OPENJ7_XDATA volatile uint8_t g_idle_psm;
 OPENJ7_XDATA volatile uint8_t g_idle_etm_open_ratio;
 OPENJ7_XDATA volatile uint8_t g_idle_etm_command;
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+OPENJ7_XDATA int16_t g_idle_integral_error;
+#define idle_integral_error g_idle_integral_error
+#else
 static OPENJ7_XDATA int16_t idle_integral_error;
+#endif
 static OPENJ7_XDATA int16_t idle_previous_error;
 static OPENJ7_XDATA int8_t idle_adaptation;
 static OPENJ7_XDATA uint8_t idle_adaptation_counter;
@@ -632,10 +637,12 @@ static void idle_update_decel_position(uint8_t coolant_index,
     }
 }
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 int16_t Idle_Get_Integral_Error(void)
 {
     return idle_integral_error;
 }
+#endif
 
 void Idle_Calculate(void)
 {

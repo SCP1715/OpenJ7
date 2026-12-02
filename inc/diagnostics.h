@@ -122,6 +122,7 @@ uint8_t Diagnostics_Any_DTC_Active(void);
 #if defined(OPENJ7_TEST_DTC_MASK)
 void Diagnostics_Test_Set_DTC_Mask(uint8_t byte_index, uint8_t value);
 void Diagnostics_Test_Set_Lambda_Diagnostic_State(uint8_t state);
+void Diagnostics_Test_Set_Map_Monitor_Enabled(uint8_t enabled);
 uint8_t Diagnostics_Test_DTC_Mask_Enabled(uint8_t position);
 #endif
 uint8_t Diagnostics_Update_Rpm_Threshold_Lamp(uint8_t rpm_index,

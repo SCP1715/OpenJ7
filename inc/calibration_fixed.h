@@ -114,7 +114,6 @@ extern __code __at (0x5FE2) const uint8_t Calibration_Scalar_J7_409_minimalnoe_p
 extern __code __at (0x5FE3) const uint8_t Calibration_Scalar_J7_422_skorost_vozobnovleniya_konditsionirovaniya[1];
 extern __code __at (0x5FE4) const uint8_t Calibration_Scalar_J7_421_maksimalnoe_vremya_nepreryvnoy_raboty_konditsionera[1];
 extern __code __at (0x5FE5) const uint8_t Calibration_Scalar_J7_420_skorost_prinuditelnogo_otklyucheniya_konditsionera[1];
-extern __code __at (0x5FE6) const uint8_t Calibration_Scalar_J7_428_vremya_kontrolya_2_napryazheniya_pitaniya[1];
 extern __code __at (0x5FE7) const uint8_t Calibration_Scalar_J7_392_napryazhenie_pereklyucheniya_lean_rich_2[1];
 extern __code __at (0x5FE8) const uint8_t Calibration_Scalar_J7_393_napryazhenie_pereklyucheniya_rich_lean_2[1];
 extern __code __at (0x5FEE) const uint8_t Calibration_Scalar_J7_477_porog_napr_dlya_zapreta_diagn_rkhkh[1];
@@ -130,7 +129,6 @@ extern __code __at (0x5FFE) const uint8_t Calibration_Scalar_J7_086_chislo_tsikl
 extern __code __at (0x5FFF) const uint8_t Calibration_Scalar_J7_491_sostav_smesi_v_avariynom_rezhime[1];
 extern __code __at (0x6050) const uint8_t Calibration_Scalar_J7_214_skorost_avtomobilya_dlya_zapreta_otklyucheniya_topliva[1];
 extern __code __at (0x6054) const uint8_t Calibration_Scalar_J7_126_zona_nechuvstvitelnosti_po_drosselyu[1];
-extern __code __at (0x6057) const uint8_t Calibration_Scalar_J7_325_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya[1];
 extern __code __at (0x6058) const uint8_t Calibration_Scalar_J7_016_chislo_taktov_s_bolshey_podachey[1];
 extern __code __at (0x6059) const uint8_t Calibration_Scalar_J7_015_puskovoy_period[1];
 extern __code __at (0x605A) const uint8_t Calibration_Scalar_J7_022_oboroty_nachala_vykhoda_iz_rezhima_puska[1];
@@ -728,7 +726,6 @@ extern __code __at (0xFD00) const uint8_t Map_J7_103_pamyat_obucheniya_tolko_j7o
 #define Calibration_Scalar_J7_320_zaderzhka_vklyucheniya_ventilyatora_COUNT 1u
 #define Calibration_Scalar_J7_321_smeschenie_rkhkh_pri_vklyucheniya_ventilyatora_COUNT 1u
 #define Calibration_Injector_Static_Coefficient_Bytes_COUNT 2u
-#define Calibration_Scalar_J7_325_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya_COUNT 1u
 #define Calibration_Scalar_J7_329_zaderzhka_kontrolya_temperatury_dvigatelya_posle_puska_COUNT 1u
 #define Calibration_Scalar_J7_330_koeffitsient_kvantovaniya_dtozh_COUNT 1u
 #define Calibration_Scalar_J7_333_zaderzhka_kontrolya_temperatury_vozdukha_posle_puska_COUNT 1u
@@ -797,7 +794,6 @@ extern __code __at (0xFD00) const uint8_t Map_J7_103_pamyat_obucheniya_tolko_j7o
 #define Calibration_Scalar_J7_424_smeschenie_pri_kvantovanii_napryazheniya_COUNT 1u
 #define Calibration_Scalar_J7_425_koeffitsient_kvantovaniya_napryazheniya_COUNT 1u
 #define Calibration_Scalar_J7_426_napryazhenie_otklyucheniya_pitaniya_COUNT 1u
-#define Calibration_Scalar_J7_428_vremya_kontrolya_2_napryazheniya_pitaniya_COUNT 1u
 #define Calibration_Scalar_J7_429_zaderzhka_otklyucheniya_pitaniya_COUNT 1u
 #define Calibration_Scalar_J7_430_vremya_zaderzhki_otklyucheniya_pitaniya_COUNT 1u
 #define Calibration_Scalar_J7_431_napryazhenie_otklyucheniya_nagruzok_pri_otkaze_rr_COUNT 1u

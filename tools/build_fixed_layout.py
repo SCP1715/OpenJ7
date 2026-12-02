@@ -325,6 +325,16 @@ def main() -> None:
     if mismatches:
         raise ValueError(f'Данные после линковки повреждены: {mismatches[:12]}')
     map_text = image.with_suffix('.map').read_text(encoding='cp1252')
+    code_overlay = {}
+    if '-DOPENJ7_FIXED_LAYOUT' in flags:
+        trampoline_address = 0x5FE6
+        if str(trampoline_address) in layout['expected_bytes']:
+            raise ValueError('Кодовый RET-трамплин пересекает калибровку')
+        if occupied.get(trampoline_address) != 0x22:
+            raise ValueError('В 0x5FE6 отсутствует кодовый RET-трамплин')
+        if not re.search(r'00005FE6\s+_Knock_Return_Trampoline\b', map_text, re.I):
+            raise ValueError('В .map не найден кодовый RET-трамплин по 0x5FE6')
+        code_overlay['0x5FE6'] = 'RET Knock_Return_Trampoline'
     xram_layout = verify_xram(build, map_text, '-DOPENJ7_XRAM_BOOTLOADER' in flags)
     code_areas = []
     for name, start_text, size_text in MAP_RE.findall(map_text):
@@ -343,20 +353,23 @@ def main() -> None:
     if stack < 150:
         raise ValueError(f'Стек ниже лимита: {stack}')
     rows = []
-    for row in __import__('csv').DictReader((build / '174-address-audit.csv').open(encoding='utf-8', newline='')):
+    audit_count = layout['audit_count']
+    for row in __import__('csv').DictReader(
+            (build / f'{audit_count}-address-audit.csv').open(
+                encoding='utf-8', newline='')):
         address = int(row['PhysicalAddress'], 16)
         row.update({'BinAddress': f'0x{address:04X}', 'AddressMatches': True,
                     'BytesMatch': True})
         if int(row['SourceRecord']) == 452:
             row['DescriptorAddress'] = f'0x{address:08X}'
         rows.append(row)
-    write_atomic(build / '174-linked-address-audit.csv', csv_text(rows))
+    write_atomic(build / f'{len(rows)}-linked-address-audit.csv', csv_text(rows))
     result = {'functions': len(all_functions), 'code_bytes': sum(sizes.values()) + startup_end,
               'fixed_bytes': layout['fixed_bytes'], 'reserved_metadata_bytes': len(reserved_bytes),
               'occupied_ihx_bytes': len(occupied),
               'free_bytes': 65536 - len(occupied), 'stack_bytes': stack,
               'identity_matches': 173, 'calibration_mismatches': len(mismatches),
-              'xram_layout': xram_layout,
+              'code_overlay_bytes': code_overlay, 'xram_layout': xram_layout,
               'code_areas': code_areas, 'free_windows': remaining}
     write_atomic(build / 'verification.json', json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('code_areas', 'free_windows')}), flush=True)

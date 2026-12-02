@@ -85,7 +85,7 @@ MAPS = (
 
 RAW_PARAMETERS = (
     ("injector_static_coefficient_bytes", "Calibration_Injector_Static_Coefficient_Bytes",
-     0x5F24, 2, "Статическая производительность форсунки"),
+     0x5F24, 2, "Статическая производительность форсунок"),
     ("injector_minimum_time_bytes", "Calibration_Injector_Minimum_Time_Bytes",
      0x5FA8, 2, "Минимальное время впрыска"),
     ("injector_paired_addition", "Calibration_Injector_Paired_Addition",

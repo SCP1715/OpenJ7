@@ -134,8 +134,16 @@ def number(value: float | int) -> str:
     return format(value, ".15g")
 
 
+def calibration_storage_type(item: dict[str, Any]) -> str:
+    if (item.get("shape") == "scalar"
+            and item.get("encoding") == "uint16-le"
+            and item.get("size_bytes") == 2):
+        return "uint16_t"
+    return item["c_type"]
+
+
 def raw_limits(item: dict[str, Any]) -> tuple[float, float]:
-    storage = item["c_type"]
+    storage = calibration_storage_type(item)
     limits = {"uint8_t": (0, 255), "int8_t": (-128, 127),
               "uint16_t": (0, 65535), "int16_t": (-32768, 32767)}
     if storage not in limits:
@@ -145,7 +153,8 @@ def raw_limits(item: dict[str, Any]) -> tuple[float, float]:
 
 def a2l_storage(item: dict[str, Any]) -> str:
     return {"uint8_t": "UBYTE", "int8_t": "SBYTE",
-            "uint16_t": "UWORD", "int16_t": "SWORD"}[item["c_type"]]
+            "uint16_t": "UWORD", "int16_t": "SWORD"}[
+                calibration_storage_type(item)]
 
 
 def compu_coefficients(info: dict[str, Any]) -> tuple[list[float], str, bool]:
@@ -334,10 +343,10 @@ def generate_a2l(template: Path, manifest: dict[str, Any],
     output_lines.extend(["  /end MODULE", "/end PROJECT", ""])
     text = "\n".join(output_lines)
     parse_a2l_scopes(text)
-    if len(re.findall(r"^\s*/begin CHARACTERISTIC\b", text, re.M)) != 426:
-        raise ValueError("A2L должна содержать 426 калибровочных characteristic objects")
-    if len(re.findall(r"^\s*/begin MEASUREMENT\b", text, re.M)) != 267:
-        raise ValueError("A2L должна содержать 267 scalar measurements")
+    if len(re.findall(r"^\s*/begin CHARACTERISTIC\b", text, re.M)) != 424:
+        raise ValueError("A2L должна содержать 424 калибровочных characteristic objects")
+    if len(re.findall(r"^\s*/begin MEASUREMENT\b", text, re.M)) != 265:
+        raise ValueError("A2L должна содержать 265 scalar measurements")
     expected_layouts = len({a2l_storage(item) for item in items})
     if len(record_layouts) != expected_layouts:
         raise ValueError(f"RECORD_LAYOUT count {len(record_layouts)} != {expected_layouts}")
@@ -384,7 +393,7 @@ def main() -> int:
     atomic_write(args.output, text, encoding="utf-8-sig")
     reloaded = args.output.read_text(encoding="utf-8-sig")
     parse_a2l_scopes(reloaded)
-    print(f"OK: {args.output}; characteristics=426 (159 maps + 267 scalars); "
+    print(f"OK: {args.output}; characteristics=424 (159 maps + 265 scalars); "
           f"measurements={counts['scalar_measurements']}; "
           f"axis handles unresolved={counts['unresolved_axes']}; "
           f"identity conversions={counts['conversion_fallbacks']}.")

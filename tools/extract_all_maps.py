@@ -20,6 +20,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "spec-extract"))
 from j7_parser import parse_file  # noqa: E402
+from calibration_export_common import (
+    CALIBRATION_EXCLUSION_REASONS, EXCLUDED_CALIBRATION_RECORD_INDICES)
 
 
 J7_TYPES = {
@@ -137,6 +139,15 @@ def make_entry(record: dict[str, Any], image: bytes,
     c_type, encoding, element_size = type_description(record)
     name = str(record.get("name", "")).strip()
     legacy_item = legacy.get((address, name)) if address is not None else None
+    if legacy_item is None and address is not None:
+        candidates = [item for (legacy_address, legacy_name), item
+                      in legacy.items()
+                      if legacy_address == address
+                      and name.startswith(legacy_name + " (")]
+        if len(candidates) > 1:
+            raise ValueError(f"Неоднозначная legacy-калибровка по адресу {address_text}")
+        if candidates:
+            legacy_item = candidates[0]
 
     if kind == "map":
         declared_width = int(record.get("x_points") or 0)
@@ -303,6 +314,12 @@ def markdown_inventory(manifest: dict[str, Any]) -> str:
         "| Запись | Адрес .j7 | Источник в BIN | Размер | Тип | Оси / размерность | Статус |",
         "|---|---:|---|---:|---|---|---|",
     ]
+    for item in manifest.get("excluded_calibration_records", []):
+        lines.append(
+            f"В OpenJ7 исключена запись {item['record_index']} "
+            f"«{item['name']}»: {item['reason']}")
+    if manifest.get("excluded_calibration_records"):
+        lines.append("")
     for item in manifest["maps"]:
         axes = item.get("axes") or {}
         x = axes.get("x", {})
@@ -350,16 +367,31 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
 
     legacy = load_legacy_symbols(args.legacy_manifest)
     args.output.mkdir(parents=True, exist_ok=True)
+    previous_manifest_path = args.output / "manifest_all.json"
+    previous_manifest = (read_json(previous_manifest_path)
+                         if previous_manifest_path.exists() else {})
+    calibration_overrides = read_json(args.calibration_overrides)
+    record_overrides = calibration_overrides.get("record_overrides", {})
+    custom_calibrations = calibration_overrides.get("openj7_calibrations", [])
+    if not isinstance(record_overrides, dict) or not isinstance(custom_calibrations, list):
+        raise ValueError("Некорректный файл переопределений калибровок")
     maps: list[dict[str, Any]] = []
     parameters: list[dict[str, Any]] = []
     written_payloads: list[bytes] = []
 
     for record in j7["records"]:
+        if int(record["index"]) in EXCLUDED_CALIBRATION_RECORD_INDICES:
+            continue
         kind = record.get("type_name")
         if kind not in ("1d-map", "2d-map", "scalar"):
             continue
         entry, payload = make_entry(record, image, args.output, legacy,
                                     "map" if kind in ("1d-map", "2d-map") else "scalar")
+        override = record_overrides.get(str(record["index"]), {})
+        if not isinstance(override, dict) or set(override) - {"compile_flag"}:
+            raise ValueError(f"Недопустимое переопределение записи {record['index']}")
+        if override:
+            entry.update(override)
         if payload is not None:
             write_atomic(args.output / entry["file"], payload)
             written_payloads.append(payload)
@@ -396,6 +428,9 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
         "map_skipped": len(maps) - len(extracted_maps),
         "scalar_records": len(parameters),
         "scalar_extracted": len(extracted_scalars),
+        "excluded_calibration_records": sum(
+            int(record["index"]) in EXCLUDED_CALIBRATION_RECORD_INDICES
+            for record in j7["records"]),
         "other_record_types": dict(Counter(record.get("type_name", "unknown")
                                             for record in j7["records"]
                                             if record.get("type_name") not in
@@ -417,7 +452,17 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
         "j7": {"path": str(args.j7), "sha256": j7["sha256"]},
         "reference_bin": {"path": str(args.bin), "sha256": actual_bin_sha,
                           "size_bytes": len(image), "address_base": "0x0000"},
+        "excluded_calibration_records": [
+            {"record_index": int(record["index"]),
+             "name": str(record.get("name", "")).strip(),
+             "reason": CALIBRATION_EXCLUSION_REASONS[int(record["index"])]}
+            for record in j7["records"]
+            if int(record["index"]) in EXCLUDED_CALIBRATION_RECORD_INDICES
+        ],
+        "openj7_calibrations": custom_calibrations,
         "limitations": [
+            ("OpenJ7 merges record 325 into the 16-bit record 324 at 0x5F24; "
+             "record 428 is omitted because 0x5FE6 holds a RET trampoline."),
             "The .j7 contains descriptors; cell bytes are read from the SHA-pinned reference BIN.",
             "The signed/word C types follow .j7 const_type metadata; no floating-point data is generated.",
             "The .j7 DMRV address 0xFFFFFF96 is a non-CODE sentinel; its table is reconstructed from source-derived planes at 0xA358/0xA458.",
@@ -428,6 +473,18 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
         "maps": maps,
         "parameters": parameters,
     }
+    current_files = {str(item["file"]) for item in maps + parameters
+                     if item.get("file")}
+    for previous_item in (previous_manifest.get("maps", [])
+                          + previous_manifest.get("parameters", [])):
+        stale_name = Path(str(previous_item.get("file", ""))).name
+        if not stale_name or stale_name in current_files:
+            continue
+        stale_path = (args.output / stale_name).resolve()
+        if (stale_name and stale_name not in current_files
+                and stale_path.parent == args.output.resolve()
+                and stale_path.is_file()):
+            stale_path.unlink()
     write_json(args.output / "manifest_all.json", manifest)
     write_json(args.manifest_doc, manifest)
     write_atomic(args.inventory, markdown_inventory(manifest).encode("utf-8"))
@@ -452,6 +509,8 @@ def main() -> int:
         ROOT / "docs" / "spec" / "_generated" / "j7_structure.json"))
     parser.add_argument("--legacy-manifest", type=Path, default=(
         ROOT / "calibration_data" / "manifest.json"))
+    parser.add_argument("--calibration-overrides", type=Path, default=(
+        ROOT / "calibration_data" / "openj7_calibration_overrides.json"))
     parser.add_argument("--output", type=Path, default=(
         ROOT / "calibration_data" / "all_maps"))
     parser.add_argument("--manifest-doc", type=Path, default=(

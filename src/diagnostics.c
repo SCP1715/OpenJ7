@@ -161,6 +161,7 @@ static OPENJ7_CODE_CONST const uint8_t
 
 #if defined(OPENJ7_TEST_DTC_MASK)
 static OPENJ7_XDATA uint8_t dtc_mask_test_bytes[8];
+static uint8_t dtc_test_map_monitor_enabled = 1u;
 #elif defined(OPENJ7_FIXED_LAYOUT)
 static OPENJ7_CODE_CONST const uint16_t dtc_ctp_mask_addresses[8] = {
     0x60DAu, 0x60DBu, 0x60DCu, 0x60DDu,
@@ -233,6 +234,11 @@ void Diagnostics_Test_Set_Lambda_Diagnostic_State(uint8_t state)
 {
     lambda_diagnostic_state = state;
 }
+
+void Diagnostics_Test_Set_Map_Monitor_Enabled(uint8_t enabled)
+{
+    dtc_test_map_monitor_enabled = enabled != 0u ? 1u : 0u;
+}
 #endif
 
 #if defined(OPENJ7_TEST_DTC_MASK) || defined(OPENJ7_FIXED_LAYOUT)
@@ -251,11 +257,14 @@ static uint8_t dtc_slot_mask_enabled(uint8_t slot)
         & (uint8_t)(1u << (position & 7u)));
 #endif
 }
-#else
+#elif defined(OPENJ7_ALLOW_UNMASKED_DTC)
+/* Только для явно помеченных стендовых и измерительных сборок. */
 #define dtc_slot_mask_enabled(slot) 1u
+#else
+#error DTC_mask_requires_fixed_layout_or_explicit_test_policy
 #endif
 
-static void update_dtc(uint8_t slot, uint8_t active)
+static void update_dtc(uint8_t slot, uint8_t active, uint8_t age_tick)
 {
     uint16_t code;
     OpenJ7_DTC_Entry OPENJ7_XDATA *entry;
@@ -282,16 +291,20 @@ static void update_dtc(uint8_t slot, uint8_t active)
 
     if (entry->code == code) {
         if (entry->age > 1u) {
-            --entry->age;
             if (old_status != OPENJ7_DTC_STATUS_STORED) {
                 g_dtc_eeprom_dirty = 1u;
             }
             entry->status = OPENJ7_DTC_STATUS_STORED;
-        } else {
+            if (age_tick != 0u) {
+                --entry->age;
+            }
+        } else if (age_tick != 0u) {
             entry->code = 0u;
             entry->status = OPENJ7_DTC_STATUS_INACTIVE;
             entry->age = 0u;
             g_dtc_eeprom_dirty = 1u;
+        } else {
+            entry->status = OPENJ7_DTC_STATUS_STORED;
         }
     }
 }
@@ -310,6 +323,10 @@ void Diagnostics_Load_EEPROM_DTC(uint8_t index, uint8_t status, uint8_t age)
     }
     if (status == OPENJ7_DTC_STATUS_ACTIVE
             && dtc_slot_mask_enabled(index) == 0u) {
+        status = OPENJ7_DTC_STATUS_STORED;
+    }
+    if (code == OPENJ7_DTC_RAM_ERROR
+            && status == OPENJ7_DTC_STATUS_ACTIVE) {
         status = OPENJ7_DTC_STATUS_STORED;
     }
     g_dtc_list[index].code = code;
@@ -392,17 +409,15 @@ void Diagnostics_Update_Throttle_Monitor(uint8_t throttle_code,
 
 void Diagnostics_Process(void)
 {
+    uint8_t dtc_age_this_call = 0u;
+    uint8_t map_monitor_enabled;
     uint8_t throttle_period =
         Calibration_Scalar_J7_465_period_dlya_diagnostiki_dpdz[0];
     uint8_t throttle_low_fault =
         (uint8_t)(throttle_low_ticks > throttle_period);
     uint8_t throttle_high_fault =
         (uint8_t)(throttle_high_ticks > throttle_period);
-    uint8_t map_fault = (g_sensor_map_raw
-            <= Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0]
-        || g_sensor_map_raw
-            > Calibration_Scalar_J7_352_maks_napryazhenie_atsp_dad_dlya_diagnostiki[0])
-        ? 1u : 0u;
+    uint8_t map_fault;
     uint8_t coolant_min =
         Calibration_Scalar_J7_459_min_napryazhenie_atsp_dtozh_dlya_diagnostiki[0];
     uint8_t coolant_max =
@@ -416,17 +431,38 @@ void Diagnostics_Process(void)
     uint8_t maf_low_fault = 0u;
     uint8_t maf_high_fault = 0u;
     uint8_t crank_fault = (g_start_starter_active != 0u
+        && Start_Crank_DPKV_Qualified() != 0u
         && Sensors_DPKV_Signal_Present() == 0u) ? 1u : 0u;
     uint8_t cam_fault = (g_sensor_cam_input_configured != 0u
         && Calibration_Rpm_Runtime(g_sensor_rpm_raw)
             >= Calibration_Scalar_J7_486_porog_zapreta_diagnostiki_datchika_faz[0]
         && g_sensor_cam_input_valid == 0u) ? 1u : 0u;
 
-    /* Пороги давления CODE[0x5EF0/0x5EF1] — наблюдаемый ADC monitor.
-     * Связь monitor с физическим обрывом ДАД надо подтвердить на Stage 4;
-     * код 0105 — отдельная политика OpenJ7 по запросу. Возраст уменьшается
-     * на один шаг за вызов; длительность шага будет определена на Stage 4.
+    if (g_diagnostic_second_tick == 1u) {
+        /* 2 означает, что секундное событие уже обработано. Остальные
+         * потребители проверяют только ненулевое состояние; тик сбрасывается
+         * в начале следующего 20-мс окна. */
+        g_diagnostic_second_tick = 2u;
+        dtc_age_this_call = 1u;
+    }
+
+    /* CODE[0x5F02].0 выбирает ДАД; в режиме ДМРВ main намеренно обнуляет
+     * g_sensor_map_raw, поэтому проверку порогов надо в этом режиме выключить.
+     * Связь порогов с физическим обрывом ДАД требует стендовой проверки.
      */
+#if defined(OPENJ7_TEST_DTC_MASK)
+    map_monitor_enabled = dtc_test_map_monitor_enabled;
+#else
+    map_monitor_enabled =
+        (uint8_t)((Sensors_Get_Options_5F02() & 0x01u) != 0u);
+#endif
+    map_fault = (uint8_t)(map_monitor_enabled != 0u
+        && (g_sensor_map_raw
+            <= Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0]
+        || g_sensor_map_raw
+            > Calibration_Scalar_J7_352_maks_napryazhenie_atsp_dad_dlya_diagnostiki[0]));
+
+    /* Возраст DTC уменьшается один раз за секундный импульс. */
     dtc_conditions[DTC_SLOT_MAP] = map_fault;
     dtc_conditions[DTC_SLOT_THROTTLE] = throttle_fault_active;
     dtc_conditions[DTC_SLOT_COOLANT] =
@@ -555,7 +591,7 @@ void Diagnostics_Process(void)
                         || slot == DTC_SLOT_AIR_TEMP_HIGH)) {
                 continue;
             }
-            update_dtc(slot, dtc_conditions[slot]);
+            update_dtc(slot, dtc_conditions[slot], dtc_age_this_call);
         }
     }
 }
@@ -593,14 +629,12 @@ void Diagnostics_Update_Lambda_Monitor(uint8_t afr_raw,
         }
     }
 
-    /* В ASM code_3C32/code_3C83 выбирают 5F90 в сессии NBL_LEARN;
-     * остальные ветви выбирают 5FA1/5FA2 по полярности отклонения. */
+    /* 5F90 в ASM зависит от ветви NBL_LEARN и состояния RAM_2B.4.
+     * Валидность АФР не заменяет эти условия. Здесь перенесены только
+     * простые пороги уровня: 5FA1 для низкого и 5FA2 для высокого. */
     if (candidate == 3u) {
         timeout_ticks =
             Calibration_Scalar_J7_474_maks_vremya_neakt_dk_diag_nagrevatelya[0];
-    } else if (g_sensor_afr_valid != 0u) {
-        timeout_ticks =
-            Calibration_Scalar_J7_480_vremya_dlya_fiksatsii_oshibki_dk[0];
     } else if (candidate == 1u) {
         timeout_ticks =
             Calibration_Scalar_J7_481_period_diagn_oshibki_nizkogo_urovnya_dk[0];
@@ -619,19 +653,12 @@ void Diagnostics_Update_Lambda_Monitor(uint8_t afr_raw,
             ++lambda_fault_subsecond_ticks;
         } else {
             lambda_fault_subsecond_ticks = 0u;
-            /* ASM сравнивает порог с прежним F8C3, до его INC. */
-            if (candidate == 3u) {
-                if (lambda_fault_seconds != 0xFFu) {
-                    ++lambda_fault_seconds;
-                }
-                if (lambda_fault_seconds >= timeout_ticks) {
-                    lambda_diagnostic_state |= 0x80u;
-                    return;
-                }
-            } else if (lambda_fault_seconds > timeout_ticks) {
+            /* ASM сравнивает прежний F8C3 с порогом до инкремента. */
+            if (lambda_fault_seconds > timeout_ticks) {
                 lambda_diagnostic_state |= 0x80u;
                 return;
-            } else if (lambda_fault_seconds != 0xFFu) {
+            }
+            if (lambda_fault_seconds != 0xFFu) {
                 ++lambda_fault_seconds;
             }
         }
@@ -912,6 +939,7 @@ void Diagnostics_Init(void)
     /* Reset не обязан стирать XDATA: новые состояния и общий секундный
      * делитель задаются до тиков, независимо от сохранённой RAM. */
     knock_diagnostic_pending = 0u;
+    g_stack_overflow = 0u;
     vss_diagnostic_seconds = 0u;
     vss_diagnostic_fault = 0u;
     actuator_monitor_subticks = 0u;

@@ -69,6 +69,9 @@ typedef struct {
     uint8_t fill_factor_low;
     uint8_t fill_factor_high;
     uint8_t capture_mode;
+    uint8_t maf_fallback_fill_valid;
+    uint8_t maf_fallback_fill_low;
+    uint8_t maf_fallback_fill_high;
 } Fuel_Source_Inputs;
 
 /* Общий production-буфер исключает копию структуры в main.c. */

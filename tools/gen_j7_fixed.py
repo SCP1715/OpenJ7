@@ -9,10 +9,11 @@ from pathlib import Path
 import re
 import struct
 
-from calibration_export_common import (DMRV_CELL_COUNT, DMRV_RECORD_INDEX,
-                                        atomic_write, parse_ihx, sha256)
+from calibration_export_common import (
+    DMRV_CELL_COUNT, DMRV_RECORD_INDEX, EXCLUDED_CALIBRATION_RECORD_INDICES,
+    atomic_write, parse_ihx, sha256)
 from gen_calibration_fixed import ROOT, IDENT_START, IDENT_END
-from gen_j7 import (CALIBRATION_DISPLAY_NAME_OVERRIDES, UNUSED_TEMPLATE_CALIBRATION_ADDRESSES,
+from gen_j7 import (CALIBRATION_DISPLAY_NAME_OVERRIDES,
                     XOR_KEY, append_openj7_map, append_openj7_scalar,
                     apply_calibration_address_aliases, get_records,
                     patch_configuration_flag_labels, remove_records,
@@ -119,7 +120,7 @@ def main() -> None:
             raise ValueError(f"Неожиданное положение массива: {binding['storage']}")
     output = bytearray(template)
     rpm_maximum = layout.get('rpm_map_input_max', 10200)
-    excluded = set()
+    excluded = set(EXCLUDED_CALIBRATION_RECORD_INDICES)
     items = manifest['maps'] + manifest['parameters']
     bindings = []
     rotary = layout.get('rotary_engine', False)
@@ -133,9 +134,6 @@ def main() -> None:
         if int(record['address_decoded'], 16) != int(item['address'], 16):
             raise ValueError(f"Manifest/.j7 расходятся: {item['record_index']}")
         if item.get('compile_flag') and not layout['large_pcn_maps']:
-            excluded.add(item['record_index'])
-            continue
-        if int(item['address'], 16) in UNUSED_TEMPLATE_CALIBRATION_ADDRESSES:
             excluded.add(item['record_index'])
             continue
         is_dmrv = int(item['record_index']) == DMRV_RECORD_INDEX

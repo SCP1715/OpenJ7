@@ -349,14 +349,29 @@ static OPENJ7_XDATA uint16_t inj_calc_rpm_weight;
 static OPENJ7_XDATA uint16_t inj_calc_weighted;
 static OPENJ7_XDATA uint8_t inj_calc_factor_index;
 static OPENJ7_XDATA uint8_t inj_calc_factor;
-static OPENJ7_XDATA uint16_t inj_calc_input_request;
-static OPENJ7_XDATA uint16_t fuel_film_storage;
-static OPENJ7_XDATA uint8_t fuel_film_previous_request;
+typedef struct {
+    uint16_t fuel_film_storage;
+    uint8_t fuel_film_previous_request;
+    uint16_t inj_calc_input_request;
+#if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
+    volatile uint16_t drt_accumulator;
+#endif
+} Fuel_Runtime_State;
+static OPENJ7_XDATA Fuel_Runtime_State fuel_runtime_state;
+#define inj_calc_input_request (fuel_runtime_state.inj_calc_input_request)
+#define fuel_film_storage (fuel_runtime_state.fuel_film_storage)
+#define fuel_film_previous_request (fuel_runtime_state.fuel_film_previous_request)
 static OPENJ7_BIT fuel_film_initialized;
 #if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
     && !defined(OPENJ7_DEBUG)
 static OPENJ7_BIT drt_fixed_weight_mode;
-static volatile OPENJ7_XDATA uint16_t drt_accumulator;
+#define drt_accumulator (fuel_runtime_state.drt_accumulator)
+
+#if defined(OPENJ7_FIXED_LAYOUT)
+typedef char fuel_runtime_state_size_check[
+    sizeof(Fuel_Runtime_State) == 7u ? 1 : -1];
+#endif
 
 #if !defined(__SDCC)
 static void fuel_update_drt(uint8_t crank_event_slot)
@@ -431,7 +446,7 @@ static void fuel_update_drt(uint8_t crank_event_slot) __naked
         mov r0,#0
         mov r1,#0
 002$:
-        mov dptr,#_drt_accumulator
+        mov dptr,#_fuel_runtime_state+5
         movx a,@dptr
         add a,r0
         mov r2,a
@@ -439,7 +454,7 @@ static void fuel_update_drt(uint8_t crank_event_slot) __naked
         movx a,@dptr
         addc a,r1
         mov r3,a
-        mov dptr,#_drt_accumulator
+        mov dptr,#_fuel_runtime_state+5
         mov a,r2
         movx @dptr,a
         inc dptr
@@ -473,7 +488,7 @@ static void fuel_update_drt(uint8_t crank_event_slot) __naked
         mov a,r3
         subb a,r5
         mov r3,a
-        mov dptr,#_drt_accumulator
+        mov dptr,#_fuel_runtime_state+5
         mov a,r2
         movx @dptr,a
         inc dptr
@@ -488,6 +503,34 @@ static void fuel_update_drt(uint8_t crank_event_slot) __naked
 #endif
 #endif
 
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT) \
+    && !defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS) \
+    && !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
+void Fuel_Init(void) __naked
+{
+    __asm
+        mov     dptr,#_fuel_runtime_state
+        clr     a
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        inc     dptr
+        movx    @dptr,a
+        clr     _fuel_film_initialized
+        clr     _drt_fixed_weight_mode
+        ret
+    __endasm;
+}
+#else
 void Fuel_Init(void)
 {
     fuel_film_storage = 0u;
@@ -504,6 +547,7 @@ void Fuel_Init(void)
     g_injection_phase_target = 0u;
 #endif
 }
+#endif
 
 static uint8_t fuel_saturate_u8(uint16_t value)
 {
@@ -618,6 +662,7 @@ static uint8_t calculate_injector_pulse(void)
         }
     }
 
+    /* Поле 324 занимает оба байта 0x5F24–0x5F25, как в J7ESA. */
     inj_calc_static_coefficient = (uint16_t)(
         (uint16_t)Calibration_Injector_Static_Coefficient_Bytes[0]
         | ((uint16_t)Calibration_Injector_Static_Coefficient_Bytes[1] << 8));
@@ -1151,7 +1196,13 @@ void Fuel_Calculate(void)
 
     /* F808:F809 соответствуют g_sensor_maf_fuel_load; derived — поздняя
      * нормализация MOD00, поэтому их значения не тождественны. */
-    gtc_gbc_q15 = Gtc_Update_GBC_State(g_fuel_derived_fill);
+    /* code_19BF квантует F82E, а не нормализованное F808. В обычном режиме
+     * это отфильтрованное наполнение; при отказе ДМРВ — расчёт по карте 495. */
+    gtc_gbc_q15 = Gtc_Update_GBC_State(
+        fuel_inputs.maf_fallback_fill_valid != 0u
+            ? (uint16_t)(((uint16_t)fuel_inputs.maf_fallback_fill_high << 8)
+                | fuel_inputs.maf_fallback_fill_low)
+            : g_fuel_filtered_fill);
     if (g_fuel_cut_active == 0u && g_overrev_cut_active == 0u) {
         poststart_addition = Start_Get_Poststart_Fuel_Addition(
             g_gtc_gbc_coordinate);

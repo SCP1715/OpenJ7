@@ -33,14 +33,12 @@ sbit EEPROM24_SDA = EEPROM24_P5 ^ 7;
 #if defined(__SDCC)
 static void eeprom24_delay(void) __naked
 {
-    /* --callee-saves требует сохранения R7, который держит байт передачи.
-     * PUSH/POP и 12 DJNZ дают прежние 31 машинный такт вместе с RET. */
+    /* ACC caller-clobbered: счётчик на 14 вместо сохранения R7 на 12
+     * сохраняет прежнюю длительность задержки и убирает PUSH/POP. */
     __asm
-        push ar7
-        mov r7,#12
+        mov a,#14
     001$:
-        djnz r7,001$
-        pop ar7
+        djnz acc,001$
         ret
     __endasm;
 }
@@ -79,7 +77,8 @@ static void eeprom24_start(void)
 static void eeprom24_stop(void)
 {
     eeprom24_sda(0u);
-    eeprom24_delay();
+    /* Предыдущий такт уже выдержал tLOW; далее сохраняем tSU:STO
+     * и время освобождения шины после STOP. */
     eeprom24_scl(1u);
     eeprom24_delay();
     eeprom24_sda(1u);

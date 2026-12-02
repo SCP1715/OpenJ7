@@ -14,6 +14,8 @@
 #include "knock.h"
 #include "lambda.h"
 #include "olt.h"
+#include "openj7/pressure_axis_coordinate.h"
+#include "openj7/maf_fallback_fill.h"
 #include "pump.h"
 #include "purge.h"
 #include "sensors.h"
@@ -125,6 +127,8 @@ static OPENJ7_XDATA uint8_t production_pressure_coordinate;
 static OPENJ7_XDATA uint8_t production_heater_voltage_code;
 static OPENJ7_XDATA uint8_t production_heater_voltage_coordinate;
 static OPENJ7_XDATA uint16_t production_pressure_base;
+static OPENJ7_XDATA uint16_t production_maf_fallback_fill;
+static OPENJ7_XDATA uint8_t production_maf_fallback_valid;
 #endif
 
 #if defined(OPENJ7_TEST_PHASE)
@@ -695,6 +699,7 @@ int main(void)
         }
     }
 
+    g_diagnostic_second_tick = 0u;
     g_sensor_map_raw = 0u;
     Diagnostics_Process();
     map_dtc_found = 0u;
@@ -714,6 +719,20 @@ int main(void)
     for (i = 0u; i < OPENJ7_DTC_CAPACITY; ++i) {
         if (g_dtc_list[i].code == 0x0105u
             && g_dtc_list[i].status == OPENJ7_DTC_STATUS_STORED
+            && g_dtc_list[i].age == 0xFFu) {
+            map_dtc_found = 1u;
+        }
+    }
+    if (map_dtc_found == 0u) {
+        while (1) {
+        }
+    }
+    g_diagnostic_second_tick = 1u;
+    Diagnostics_Process();
+    map_dtc_found = 0u;
+    for (i = 0u; i < OPENJ7_DTC_CAPACITY; ++i) {
+        if (g_dtc_list[i].code == 0x0105u
+            && g_dtc_list[i].status == OPENJ7_DTC_STATUS_STORED
             && g_dtc_list[i].age == 0xFEu) {
             map_dtc_found = 1u;
         }
@@ -722,6 +741,21 @@ int main(void)
         while (1) {
         }
     }
+    Diagnostics_Process();
+    map_dtc_found = 0u;
+    for (i = 0u; i < OPENJ7_DTC_CAPACITY; ++i) {
+        if (g_dtc_list[i].code == 0x0105u
+            && g_dtc_list[i].status == OPENJ7_DTC_STATUS_STORED
+            && g_dtc_list[i].age == 0xFEu) {
+            map_dtc_found = 1u;
+        }
+    }
+    if (map_dtc_found == 0u) {
+        while (1) {
+        }
+    }
+    g_diagnostic_second_tick = 0u;
+    Diagnostics_Process();
     Diagnostics_Set_Throttle_Fault(1u);
     Diagnostics_Process();
     map_dtc_found = 0u;
@@ -1266,7 +1300,6 @@ int main(void)
 #else
     uint8_t production_throttle_axis_q4;
     uint8_t production_map_surface;
-    uint8_t production_fill_axis_q4;
     uint8_t production_20ms_tick;
     uint16_t production_pressure_axis_value;
 
@@ -1283,7 +1316,6 @@ int main(void)
     Knock_Init();
     (void)EEPROMStore_Load_All();
     g_dtc_eeprom_dirty = 0u;
-    g_stack_overflow = Diagnostics_Is_DTC_Active(OPENJ7_DTC_RAM_ERROR);
     Idle_Init();
     Start_Init();
     Cutoff_Init();
@@ -1336,12 +1368,10 @@ int main(void)
         production_throttle_for_map = g_sensor_throttle_raw > 100u
             ? 100u : g_sensor_throttle_raw;
         if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) != 0u) {
-            /* TODO: Stage 4 — сверить преобразование оси 6064..6066 в Q4. */
-            production_fill_axis_q4 = g_fuel_derived_fill > 0x00FFu
-                ? 0xFFu : (uint8_t)g_fuel_derived_fill;
+            /* code_4720 подаёт в карту готовый GBC_RT, не сырой fill. */
             if (Calibration_Map16_Sample(
                     Map_J7_492_immitator_dpdz_pri_avarii,
-                    production_rpm_coordinate, production_fill_axis_q4,
+                    production_rpm_coordinate, g_gtc_gbc_coordinate,
                     &production_map_surface) != 0u) {
                 production_throttle_for_map = production_map_surface > 100u
                     ? 100u : production_map_surface;
@@ -1367,7 +1397,8 @@ int main(void)
         production_20ms_tick = HAL_Take_20ms_Tick();
         if (production_20ms_tick != 0u) {
             OLT_Notify_20ms_Tick();
-            Diagnostics_Update_Throttle_Monitor(g_sensor_throttle_raw, 1u);
+            Diagnostics_Update_Throttle_Monitor(
+                g_sensor_throttle_adc_average, 1u);
             Diagnostics_Update_Voltage_Monitor(Sensor_Read_Voltage(),
                 production_coolant_index,
                 production_rpm_value != 0u, 1u);
@@ -1453,16 +1484,16 @@ int main(void)
                 && Start_Is_Cranking() == 0u
                 && g_fuel_cut_active == 0u);
         if (production_20ms_tick != 0u) {
-            uint8_t start_state;
+            uint8_t start_state_snapshot;
 
             if (Gtc_Update_Idle_Exit(g_idle_mode_active,
                     production_coolant_index) != 0u) {
                 Cutoff_Notify_Idle_Exit(production_rpm_value);
             }
-            start_state = (uint8_t)Start_Get_State();
+            start_state_snapshot = (uint8_t)Start_Get_State();
             Gtc_Update_Poststart_State(
-                start_state == OPENJ7_START_RUN
-                    || start_state == OPENJ7_START_WARMUP,
+                start_state_snapshot == OPENJ7_START_RUN
+                    || start_state_snapshot == OPENJ7_START_WARMUP,
                 production_coolant_index);
         }
 #if defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN)
@@ -1472,11 +1503,6 @@ int main(void)
         if (Sensors_Take_DPKV_Update() != 0u) {
             Sensors_Update_MAF_Fuel_Load();
             Diagnostics_Process();
-            /* TODO: Stage 4 — эти временные преобразования не заменяют штатные
-             * readers: raw>>4 выбирает ячейку, <<4 кодирует целый Q4-индекс;
-             * coolant index берётся как raw/7, IAT и paired-mode не заведены. */
-            production_pressure_coordinate =
-                (uint8_t)(g_sensor_map_raw & 0xF0u);
             /* production_throttle_for_map заранее ограничен диапазоном 0..100. */
             production_throttle_axis_q4 = Map_Throttle_Quantizer_101[
                 production_throttle_for_map];
@@ -1493,34 +1519,36 @@ int main(void)
                     (uint16_t)production_map_surface * 100u;
                 production_pressure_axis_value =
                     (uint16_t)production_map_surface * 60u;
-                if (production_pressure_axis_value
-                        < Calibration_Scalar_J7_347_minimum_dlya_kvantovaniya_davleniya[0]) {
-                    production_pressure_coordinate = 0u;
-                } else {
-                    production_pressure_axis_value = (uint16_t)(
-                        (production_pressure_axis_value
-                            - Calibration_Scalar_J7_347_minimum_dlya_kvantovaniya_davleniya[0]) >> 3);
-                    production_pressure_axis_value = Calibration_Multiply_U16_Q8(
-                        production_pressure_axis_value,
-                        Calibration_Scalar_J7_348_diapazon_kvantovaniya_davleniya[0]);
-                    production_pressure_coordinate =
-                        production_pressure_axis_value > 0xF0u
-                            ? 0xF0u
-                            : (uint8_t)production_pressure_axis_value;
-                }
-            } else if (Diagnostics_Is_DTC_Active(
-                    OPENJ7_DTC_MAF_SENSOR) != 0u
+                production_pressure_coordinate = openj7_pressure_axis_coordinate(
+                    production_pressure_axis_value,
+                    Calibration_Scalar_J7_347_minimum_dlya_kvantovaniya_davleniya[0],
+                    Calibration_Scalar_J7_348_diapazon_kvantovaniya_davleniya[0]);
+            } else {
+                production_pressure_base = Sensor_Read_MAP_Pressure();
+                production_pressure_coordinate = openj7_pressure_axis_coordinate(
+                    production_pressure_base,
+                    Calibration_Scalar_J7_347_minimum_dlya_kvantovaniya_davleniya[0],
+                    Calibration_Scalar_J7_348_diapazon_kvantovaniya_davleniya[0]);
+            }
+            production_maf_fallback_valid = 0u;
+            if ((Sensors_Get_Options_5F02() & 0x01u) == 0u
+                    && Diagnostics_Is_DTC_Active(OPENJ7_DTC_MAF_SENSOR) != 0u
+                    && Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) == 0u
                     && Calibration_Map16_Sample(
                         Map_J7_495_tsiklovoe_napolnenie_pri_avarii_dmrv,
                         production_rpm_coordinate,
                         production_throttle_axis_q4,
                         &production_map_surface) != 0u) {
-                /* Карта выдаёт GBC; raw DAD и DTC при этом не изменяются.
-                 * TODO: Stage 4 — подтвердить кодирование GBC в этом тракте. */
-                production_pressure_base = production_map_surface;
-                production_pressure_coordinate = production_map_surface;
-            } else {
-                production_pressure_base = Sensor_Read_MAP_Pressure();
+                uint8_t twat_index = production_coolant_index
+                    < Map_Fuel_Temperature_Coolant_39_COUNT
+                    ? production_coolant_index
+                    : (uint8_t)(Map_Fuel_Temperature_Coolant_39_COUNT - 1u);
+                production_maf_fallback_fill = openj7_maf_fallback_fill(
+                    production_map_surface,
+                    Map_Fuel_Temperature_Coolant_39[twat_index],
+                    Map_J7_496_korrektsiya_avariynogo_tsh_na_khkh[twat_index],
+                    g_idle_mode_active);
+                production_maf_fallback_valid = 1u;
             }
             fuel_inputs.options_5f02 = Sensors_Get_Options_5F02();
             fuel_inputs.runtime_speed_q4 =
@@ -1557,21 +1585,24 @@ int main(void)
             fuel_inputs.coolant_temperature_code =
                 production_coolant_code;
             fuel_inputs.previous_fill_low =
-                (uint8_t)g_fuel_combined_fill;
+                (uint8_t)g_fuel_filtered_fill;
             fuel_inputs.previous_fill_high =
-                (uint8_t)(g_fuel_combined_fill >> 8);
+                (uint8_t)(g_fuel_filtered_fill >> 8);
             fuel_inputs.temp_filter_q8 =
                 Calibration_Scalar_J7_172_koeffitsient_filtra[0];
             fuel_inputs.normal_fill_filter_q8 =
                 Calibration_Scalar_J7_166_koeffitsient_filtra[0];
             fuel_inputs.idle_fill_filter_q8 =
                 Calibration_Scalar_J7_167_koeffitsient_filtra_dlya_khkh[0];
-            fuel_inputs.idle_filter_selected = 0u;
+            fuel_inputs.idle_filter_selected = g_idle_mode_active;
             /* TODO: Stage 4 — 0x0110 взято из изолированного вектора,
              * а не подтверждено как runtime scale конкретной комплектации. */
             fuel_inputs.fill_factor_low = 0x10u;
             fuel_inputs.fill_factor_high = 0x01u;
             fuel_inputs.capture_mode = 0u;
+            fuel_inputs.maf_fallback_fill_valid = production_maf_fallback_valid;
+            fuel_inputs.maf_fallback_fill_low = (uint8_t)production_maf_fallback_fill;
+            fuel_inputs.maf_fallback_fill_high = (uint8_t)(production_maf_fallback_fill >> 8);
 
             injector_inputs.request_before_static_scale = 0u;
             injector_inputs.rpm_q4 = production_rpm_coordinate;
@@ -1579,7 +1610,9 @@ int main(void)
                 production_pressure_coordinate;
             injector_inputs.voltage_q4 =
                 (uint8_t)(Sensor_Read_Voltage() & 0xE0u);
-            injector_inputs.paired_mode = 0u;
+            injector_inputs.paired_mode = (uint8_t)(
+                g_phase_state != OPENJ7_PHASE_SYNCED_CAM
+                && g_phase_state != OPENJ7_PHASE_SYNCED_MISFIRE);
             injector_inputs.injector_disabled = 0u;
 
             Start_Calculate();
@@ -1628,6 +1661,7 @@ int main(void)
                     ? g_sensor_maf_airflow : g_fuel_derived_fill,
                 g_fuel_cut_active);
             Ignition_Calculate();
+            /* Передача не имеет подтверждённого датчика в этой плате. */
             Boost_Set_Inputs(production_rpm_value,
                 production_rpm_coordinate, g_sensor_throttle_raw,
                 g_sensor_map_raw, production_air_temp_code,

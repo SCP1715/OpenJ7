@@ -67,6 +67,7 @@ uint8_t Calibration_Linear_Sample(Calibration_Map_Ptr cells, uint8_t count,
 #define Calibration_Read_U16(cells, index) ((cells)[index])
 #if defined(OPENJ7_FIXED_LAYOUT)
 /* В J7ESA два байта ДМРВ хранятся в отдельных физических плоскостях. */
+uint16_t Calibration_Fixed_MAF_Read(uint8_t index);
 #define Calibration_MAF_Read(index) Calibration_Fixed_MAF_Read(index)
 #else
 #define Calibration_MAF_Read(index) \

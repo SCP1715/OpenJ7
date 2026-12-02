@@ -23,10 +23,14 @@ __sfr __at (0x8B) HAL_TL1;
 __sfr __at (0x8C) HAL_TH0;
 __sfr __at (0x8D) HAL_TH1;
 __sfr __at (0xB4) HAL_PRSC;
+#if !defined(OPENJ7_FIXED_LAYOUT)
 __sfr __at (0xB1) HAL_SYSCON;
+#endif
 __sfr __at (0xCC) HAL_T2L;
 __sfr __at (0xCD) HAL_T2H;
+#if !defined(OPENJ7_FIXED_LAYOUT)
 __sfr __at (0xC1) HAL_CCEN;
+#endif
 __sfr __at (0x9A) HAL_IEN2;
 __sfr __at (0xB8) HAL_IEN1;
 __sfr __at (0xF6) HAL_CMEN;
@@ -49,7 +53,9 @@ __sfr __at (0xF4) HAL_CML7;
 __sfr __at (0xF5) HAL_CMH7;
 __sfr __at (0xC2) HAL_CCL1;
 __sfr __at (0xC3) HAL_CCH1;
+#if !defined(OPENJ7_FIXED_LAYOUT)
 __sfr __at (0xC4) HAL_CC4EN;
+#endif
 __sfr __at (0xA3) HAL_COMCLRL;
 __sfr __at (0xA4) HAL_COMCLRH;
 __sfr __at (0xA6) HAL_CLRMSK;
@@ -1286,12 +1292,14 @@ void HAL_Powerdown_Delay_Sample_Interval(void)
 }
 #endif
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 void HAL_Powerdown_Begin_Final_Wait(void)
 {
     HAL_CCEN = 0u;
     HAL_CC4EN = 0u;
     HAL_SYSCON = 0u;
 }
+#endif
 
 void HAL_Powerdown_Abort_To_Run(void)
 {

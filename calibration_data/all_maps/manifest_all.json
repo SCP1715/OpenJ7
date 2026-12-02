@@ -10,7 +10,93 @@
     "size_bytes": 65536,
     "address_base": "0x0000"
   },
+  "excluded_calibration_records": [
+    {
+      "record_index": 325,
+      "name": "Статическая производительность форсунки (не используется)",
+      "reason": "Объединена с записью 324: единое 16-битное поле хранится по 0x5F24–0x5F25; reader адреса 0x6057 в ASM нет."
+    },
+    {
+      "record_index": 428,
+      "name": "Время контроля 2 напряжения питания",
+      "reason": "Нет runtime-reader; запись удалена из BIN/.j7, по адресу 0x5FE6 размещён кодовый RET-трамплин."
+    }
+  ],
+  "openj7_calibrations": [
+    {
+      "kind": "map",
+      "name": "Порядок работы цилиндров",
+      "display_name": "Порядок работы цилиндров",
+      "symbol": "Map_Firing_Order",
+      "size_bytes": 4,
+      "width": 4,
+      "height": 1,
+      "c_type": "uint8_t",
+      "values": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "values_by_cylinder_count": {
+        "4": [
+          1,
+          3,
+          4,
+          2
+        ],
+        "8": [
+          1,
+          8,
+          4,
+          3,
+          6,
+          5,
+          7,
+          2
+        ]
+      },
+      "level": 2,
+      "x_units": "Слот цикла",
+      "value_units": "Номер цилиндра"
+    },
+    {
+      "kind": "scalar",
+      "name": "Crank TDC tooth synchronization",
+      "display_name": "Зуб синхронизации ВМТ ДПКВ",
+      "symbol": "Sync_Crank_TDC_Tooth",
+      "size_bytes": 1,
+      "width": 1,
+      "height": 1,
+      "c_type": "uint8_t",
+      "values": [
+        20
+      ],
+      "units": "tooth",
+      "level": 2,
+      "lower_limit": 1,
+      "upper_limit": 60
+    },
+    {
+      "kind": "scalar",
+      "name": "Cam marker tooth synchronization",
+      "display_name": "Зуб метки ДФ",
+      "symbol": "Sync_Cam_Marker_Tooth",
+      "size_bytes": 1,
+      "width": 1,
+      "height": 1,
+      "c_type": "uint8_t",
+      "values": [
+        1
+      ],
+      "units": "tooth",
+      "level": 2,
+      "lower_limit": 1,
+      "upper_limit": 60
+    }
+  ],
   "limitations": [
+    "OpenJ7 merges record 325 into the 16-bit record 324 at 0x5F24; record 428 is omitted because 0x5FE6 holds a RET trampoline.",
     "The .j7 contains descriptors; cell bytes are read from the SHA-pinned reference BIN.",
     "The signed/word C types follow .j7 const_type metadata; no floating-point data is generated.",
     "The .j7 DMRV address 0xFFFFFF96 is a non-CODE sentinel; its table is reconstructed from source-derived planes at 0xA358/0xA458.",
@@ -22,8 +108,9 @@
     "map_records": 159,
     "map_extracted": 159,
     "map_skipped": 0,
-    "scalar_records": 267,
-    "scalar_extracted": 267,
+    "scalar_records": 265,
+    "scalar_extracted": 265,
+    "excluded_calibration_records": 2,
     "other_record_types": {
       "folder": 71,
       "identification": 2,
@@ -32,10 +119,10 @@
     "declared_map_bytes": 18185,
     "extractable_map_bytes": 18185,
     "unique_map_address_bytes": 16195,
-    "scalar_bytes": 283,
+    "scalar_bytes": 281,
     "generated_map_array_bytes": 18186,
-    "generated_scalar_array_bytes": 283,
-    "generated_array_bytes": 18469,
+    "generated_scalar_array_bytes": 281,
+    "generated_array_bytes": 18467,
     "cell_types": {
       "uint8_t": 136,
       "int8_t": 20,
@@ -2922,7 +3009,8 @@
       ],
       "file": "pcn_throttle_32x16.bin",
       "symbol": "Map_PCN_Throttle_32x16",
-      "sha256": "FA1CE4E4073874C753BC457F0B0780A26ED297DAB1A481FF9347543537B46A08"
+      "sha256": "FA1CE4E4073874C753BC457F0B0780A26ED297DAB1A481FF9347543537B46A08",
+      "compile_flag": "OPENJ7_LARGE_PCN_MAPS"
     },
     {
       "record_index": 159,
@@ -3094,7 +3182,8 @@
       ],
       "file": "pcn_pressure_32x32.bin",
       "symbol": "Map_PCN_Pressure_32x32",
-      "sha256": "F991ACB1E5897FE61BE2DECBF1D1B41B165EC8C2317284F8E3D8322C4D052E21"
+      "sha256": "F991ACB1E5897FE61BE2DECBF1D1B41B165EC8C2317284F8E3D8322C4D052E21",
+      "compile_flag": "OPENJ7_LARGE_PCN_MAPS"
     },
     {
       "record_index": 164,
@@ -11329,7 +11418,7 @@
     },
     {
       "record_index": 324,
-      "name": "Статическая производительность форсунки",
+      "name": "Статическая производительность форсунки (расширенная)",
       "address": "0x00005F24",
       "shape": "scalar",
       "width": 2,
@@ -11357,37 +11446,6 @@
       "file": "injector_static_coefficient_bytes.bin",
       "symbol": "Calibration_Injector_Static_Coefficient_Bytes",
       "sha256": "D39B94587711196640659EC81855BCF397E419FF7CE97DA9F67B5B4A4B0E587A"
-    },
-    {
-      "record_index": 325,
-      "name": "Статическая производительность форсунки (не используется)",
-      "address": "0x00006057",
-      "shape": "scalar",
-      "width": 1,
-      "height": 1,
-      "cell_count": 1,
-      "declared_cell_count": 1,
-      "size_bytes": 1,
-      "declared_size_bytes": 1,
-      "element_size_bytes": 1,
-      "j7_const_type": 0,
-      "j7_type": "uint8_t",
-      "c_type": "uint8_t",
-      "encoding": "uint8",
-      "status": "extracted",
-      "units": "мг/мсек",
-      "precision": 4,
-      "axes": null,
-      "source_ranges": [
-        {
-          "address": "0x6057",
-          "size_bytes": 1,
-          "role": "contiguous"
-        }
-      ],
-      "file": "325_6057_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya.bin",
-      "symbol": "Calibration_Scalar_J7_325_staticheskaya_proizvoditelnost_forsunki_ne_ispolzuetsya",
-      "sha256": "04D6C0C946716AAC894FC1653383543A91FAAB601302CF011607C82F06304651"
     },
     {
       "record_index": 329,
@@ -13496,37 +13554,6 @@
       "file": "426_60CA_napryazhenie_otklyucheniya_pitaniya.bin",
       "symbol": "Calibration_Scalar_J7_426_napryazhenie_otklyucheniya_pitaniya",
       "sha256": "58F7B0780592032E4D8602A3E8690FB2C701B2E1DD546E703445AABD6469734D"
-    },
-    {
-      "record_index": 428,
-      "name": "Время контроля 2 напряжения питания",
-      "address": "0x00005FE6",
-      "shape": "scalar",
-      "width": 1,
-      "height": 1,
-      "cell_count": 1,
-      "declared_cell_count": 1,
-      "size_bytes": 1,
-      "declared_size_bytes": 1,
-      "element_size_bytes": 1,
-      "j7_const_type": 0,
-      "j7_type": "uint8_t",
-      "c_type": "uint8_t",
-      "encoding": "uint8",
-      "status": "extracted",
-      "units": "",
-      "precision": 255,
-      "axes": null,
-      "source_ranges": [
-        {
-          "address": "0x5FE6",
-          "size_bytes": 1,
-          "role": "contiguous"
-        }
-      ],
-      "file": "428_5FE6_vremya_kontrolya_2_napryazheniya_pitaniya.bin",
-      "symbol": "Calibration_Scalar_J7_428_vremya_kontrolya_2_napryazheniya_pitaniya",
-      "sha256": "84873854DBA02CF6A765A6277A311301B2656A7F770851828FE792ECEF9092E3"
     },
     {
       "record_index": 429,

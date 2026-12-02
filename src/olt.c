@@ -135,11 +135,6 @@ static uint8_t olt_staging_range_fits(uint16_t address, uint8_t count)
         && count <= (uint16_t)(OPENJ7_XRAM_BOOT_STATE - address);
 }
 
-static uint8_t olt_session_is_active(void)
-{
-    return g_olt_ram_mode != 0u ? 1u : 0u;
-}
-
 static uint8_t olt_tx_queue_empty(void)
 {
     return olt_tx_head == olt_tx_tail ? 1u : 0u;
@@ -224,7 +219,7 @@ static void olt_handle_bootloader_transition(void)
     uint8_t saved;
 #endif
 
-    if (olt_session_is_active() == 0u) {
+    if (g_olt_ram_mode == 0u) {
         olt_last_status = OLT_STATUS_BOOTLOADER_REJECTED;
         (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
             OLT_STATUS_BOOTLOADER_REJECTED);
@@ -356,7 +351,7 @@ static void olt_handle_software_bench_request(void)
     channel = olt_rx_frame[6];
     value = (uint16_t)(((uint16_t)olt_rx_frame[7] << 8)
         | olt_rx_frame[8]);
-    if (olt_session_is_active() == 0u) {
+    if (g_olt_ram_mode == 0u) {
         response_status = OLT_STATUS_BENCH_SESSION_REQUIRED;
     } else if (channel > OPENJ7_BENCH_INPUT_COOLANT) {
         response_status = OLT_STATUS_BENCH_BAD_CHANNEL;
@@ -549,7 +544,7 @@ void OLT_Handle_Request(void)
 {
     switch (olt_last_service) {
     case OLT_SERVICE_RAM_READ:
-        if (olt_session_is_active() == 0u) {
+        if (g_olt_ram_mode == 0u) {
             olt_last_status = OLT_STATUS_READ_REJECTED;
             break;
         }
@@ -584,7 +579,7 @@ void OLT_Handle_Request(void)
         break;
     case OLT_SERVICE_RAM_WRITE:
         /* Запись в рабочий XRAM запрещена до транзакционного контракта. */
-        if (olt_session_is_active() == 0u) {
+        if (g_olt_ram_mode == 0u) {
             olt_last_status = OLT_STATUS_WRITE_REJECTED;
             break;
         }

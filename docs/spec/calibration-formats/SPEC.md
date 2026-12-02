@@ -286,10 +286,31 @@ firmware target.
 | CTM 3.1 / CTM 1.0 reading | Header and typed-record structures cross-checked against source and fixtures | Other versions, including major 7, are explicitly rejected |
 | Types 0..5 | Known layout and record-size profile differences cataloged | Unknown payload fields remain opaque; strict parser/error cases not yet run |
 | Cell conversion | Source enum 0..6 documented; byte codes 0/1 and OpenOLT formulas bounded | Codes 2..6 stay raw/unsupported for numeric cell editing |
-| BIN binding | SDCC `.map/.sym` binds 426 OpenJ7 calibration symbols to the linked C509 image | CTP runtime-axis handles and external-device profile remain unverified |
+| BIN binding | SDCC `.map/.sym` binds 424 OpenJ7 calibration symbols to the linked C509 image | CTP runtime-axis handles and external-device profile remain unverified |
 | Ordinary `.j7` writing | Byte-exact identity copy plus experimental compiler-bound address-only rebind | Original `Cs` is copied, not recalculated; CTP acceptance is not proven |
-| A2L writing | Compiler-bound address export with 426 characteristics and 267 scalar measurements | A2L scopes/object counts checked; named runtime axis vectors and online transport remain unverified |
+| A2L writing | Compiler-bound address export with 424 characteristics and 265 scalar measurements | A2L scopes/object counts checked; named runtime axis vectors and online transport remain unverified |
 | Sample `.j5` / `.b54` | Supplied corpus records both extensions as CTM 3.1 containers | No support claim for files outside the inspected corpus/profile |
+
+## Статическая производительность форсунок: записи 324 и 325
+
+В OpenJ7 калибровка отображается одним полем **«Статическая
+производительность форсунок»**. Это 16-битная запись 324 по адресу
+`0x5F24–0x5F25`; расчёт впрыска читает оба байта этого поля. В J7ESA макрос
+`CALC_INJ_STAT` обращается к обоим байтам, а исходное значение в образе —
+`01 B9`.
+
+Запись 325 по адресу `0x6057` не имеет отдельного читателя в J7ESA ASM. Ранее
+OpenJ7 использовал её байт как старшую часть собственного значения, из-за чего
+одна настройка была разделена между двумя элементами CTP. Эта привязка удалена:
+325 исключена из `.j7`, манифеста калибровок и runtime-массивов. Её назначение
+объединено с 324; отдельно редактируемого коэффициента по `0x6057` больше нет.
+
+Запись 428 по адресу `0x5FE6` также исключена: поиск обращений ASM не выявил
+читателя, а в фиксированном образе OpenJ7 этот адрес занят кодовым `RET`-
+трамплином. Поэтому байт не экспортируется как калибровка.
+
+Сохранение исходного значения пары 324 и физическая шкала форсунки на реальном
+двигателе требуют отдельной стендовой проверки.
 
 Сценарии firmware из `CLONE_SPEC.md` этим модулем не меняются. File-format
 fixtures и A2L host tests ведутся отдельными реестрами.

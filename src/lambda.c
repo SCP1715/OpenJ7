@@ -28,7 +28,12 @@ static OPENJ7_XDATA uint8_t lambda_pressure_q4;
 static OPENJ7_BIT lambda_use_pressure;
 static OPENJ7_BIT lambda_enabled;
 static OPENJ7_BIT lambda_sample_ready;
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+OPENJ7_BIT g_lambda_learning_enabled;
+#define lambda_learning_enabled g_lambda_learning_enabled
+#else
 static OPENJ7_BIT lambda_learning_enabled;
+#endif
 static OPENJ7_XDATA uint8_t lambda_learning_samples;
 static OPENJ7_XDATA uint8_t lambda_current_cell;
 static OPENJ7_BIT lambda_idle_active;
@@ -274,10 +279,12 @@ void Lambda_Init(void)
     Lambda_Reset_Learning();
 }
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 void Lambda_Set_Learning_Enabled(uint8_t enabled)
 {
     lambda_learning_enabled = enabled != 0u ? 1u : 0u;
 }
+#endif
 
 void Lambda_Set_Idle_Context(uint8_t idle_active, uint8_t coolant_index)
 {

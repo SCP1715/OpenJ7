@@ -1,9 +1,10 @@
 dtc,mask,sensor_id,asm_symbols,asm_condition,c_dependency,status
-0601,60DA.7,0,RAM_22.7,Бит 17 в BIN не имеет writer. Целобайтные записи только CLR и AND,Замкнуты прямые и 51 косвенная IDATA-запись,proved_absent
-1171,60DB.1,0,RAM_23.1,Бит 19 в BIN не имеет writer. Целобайтные записи только CLR и AND,Замкнуты прямые и 51 косвенная IDATA-запись,proved_absent
-1172,60DC.1,0,RAM_24.1,Бит 21 в BIN не имеет writer. Целобайтные записи только CLR и AND,Замкнуты прямые и 51 косвенная IDATA-запись,proved_absent
-1600,60DD.1,0,RAM_25.1,Бит 29 в BIN не имеет writer. Целобайтные записи только CLR и AND,Ответы UART читают байт. Проверка отключённого устройства отсутствует,proved_absent
+0601,60DA.7,0,RAM_22.7;RAM_22,Прямой setter RAM22.7 не найден в выбранном аудите,Косвенные записи и их достижимость не доказывают отсутствие setter,unconfirmed_asm_producer
+1171,60DB.1,0,RAM_23.1;RAM_23,Прямой setter RAM23.1 не найден в 22 ASM файлах,Косвенные записи не доказаны отсутствующими; нельзя подставлять другой датчик,unconfirmed_asm_producer
+1172,60DC.1,0,RAM_24.1;RAM_24,Прямой setter RAM24.1 не найден в 22 ASM файлах,Косвенные записи не доказаны отсутствующими; нельзя подставлять другой датчик,unconfirmed_asm_producer
+1600,60DD.1,0,INIT_S0;RAM_25;RAM_2D,Прежняя ссылка code_C1B9 относится к INIT_S0; RAM2D.0..4 не имеют прямых bit consumers,Автомат иммобилайзера и косвенный producer в выбранном source snapshot не подтверждены,unconfirmed_asm_producer
 3999,60DD.2,1,code_23B;code_1C3;code_E0,Защёлка RAM25.2 при ошибке интервала. Снятие на переходе 3 -> 4,Состояние и два события CC3 перенесены в sensor_int6_capture для 60-2,connected
+0505,60DD.7,1,ADAPT_SSM;code_ABB4;F986;F84A;RPM_XX,Окно 128; задержки 60EF/60F5; TWAT>=608A; speed==0; abs(saturated DELTA_RPM_XX)>=20; 12 окон,idle_update_control_diagnostic; слот 59; uCsim PASS,connected
 0172,60DD.4,0,code_A7D3;F810.7;F8A6,RAM6E <= -80 и F810.7. Счётчик modulo 256 достигает 99,Нужен полный NBL_LEARN и точное событие RAM26.6,requires_state_port
 0171,60DD.5,0,code_A7ED;F810.7;F89F,RAM6E >= 80 и F810.7. Счётчик modulo 256 достигает 100,Нужен полный NBL_LEARN и точное событие RAM26.6,requires_state_port
 0337,5FAD.2,0,code_3B2A;code_B6AB;F9B1-F9B5,ADC03 и длительность 5FA7 после пусковых разрешений. P1.3 высокий,Нужны RAM26.6 и startup RAM22.6/F9C2.1 и удержанные счётчики F4E0/F4E8,requires_state_port

@@ -3,6 +3,7 @@
 #include "calibration.h"
 #include "calibration_data.h"
 #include "idle.h"
+#include "openj7/pressure_axis_coordinate.h"
 #include "sensors.h"
 #include "start.h"
 
@@ -305,9 +306,6 @@ uint16_t Gtc_Update_GBC_State(uint16_t gbc_value)
 {
     uint16_t minimum =
         Calibration_Scalar_J7_144_minimum_dlya_kvantovaniya_gbc[0];
-    uint16_t delta;
-    uint16_t scaled_delta;
-    uint16_t product;
     uint8_t multiplier =
         Calibration_Scalar_J7_145_shag_kvantovaniya_gbc[0];
     uint8_t coordinate;
@@ -319,17 +317,9 @@ uint16_t Gtc_Update_GBC_State(uint16_t gbc_value)
         gbc_value = Calibration_Scalar_J7_146_maksimalnoe_gbc[0];
     }
 
-    if (gbc_value <= minimum) {
-        coordinate = 0u;
-    } else {
-        delta = (uint16_t)(gbc_value - minimum);
-        scaled_delta = (uint16_t)(delta >> 3);
-        /* MOD00 GBC quantizer (ASM 0x19BF..0x19F2):
-         * DIV_R0R1_8, затем 16-битный MUL_R0R1_B; старший байт
-         * и значения >= 0xF0 насыщаются в 0xF0. */
-        product = (uint16_t)(scaled_delta * (uint16_t)multiplier);
-        coordinate = product >= 0xF0u ? 0xF0u : (uint8_t)product;
-    }
+    /* ASM: (max(input-minimum, 0) >> 3) * multiplier, старший Q8-байт. */
+    coordinate = openj7_pressure_axis_coordinate(gbc_value, minimum,
+        multiplier);
 
     g_gtc_gbc_delta = coordinate >= g_gtc_gbc_previous_coordinate
         ? (uint8_t)(coordinate - g_gtc_gbc_previous_coordinate)

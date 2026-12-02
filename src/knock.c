@@ -36,6 +36,11 @@ OPENJ7_XDATA volatile uint8_t g_knock_zone_number;
 static OPENJ7_XDATA uint8_t knock_learning[KNOCK_LEARNING_CELLS];
 OPENJ7_BIT volatile g_knock_learning_dirty;
 
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+/* Освобождённый байт 428 хранит RET для короткого runtime-вызова. */
+__code __at (0x5FE6) const uint8_t Knock_Return_Trampoline = 0x22u;
+#endif
+
 static OPENJ7_XDATA uint8_t knock_rpm_index;
 static OPENJ7_XDATA uint8_t knock_rpm_runtime;
 static OPENJ7_XDATA uint8_t knock_rpm_runtime32;
@@ -304,8 +309,10 @@ static uint8_t knock_update_control_zone(void)
         + ((throttle_runtime & 0xF0u) >> 4));
     table_value = Map_J7_254_zona_kontrolya_detonatsii[table_index];
     calibration_zone = Map_J7_246_zona_adaptatsii_po_shumu[table_index];
-    /* ASM code_3026 использует bit 4 карты 0x7AC7 для разрешения
-     * шумовой адаптации; отдельный inhibit RAM_2C.2 пока не перенесён. */
+    /* ASM code_3026 дополнительно проверяет !RAM_2C.2 перед публикацией
+     * разрешающего бита. RAM_2C.2 — общий gate перехода: его задают startup
+     * и power-recovery, а снимают timer/ADAPT_SSM; это состояние пока не
+     * перенесено целиком, поэтому здесь учитывается только bit 4 карты. */
     knock_noise_calibration_zone_active =
         (calibration_zone & 0x10u) != 0u ? 1u : 0u;
     table_value &= knock_pressure_mode != 0u
@@ -420,10 +427,12 @@ uint8_t Knock_Get_Learning_Value(uint8_t index)
     return index < KNOCK_LEARNING_CELLS ? knock_learning[index] : 0u;
 }
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 void Knock_Clear_Learning_Dirty(void)
 {
     g_knock_learning_dirty = 0u;
 }
+#endif
 
 static uint8_t knock_enter_critical(void)
 {

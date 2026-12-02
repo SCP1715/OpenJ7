@@ -25,7 +25,12 @@ void Idle_Notify_20ms_Tick(uint8_t engine_running);
 void Idle_Begin_Engine_Stop_Synchronization(void);
 void Idle_Cancel_Engine_Stop_Synchronization(void);
 void Idle_Service_Engine_Stop_Synchronization(uint8_t coolant_twat_index);
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+extern OPENJ7_XDATA int16_t g_idle_integral_error;
+#define Idle_Get_Integral_Error() (g_idle_integral_error)
+#else
 int16_t Idle_Get_Integral_Error(void);
+#endif
 void Idle_Set_Mode_Active(uint8_t active);
 extern OPENJ7_BIT volatile g_idle_ac_active;
 void Idle_Apply_Fan_Step_Offset(uint8_t offset);

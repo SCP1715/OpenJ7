@@ -17,19 +17,17 @@ from calibration_export_common import (
     DEFAULT_MANIFEST, DEFAULT_REF,
     DEFAULT_SOURCE_BIN, DEFAULT_SYMBOLS, DMRV_CELL_COUNT,
     DMRV_RECORD_INDEX, DMRV_SOURCE_HIGH_BYTE,
-    DMRV_SOURCE_LOW_BYTE, FLAG_STORAGE_BASE, atomic_write,
+    DMRV_SOURCE_LOW_BYTE, EXCLUDED_CALIBRATION_RECORD_INDICES,
+    FLAG_STORAGE_BASE, atomic_write,
     collect_linked_image, load_linked_addresses, parse_ihx, sha256,
     validate_image_extents,
 )
 
 
 XOR_KEY = 0x28A6FBB8
-UNUSED_TEMPLATE_CALIBRATION_ADDRESSES = {
-    0x6057: "В J7ESA не найден runtime-reader; не экспортировать в CTP",
-}
 CALIBRATION_DISPLAY_NAME_OVERRIDES = {
     "Calibration_Injector_Static_Coefficient_Bytes":
-        "Статическая производительность форсунки",
+        "Статическая производительность форсунок",
 }
 AXIS_ADDRESS_RE = re.compile(r"(?<=-)([0-9A-Fa-f]{4})(?=-|$)")
 CALIBRATION_ADDRESS_ALIASES = CALIBRATION_LINKER_ALIASES
@@ -330,7 +328,7 @@ def patch_configuration_flag_labels(output: bytearray,
         patched.append({"slot": slot, "bit": bit, "label": label})
     if not large_pcn_maps:
         pcn_slot = addresses.index("0x00005F02")
-        for bit in (3, 4):
+        for bit in (3,):
             offset = labels_base + (pcn_slot * 8 + bit) * 65
             if offset + 65 > payload_start + int(record["record_length"]):
                 raise ValueError(
@@ -338,13 +336,20 @@ def patch_configuration_flag_labels(output: bytearray,
             write_fixed_string(output, offset, 64, "")
             patched.append({"slot": pcn_slot, "bit": bit,
                             "label": "", "disabled_by_profile": True})
+    pcn_slot = addresses.index("0x00005F02")
+    speed_offset = labels_base + (pcn_slot * 8 + 4) * 65
+    if speed_offset + 65 > payload_start + int(record["record_length"]):
+        raise ValueError("Поле CODE[0x5F02].4 выходит за запись CTM")
+    write_fixed_string(output, speed_offset, 64, "Датчик скорости")
+    patched.append({"slot": pcn_slot, "bit": 4,
+                    "label": "Датчик скорости"})
     return patched
 
 
 def clear_large_pcn_flags(image: bytearray,
                           flag_rebindings: list[dict[str, Any]],
                           large_pcn_maps: bool) -> dict[str, Any]:
-    """Очищает выбор 32x16/32x32, если их кода нет в профиле."""
+    """Очищает только selector 32x16; bit .4 управляет монитором скорости."""
     if large_pcn_maps:
         return {"enabled": True, "export_address": None,
                 "cleared_mask": "0x00"}
@@ -355,7 +360,7 @@ def clear_large_pcn_flags(image: bytearray,
     address = int(entry["export_address"], 16)
     if address >= len(image):
         raise ValueError("Байт выбора больших карт выходит за экспортный BIN")
-    mask = 0x08 | 0x10
+    mask = 0x08
     image[address] &= ~mask
     return {"enabled": False, "export_address": f"0x{address:04X}",
             "cleared_mask": f"0x{mask:02X}"}
@@ -461,6 +466,16 @@ def select_profile_items(items: list[dict[str, Any]],
                 and item["compile_flag"] not in enabled_compile_flags]
     included = [item for item in items if item not in excluded]
     return included, excluded
+
+
+def export_excluded_record_indices(
+        items: list[dict[str, Any]], enabled_compile_flags: set[str]
+        ) -> set[int]:
+    """Возвращает записи без runtime-reader и профили, выключенные сборкой."""
+    _, excluded_items = select_profile_items(items, enabled_compile_flags)
+    return set(EXCLUDED_CALIBRATION_RECORD_INDICES) | {
+        int(item["record_index"]) for item in excluded_items
+    }
 
 
 def apply_calibration_address_aliases(
@@ -956,25 +971,9 @@ def main() -> int:
     dmrv_code_address = int(linked["dmrv_code_address"], 16)
     exported_items, excluded_items = select_profile_items(
         items, enabled_compile_flags)
-    excluded_record_indices = {
-        int(item["record_index"]) for item in excluded_items
-    }
+    excluded_record_indices = export_excluded_record_indices(
+        items, enabled_compile_flags)
     excluded_legacy_calibrations = []
-    for address, reason in UNUSED_TEMPLATE_CALIBRATION_ADDRESSES.items():
-        matches = [record for record in report["records"]
-                   if record.get("type") in (1, 2, 3)
-                   and record.get("address_decoded") == f"0x{address:08X}"]
-        if len(matches) != 1:
-            raise ValueError(
-                f"Ожидалась ровно одна legacy-калибровка по адресу "
-                f"0x{address:04X}, найдено: {len(matches)}")
-        excluded_record_indices.add(int(matches[0]["index"]))
-        excluded_legacy_calibrations.append({
-            "record_index": int(matches[0]["index"]),
-            "name": matches[0].get("name", ""),
-            "address": f"0x{address:04X}",
-            "reason": reason,
-        })
     source_image = args.source_bin.read_bytes()
     if len(source_image) != 0x10000:
         raise ValueError("Закреплённый исходный BIN должен иметь размер 64 КиБ")

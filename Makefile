@@ -22,6 +22,7 @@ OPENJ7_TEST_CUTOFF ?= 0
 OPENJ7_TEST_PHASE ?= 0
 OPENJ7_TEST_PUMP ?= 0
 OPENJ7_TEST_STACK_GUARD ?= 0
+OPENJ7_ALLOW_UNMASKED_DTC ?= 0
 # По умолчанию используется выбранная для OpenJ7 конвенция EOI.
 OPENJ7_INJECTION_CONVENTION_SOI ?= 0
 OPENJ7_INJECTION_CONVENTION_EOI ?= 1
@@ -46,6 +47,8 @@ SOURCES := \
 	src/eeprom_store.c \
 	src/openj7_metadata.c \
 	src/sensors.c \
+	src/pressure_axis_coordinate.c \
+	src/maf_fallback_fill.c \
 	src/calibration.c \
 	src/calibration_data.c \
 	src/fuel.c \
@@ -94,7 +97,7 @@ endif
 SDCC_FLAGS := -mmcs51 $(SDCC_MODEL_FLAG) --std-c99 $(SDCC_OPTIMIZATION_FLAG) \
 	--fomit-frame-pointer --peep-return --code-size 65536 \
 	--xram-loc $(OPENJ7_XRAM_BASE) --xram-size $(OPENJ7_XRAM_SIZE) \
-	-Iinc -Icfg
+	-Iinc -Icfg -Iinclude
 SDCC_FLAGS += --noinvariant --no-xinit-opt
 ifeq ($(SDCC_STACK_AUTO),1)
 SDCC_FLAGS += --stack-auto
@@ -210,6 +213,11 @@ endif
 ifeq ($(OPENJ7_TEST_STACK_GUARD),1)
 SDCC_FLAGS += -DOPENJ7_TEST_STACK_GUARD
 endif
+ifeq ($(OPENJ7_ALLOW_UNMASKED_DTC),1)
+SDCC_FLAGS += -DOPENJ7_ALLOW_UNMASKED_DTC
+else ifneq ($(OPENJ7_ALLOW_UNMASKED_DTC),0)
+$(error OPENJ7_ALLOW_UNMASKED_DTC must be 0 or 1)
+endif
 
 ifneq ($(filter-out 0 1,$(OPENJ7_TEST_ALL) $(OPENJ7_TEST_OLT) \
 	$(OPENJ7_TEST_EEPROM) $(OPENJ7_TEST_BENCH) \
@@ -271,52 +279,61 @@ print-sdcc-flags:
 
 bench-smoke:
 	$(MAKE) BUILD_DIR=build-iter8-bench-smoke CCU_OUTPUTS=1 \
-		OPENJ7_SCHEDULER_ENABLE=1 OPENJ7_SMOKE_TEST=1 all
+		OPENJ7_SCHEDULER_ENABLE=1 OPENJ7_SMOKE_TEST=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 
 test-olt:
-	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 all
+	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-olt/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-olt/main.rst" -CheckName OLT_Smoke_Check
 
 test-olt-ucsim:
-	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 all
+	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-olt/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-olt/main.rst"
 
 test-eeprom:
-	$(MAKE) BUILD_DIR=build-test-eeprom OPENJ7_TEST_EEPROM=1 all
+	$(MAKE) BUILD_DIR=build-test-eeprom OPENJ7_TEST_EEPROM=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-eeprom/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-eeprom/main.rst" -CheckName EEPROM24_Smoke_Check
 
 test-bench:
-	$(MAKE) BUILD_DIR=build-test-bench OPENJ7_TEST_BENCH=1 all
+	$(MAKE) BUILD_DIR=build-test-bench OPENJ7_TEST_BENCH=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-bench/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-bench/main.rst" -CheckName OLT_Bench_Smoke_Check
 
 test-cutoff:
-	$(MAKE) BUILD_DIR=build-test-cutoff OPENJ7_TEST_CUTOFF=1 all
+	$(MAKE) BUILD_DIR=build-test-cutoff OPENJ7_TEST_CUTOFF=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-cutoff/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-cutoff/main.rst" -CheckName Cutoff_Smoke_Check
 
 test-phase:
 	$(MAKE) BUILD_DIR=build-test-phase-soi OPENJ7_TEST_PHASE=1 \
-		OPENJ7_INJECTION_CONVENTION_SOI=1 OPENJ7_INJECTION_CONVENTION_EOI=0 all
+		OPENJ7_INJECTION_CONVENTION_SOI=1 OPENJ7_INJECTION_CONVENTION_EOI=0 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-phase-soi/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-phase-soi/main.rst" -CheckName Phase_Smoke_SOI
 	$(MAKE) BUILD_DIR=build-test-phase-eoi OPENJ7_TEST_PHASE=1 \
-		OPENJ7_INJECTION_CONVENTION_SOI=0 OPENJ7_INJECTION_CONVENTION_EOI=1 all
+		OPENJ7_INJECTION_CONVENTION_SOI=0 OPENJ7_INJECTION_CONVENTION_EOI=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-phase-eoi/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-phase-eoi/main.rst" -CheckName Phase_Smoke_EOI
 
 test-pump:
-	$(MAKE) BUILD_DIR=build-test-pump OPENJ7_TEST_PUMP=1 all
+	$(MAKE) BUILD_DIR=build-test-pump OPENJ7_TEST_PUMP=1 \
+		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-pump/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-pump/main.rst" -CheckName Pump_Smoke_Check

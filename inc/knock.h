@@ -10,7 +10,12 @@ void Knock_Reset_Learning(void);
 void Knock_Load_Learning_Value(uint8_t index, uint8_t value);
 uint8_t Knock_Get_Learning_Value(uint8_t index);
 extern OPENJ7_BIT volatile g_knock_learning_dirty;
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+/* Встроенный сброс исключает отдельный вызов через кодовый трамплин. */
+#define Knock_Clear_Learning_Dirty() (g_knock_learning_dirty = 0u)
+#else
 void Knock_Clear_Learning_Dirty(void);
+#endif
 
 /* Вызывать из квалифицированного producer-а события/границы цикла. */
 #if defined(OPENJ7_ENABLE_TEST_API)

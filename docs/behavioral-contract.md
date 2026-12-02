@@ -138,9 +138,11 @@ from behavior that is not yet specified.
 - `openj7_pressure_axis_coordinate()` reproduces the isolated pressure-axis
   scaling stage at `0xE250..0xE278`: subtract the calibrated axis origin,
   return zero on underflow, shift the unsigned delta right by three, multiply
-  by the calibration byte with 16-bit wrap, and cap the resulting coordinate
-  at `0xF0`. Its input is the upstream scaled pressure word; the preceding
-  capture and sensor-conversion stage is not yet represented by this API.
+  by the calibration byte as Q8 (`MUL_R0R1_B` returns the product's high
+  byte), and cap the resulting coordinate at `0xF0`. The implementation uses
+  a 32-bit intermediate so the multiply does not wrap before the Q8 shift. Its
+  input is the upstream scaled pressure word; the preceding capture and
+  sensor-conversion stage is not yet represented by this API.
 - `openj7_select_air_fuel_map()` reproduces the map-address branch at `0xDE58`.
   Given the already-decoded pressure/throttle mode bit and the profile byte, it
   selects `0x83BA`, `0x6953`, or the special-reader window at `0xFE32`. It does

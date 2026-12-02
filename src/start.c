@@ -23,7 +23,7 @@ static OPENJ7_XDATA volatile uint8_t start_counter;
 static OPENJ7_XDATA volatile uint8_t start_idle_ramp_counter;
 static OPENJ7_XDATA volatile uint16_t start_crank_elapsed_ticks;
 static OPENJ7_XDATA volatile uint16_t start_sync_elapsed_ticks;
-static OPENJ7_XDATA volatile uint16_t start_starter_on_ticks;
+OPENJ7_XDATA volatile uint16_t g_start_starter_on_ticks;
 static OPENJ7_XDATA volatile uint16_t start_starter_cooldown_ticks;
 static OPENJ7_XDATA volatile uint8_t start_rpm_dwell_ticks;
 OPENJ7_XDATA uint8_t g_start_run_elapsed_seconds;
@@ -56,7 +56,7 @@ static void start_reset_timers(void)
 {
     start_crank_elapsed_ticks = 0u;
     start_sync_elapsed_ticks = 0u;
-    start_starter_on_ticks = 0u;
+    g_start_starter_on_ticks = 0u;
     start_starter_cooldown_ticks = 0u;
     start_rpm_dwell_ticks = 0u;
     g_start_run_elapsed_seconds = 0u;
@@ -78,7 +78,7 @@ static uint16_t start_get_duration_ticks(uint8_t seconds)
 
 void Start_Notify_Power_Recovery(void)
 {
-    start_starter_on_ticks = 0u;
+    g_start_starter_on_ticks = 0u;
     start_rpm_dwell_ticks = 0u;
     g_start_starter_active = 1u;
 }
@@ -88,10 +88,11 @@ static void start_enter_cranking(void)
     /* ASM code_43A4 задаёт F82C:F82D калибровкой стартового GBC. */
     g_fuel_combined_fill =
         Calibration_Scalar_J7_018_tsilindrovoe_gbc_na_puske[0];
+    g_fuel_filtered_fill = g_fuel_combined_fill;
     start_state = OPENJ7_START_CRANKING;
     start_crank_elapsed_ticks = 0u;
     start_sync_elapsed_ticks = 0u;
-    start_starter_on_ticks = 0u;
+    g_start_starter_on_ticks = 0u;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
     start_counter = 0u;
@@ -100,7 +101,6 @@ static void start_enter_cranking(void)
 
 static void start_enter_run(void)
 {
-    g_start_starter_active = 0u;
     start_state = OPENJ7_START_RUN;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
@@ -109,6 +109,13 @@ static void start_enter_run(void)
     start_poststart_last_phase = (uint8_t)(g_phase_index & 0x03u);
     start_poststart_phase_valid = 1u;
 }
+
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
+uint8_t Start_Crank_DPKV_Qualified(void)
+{
+    return g_start_starter_on_ticks >= START_TICKS_PER_SECOND ? 1u : 0u;
+}
+#endif
 
 void Start_Init(void)
 {
@@ -220,7 +227,7 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
             ++start_crank_elapsed_ticks;
         }
         if (starter_was_active != 0u) {
-            ++start_starter_on_ticks;
+            ++g_start_starter_on_ticks;
         }
         if (cooldown_was_active != 0u) {
             ++start_starter_cooldown_ticks;
@@ -250,36 +257,26 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
 
     /* Ограничение 446 имеет приоритет и запускает паузу охлаждения той же длины. */
     if (starter_was_active != 0u
-            && start_starter_on_ticks >= starter_limit_ticks) {
+            && g_start_starter_on_ticks >= starter_limit_ticks) {
         g_start_starter_active = 0u;
-        start_starter_on_ticks = 0u;
+        g_start_starter_on_ticks = 0u;
         start_starter_cooldown_active = 1u;
         start_starter_cooldown_ticks = 0u;
     } else if (start_rpm_condition_valid != 0u
-            && (rpm_condition_changed == 0u || start_state == OPENJ7_START_OFF)
-            && start_rpm_dwell_ticks >= rpm_delay_periods) {
+            && (start_rpm_dwell_ticks >= rpm_delay_periods
+                || (rpm_condition_changed != 0u
+                    && start_state == OPENJ7_START_OFF))) {
         if (start_rpm_condition_below != 0u) {
             if (g_start_starter_active == 0u
                     && start_starter_cooldown_active == 0u) {
                 start_enter_cranking();
             }
-        } else if (start_state == OPENJ7_START_OFF) {
-            start_enter_run();
+        } else {
+            g_start_starter_active = 0u;
+            if (start_state == OPENJ7_START_OFF) {
+                start_enter_run();
+            }
         }
-    }
-
-    /* На первом наблюдении низких оборотов разрешаем обычный первый пуск сразу.
-     * Задержка 448 применяется к последующим переходам через порог.
-     */
-    if (rpm_condition_changed != 0u
-            && start_rpm_condition_below != 0u
-            && start_state == OPENJ7_START_OFF
-            && start_starter_cooldown_active == 0u) {
-        start_enter_cranking();
-    } else if (rpm_condition_changed != 0u
-            && start_rpm_condition_below == 0u
-            && start_state == OPENJ7_START_OFF) {
-        start_enter_run();
     }
 
     if (start_state == OPENJ7_START_RUN
