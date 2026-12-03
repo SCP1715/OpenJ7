@@ -9,11 +9,13 @@
 #include "hal.h"
 #include "idle.h"
 #include "knock.h"
+#include "openj7/ccu_event_value.h"
 #include "sensors.h"
 #include "start.h"
 
 OPENJ7_XDATA volatile uint16_t g_ignition_advance_ticks;
 OPENJ7_XDATA volatile uint16_t g_ignition_dwell_ticks;
+OPENJ7_XDATA volatile uint16_t g_ignition_active_dwell_ticks;
 OPENJ7_XDATA volatile uint16_t g_ignition_deadline;
 OPENJ7_XDATA volatile uint8_t g_ignition_raw_map_value;
 OPENJ7_XDATA volatile uint8_t g_ignition_dwell_raw_value;
@@ -21,40 +23,230 @@ OPENJ7_XDATA volatile uint16_t g_ignition_input_rpm_raw;
 #if !defined(ROTARY_ENGINE)
 OPENJ7_BIT volatile g_ignition_paired_mode;
 
-static void clear_ignition_compare_deadlines(void)
+#if !defined(__SDCC)
+static uint16_t ignition_divide_6(uint8_t value)
 {
-    g_ignition_compare_deadlines[0] = 0u;
-    g_ignition_compare_deadlines[1] = 0u;
-    g_ignition_compare_deadlines[2] = 0u;
-    g_ignition_compare_deadlines[3] = 0u;
+    return (uint16_t)(((uint16_t)(value / 6u) << 8) | (value % 6u));
 }
 
-static void update_ignition_compare_deadlines(void)
+static uint8_t ignition_multiply_123_high(uint8_t value)
+{
+    return (uint8_t)(((uint16_t)value * 123u) >> 8);
+}
+#endif
+
+static OPENJ7_CODE_CONST const uint8_t ignition_event_fraction[12] = {
+    0x80u, 0x8Bu, 0x95u, 0xA0u, 0xABu, 0xB5u,
+    0xC0u, 0xCBu, 0xD5u, 0xE0u, 0xEBu, 0xF5u
+};
+static OPENJ7_XDATA uint8_t ignition_event_records[2][16];
+static OPENJ7_XDATA uint16_t ignition_event_dwell[2];
+static OPENJ7_XDATA uint8_t ignition_event_flags[2];
+static OPENJ7_XDATA uint8_t ignition_event_switch[2];
+static OPENJ7_XDATA volatile uint8_t ignition_active_record;
+static OPENJ7_XDATA uint8_t ignition_active_events[8];
+static OPENJ7_XDATA uint8_t ignition_work_bank;
+static OPENJ7_XDATA uint8_t ignition_work_raw_advance;
+static OPENJ7_XDATA uint8_t ignition_work_dwell_raw;
+static OPENJ7_XDATA uint8_t ignition_work_angle_base;
+static OPENJ7_XDATA uint8_t ignition_work_fraction_index;
+static OPENJ7_XDATA uint8_t ignition_work_fraction;
+static OPENJ7_XDATA uint8_t ignition_work_control_zone;
+static OPENJ7_XDATA uint8_t ignition_work_retard_base;
+static OPENJ7_XDATA volatile uint16_t ignition_edge_capture;
+static OPENJ7_XDATA volatile uint16_t ignition_edge_interval;
+static OPENJ7_XDATA volatile uint8_t ignition_edge_position;
+static OPENJ7_XDATA volatile uint8_t ignition_edge_r7;
+static OPENJ7_XDATA volatile uint8_t ignition_edge_phase;
+static OPENJ7_CODE_CONST uint8_t ignition_unpaired_channels[8] = {
+    0x00u, 0x80u, 0x00u, 0x10u, 0x40u, 0x00u, 0x20u, 0x00u
+};
+static OPENJ7_XDATA uint8_t ignition_phase_selector;
+static OPENJ7_XDATA uint8_t ignition_active_flags;
+static OPENJ7_XDATA uint8_t ignition_ram68;
+static OPENJ7_XDATA uint8_t ignition_ram69;
+static OPENJ7_BIT ignition_event_records_valid;
+static OPENJ7_BIT ignition_scheduler_initialized;
+
+#if defined(__SDCC)
+static void ignition_schedule_active_events(void) __naked
+{
+    __asm
+        mov     r7,#0x00
+IGNEDGE_SLOT_LOOP:
+        mov     a,r7
+        add     a,r7
+        add     a,#_ignition_active_events
+        mov     dpl,a
+        clr     a
+        addc    a,#(_ignition_active_events >> 8)
+        mov     dph,a
+        movx    a,@dptr
+        mov     r6,a
+        mov     dptr,#_ignition_edge_position
+        movx    a,@dptr
+        cjne    a,ar6,IGNEDGE_POSITION_MISMATCH
+        sjmp    IGNEdge_POSITION_MATCH
+IGNEDGE_POSITION_MISMATCH:
+        ljmp    IGNEDGE_SKIP_SLOT
+IGNEdge_POSITION_MATCH:
+
+        mov     a,r7
+        jnb     acc.0,IGNEDGE_SELECT_CHANNELS
+        mov     dptr,#_ignition_active_flags
+        movx    a,@dptr
+        jnb     acc.0,IGNEDGE_SELECT_CHANNELS
+        ljmp    IGNEDGE_SKIP_SLOT
+IGNEDGE_SELECT_CHANNELS:
+        mov     a,r7
+        jnb     acc.0,IGNEDGE_CHECK_PAIRED
+        sjmp    IGNEdge_PAIR_CHANNELS
+IGNEDGE_CHECK_PAIRED:
+        jnb     _g_ignition_paired_mode,IGNEDGE_UNPAIRED_CHANNELS
+IGNEdge_PAIR_CHANNELS:
+        mov     a,r7
+        clr     c
+        subb    a,#0x02
+        jc      IGNEdge_PAIR_FIRST
+        mov     r6,#0x60
+        sjmp    IGNEdge_CHANNEL_READY
+IGNEdge_PAIR_FIRST:
+        mov     r6,#0x90
+        sjmp    IGNEdge_CHANNEL_READY
+IGNEDGE_UNPAIRED_CHANNELS:
+        mov     dptr,#_ignition_phase_selector
+        movx    a,@dptr
+        mov     r5,a
+        mov     a,r7
+        clr     c
+        subb    a,#0x02
+        jc      IGNEdge_UNPAIRED_INDEX_READY
+        mov     a,r5
+        add     a,#0x04
+        mov     r5,a
+IGNEdge_UNPAIRED_INDEX_READY:
+        mov     dptr,#_ignition_unpaired_channels
+        mov     a,r5
+        movc    a,@a+dptr
+        mov     r6,a
+IGNEdge_CHANNEL_READY:
+        mov     a,r6
+        jz      IGNEDGE_SKIP_SLOT
+
+        push    ar7
+        push    ar6
+        mov     a,r7
+        add     a,r7
+        inc     a
+        add     a,#_ignition_active_events
+        mov     dpl,a
+        clr     a
+        addc    a,#(_ignition_active_events >> 8)
+        mov     dph,a
+        movx    a,@dptr
+        push    acc
+        mov     dptr,#_ignition_edge_interval
+        movx    a,@dptr
+        push    acc
+        inc     dptr
+        movx    a,@dptr
+        push    acc
+        mov     dptr,#_ignition_edge_capture
+        movx    a,@dptr
+        mov     r0,a
+        inc     dptr
+        movx    a,@dptr
+        mov     r1,a
+        mov     dpl,r0
+        mov     dph,r1
+        lcall   _openj7_ccu_event_compare_value
+        dec     sp
+        dec     sp
+        dec     sp
+        pop     ar6
+        pop     ar7
+        mov     r3,dpl
+        mov     r4,dph
+
+        mov     a,r7
+        jnb     acc.0,IGNEDGE_EVEN_OUTPUT
+        mov     r2,#0x01
+        sjmp    IGNEdge_ARM_COMPARE
+IGNEDGE_EVEN_OUTPUT:
+        mov     dptr,#_ignition_ram68
+        movx    a,@dptr
+        jnz     IGNEdge_OUTPUT_LOW
+        mov     r2,#0x02
+        sjmp    IGNEdge_ARM_COMPARE
+IGNEdge_OUTPUT_LOW:
+        mov     r2,#0x00
+IGNEdge_ARM_COMPARE:
+        push    ar7
+        push    ar2
+        push    ar3
+        push    ar4
+        mov     dpl,r6
+        lcall   _HAL_Ignition_Arm_Compare
+        dec     sp
+        dec     sp
+        dec     sp
+        pop     ar7
+
+        mov     a,r7
+        jb      acc.0,IGNEDGE_SKIP_SLOT
+        mov     dptr,#_ignition_active_flags
+        movx    a,@dptr
+        anl     a,#0x01
+        mov     dpl,a
+        push    ar7
+        lcall   _HAL_Ignition_Set_Compare_Interrupt
+        pop     ar7
+
+IGNEDGE_SKIP_SLOT:
+        inc     r7
+        cjne    r7,#0x04,IGNEDGE_MORE_SLOTS
+        ret
+IGNEDGE_MORE_SLOTS:
+        ljmp    IGNEDGE_SLOT_LOOP
+    __endasm;
+}
+#else
+static void ignition_schedule_active_events(void)
 {
     uint8_t slot;
-    uint8_t cylinder;
-    uint8_t paired;
-    uint16_t deadline = 0u;
-    uint16_t firing_cylinders;
+    uint8_t channels;
+    uint8_t output_level;
+    uint16_t compare;
 
-    if (g_ignition_advance_ticks != 0u) {
-        deadline = (uint16_t)(HAL_Timer2_Get()
-            + g_ignition_advance_ticks);
-    }
-    clear_ignition_compare_deadlines();
-    slot = (uint8_t)(g_phase_index & 0x03u);
-
-    paired = (uint8_t)(g_ignition_paired_mode != 0u
-        || (g_phase_state != OPENJ7_PHASE_SYNCED_CAM
-            && g_phase_state != OPENJ7_PHASE_SYNCED_MISFIRE));
-    firing_cylinders = Sensors_Map_Firing_Order_Slots(slot, paired);
-    cylinder = (uint8_t)firing_cylinders;
-    g_ignition_compare_deadlines[cylinder] = deadline;
-    cylinder = (uint8_t)(firing_cylinders >> 8);
-    if (cylinder < 4u) {
-        g_ignition_compare_deadlines[cylinder] = deadline;
+    for (slot = 0u; slot < 4u; ++slot) {
+        if (ignition_edge_position != ignition_active_events[slot * 2u]) {
+            continue;
+        }
+        if ((slot & 1u) != 0u && (ignition_active_flags & 0x01u) != 0u) {
+            continue;
+        }
+        if ((slot & 1u) != 0u || g_ignition_paired_mode != 0u) {
+            channels = slot < 2u ? 0x90u : 0x60u;
+        } else {
+            uint8_t phase_index = (uint8_t)(ignition_phase_selector
+                + (slot >= 2u ? 4u : 0u));
+            channels = ignition_unpaired_channels[phase_index];
+        }
+        if (channels == 0u) {
+            continue;
+        }
+        compare = openj7_ccu_event_compare_value(ignition_edge_capture,
+            ignition_edge_interval, ignition_active_events[slot * 2u + 1u]);
+        output_level = (slot & 1u) != 0u ? 1u
+            : (ignition_ram68 != 0u ? 0u : 2u);
+        HAL_Ignition_Arm_Compare(channels, compare, output_level);
+        if ((slot & 1u) == 0u) {
+            HAL_Ignition_Set_Compare_Interrupt(
+                (uint8_t)(ignition_active_flags & 0x01u));
+        }
     }
 }
+#endif
 #endif
 
 static OPENJ7_BIT ignition_inputs_valid;
@@ -429,6 +621,912 @@ static int8_t ignition_apply_runtime_limits(int8_t requested)
     return ignition_advance_rate_value;
 }
 
+#if !defined(ROTARY_ENGINE)
+#if defined(__SDCC)
+static void ignition_clear_active_event_slots(void) __naked
+{
+    __asm
+        mov     dptr,#_ignition_active_events
+        mov     r7,#0x08
+        clr     a
+IGNCLEAR_ACTIVE_EVENTS:
+        movx    @dptr,a
+        inc     dptr
+        djnz    r7,IGNCLEAR_ACTIVE_EVENTS
+        ret
+    __endasm;
+}
+#else
+static void ignition_clear_active_event_slots(void)
+{
+    uint8_t i;
+    for (i = 0u; i < 8u; ++i) {
+        ignition_active_events[i] = 0u;
+    }
+}
+#endif
+
+static void ignition_scheduler_initialize(void)
+{
+    if (ignition_scheduler_initialized != 0u) {
+        return;
+    }
+    ignition_active_record = 0u;
+    ignition_event_records_valid = 0u;
+    ignition_ram68 = 0xFFu;
+    ignition_ram69 = 0xFFu;
+    ignition_phase_selector = 0u;
+    g_ignition_active_dwell_ticks = 0u;
+    ignition_active_flags = 0u;
+    ignition_clear_active_event_slots();
+    ignition_scheduler_initialized = 1u;
+}
+
+#if defined(__SDCC)
+static void ignition_build_event_records_rows(void) __naked
+{
+    __asm
+        push    ar2
+        push    ar5
+        ; DPTR хранит выходной указатель, R0/R1 — его сохранённую копию.
+        mov     dptr,#_ignition_work_bank
+        movx    a,@dptr
+        jz      IGNROW_BANK0
+        mov     dptr,#_ignition_event_records
+        mov     a,dpl
+        add     a,#0x10
+        mov     dpl,a
+        mov     a,dph
+        addc    a,#0x00
+        mov     dph,a
+        sjmp    IGNROW_PTR_READY
+IGNROW_BANK0:
+        mov     dptr,#_ignition_event_records
+IGNROW_PTR_READY:
+        mov     a,dpl
+        mov     r0,a
+        mov     a,dph
+        mov     r1,a
+        mov     dptr,#_ignition_work_fraction_index
+        movx    a,@dptr
+        mov     r6,a
+        mov     dptr,#_ignition_work_fraction
+        movx    a,@dptr
+        mov     r7,a
+        mov     r2,#0x00
+IGNROW_LOOP:
+        mov     a,r2
+        jnb     acc.0,IGNROW_EVEN
+        mov     r3,#0x11
+        sjmp    IGNROW_BASE_READY
+IGNROW_EVEN:
+        mov     r3,#0x2f
+IGNROW_BASE_READY:
+        mov     dptr,#_g_knock_retard
+        mov     a,r2
+        add     a,dpl
+        mov     dpl,a
+        mov     a,dph
+        addc    a,#0x00
+        mov     dph,a
+        movx    a,@dptr
+        mov     r5,a
+        mov     dptr,#_ignition_work_retard_base
+        movx    a,@dptr
+        mov     r4,a
+        mov     a,r5
+        clr     c
+        subb    a,r4
+        jnc     IGNROW_RETARD_READY
+        clr     a
+IGNROW_RETARD_READY:
+        mov     r5,a
+        mov     dptr,#_ignition_work_angle_base
+        movx    a,@dptr
+        mov     r4,a
+        mov     dptr,#_ignition_work_control_zone
+        movx    a,@dptr
+        jz      IGNROW_ANGLE_READY
+        mov     a,r4
+        add     a,r5
+        mov     r4,a
+IGNROW_ANGLE_READY:
+        mov     a,r4
+        clr     c
+        subb    a,#0x84
+        jnc     IGNROW_DIVIDE
+        mov     a,r3
+        add     a,#0x27
+        mov     r3,a
+        mov     a,r4
+        add     a,#0xfc
+        mov     r4,a
+IGNROW_DIVIDE:
+        mov     a,r4
+        mov     b,#0x0c
+        div     ab
+        mov     r4,a
+        mov     a,r3
+        add     a,r4
+        cjne    a,#0x3c,IGNROW_WRAP_BASE
+IGNROW_WRAP_BASE:
+        jc      IGNROW_BASE_WRAPPED
+        clr     c
+        subb    a,#0x3c
+IGNROW_BASE_WRAPPED:
+        mov     r3,a
+        mov     a,b
+        clr     c
+        subb    a,r7
+        jnc     IGNROW_DELTA_READY
+        mov     a,b
+        add     a,#0x0c
+        clr     c
+        subb    a,r7
+        mov     r5,a
+        dec     r3
+        mov     a,r3
+        cjne    a,#0xff,IGNROW_DELTA_UNDERFLOW_FIXED
+        mov     r3,#0x3b
+IGNROW_DELTA_UNDERFLOW_FIXED:
+        mov     a,r5
+IGNROW_DELTA_READY:
+        mov     dptr,#_ignition_event_fraction
+        movc    a,@a+dptr
+        mov     r5,a
+        mov     a,r3
+        clr     c
+        subb    a,r6
+        jnc     IGNROW_FIRST_READY
+        add     a,#0x3c
+IGNROW_FIRST_READY:
+        mov     r4,a
+        mov     a,b
+        mov     dptr,#_ignition_event_fraction
+        movc    a,@a+dptr
+        mov     b,a
+        mov     a,r0
+        mov     dpl,a
+        mov     a,r1
+        mov     dph,a
+        mov     a,r4
+        movx    @dptr,a
+        inc     dptr
+        mov     a,r5
+        movx    @dptr,a
+        inc     dptr
+        mov     a,r3
+        movx    @dptr,a
+        inc     dptr
+        mov     a,b
+        movx    @dptr,a
+        inc     dptr
+        mov     a,dpl
+        mov     r0,a
+        mov     a,dph
+        mov     r1,a
+        inc     r2
+        cjne    r2,#0x04,IGNROW_REPEAT
+        pop     ar5
+        pop     ar2
+        ret
+IGNROW_REPEAT:
+        ljmp    IGNROW_LOOP
+    __endasm;
+}
+#else
+static void ignition_build_event_records_rows(void)
+{
+    uint8_t i;
+    for (i = 0u; i < 4u; ++i) {
+        uint8_t base = (i & 1u) != 0u ? 0x11u : 0x2Fu;
+        uint8_t knock_retard = g_knock_retard[i];
+        uint8_t delta_retard = knock_retard > ignition_work_retard_base
+            ? (uint8_t)(knock_retard - ignition_work_retard_base) : 0u;
+        uint8_t angle = ignition_work_angle_base;
+        uint8_t quotient;
+        uint8_t remainder;
+        uint8_t first_base;
+        uint8_t delta;
+        uint8_t offset = (uint8_t)(i * 4u);
+
+        if (ignition_work_control_zone != 0u) {
+            angle = (uint8_t)(angle + delta_retard);
+        }
+        if (angle < 0x84u) {
+            base = (uint8_t)(base + 0x27u);
+            angle = (uint8_t)(angle - 4u);
+        }
+        quotient = (uint8_t)(angle / 12u);
+        remainder = (uint8_t)(angle % 12u);
+        base = (uint8_t)(base + quotient);
+        if (base >= 60u) {
+            base = (uint8_t)(base - 60u);
+        }
+        first_base = base;
+        if (remainder < ignition_work_fraction) {
+            delta = (uint8_t)(remainder + 12u - ignition_work_fraction);
+            first_base = first_base == 0u ? 59u
+                : (uint8_t)(first_base - 1u);
+        } else {
+            delta = (uint8_t)(remainder - ignition_work_fraction);
+        }
+        ignition_event_records[ignition_work_bank][offset] =
+            first_base >= ignition_work_fraction_index
+                ? (uint8_t)(first_base - ignition_work_fraction_index)
+                : (uint8_t)(first_base + 60u
+                    - ignition_work_fraction_index);
+        ignition_event_records[ignition_work_bank][(uint8_t)(offset + 1u)] =
+            ignition_event_fraction[delta];
+        ignition_event_records[ignition_work_bank][(uint8_t)(offset + 2u)] =
+            base;
+        ignition_event_records[ignition_work_bank][(uint8_t)(offset + 3u)] =
+            ignition_event_fraction[remainder];
+    }
+}
+#endif
+
+#if defined(__SDCC)
+static void ignition_build_event_records_asm(void) __naked
+{
+    __asm
+        ; code_51A8 строит запись заранее, пока ISR использует другой банк.
+        mov     dptr,#_g_gtc_acceleration_ignition_retard
+        movx    a,@dptr
+        mov     dptr,#_ignition_work_retard_base
+        movx    @dptr,a
+        lcall   _Knock_Update_Ignition_State
+        mov     dptr,#_ignition_work_control_zone
+        mov     a,dpl
+        movx    @dptr,a
+        lcall   _ignition_scheduler_initialize
+
+        mov     dptr,#_ignition_active_record
+        movx    a,@dptr
+        xrl     a,#0x01
+        mov     r7,a
+        mov     dptr,#_ignition_work_bank
+        movx    @dptr,a
+
+        lcall   _Sensors_Get_DPKV_Interval
+        mov     r2,dpl
+        mov     r3,dph
+        mov     a,r2
+        orl     a,r3
+        jnz     IGNPROD_DIVIDE
+        mov     r4,#0x00
+        sjmp    IGNPROD_RPM_READY
+IGNPROD_DIVIDE:
+        push    ar2
+        push    ar3
+        mov     dpl,#0x30
+        mov     dph,#0x82
+        lcall   __divuint
+        dec     sp
+        dec     sp
+        mov     r4,dpl
+        mov     a,dph
+        jz      IGNPROD_RPM_READY
+        mov     r4,#0xFF
+IGNPROD_RPM_READY:
+        mov     a,r4
+        mov     r1,a
+
+        mov     dptr,#_g_state_2a3
+        movx    a,@dptr
+        jz      IGNPROD_SCALE_RPM
+        mov     r2,#0x00
+        mov     a,r4
+        mov     r3,a
+        sjmp    IGNPROD_SCALE_READY
+IGNPROD_SCALE_RPM:
+        mov     dptr,#_g_sensor_rpm_raw
+        movx    a,@dptr
+        mov     r2,a
+        inc     dptr
+        movx    a,@dptr
+        mov     r3,a
+IGNPROD_SCALE_READY:
+        mov     dptr,#_ignition_work_dwell_raw
+        movx    a,@dptr
+        mov     r6,a
+        mov     b,r6
+        mov     a,r2
+        mul     ab
+        mov     r5,b
+        mov     b,r6
+        mov     a,r3
+        mul     ab
+        mov     r4,a
+        mov     a,b
+        jnz     IGNPROD_SCALE_SATURATE
+        mov     a,r5
+        add     a,r4
+        jnc     IGNPROD_SCALE_READY_BYTE
+IGNPROD_SCALE_SATURATE:
+        mov     a,#0xFF
+IGNPROD_SCALE_READY_BYTE:
+        mov     b,#0x7B
+        mul     ab
+        mov     r5,b
+
+        mov     r2,#0x00
+        mov     r4,#0x06
+        jnb     _g_ignition_paired_mode,IGNPROD_UNPAIRED
+        mov     r4,#0x0E
+        sjmp    IGNPROD_MINIMUM_READY
+IGNPROD_UNPAIRED:
+        mov     a,r5
+        clr     c
+        subb    a,#0x0E
+        jnc     IGNPROD_MINIMUM_READY
+        mov     r2,#0x01
+IGNPROD_MINIMUM_READY:
+        mov     a,r5
+        clr     c
+        subb    a,r4
+        jnc     IGNPROD_MINIMUM_APPLIED
+        mov     a,r4
+        mov     r5,a
+IGNPROD_MINIMUM_APPLIED:
+        mov     a,r5
+        clr     c
+        subb    a,#0xAF
+        jc      IGNPROD_MAXIMUM_READY
+        mov     r5,#0xAE
+IGNPROD_MAXIMUM_READY:
+        mov     b,#0x06
+        mov     a,r5
+        div     ab
+        cjne    a,#0x08,IGNPROD_FRACTION_COMPARE
+IGNPROD_FRACTION_COMPARE:
+        jc      IGNPROD_FRACTION_INDEX_READY
+        mov     a,#0x07
+IGNPROD_FRACTION_INDEX_READY:
+        mov     dptr,#_ignition_work_fraction_index
+        movx    @dptr,a
+        mov     a,b
+        rl      a
+        mov     dptr,#_ignition_work_fraction
+        movx    @dptr,a
+
+        mov     dptr,#_Calibration_Scalar_J7_189_korrektsiya_zaderzhki_uoz_pri_10240_ob_min
+        clr     a
+        movc    a,@a+dptr
+        mov     b,a
+        mov     a,r1
+        mul     ab
+        mov     r5,b
+        mov     dptr,#_ignition_work_raw_advance
+        movx    a,@dptr
+        add     a,r5
+        mov     r5,a
+        mov     a,#0x90
+        clr     c
+        subb    a,r5
+        mov     dptr,#_ignition_work_angle_base
+        movx    @dptr,a
+
+        lcall   _ignition_build_event_records_rows
+
+        mov     dptr,#_g_ignition_dwell_ticks
+        movx    a,@dptr
+        mov     r3,a
+        inc     dptr
+        movx    a,@dptr
+        mov     r4,a
+        mov     dptr,#_ignition_work_bank
+        movx    a,@dptr
+        mov     r7,a
+        rl      a
+        add     a,#_ignition_event_dwell
+        mov     dpl,a
+        clr     a
+        addc    a,#(_ignition_event_dwell >> 8)
+        mov     dph,a
+        mov     a,r3
+        movx    @dptr,a
+        inc     dptr
+        mov     a,r4
+        movx    @dptr,a
+
+        mov     a,r2
+        jnb     _g_launch_active,IGNPROD_FLAGS_READY
+        orl     a,#0x02
+IGNPROD_FLAGS_READY:
+        ; A сейчас содержит флаги; адрес массива вычисляется отдельно.
+        mov     r5,a
+        mov     dptr,#_ignition_event_flags
+        mov     a,r7
+        add     a,dpl
+        mov     dpl,a
+        mov     a,#0x00
+        addc    a,dph
+        mov     dph,a
+        mov     a,r5
+        movx    @dptr,a
+
+        mov     dptr,#_ignition_work_fraction_index
+        movx    a,@dptr
+        mov     r5,a
+        mov     a,#0x18
+        clr     c
+        subb    a,r5
+        mov     r5,a
+        mov     dptr,#_ignition_event_switch
+        mov     a,r7
+        add     a,dpl
+        mov     dpl,a
+        clr     a
+        addc    a,dph
+        mov     dph,a
+        mov     a,r5
+        movx    @dptr,a
+
+        mov     dptr,#_ignition_active_record
+        mov     a,r7
+        movx    @dptr,a
+        setb    _ignition_event_records_valid
+        ret
+    __endasm;
+}
+
+static void ignition_build_event_records(uint8_t raw_advance,
+    uint8_t dwell_raw)
+{
+    ignition_work_raw_advance = raw_advance;
+    ignition_work_dwell_raw = dwell_raw;
+    ignition_build_event_records_asm();
+}
+#else
+static void ignition_build_event_records(uint8_t raw_advance,
+    uint8_t dwell_raw)
+{
+    uint16_t rpm = g_sensor_rpm_raw;
+    uint16_t scale;
+    uint16_t interval;
+    uint16_t low_product;
+    uint16_t high_product;
+    uint16_t scaled;
+    uint16_t rpm_index;
+    uint16_t angle_product;
+    uint16_t unclamped;
+    uint16_t div_result;
+    uint8_t bank;
+    uint8_t minimum;
+    uint8_t low_zone;
+    uint8_t fraction_index;
+    uint8_t fraction;
+    uint8_t k;
+    uint8_t retard_base = g_gtc_acceleration_ignition_retard;
+    uint8_t control_zone = Knock_Update_Ignition_State();
+
+    ignition_scheduler_initialize();
+    bank = (uint8_t)(ignition_active_record ^ 1u);
+    interval = Sensors_Get_DPKV_Interval();
+    rpm_index = interval != 0u ? (uint16_t)(33328u / interval) : 0u;
+    if (rpm_index > 0xFFu) {
+        rpm_index = 0xFFu;
+    }
+    if (g_state_2a3 != 0u) {
+        scale = rpm_index;
+    } else {
+        scale = rpm;
+    }
+    low_product = (uint16_t)(uint8_t)scale * dwell_raw;
+    high_product = (uint16_t)(scale >> 8) * dwell_raw;
+    scaled = (uint16_t)((low_product >> 8) + high_product);
+    if (scaled > 0xFFu) {
+        scaled = 0xFFu;
+    }
+    unclamped = ignition_multiply_123_high((uint8_t)scaled);
+    minimum = g_ignition_paired_mode != 0u ? 14u : 6u;
+    low_zone = minimum == 6u && unclamped < 14u ? 1u : 0u;
+    if (unclamped < minimum) {
+        unclamped = minimum;
+    }
+    if (unclamped > 174u) {
+        unclamped = 174u;
+    }
+    div_result = ignition_divide_6((uint8_t)unclamped);
+    fraction_index = (uint8_t)(div_result >> 8);
+    if (fraction_index > 7u) {
+        fraction_index = 7u;
+    }
+    fraction = (uint8_t)((uint8_t)div_result * 2u);
+    angle_product = (uint16_t)(uint8_t)
+        Calibration_Scalar_J7_189_korrektsiya_zaderzhki_uoz_pri_10240_ob_min[0]
+        * (uint8_t)rpm_index;
+    k = (uint8_t)(raw_advance + (uint8_t)(angle_product >> 8));
+    ignition_work_bank = bank;
+    ignition_work_angle_base = (uint8_t)(0x90u - k);
+    ignition_work_fraction_index = fraction_index;
+    ignition_work_fraction = fraction;
+    ignition_work_control_zone = control_zone;
+    ignition_work_retard_base = retard_base;
+    ignition_build_event_records_rows();
+    ignition_event_dwell[bank] = g_ignition_dwell_ticks;
+    ignition_event_flags[bank] = (uint8_t)(low_zone
+        | (g_launch_active != 0u ? 0x02u : 0u));
+    ignition_event_switch[bank] = (uint8_t)(24u - fraction_index);
+    ignition_active_record = bank;
+    ignition_event_records_valid = 1u;
+}
+#endif
+
+#if defined(__SDCC)
+void Ignition_Process_Crank_Edge(uint16_t capture, uint16_t interval,
+    uint8_t position, uint8_t r7, uint8_t phase) __naked
+{
+    (void)capture;
+    (void)interval;
+    (void)position;
+    (void)r7;
+    (void)phase;
+    __asm
+        ; Читаем параметры из штатного кадра SDCC без пролога и копий на стек.
+        mov     r0,dpl
+        mov     r1,dph
+        mov     dptr,#_ignition_edge_capture
+        mov     a,r0
+        movx    @dptr,a
+        inc     dptr
+        mov     a,r1
+        movx    @dptr,a
+
+        mov     r0,sp
+        dec     r0
+        dec     r0
+        mov     a,@r0
+        mov     r3,a
+        dec     r0
+        mov     a,@r0
+        mov     r2,a
+        dec     r0
+        mov     a,@r0
+        mov     r4,a
+        dec     r0
+        mov     a,@r0
+        mov     r5,a
+        dec     r0
+        mov     a,@r0
+        anl     a,#0x03
+        mov     r6,a
+
+        mov     dptr,#_ignition_edge_interval
+        mov     a,r2
+        movx    @dptr,a
+        inc     dptr
+        mov     a,r3
+        movx    @dptr,a
+        mov     dptr,#_ignition_edge_position
+        mov     a,r4
+        movx    @dptr,a
+        mov     dptr,#_ignition_edge_r7
+        mov     a,r5
+        movx    @dptr,a
+        mov     dptr,#_ignition_edge_phase
+        mov     a,r6
+        movx    @dptr,a
+
+        lcall   _ignition_scheduler_initialize
+        jb      _ignition_event_records_valid,IGNEDGE_RECORDS_READY
+        ljmp    IGNEdge_RETURN
+IGNEDGE_RECORDS_READY:
+        mov     dptr,#_ignition_edge_interval
+        movx    a,@dptr
+        mov     r2,a
+        inc     dptr
+        movx    a,@dptr
+        orl     a,r2
+        jnz     IGNEdge_INTERVAL_READY
+        ljmp    IGNEdge_RETURN
+IGNEdge_INTERVAL_READY:
+
+        mov     dptr,#_ignition_edge_position
+        movx    a,@dptr
+        clr     c
+        subb    a,#0x3C
+        jc      IGNEdge_POSITION_READY
+        movx    @dptr,a
+IGNEdge_POSITION_READY:
+
+        mov     dptr,#_ignition_edge_r7
+        movx    a,@dptr
+        mov     r7,a
+        jnz     IGNEdge_COUNTER_READY
+        mov     dptr,#_ignition_ram68
+        movx    a,@dptr
+        inc     a
+        mov     r5,a
+        mov     dptr,#_ignition_ram69
+        movx    a,@dptr
+        mov     r6,a
+        mov     a,r5
+        clr     c
+        subb    a,r6
+        jc      IGNEdge_COUNTER_STORE
+        mov     r5,#0x00
+IGNEdge_COUNTER_STORE:
+        mov     a,r6
+        clr     c
+        subb    a,#0x03
+        jc      IGNEdge_COUNTER_WRITE
+        mov     r5,#0x01
+IGNEdge_COUNTER_WRITE:
+        mov     dptr,#_ignition_ram68
+        mov     a,r5
+        movx    @dptr,a
+IGNEdge_COUNTER_READY:
+
+        mov     dptr,#_ignition_active_record
+        movx    a,@dptr
+        mov     r4,a
+        mov     dptr,#_ignition_event_switch
+        mov     a,r4
+        add     a,dpl
+        mov     dpl,a
+        movx    a,@dptr
+        mov     r5,a
+        mov     dptr,#_ignition_edge_r7
+        movx    a,@dptr
+        cjne    a,ar5,IGNEDGE_PHASE_READY
+        mov     dptr,#_ignition_edge_phase
+        movx    a,@dptr
+        mov     dptr,#_ignition_phase_selector
+        movx    @dptr,a
+IGNEDGE_PHASE_READY:
+        mov     dptr,#_ignition_edge_r7
+        movx    a,@dptr
+        cjne    a,#0x08,EDGE_SCHEDULE_NEAR
+        sjmp    EDGE_PHASE_CONTINUE
+EDGE_SCHEDULE_NEAR:
+        ljmp    EDGE_SCHEDULE
+EDGE_PHASE_CONTINUE:
+
+        mov     dptr,#_ignition_edge_phase
+        movx    a,@dptr
+        mov     r6,a
+        xrl     a,#0x02
+        rl      a
+        rl      a
+        mov     r2,a
+        mov     a,r6
+        anl     a,#0x01
+        jnz     IGNEdge_DEST_READY
+        mov     r3,#0x04
+        sjmp    IGNEdge_DEST_SET
+IGNEdge_DEST_READY:
+        mov     r3,#0x00
+IGNEdge_DEST_SET:
+        mov     dptr,#_ignition_event_records
+        mov     a,r4
+        swap    a
+        add     a,r2
+        add     a,dpl
+        mov     dpl,a
+        clr     a
+        addc    a,dph
+        mov     dph,a
+        mov     r2,dpl
+        mov     r4,dph
+        mov     dptr,#_ignition_active_events
+        mov     a,r3
+        add     a,dpl
+        mov     dpl,a
+        clr     a
+        addc    a,dph
+        mov     dph,a
+        mov     r0,dpl
+        mov     r1,dph
+        mov     r6,#0x04
+IGNEDGE_COPY_EVENTS:
+        mov     dpl,r2
+        mov     dph,r4
+        movx    a,@dptr
+        mov     r5,a
+        inc     dptr
+        mov     r2,dpl
+        mov     r4,dph
+        mov     dpl,r0
+        mov     dph,r1
+        mov     a,r5
+        movx    @dptr,a
+        inc     dptr
+        mov     r0,dpl
+        mov     r1,dph
+        djnz    r6,IGNEDGE_COPY_EVENTS
+
+        mov     dptr,#_ignition_active_record
+        movx    a,@dptr
+        mov     r4,a
+        mov     dptr,#_ignition_event_flags
+        add     a,dpl
+        mov     dpl,a
+        movx    a,@dptr
+        mov     dptr,#_ignition_active_flags
+        movx    @dptr,a
+
+        mov     dptr,#_ignition_active_record
+        movx    a,@dptr
+        rl      a
+        add     a,#_ignition_event_dwell
+        mov     dpl,a
+        clr     a
+        addc    a,#(_ignition_event_dwell >> 8)
+        mov     dph,a
+        movx    a,@dptr
+        mov     dptr,#_g_ignition_active_dwell_ticks
+        movx    @dptr,a
+        inc     dptr
+        mov     dptr,#_ignition_active_record
+        movx    a,@dptr
+        rl      a
+        add     a,#_ignition_event_dwell
+        inc     a
+        mov     dpl,a
+        clr     a
+        addc    a,#(_ignition_event_dwell >> 8)
+        mov     dph,a
+        movx    a,@dptr
+        mov     dptr,#_g_ignition_active_dwell_ticks
+        inc     dptr
+        movx    @dptr,a
+
+        mov     dptr,#_ignition_active_flags
+        movx    a,@dptr
+        anl     a,#0x02
+        jz      IGNEdge_LAUNCH_READY
+        mov     dptr,#_g_ignition_launch_retard
+        movx    a,@dptr
+        mov     r5,a
+        mov     dptr,#_ignition_active_events
+        movx    a,@dptr
+        add     a,r5
+        cjne    a,#0x3C,IGNEDGE_LAUNCH_FIRST_CHECK
+IGNEDGE_LAUNCH_FIRST_CHECK:
+        jc      IGNEdge_LAUNCH_FIRST_STORE
+        add     a,#0xC4
+IGNEdge_LAUNCH_FIRST_STORE:
+        movx    @dptr,a
+        inc     dptr
+        inc     dptr
+        movx    a,@dptr
+        add     a,r5
+        cjne    a,#0x3C,IGNEDGE_LAUNCH_SECOND_CHECK
+IGNEDGE_LAUNCH_SECOND_CHECK:
+        jc      IGNEdge_LAUNCH_SECOND_STORE
+        add     a,#0xC4
+IGNEdge_LAUNCH_SECOND_STORE:
+        movx    @dptr,a
+IGNEdge_LAUNCH_READY:
+
+        mov     dptr,#_g_sensor_rpm_raw
+        movx    a,@dptr
+        mov     dpl,a
+        inc     dptr
+        movx    a,@dptr
+        mov     dph,a
+#if OPENJ7_LIMIT_RPM_PER_COUNT == 30u
+        mov     a,#0x1E
+#else
+        mov     a,#0x28
+#endif
+        push    acc
+        clr     a
+        push    acc
+        lcall   __divuint
+        dec     sp
+        dec     sp
+        mov     r5,dpl
+        mov     dptr,#_g_launch_rpm_limit
+        movx    a,@dptr
+        mov     r6,a
+        mov     a,r5
+        clr     c
+        subb    a,r6
+        jnc     IGNEdge_RPM_LIMIT_ZERO
+        mov     a,r6
+        clr     c
+        subb    a,r5
+        sjmp    IGNEdge_RPM_LIMIT_STORE
+IGNEdge_RPM_LIMIT_ZERO:
+        clr     a
+IGNEdge_RPM_LIMIT_STORE:
+        mov     dptr,#_ignition_ram69
+        movx    @dptr,a
+
+EDGE_SCHEDULE:
+        lcall   _ignition_schedule_active_events
+IGNEdge_RETURN:
+        ret
+    __endasm;
+}
+#else
+void Ignition_Process_Crank_Edge(uint16_t capture, uint16_t interval,
+    uint8_t position, uint8_t r7, uint8_t phase)
+{
+    uint8_t bank;
+    uint8_t row;
+    uint8_t slot_base;
+    uint8_t r6;
+    uint8_t rpm_code;
+    uint8_t OPENJ7_XDATA *event_source;
+    uint8_t OPENJ7_XDATA *active_events;
+
+    ignition_scheduler_initialize();
+    if (ignition_event_records_valid == 0u || interval == 0u) {
+        return;
+    }
+    phase &= 0x03u;
+    r6 = position >= 60u ? (uint8_t)(position - 60u) : position;
+    if (r7 == 0u) {
+        ++ignition_ram68;
+        if (ignition_ram68 >= ignition_ram69) {
+            ignition_ram68 = 0u;
+        }
+        if (ignition_ram69 >= 3u) {
+            ignition_ram68 = 1u;
+        }
+    }
+    bank = ignition_active_record;
+    if (r7 == ignition_event_switch[bank]) {
+        ignition_phase_selector = phase;
+    }
+    if (r7 == 8u) {
+        uint16_t current_rpm = g_sensor_rpm_raw;
+        row = (uint8_t)((phase ^ 0x02u) * 4u);
+        slot_base = (phase & 1u) != 0u ? 0u : 4u;
+        event_source = &ignition_event_records[bank][row];
+        active_events = &ignition_active_events[slot_base];
+        active_events[0] = event_source[0];
+        active_events[1] = event_source[1];
+        active_events[2] = event_source[2];
+        active_events[3] = event_source[3];
+        ignition_active_flags = ignition_event_flags[bank];
+        g_ignition_active_dwell_ticks = ignition_event_dwell[bank];
+        if ((ignition_active_flags & 0x02u) != 0u) {
+            uint8_t launch_offset = g_ignition_launch_retard;
+            uint8_t adjusted = (uint8_t)(active_events[0] + launch_offset);
+            if (adjusted >= 60u) {
+                adjusted = (uint8_t)(adjusted - 60u);
+            }
+            active_events[0] = adjusted;
+            adjusted = (uint8_t)(active_events[2] + launch_offset);
+            if (adjusted >= 60u) {
+                adjusted = (uint8_t)(adjusted - 60u);
+            }
+            active_events[2] = adjusted;
+        }
+        rpm_code = (uint8_t)(current_rpm / OPENJ7_LIMIT_RPM_PER_COUNT);
+        ignition_ram69 = g_launch_rpm_limit > rpm_code
+            ? (uint8_t)(g_launch_rpm_limit - rpm_code) : 0u;
+    }
+    ignition_edge_capture = capture;
+    ignition_edge_interval = interval;
+    ignition_edge_position = r6;
+    ignition_schedule_active_events();
+}
+#endif
+
+#if defined(OPENJ7_TEST_PHASE)
+void Ignition_Scheduler_Reset(void)
+{
+    ignition_scheduler_initialized = 0u;
+    ignition_scheduler_initialize();
+}
+#endif
+
+#if defined(OPENJ7_TEST_PHASE)
+void Ignition_Test_Build_Events(uint8_t raw_advance, uint8_t dwell_raw)
+{
+    g_ignition_dwell_raw_value = dwell_raw;
+    g_ignition_dwell_ticks = (uint16_t)(((uint16_t)dwell_raw * 21u) / 2u);
+    ignition_build_event_records(raw_advance, dwell_raw);
+}
+#endif
+#endif
+
 void Ignition_Calculate(void)
 {
     uint8_t idle_active = g_idle_mode_active != 0u;
@@ -449,6 +1547,9 @@ void Ignition_Calculate(void)
 
     /* Снимок сырых каналов доступен OLT; engineering-scale не назначаем. */
     g_ignition_input_rpm_raw = g_sensor_rpm_raw;
+#if !defined(ROTARY_ENGINE)
+    ignition_scheduler_initialize();
+#endif
 
     g_ignition_raw_map_value = 0u;
     g_ignition_correction_f802 = 0u;
@@ -458,12 +1559,14 @@ void Ignition_Calculate(void)
     g_ignition_advance_ticks = 0u;
     g_ignition_deadline = 0u;
 #if !defined(ROTARY_ENGINE)
-    clear_ignition_compare_deadlines();
+    HAL_Clear_Engine_Compare_Deadlines();
 #endif
 
     if (g_overheat_cut_active != 0u) {
 #if defined(ROTARY_ENGINE)
         rotary_plan_ready = 0u;
+#else
+        ignition_event_records_valid = 0u;
 #endif
         return;
     }
@@ -503,16 +1606,14 @@ void Ignition_Calculate(void)
             : 0u;
 #endif
 
+#if !defined(ROTARY_ENGINE)
+        ignition_build_event_records(raw_advance,
+            g_ignition_dwell_raw_value);
+#endif
         raw_advance = subtract_knock_retard(raw_advance);
         g_ignition_raw_map_value = raw_advance;
 #if defined(ROTARY_ENGINE)
         prepare_rotary_ignition((int8_t)raw_advance);
-#else
-        /* TODO: Stage 4 — startup raw-byte-to-angle/timer scale. */
-        g_ignition_advance_ticks = (uint16_t)raw_advance * 2u;
-        g_ignition_deadline = (uint16_t)(HAL_Timer2_Get()
-            + g_ignition_advance_ticks);
-        update_ignition_compare_deadlines();
 #endif
         ignition_advance_rate_value = (int8_t)raw_advance;
         ignition_advance_rate_ticks = 0u;
@@ -520,6 +1621,9 @@ void Ignition_Calculate(void)
     }
 
     if (ignition_inputs_valid == 0u) {
+#if !defined(ROTARY_ENGINE)
+        ignition_event_records_valid = 0u;
+#endif
         return;
     }
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
@@ -707,18 +1811,14 @@ void Ignition_Calculate(void)
 
     value = (uint8_t)ignition_apply_runtime_limits((int8_t)value);
 
+#if !defined(ROTARY_ENGINE)
+    ignition_build_event_records(value, g_ignition_dwell_raw_value);
+#endif
     value = subtract_knock_retard(value);
 
     g_ignition_raw_map_value = value;
 #if defined(ROTARY_ENGINE)
     prepare_rotary_ignition((int8_t)value);
-#else
-    /* TODO: Stage 4 — коэффициент raw byte к Timer 2 ticks не подтверждён.
-     * K=2 — только временное приближение для software bench. */
-    g_ignition_advance_ticks = (uint16_t)value * 2u;
-    g_ignition_deadline = (uint16_t)(HAL_Timer2_Get()
-        + g_ignition_advance_ticks);
-    update_ignition_compare_deadlines();
 #endif
 }
 

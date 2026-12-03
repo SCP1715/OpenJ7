@@ -30,7 +30,8 @@ OPENJ7_DEBUG ?= 0
 OPENJ7_SOFTWARE_BENCH ?= 0
 OPENJ7_SCHEDULER_ENABLE ?= 1
 OPENJ7_BOOTLOADER ?= 0
-OPENJ7_XRAM_BOOTLOADER ?= 1
+# Встраиваемый приёмник опционален; компактный OLT-трамплин остаётся в ROM.
+OPENJ7_XRAM_BOOTLOADER ?= 0
 OPENJ7_GENERIC_PIN_API ?= 0
 TRIGGER_PROFILE ?= 60_2
 CRANK_EDGE_COMPENSATION ?= 0
@@ -52,6 +53,7 @@ SOURCES := \
 	src/calibration.c \
 	src/calibration_data.c \
 	src/fuel.c \
+	src/ccu_event_value.c \
 	src/ignition.c \
 	src/lambda.c \
 	src/gtc.c \

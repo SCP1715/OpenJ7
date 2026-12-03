@@ -16,6 +16,7 @@
 #include "olt.h"
 #include "openj7/pressure_axis_coordinate.h"
 #include "openj7/maf_fallback_fill.h"
+#include "openj7/ccu_event_value.h"
 #include "pump.h"
 #include "purge.h"
 #include "sensors.h"
@@ -137,6 +138,7 @@ static OPENJ7_XDATA uint8_t phase_smoke_iteration;
 static OPENJ7_XDATA uint8_t phase_smoke_end;
 static OPENJ7_XDATA uint8_t phase_smoke_expected;
 static OPENJ7_XDATA uint8_t phase_smoke_shift;
+static OPENJ7_XDATA uint8_t phase_smoke_failure;
 #if defined(OPENJ7_INJECTION_CONVENTION_EOI)
 #define OPENJ7_PHASE_SMOKE_CASE(rpm_value, pulse_value, expected_shift) \
     do { \
@@ -150,6 +152,7 @@ static OPENJ7_XDATA uint8_t phase_smoke_shift;
             ? (uint8_t)(phase_smoke_end - phase_smoke_shift) \
             : (uint8_t)(phase_smoke_end + 120u - phase_smoke_shift); \
         if (g_injection_phase_target != phase_smoke_expected) { \
+            phase_smoke_failure = 0x21u; \
             return 1; \
         } \
     } while (0)
@@ -162,6 +165,7 @@ static OPENJ7_XDATA uint8_t phase_smoke_shift;
         g_injector_final_value = pulse_value; \
         Fuel_Update_Injection_Phase(rpm_value); \
         if (g_injection_phase_target != phase_smoke_end) { \
+            phase_smoke_failure = 0x22u; \
             return 1; \
         } \
     } while (0)
@@ -553,8 +557,7 @@ int main(void)
     smoke_fuel_inputs.normal_fill_filter_q8 = 0xE6u;
     smoke_fuel_inputs.idle_fill_filter_q8 = 0x40u;
     smoke_fuel_inputs.idle_filter_selected = 0u;
-    smoke_fuel_inputs.fill_factor_low = 0x10u;
-    smoke_fuel_inputs.fill_factor_high = 1u;
+    smoke_fuel_inputs.crank_interval = 0x0110u;
     smoke_fuel_inputs.capture_mode = 0u;
     Fuel_Set_Source_Inputs(&smoke_fuel_inputs);
     smoke_injector_inputs.request_before_static_scale = 0x4000u;
@@ -583,7 +586,8 @@ int main(void)
         || g_ignition_correction_f802 != 14u
         || g_ignition_dwell_raw_value == 0u
         || g_ignition_dwell_ticks == 0u
-        || g_ignition_advance_ticks == 0u) {
+        || g_ignition_advance_ticks != 0u
+        || g_ignition_deadline != 0u) {
         while (1) {
         }
     }
@@ -825,7 +829,7 @@ int main(void)
             ++active_deadline_count;
         }
     }
-    if (active_deadline_count != 2u) {
+    if (active_deadline_count != 0u) {
         while (1) {
         }
     }
@@ -902,6 +906,16 @@ int main(void)
 #endif
 #if defined(OPENJ7_TEST_PHASE)
     {
+        uint16_t compare_capture = 0u;
+        uint16_t expected_compare;
+        uint8_t compare_scheduled = 0u;
+        uint16_t compare_probe = openj7_ccu_event_compare_value(
+            0x1D48u, 100u, 0xD5u);
+        phase_smoke_failure = 0u;
+        if (compare_probe != 0x1DEEu) {
+            phase_smoke_failure = 0x10u;
+            return (int)compare_probe;
+        }
         phase_smoke_iteration = 0u;
         phase_smoke_capture = 0x1000u;
 
@@ -913,6 +927,7 @@ int main(void)
         Idle_Set_Mode_Active(1u);
         Sensors_Set_Idle_Active(1u, 0u);
         if (g_phase_sync_active != 0u) {
+            phase_smoke_failure = 0x11u;
             return 1;
         }
 
@@ -921,6 +936,7 @@ int main(void)
         Idle_Set_Mode_Active(1u);
         Sensors_Set_Idle_Active(1u, 0u);
         if (g_phase_sync_active == 0u) {
+            phase_smoke_failure = 0x12u;
             return 1;
         }
         Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
@@ -940,6 +956,7 @@ int main(void)
         Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
         if (g_phase_state != OPENJ7_PHASE_SYNCED_MISFIRE
                 || g_phase_sync_active != 0u) {
+            phase_smoke_failure = 0x13u;
             return 1;
         }
         OPENJ7_PHASE_SMOKE_CASE(850u, 2500u, 2u);
@@ -952,8 +969,68 @@ int main(void)
         OPENJ7_PHASE_SMOKE_CASE(65535u, 1u, 0u);
         OPENJ7_PHASE_SMOKE_CASE(65535u, 16u, 1u);
         OPENJ7_PHASE_SMOKE_CASE(65535u, 65535u, 94u);
+
+        Sensors_Init();
+        Start_Init();
+        Knock_Init();
+        HAL_Compare_Init();
+        Ignition_Scheduler_Reset();
+        g_ignition_paired_mode = 1u;
+        g_sensor_rpm_raw = 3000u;
+        g_gtc_acceleration_ignition_retard = 0u;
+        Ignition_Test_Build_Events(80u, 1u);
+        phase_smoke_capture = 0x1000u;
+        Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
+        for (phase_smoke_iteration = 0u;
+                phase_smoke_iteration < 3u; ++phase_smoke_iteration) {
+            phase_smoke_capture = (uint16_t)(phase_smoke_capture + 100u);
+            Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
+        }
+        phase_smoke_capture = (uint16_t)(phase_smoke_capture + 300u);
+        Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
+        for (phase_smoke_iteration = 0u;
+                phase_smoke_iteration < 28u; ++phase_smoke_iteration) {
+            HAL_Compare_Init();
+            phase_smoke_capture = (uint16_t)(phase_smoke_capture + 100u);
+            Sensors_Smoke_Trigger_Capture(phase_smoke_capture);
+            if (HAL_Smoke_Compare_Enabled_Mask() == 0x60u) {
+                compare_capture = phase_smoke_capture;
+                compare_scheduled = 1u;
+                break;
+            }
+        }
+        expected_compare = (uint16_t)(compare_capture
+            + (uint16_t)(((uint16_t)200u * 0xD5u) >> 8));
+        if (compare_scheduled == 0u) {
+            phase_smoke_failure = 0x31u;
+            return 1;
+        }
+        if (HAL_Smoke_Compare_Enabled_Mask() != 0x60u) {
+            phase_smoke_failure = 0x32u;
+            return 1;
+        }
+        if (HAL_Smoke_Read_Compare(5u) != expected_compare) {
+            phase_smoke_failure = 0x33u;
+            return 1;
+        }
+        if (HAL_Smoke_Read_Compare(6u) != expected_compare) {
+            phase_smoke_failure = 0x34u;
+            return 1;
+        }
+        if ((HAL_Smoke_Coil_Pin_Mask() & 0x60u) != 0u) {
+            phase_smoke_failure = 0x35u;
+            return 1;
+        }
+        HAL_Smoke_Trigger_CCU_Compare(0x20u);
+        if (HAL_Smoke_Read_Compare(5u) != (uint16_t)(
+                expected_compare + g_ignition_active_dwell_ticks)
+                || (HAL_Smoke_Coil_Pin_Mask() & 0x20u) == 0u) {
+            phase_smoke_failure = 0x36u;
+            return 1;
+        }
     }
 #endif
+#if !defined(OPENJ7_TEST_PHASE)
 #if defined(OPENJ7_TEST_PUMP)
     if (Pump_Smoke_Check() == 0u) {
         return 1;
@@ -1296,6 +1373,7 @@ int main(void)
     }
 #endif
 #endif
+#endif
     return 0;
 #else
     uint8_t production_throttle_axis_q4;
@@ -1595,10 +1673,6 @@ int main(void)
             fuel_inputs.idle_fill_filter_q8 =
                 Calibration_Scalar_J7_167_koeffitsient_filtra_dlya_khkh[0];
             fuel_inputs.idle_filter_selected = g_idle_mode_active;
-            /* TODO: Stage 4 — 0x0110 взято из изолированного вектора,
-             * а не подтверждено как runtime scale конкретной комплектации. */
-            fuel_inputs.fill_factor_low = 0x10u;
-            fuel_inputs.fill_factor_high = 0x01u;
             fuel_inputs.capture_mode = 0u;
             fuel_inputs.maf_fallback_fill_valid = production_maf_fallback_valid;
             fuel_inputs.maf_fallback_fill_low = (uint8_t)production_maf_fallback_fill;
@@ -1606,8 +1680,7 @@ int main(void)
 
             injector_inputs.request_before_static_scale = 0u;
             injector_inputs.rpm_q4 = production_rpm_coordinate;
-            injector_inputs.gbc_q4 =
-                production_pressure_coordinate;
+            injector_inputs.gbc_q4 = g_gtc_gbc_coordinate;
             injector_inputs.voltage_q4 =
                 (uint8_t)(Sensor_Read_Voltage() & 0xE0u);
             injector_inputs.paired_mode = (uint8_t)(

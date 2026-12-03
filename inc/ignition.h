@@ -8,6 +8,16 @@ void Ignition_Calculate(void);
 extern OPENJ7_XDATA volatile uint8_t g_rotary_anchor[2];
 void Ignition_Rotary_Reset(void);
 void Ignition_Rotary_Capture(uint16_t capture, uint16_t interval, uint8_t rotor);
+#else
+void Ignition_Process_Crank_Edge(uint16_t capture, uint16_t interval,
+    uint8_t position, uint8_t r7, uint8_t phase);
+#if defined(OPENJ7_TEST_PHASE)
+void Ignition_Scheduler_Reset(void);
+#endif
+extern OPENJ7_XDATA volatile uint16_t g_ignition_active_dwell_ticks;
+#if defined(OPENJ7_TEST_PHASE)
+void Ignition_Test_Build_Events(uint8_t raw_advance, uint8_t dwell_raw);
+#endif
 #endif
 void Ignition_Set_Production_Inputs(uint8_t rpm_q4,
     uint8_t throttle_raw, uint8_t pressure_q4, uint8_t coolant_index);

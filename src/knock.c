@@ -52,6 +52,9 @@ static OPENJ7_XDATA uint8_t knock_min_cycle_count[OPENJ7_KNOCK_CHANNEL_COUNT];
 static OPENJ7_XDATA uint16_t knock_cylinder_noise[OPENJ7_KNOCK_CHANNEL_COUNT];
 static OPENJ7_XDATA uint8_t knock_sensor_error_count;
 OPENJ7_XDATA uint8_t g_knock_sensor_error;
+OPENJ7_XDATA volatile uint8_t g_state_2b5;
+/* Секции не вкладываются; общий байт хранит прежнее EA без передачи его через ABI. */
+static OPENJ7_XDATA volatile uint8_t knock_saved_interrupts_enabled;
 static OPENJ7_XDATA uint8_t knock_sample_raw;
 static OPENJ7_BIT knock_sample_valid;
 static OPENJ7_BIT knock_control_zone_active;
@@ -308,6 +311,9 @@ static uint8_t knock_update_control_zone(void)
     table_index = (uint8_t)((rpm_runtime & 0xF0u)
         + ((throttle_runtime & 0xF0u) >> 4));
     table_value = Map_J7_254_zona_kontrolya_detonatsii[table_index];
+    g_state_2b5 = (uint8_t)((((g_state_2b5 != 0u)
+        && ((table_value & 0x02u) != 0u))
+        || ((table_value & 0x01u) != 0u)) ? 1u : 0u);
     calibration_zone = Map_J7_246_zona_adaptatsii_po_shumu[table_index];
     /* ASM code_3026 дополнительно проверяет !RAM_2C.2 перед публикацией
      * разрешающего бита. RAM_2C.2 — общий gate перехода: его задают startup
@@ -367,6 +373,7 @@ void Knock_Init(void)
     knock_sample_raw = 0u;
     knock_sample_valid = 0u;
     knock_control_zone_active = 0u;
+    g_state_2b5 = 0u;
     knock_training_allowed = 0u;
     knock_noise_calibration_zone_active = 0u;
     knock_adc_baseline = 0u;
@@ -389,10 +396,14 @@ void Knock_Init(void)
     knock_hip_config_valid = 0u;
     Knock_Reset_Learning();
 #if defined(__SDCC) || defined(__C51__)
+#if defined(OPENJ7_TEST_PHASE)
+    knock_hip9011_enabled = 0u;
+#else
     knock_hip9011_enabled = Sensors_CTP_HIP9011_Enabled();
     if (knock_hip9011_enabled != 0u) {
         knock_hip9011_initialize();
     }
+#endif
 #else
     knock_hip9011_enabled = 0u;
 #endif
@@ -434,28 +445,52 @@ void Knock_Clear_Learning_Dirty(void)
 }
 #endif
 
-static uint8_t knock_enter_critical(void)
+#if defined(__SDCC)
+static void knock_enter_critical(void) __naked
 {
-#if defined(__SDCC) || defined(__C51__)
-    uint8_t interrupts_enabled =
+    __asm
+        mov     c,0xAF
+        clr     0xAF
+        clr     a
+        rlc     a
+        mov     dptr,#_knock_saved_interrupts_enabled
+        movx    @dptr,a
+        ret
+    __endasm;
+}
+
+static void knock_leave_critical(void) __naked
+{
+    __asm
+        mov     dptr,#_knock_saved_interrupts_enabled
+        movx    a,@dptr
+        jz      KNOCK_LEAVE_CRITICAL_DONE
+        setb    0xAF
+KNOCK_LEAVE_CRITICAL_DONE:
+        ret
+    __endasm;
+}
+#else
+static void knock_enter_critical(void)
+{
+#if defined(__C51__)
+    knock_saved_interrupts_enabled =
         (KNOCK_IEN0 & KNOCK_EA_MASK) != 0u ? 1u : 0u;
     KNOCK_IEN0 &= (uint8_t)~KNOCK_EA_MASK;
-    return interrupts_enabled;
 #else
-    return 0u;
+    knock_saved_interrupts_enabled = 0u;
 #endif
 }
 
-static void knock_leave_critical(uint8_t interrupts_enabled)
+static void knock_leave_critical(void)
 {
-#if defined(__SDCC) || defined(__C51__)
-    if (interrupts_enabled != 0u) {
+#if defined(__C51__)
+    if (knock_saved_interrupts_enabled != 0u) {
         KNOCK_IEN0 |= KNOCK_EA_MASK;
     }
-#else
-    (void)interrupts_enabled;
 #endif
 }
+#endif
 
 #if defined(OPENJ7_ENABLE_TEST_API)
 void Knock_Set_Rpm_Index(uint8_t rpm_index)
@@ -496,26 +531,24 @@ void Knock_Set_Sensor_Level(uint8_t raw_level, uint8_t valid)
 #if defined(OPENJ7_ENABLE_TEST_API)
 void Knock_Notify_Event(uint8_t channel_mask)
 {
-    uint8_t interrupts_enabled = knock_enter_critical();
+    knock_enter_critical();
 
     g_knock_event_mask |= (uint8_t)(channel_mask & KNOCK_EVENT_MASK);
     knock_update_pending = 1u;
-    knock_leave_critical(interrupts_enabled);
+    knock_leave_critical();
 }
 
 #endif
 
 void Knock_Request_Cycle_Update(void)
 {
-    uint8_t interrupts_enabled = knock_enter_critical();
-
+    /* SETB не теряет запрос при прерывании и атомарен на C509-L. */
     knock_update_pending = 1u;
-    knock_leave_critical(interrupts_enabled);
 }
 
 void Knock_Process(void)
 {
-    uint8_t interrupts_enabled = knock_enter_critical();
+    knock_enter_critical();
     uint8_t pending = knock_update_pending;
     uint8_t events = (uint8_t)(g_knock_event_mask
         | (g_knock_event & KNOCK_EVENT_MASK));
@@ -547,7 +580,7 @@ void Knock_Process(void)
     sample_raw = knock_sample_raw;
     sample_valid = knock_sample_valid;
     knock_sample_valid = 0u;
-    knock_leave_critical(interrupts_enabled);
+    knock_leave_critical();
 
     if (pending == 0u) {
         return;
@@ -754,6 +787,12 @@ uint8_t Knock_Get_Retard(uint8_t channel)
         return 0u;
     }
     return g_knock_retard[channel];
+}
+
+uint8_t Knock_Update_Ignition_State(void)
+{
+    (void)knock_update_control_zone();
+    return g_state_2b5;
 }
 
 #if defined(OPENJ7_TEST_DTC_MASK)

@@ -6,6 +6,7 @@ param(
     [string]$CheckName = 'OpenJ7_Smoke_Check',
     [int]$StackReserveBytes = 0,
     [int]$MinimumStackBytes = 150,
+    [int]$TimeoutMilliseconds = 10000,
     [string]$CpuType = '51',
     [string]$Ucsim = 'C:\Program Files\SDCC\bin\s51.exe'
 )
@@ -54,9 +55,10 @@ $process.StandardInput.WriteLine('run')
 $process.StandardInput.WriteLine('state')
 $process.StandardInput.WriteLine('quit')
 $process.StandardInput.Close()
-if (-not $process.WaitForExit(10000)) {
+if (-not $process.WaitForExit($TimeoutMilliseconds)) {
     $process.Kill()
-    throw "${CheckName}: FAIL (uCsim exceeded the 10-second timeout)."
+    $timeoutSeconds = [Math]::Ceiling($TimeoutMilliseconds / 1000.0)
+    throw "${CheckName}: FAIL (uCsim exceeded the ${timeoutSeconds}-second timeout)."
 }
 $stdout = $process.StandardOutput.ReadToEnd()
 $stderr = $process.StandardError.ReadToEnd()

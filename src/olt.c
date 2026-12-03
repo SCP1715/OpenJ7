@@ -7,6 +7,7 @@
 #include "ignition.h"
 #include "lambda.h"
 #include "sensors.h"
+#include "hal.h"
 #if defined(OPENJ7_XRAM_BOOTLOADER)
 #include "xram_bootloader.h"
 #endif
@@ -94,7 +95,7 @@ static OPENJ7_XDATA uint8_t olt_smoke_write_frame[11] = {
 };
 static OPENJ7_XDATA uint8_t olt_smoke_boot_write_frame[26] = {
     0x80u, 0x10u, 0xF1u, 0x15u, OLT_SERVICE_RAM_WRITE,
-    0x00u, 0xFAu, 0x10u, 0x10u,
+    0x00u, 0xF4u, 0x00u, 0x10u,
     0x02u, 0xFEu, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u,
     0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u,
     0x00u, 0x00u
@@ -125,15 +126,33 @@ static uint8_t olt_xdata_range_fits(uint16_t address, uint8_t count)
 
 static uint8_t olt_staging_range_fits(uint16_t address, uint8_t count)
 {
-    if (count == 0u || address < OPENJ7_XRAM_STAGING_START) {
+    uint16_t end_address = (uint16_t)(address + count);
+
+    if (count == 0u || end_address < address) {
         return 0u;
     }
-    if (address < OPENJ7_XRAM_OLT_RX_START) {
-        return count <= (uint16_t)(OPENJ7_XRAM_OLT_RX_START - address);
-    }
-    return address >= OPENJ7_XRAM_OLT_END && address < OPENJ7_XRAM_BOOT_STATE
-        && count <= (uint16_t)(OPENJ7_XRAM_BOOT_STATE - address);
+    return (address >= OPENJ7_XRAM_BOOT_START
+                && end_address <= OPENJ7_XRAM_OLT_RX_START)
+        || (address >= OPENJ7_XRAM_OLT_END
+                && end_address <= OPENJ7_XRAM_BOOT_STATE);
 }
+
+#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
+static void olt_jump_to_external_driver(void) __naked
+{
+    __asm
+        clr  0xAF
+        anl  0xD0,#0xE7
+        mov  0x81,#0x54
+        mov  0x86,#0x80
+        setb 0xAE
+        setb 0xBE
+        anl  0xB2,#0x3B
+        orl  0xB2,#0xC1
+        ljmp 0xF400
+    __endasm;
+}
+#endif
 
 static uint8_t olt_tx_queue_empty(void)
 {
@@ -226,6 +245,20 @@ static void olt_handle_bootloader_transition(void)
         return;
     }
 
+#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
+    if (*((volatile OPENJ7_XDATA uint8_t *)
+            OPENJ7_XRAM_BOOT_MARKER_ADDRESS)
+            != OPENJ7_XRAM_BOOT_MARKER_FIRST
+            || *((volatile OPENJ7_XDATA uint8_t *)
+                (OPENJ7_XRAM_BOOT_MARKER_ADDRESS + 1u))
+                != OPENJ7_XRAM_BOOT_MARKER_SECOND) {
+        olt_last_status = OLT_STATUS_BOOTLOADER_REJECTED;
+        (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
+            OLT_STATUS_BOOTLOADER_REJECTED);
+        return;
+    }
+#endif
+
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_SMOKE_TEST) \
     || defined(OPENJ7_DEBUG)
@@ -267,8 +300,10 @@ static void olt_handle_bootloader_transition(void)
     olt_last_status = OLT_STATUS_BOOTLOADER_READY;
 #if defined(OPENJ7_XRAM_BOOTLOADER)
     XramBootloader_Arm();
-#else
-    olt_last_status = OLT_STATUS_BOOTLOADER_REJECTED;
+#elif defined(__SDCC)
+    HAL_DA10_Stop_Engine_Outputs();
+    HAL_Watchdog_Feed();
+    olt_jump_to_external_driver();
 #endif
 #endif
 }
@@ -901,6 +936,9 @@ uint8_t OLT_Smoke_Check(void)
     }
     if (olt_staging_range_fits(OPENJ7_XRAM_STAGING_START - 1u, 2u) != 0u
         || olt_staging_range_fits(OPENJ7_XRAM_STAGING_START, 2u) == 0u
+        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_START,
+            OLT_RAM_WRITE_MAX_COUNT) == 0u
+        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_END - 1u, 2u) == 0u
         || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 1u) == 0u
         || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 2u) != 0u
         || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START, 1u) != 0u
@@ -1028,10 +1066,38 @@ uint8_t OLT_Smoke_Check(void)
     }
     Process_OLT();
     if (OLT_Get_Last_Status() != OLT_STATUS_WRITE_ACCEPTED
-        || *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_STAGING_START)
+        || *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_START)
             != olt_smoke_boot_write_frame[9]) {
         return 0u;
     }
+
+#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
+    olt_smoke_checksum = 0u;
+    for (olt_smoke_index = 0u; olt_smoke_index < 6u; ++olt_smoke_index) {
+        olt_smoke_checksum = (uint8_t)(olt_smoke_checksum
+            + olt_smoke_boot_command_frame[olt_smoke_index]);
+    }
+    olt_smoke_boot_command_frame[6] = olt_smoke_checksum;
+    for (olt_smoke_index = 0u;
+            olt_smoke_index < sizeof(olt_smoke_boot_command_frame);
+            ++olt_smoke_index) {
+        OLT_Receive_Byte(olt_smoke_boot_command_frame[olt_smoke_index]);
+    }
+    Process_OLT();
+    if (OLT_Get_Last_Status() != OLT_STATUS_BOOTLOADER_REJECTED) {
+        return 0u;
+    }
+    for (olt_smoke_index = 0u; olt_smoke_index < 9u; ++olt_smoke_index) {
+        if (OLT_Tx_Try_Pop(&olt_smoke_response_byte) == 0u) {
+            return 0u;
+        }
+    }
+    *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_MARKER_ADDRESS) =
+        OPENJ7_XRAM_BOOT_MARKER_FIRST;
+    *((volatile OPENJ7_XDATA uint8_t *)(
+        OPENJ7_XRAM_BOOT_MARKER_ADDRESS + 1u)) =
+        OPENJ7_XRAM_BOOT_MARKER_SECOND;
+#endif
 
     olt_smoke_checksum = 0u;
     for (olt_smoke_index = 0u; olt_smoke_index < 6u; ++olt_smoke_index) {

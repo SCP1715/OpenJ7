@@ -113,14 +113,18 @@ def pack(sizes: dict[str, int], used: set[int],
     windows = free_windows(used)
     missing = []
     for name, size in sorted(sizes.items(),
-                             key=lambda pair: (-pair[1], pair[0])):
+                             key=lambda pair: (pair[1], pair[0]),
+                             reverse=True):
         if name in placement:
             continue
-        fits = [(hi - lo - size, i) for i, (lo, hi) in enumerate(windows) if hi - lo >= size]
+        fits = [i for i, (lo, hi) in enumerate(windows) if hi - lo >= size]
         if not fits:
             missing.append((name, size))
             continue
-        _, index = min(fits)
+        # Best-fit minimizes leftover space and preserves large ROM windows.
+        # This reduces fragmentation around fixed calibration addresses.
+        index = min(fits, key=lambda i: (windows[i][1] - windows[i][0] - size,
+                                         windows[i][0]))
         placement[name] = windows[index][0]
         windows[index][0] += size
     if missing:
@@ -297,6 +301,58 @@ def main() -> None:
         if not separator or name in pinned:
             raise ValueError(f'Неверное или повторное размещение: {item}')
         pinned[name] = int(address, 0)
+    reset_area = next((name for name, function in all_functions.items()
+                       if function == 'HAL_Watchdog_Request_Reset'), None)
+    feed_area = next((name for name, function in all_functions.items()
+                      if function == 'HAL_Watchdog_Feed'), None)
+    phase_flag_area = next((name for name, function in all_functions.items()
+                            if function == 'Sensors_CTP_Phased_Start_Enabled'), None)
+    if reset_area in sizes and feed_area in sizes \
+            and sizes[reset_area] == 4 \
+            and reset_area not in pinned and feed_area not in pinned:
+        reset_size = sizes[reset_area]
+        feed_size = sizes[feed_area]
+        phase_flag_size = sizes.get(phase_flag_area, 0)
+        if reset_size != 4:
+            raise ValueError('Ожидался четырёхбайтовый naked-путь reset-WDT')
+        reset_window_found = False
+        initial_windows = free_windows(used)
+        for lo, hi in initial_windows:
+            end = lo + reset_size + feed_size
+            same_call_page = (lo + 2) // 0x800 == (lo + reset_size) // 0x800
+            if end <= hi and same_call_page:
+                for phase_lo, phase_hi in initial_windows:
+                    if phase_flag_area in (reset_area, feed_area):
+                        break
+                    phase_addresses = {phase_lo, phase_hi - phase_flag_size}
+                    for phase_address in sorted(phase_addresses):
+                        if phase_flag_area not in sizes \
+                                or phase_address < phase_lo \
+                                or phase_address + phase_flag_size > phase_hi:
+                            continue
+                        if lo < phase_address + phase_flag_size \
+                                and phase_address < end:
+                            continue
+                        # ACALL короче LCALL и безопасен здесь: обе функции
+                        # закреплены в одном окне и одной 2-КиБ странице.
+                        candidate = dict(pinned)
+                        candidate[reset_area] = lo
+                        candidate[feed_area] = lo + reset_size
+                        if phase_flag_area in sizes:
+                            candidate[phase_flag_area] = phase_address
+                        try:
+                            pack(sizes, used, candidate)
+                        except ValueError:
+                            continue
+                        pinned.update(candidate)
+                        reset_window_found = True
+                        break
+                    if reset_window_found:
+                        break
+            if reset_window_found:
+                break
+        if not reset_window_found:
+            raise ValueError('Не найдено окно для локального ACALL пути reset-WDT')
     try:
         packed, remaining = pack(sizes, used, pinned)
     except ValueError as error:
@@ -306,7 +362,10 @@ def main() -> None:
             ensure_ascii=False) + '\n')
         raise
     placement.update(packed)
+    # После переноса двух флагов BSEG занимает 15 байт (0x20..0x2E);
+    # крайний битовый байт 0x2F остаётся временному BIT_BANK SDCC.
     placement['BIT_BANK'] = 0x2F
+    placement['BSEG'] = 0x00
     write_atomic(build / 'placement.json', json.dumps(
         {'placement': placement, 'sizes': sizes, 'functions': all_functions,
          'startup_end': startup_end, 'manual_placement': pinned,

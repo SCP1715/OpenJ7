@@ -415,6 +415,10 @@ static void sensor_process_crank_edge(uint16_t timer2_capture)
             * SENSOR_PHASE_SECTOR_POSITIONS)
             / (TRIGGER_POSITIONS_PER_720 / 4u));
 #endif
+#if !defined(ROTARY_ENGINE)
+        Ignition_Process_Crank_Edge(timer2_capture, dpkv_last_interval,
+            position, r7, sector);
+#endif
         if (phase_skip_next_event != 0u) {
             phase_skip_next_event = 0u;
         } else {
@@ -1140,8 +1144,10 @@ void Sensors_Init(void)
     SENSOR_T2CON = SENSOR_TIMER2_CONTROL;
     SENSOR_CCEN = SENSOR_CCEN_CRANK_SOURCE;
     SENSOR_IRCON0 &= (uint8_t)~SENSOR_IRCON0_IEX6;
+#if !defined(OPENJ7_TEST_PHASE)
     SENSOR_IEN1 |= SENSOR_IEN1_EX6;
     SENSOR_IEN0 |= SENSOR_IEN0_EA;
+#endif
 }
 
 void Sensors_VSS_Timer1_ISR(uint8_t line_high)
@@ -1268,17 +1274,6 @@ uint8_t Sensors_Get_Hardware_6051(void)
 
 /* Адреса CTP фиксированы в CODE; __bit сразу возвращает результат через carry. */
 #if defined(__SDCC)
-Sensors_CTP_Flag Sensors_CTP_Has_Phase_Input(void) __naked
-{
-    __asm
-        mov     dptr,#0x6051
-        clr     a
-        movc    a,@a+dptr
-        mov     c,acc.5
-        ret
-    __endasm;
-}
-
 Sensors_CTP_Flag Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void) __naked
 {
     __asm
@@ -2652,15 +2647,6 @@ uint16_t Sensor_Get_F94A_RPM(void)
     }
     g_sensor_rpm_raw = rpm_raw;
     return rpm_raw;
-}
-
-uint8_t Sensor_F94A_RPM_Index(uint16_t f94a_rpm)
-{
-    /* code_2F3A сдвигает (F94A + 4) на три разряда и ограничивает RPM до 31. */
-    if (f94a_rpm >= 244u) {
-        return 31u;
-    }
-    return (uint8_t)((f94a_rpm + 4u) >> 3);
 }
 
 #if defined(OPENJ7_SOFTWARE_BENCH)

@@ -66,8 +66,7 @@ typedef struct {
     uint8_t normal_fill_filter_q8;
     uint8_t idle_fill_filter_q8;
     uint8_t idle_filter_selected;
-    uint8_t fill_factor_low;
-    uint8_t fill_factor_high;
+    uint16_t crank_interval;
     uint8_t capture_mode;
     uint8_t maf_fallback_fill_valid;
     uint8_t maf_fallback_fill_low;

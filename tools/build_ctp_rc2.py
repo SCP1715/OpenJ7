@@ -19,6 +19,11 @@ CODE_RESERVED_RANGES = ((0x6002, 0x600E), (0x6020, 0x6028),
                         (0x8042, 0x804A), (0xFFFA, 0x10000))
 FOOTER_START = 0xFFFA
 FOOTER_LENGTH = 6
+DEFAULT_CTP_PLACEMENT = ROOT / "tools" / "placements" / "ctp-rc4-packed.json"
+OLT_TRAMPOLINE = bytes.fromhex(
+    "C2 AF 53 D0 E7 75 81 54 75 86 80 D2 AE D2 BE "
+    "53 B2 3B 43 B2 C1 02 F4 00"
+)
 
 
 def ihex_record(address: int, record_type: int, data: bytes) -> str:
@@ -73,6 +78,26 @@ def finalize_image(build: Path, name: str, build_date: str) -> dict:
     layout = json.loads((build / "fixed-layout.json").read_text(encoding="utf-8"))
     if layout.get("identity_profile") != "ctp-identity-v1":
         raise ValueError("Сборка создана без профиля идентификации CTP")
+    flags = json.loads((build / "compiler-flags.json").read_text(encoding="utf-8"))
+    if "-DOPENJ7_XRAM_BOOTLOADER" in flags:
+        raise ValueError(
+            "Основной образ должен использовать отдельный XRAM-драйвер "
+            "и обязательный OLT-трамплин"
+        )
+    placement_data = json.loads((build / "placement.json").read_text(encoding="utf-8"))
+    function_segments = [
+        segment for segment, function in placement_data["functions"].items()
+        if function == "olt_jump_to_external_driver"
+    ]
+    if len(function_segments) != 1:
+        raise ValueError("В раскладке не найден единственный OLT-трамплин")
+    trampoline_segment = function_segments[0]
+    trampoline_address = int(placement_data["placement"][trampoline_segment])
+    if image[trampoline_address:trampoline_address + len(OLT_TRAMPOLINE)] != OLT_TRAMPOLINE:
+        raise ValueError(
+            f"В основном BIN отсутствует обязательный OLT-трамплин "
+            f"LJMP 0xF400 по адресу 0x{trampoline_address:04X}"
+        )
     expected = layout["expected_bytes"]
     for address in range(IDENT_START, IDENT_END):
         if image[address] != expected[str(address)]:
@@ -128,6 +153,19 @@ def main() -> int:
                         help="JSON с проверенными адресами CODE-сегментов")
     args = parser.parse_args()
 
+    embedded_bootloader_values = [
+        value.partition("=")[2]
+        for value in args.make_arg
+        if value.partition("=")[0] == "OPENJ7_XRAM_BOOTLOADER"
+    ]
+    if any(value != "0" for value in embedded_bootloader_values):
+        raise ValueError(
+            "Для основного BIN XRAM-драйвер собирается отдельно; "
+            "OPENJ7_XRAM_BOOTLOADER должен быть равен 0"
+        )
+    if not embedded_bootloader_values:
+        args.make_arg.append("OPENJ7_XRAM_BOOTLOADER=0")
+
     build = args.build_dir.resolve()
     build_relative = build.relative_to(ROOT)
     build.mkdir(parents=True, exist_ok=True)
@@ -139,8 +177,11 @@ def main() -> int:
     if args.build_date:
         fixed_command.extend(("--build-date", args.build_date))
     fixed_command.extend(f"--make-arg={value}" for value in args.make_arg)
-    if args.placement_file:
-        placement_path = args.placement_file
+    placements = {"J_sensors_016": 0x71C8}
+    placement_path = args.placement_file
+    if placement_path is None and DEFAULT_CTP_PLACEMENT.is_file():
+        placement_path = DEFAULT_CTP_PLACEMENT
+    if placement_path is not None:
         if not placement_path.is_absolute():
             placement_path = ROOT / placement_path
         placement_data = json.loads(
@@ -148,8 +189,11 @@ def main() -> int:
         placement = placement_data.get("placement", placement_data)
         if not isinstance(placement, dict) or not placement:
             raise ValueError("Файл размещения не содержит таблицу сегментов")
-        for segment, address in placement.items():
-            fixed_command.extend(("--place", f"{segment}=0x{int(address):04X}"))
+        placements.update(placement)
+    # Это короткое чтение CTP-флага закреплено в исходном 16-байтовом окне.
+    # Без закрепления жадная упаковка оставляет только фрагменты меньше 7 байт.
+    for segment, address in placements.items():
+        fixed_command.extend(("--place", f"{segment}=0x{int(address):04X}"))
     subprocess.run(fixed_command, cwd=ROOT, check=True)
 
     j7_command = [sys.executable, str(ROOT / "tools/gen_j7_fixed.py"),

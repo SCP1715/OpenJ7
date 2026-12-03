@@ -32,6 +32,7 @@ __sfr __at (0xCD) HAL_T2H;
 __sfr __at (0xC1) HAL_CCEN;
 #endif
 __sfr __at (0x9A) HAL_IEN2;
+__sfr __at (0xD1) HAL_IRCON1;
 __sfr __at (0xB8) HAL_IEN1;
 __sfr __at (0xF6) HAL_CMEN;
 __sfr __at (0xF7) HAL_CMSEL;
@@ -91,6 +92,7 @@ sfr HAL_T2L = 0xCC;
 sfr HAL_T2H = 0xCD;
 sfr HAL_CCEN = 0xC1;
 sfr HAL_IEN2 = 0x9A;
+sfr HAL_IRCON1 = 0xD1;
 sfr HAL_IEN1 = 0xB8;
 sfr HAL_CMEN = 0xF6;
 sfr HAL_CMSEL = 0xF7;
@@ -143,6 +145,37 @@ OPENJ7_XDATA volatile uint16_t g_injector_compare_deadlines[4];
 OPENJ7_XDATA volatile uint16_t g_ignition_compare_deadlines[4];
 OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
 
+void HAL_Clear_Engine_Compare_Deadlines(void)
+#if defined(__SDCC)
+    __naked
+#endif
+{
+#if defined(__SDCC)
+    __asm
+        mov     dptr,#_g_injector_compare_deadlines
+        mov     r7,#0x08
+        clr     a
+HALCLEAR_INJECTOR_DEADLINES:
+        movx    @dptr,a
+        inc     dptr
+        djnz    r7,HALCLEAR_INJECTOR_DEADLINES
+        mov     dptr,#_g_ignition_compare_deadlines
+        mov     r7,#0x08
+HALCLEAR_IGNITION_DEADLINES:
+        movx    @dptr,a
+        inc     dptr
+        djnz    r7,HALCLEAR_IGNITION_DEADLINES
+        ret
+    __endasm;
+#else
+    uint8_t index;
+    for (index = 0u; index < 4u; ++index) {
+        g_injector_compare_deadlines[index] = 0u;
+        g_ignition_compare_deadlines[index] = 0u;
+    }
+#endif
+}
+
 #if defined(OPENJ7_CCU_OUTPUTS)
 /* Crosswalk R11/124: INJ1..4 = CM2, CM1, CM0, CM3; coils = CM4..CM7. */
 #define HAL_CCU_CM_INJECTOR_1 2u
@@ -155,7 +188,7 @@ OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
 #define HAL_CCU_CM_COIL_4 COIL_4_COMPARE_CHANNEL
 #define HAL_COMPARE_ARM_DELAY 2u
 
-#if defined(ROTARY_ENGINE) && defined(__SDCC_STACK_AUTO) \
+#if defined(__SDCC) && defined(OPENJ7_CCU_OUTPUTS) \
     && !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
     && !defined(OPENJ7_DEBUG) && !defined(OPENJ7_TEST_BENCH)
 #define OPENJ7_COMPACT_COMPARE
@@ -176,12 +209,11 @@ typedef struct {
 } hal_compare_event_t;
 
 static OPENJ7_XDATA hal_compare_event_t output_events[8];
-#define injector_events output_events
 #define coil_events (output_events + 4)
-#define injector_event injector_events[0]
-#define injector2_event injector_events[1]
-#define injector3_event injector_events[2]
-#define injector_channel3_event injector_events[3]
+#define injector_event output_events[HAL_CCU_CM_INJECTOR_1]
+#define injector2_event output_events[HAL_CCU_CM_INJECTOR_2]
+#define injector3_event output_events[HAL_CCU_CM_INJECTOR_3]
+#define injector_channel3_event output_events[HAL_CCU_CM_INJECTOR_4]
 #define coil_event coil_events[0]
 #define coil2_event coil_events[1]
 #define coil3_event coil_events[2]
@@ -216,7 +248,7 @@ static OPENJ7_CODE_CONST uint8_t hal_da10_output_masks[8] = {
     0x80u, 0x40u, 0x20u, 0x10u, 0x08u, 0x04u, 0x02u, 0x01u
 };
 #endif
-static volatile uint8_t hal_idle_stepper_diagnostic_pending;
+volatile uint8_t g_hal_idle_stepper_diagnostic_pending;
 
 static void hal_da10_shift_byte(uint8_t value)
 {
@@ -343,14 +375,7 @@ void HAL_DA10_Stop_Engine_Outputs(void)
     coil3_event.simulated_active = 0u;
     coil4_event.simulated_active = 0u;
 #endif
-    g_injector_compare_deadlines[0] = 0u;
-    g_injector_compare_deadlines[1] = 0u;
-    g_injector_compare_deadlines[2] = 0u;
-    g_injector_compare_deadlines[3] = 0u;
-    g_ignition_compare_deadlines[0] = 0u;
-    g_ignition_compare_deadlines[1] = 0u;
-    g_ignition_compare_deadlines[2] = 0u;
-    g_ignition_compare_deadlines[3] = 0u;
+    HAL_Clear_Engine_Compare_Deadlines();
 #endif
     HAL_P4 = 0xFFu;
 }
@@ -393,7 +418,7 @@ void HAL_Idle_Stepper_Advance(uint8_t phase_offset)
     } else {
         HAL_P6 ^= 0x02u;
     }
-    hal_idle_stepper_diagnostic_pending = 1u;
+    g_hal_idle_stepper_diagnostic_pending = 1u;
 }
 
 uint8_t HAL_Idle_Stepper_Fault_Inputs(void)
@@ -401,19 +426,23 @@ uint8_t HAL_Idle_Stepper_Fault_Inputs(void)
     return (uint8_t)((HAL_P6 >> 6) & 0x03u);
 }
 
+#if !defined(OPENJ7_FIXED_LAYOUT)
 uint8_t HAL_Idle_Stepper_Take_Diagnostic_Pending(void)
 {
-    uint8_t pending = hal_idle_stepper_diagnostic_pending;
+    uint8_t pending = g_hal_idle_stepper_diagnostic_pending;
 
-    hal_idle_stepper_diagnostic_pending = 0u;
+    g_hal_idle_stepper_diagnostic_pending = 0u;
     return pending;
 }
+#endif
 
 #if defined(OPENJ7_CCU_OUTPUTS)
+#if !defined(OPENJ7_COMPACT_COMPARE) || defined(ROTARY_ENGINE)
 static uint8_t timer_deadline_reached(uint16_t now, uint16_t deadline)
 {
     return (int16_t)(now - deadline) >= 0 ? 1u : 0u;
 }
+#endif
 
 static void write_compare_register(uint8_t channel, uint16_t value)
 {
@@ -448,6 +477,7 @@ static void write_compare_register(uint8_t channel, uint16_t value)
     }
 }
 
+#if !defined(OPENJ7_COMPACT_COMPARE)
 static void write_p4_mask(uint8_t mask, uint8_t level)
 {
     if (level != 0u) {
@@ -456,31 +486,397 @@ static void write_p4_mask(uint8_t mask, uint8_t level)
         HAL_P4 &= (uint8_t)~mask;
     }
 }
+#endif
+
+#if !defined(__SDCC) || defined(OPENJ7_TEST_PHASE)
+static uint16_t read_compare_register(uint8_t channel)
+{
+    uint8_t high;
+    uint8_t low;
+
+    if (channel == 4u) {
+        high = HAL_CMH4;
+        low = HAL_CML4;
+    } else if (channel == 5u) {
+        high = HAL_CMH5;
+        low = HAL_CML5;
+    } else if (channel == 6u) {
+        high = HAL_CMH6;
+        low = HAL_CML6;
+    } else {
+        high = HAL_CMH7;
+        low = HAL_CML7;
+    }
+    return (uint16_t)(((uint16_t)high << 8) | low);
+}
+#endif
+
+void HAL_Ignition_Arm_Compare(uint8_t channel_mask, uint16_t compare,
+    uint8_t output_level)
+#if defined(__SDCC)
+    __naked
+#endif
+{
+#if defined(__SDCC)
+    (void)channel_mask;
+    (void)compare;
+    (void)output_level;
+    __asm
+        mov     a,dpl
+        anl     a,#0xf0
+        mov     r7,a
+        jnz     HALARM_NONZERO
+        ret
+HALARM_NONZERO:
+        mov     a,_HAL_SYSCON
+        anl     a,#0x10
+        mov     r6,a
+        anl     _HAL_SYSCON,#0xef
+        mov     a,r7
+        cpl     a
+        anl     _HAL_CMEN,a
+        mov     a,sp
+        add     a,#0xfd
+        mov     r0,a
+        mov     a,@r0
+        mov     r4,a
+        inc     r0
+        mov     a,@r0
+        mov     r3,a
+        mov     a,r7
+        anl     a,#0x10
+        jz      HALARM_CH5
+        mov     a,r3
+        mov     _HAL_CMH4,a
+        mov     a,r4
+        mov     _HAL_CML4,a
+HALARM_CH5:
+        mov     a,r7
+        anl     a,#0x20
+        jz      HALARM_CH6
+        mov     a,r3
+        mov     _HAL_CMH5,a
+        mov     a,r4
+        mov     _HAL_CML5,a
+HALARM_CH6:
+        mov     a,r7
+        anl     a,#0x40
+        jz      HALARM_CH7
+        mov     a,r3
+        mov     _HAL_CMH6,a
+        mov     a,r4
+        mov     _HAL_CML6,a
+HALARM_CH7:
+        mov     a,r7
+        anl     a,#0x80
+        jz      HALARM_ALL
+        mov     a,r3
+        mov     _HAL_CMH7,a
+        mov     a,r4
+        mov     _HAL_CML7,a
+HALARM_ALL:
+        mov     a,r7
+        orl     _HAL_CMEN,a
+        mov     a,sp
+        add     a,#0xfc
+        mov     r0,a
+        mov     a,@r0
+        cjne    a,#0x02,HALARM_LEVEL
+        sjmp    HALARM_RESTORE
+HALARM_LEVEL:
+        jnc     HALARM_RESTORE
+        jz      HALARM_LOW
+        mov     a,r7
+        orl     _HAL_P4,a
+        sjmp    HALARM_RESTORE
+HALARM_LOW:
+        mov     a,r7
+        cpl     a
+        anl     _HAL_P4,a
+HALARM_RESTORE:
+        anl     _HAL_SYSCON,#0xef
+        mov     a,r6
+        orl     _HAL_SYSCON,a
+        ret
+    __endasm;
+#else
+    uint8_t channel;
+    uint8_t mask = (uint8_t)(channel_mask & 0xF0u);
+    uint8_t rmap = (uint8_t)(HAL_SYSCON & HAL_SYSCON_RMAP_MASK);
+
+    if (mask == 0u) {
+        return;
+    }
+    HAL_SYSCON &= (uint8_t)~HAL_SYSCON_RMAP_MASK;
+    HAL_CMEN &= (uint8_t)~mask;
+    for (channel = 4u; channel < 8u; ++channel) {
+        uint8_t bit = (uint8_t)(1u << channel);
+
+        if ((mask & bit) != 0u) {
+            write_compare_register(channel, compare);
+        }
+    }
+    HAL_CMEN |= mask;
+    if (output_level < 2u) {
+        write_p4_mask(mask, output_level);
+    }
+    HAL_SYSCON = (uint8_t)((HAL_SYSCON & (uint8_t)~HAL_SYSCON_RMAP_MASK)
+        | rmap);
+#endif
+}
+
+void HAL_Ignition_Set_Compare_Interrupt(uint8_t enabled)
+{
+    if (enabled != 0u) {
+        HAL_IEN2 |= HAL_IEN2_ECMP_MASK;
+    } else {
+        HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+    }
+}
+
+#if !defined(ROTARY_ENGINE)
+#if !defined(__SDCC)
+static void ccu_compare_service(void)
+{
+    uint8_t pending = (uint8_t)(HAL_IRCON1 & 0xF0u);
+    uint8_t channel;
+
+    for (channel = 4u; channel < 8u; ++channel) {
+        uint8_t bit = (uint8_t)(1u << channel);
+
+        if ((pending & bit) != 0u) {
+            HAL_IRCON1 &= (uint8_t)~bit;
+            if ((HAL_P4 & bit) == 0u) {
+                uint16_t compare = (uint16_t)(
+                    read_compare_register(channel)
+                    + g_ignition_active_dwell_ticks);
+
+                HAL_CMEN &= (uint8_t)~bit;
+                write_compare_register(channel, compare);
+                HAL_CMEN |= bit;
+                HAL_P4 |= bit;
+            }
+        }
+    }
+    HAL_IRCON1 &= 0xF0u;
+}
+#endif
+
+#if defined(__SDCC)
+void HAL_CCU_Compare_ISR(void) __interrupt (18) __naked
+{
+    __asm
+        push    acc
+        push    b
+        push    dpl
+        push    dph
+        push    psw
+        mov     psw,#0x00
+        push    0x05
+        push    0x06
+        push    0x07
+        mov     a,_HAL_SYSCON
+        anl     a,#0x40
+        push    acc
+        anl     _HAL_SYSCON,#0xbf
+        mov     a,_HAL_IRCON1
+        anl     a,#0xf0
+        mov     r6,a
+        mov     dptr,#_g_ignition_active_dwell_ticks
+        movx    a,@dptr
+        mov     r7,a
+        inc     dptr
+        movx    a,@dptr
+        mov     b,a
+
+        mov     a,r6
+        jnb     acc.4,CCUISR_CH5
+        anl     _HAL_IRCON1,#0xef
+        mov     a,_HAL_P4
+        anl     a,#0x10
+        jnz     CCUISR_CH5
+        mov     a,r7
+        orl     a,b
+        jz      CCUISR_CH5
+        mov     a,_HAL_CML4
+        add     a,r7
+        mov     r5,a
+        mov     a,_HAL_CMH4
+        addc    a,b
+        anl     _HAL_CMEN,#0xef
+        mov     _HAL_CMH4,a
+        mov     a,r5
+        mov     _HAL_CML4,a
+        orl     _HAL_CMEN,#0x10
+        orl     _HAL_P4,#0x10
+
+CCUISR_CH5:
+        mov     a,r6
+        jnb     acc.5,CCUISR_CH6
+        anl     _HAL_IRCON1,#0xdf
+        mov     a,_HAL_P4
+        anl     a,#0x20
+        jnz     CCUISR_CH6
+        mov     a,r7
+        orl     a,b
+        jz      CCUISR_CH6
+        mov     a,_HAL_CML5
+        add     a,r7
+        mov     r5,a
+        mov     a,_HAL_CMH5
+        addc    a,b
+        anl     _HAL_CMEN,#0xdf
+        mov     _HAL_CMH5,a
+        mov     a,r5
+        mov     _HAL_CML5,a
+        orl     _HAL_CMEN,#0x20
+        orl     _HAL_P4,#0x20
+
+CCUISR_CH6:
+        mov     a,r6
+        jnb     acc.6,CCUISR_CH7
+        anl     _HAL_IRCON1,#0xbf
+        mov     a,_HAL_P4
+        anl     a,#0x40
+        jnz     CCUISR_CH7
+        mov     a,r7
+        orl     a,b
+        jz      CCUISR_CH7
+        mov     a,_HAL_CML6
+        add     a,r7
+        mov     r5,a
+        mov     a,_HAL_CMH6
+        addc    a,b
+        anl     _HAL_CMEN,#0xbf
+        mov     _HAL_CMH6,a
+        mov     a,r5
+        mov     _HAL_CML6,a
+        orl     _HAL_CMEN,#0x40
+        orl     _HAL_P4,#0x40
+
+CCUISR_CH7:
+        mov     a,r6
+        jnb     acc.7,CCUISR_ACK
+        anl     _HAL_IRCON1,#0x7f
+        mov     a,_HAL_P4
+        anl     a,#0x80
+        jnz     CCUISR_ACK
+        mov     a,r7
+        orl     a,b
+        jz      CCUISR_ACK
+        mov     a,_HAL_CML7
+        add     a,r7
+        mov     r5,a
+        mov     a,_HAL_CMH7
+        addc    a,b
+        anl     _HAL_CMEN,#0x7f
+        mov     _HAL_CMH7,a
+        mov     a,r5
+        mov     _HAL_CML7,a
+        orl     _HAL_CMEN,#0x80
+        orl     _HAL_P4,#0x80
+
+CCUISR_ACK:
+        anl     _HAL_IRCON1,#0xf0
+        pop     acc
+        mov     b,a
+        mov     a,_HAL_SYSCON
+        anl     a,#0xbf
+        orl     a,b
+        mov     _HAL_SYSCON,a
+        pop     0x07
+        pop     0x06
+        pop     0x05
+        pop     psw
+        pop     dph
+        pop     dpl
+        pop     b
+        pop     acc
+        reti
+    __endasm;
+}
+#elif defined(__C51__)
+void HAL_CCU_Compare_ISR(void) __interrupt (18)
+{
+    uint8_t rmap = (uint8_t)(HAL_SYSCON & HAL_SYSCON_RMAP_MASK);
+
+    HAL_SYSCON &= (uint8_t)~HAL_SYSCON_RMAP_MASK;
+    ccu_compare_service();
+    HAL_SYSCON = (uint8_t)((HAL_SYSCON & (uint8_t)~HAL_SYSCON_RMAP_MASK)
+        | rmap);
+}
+#endif
+#endif
+
+#if defined(OPENJ7_TEST_PHASE)
+uint16_t HAL_Smoke_Read_Compare(uint8_t channel)
+{
+    return channel >= 4u && channel < 8u
+        ? read_compare_register(channel) : 0u;
+}
+
+uint8_t HAL_Smoke_Compare_Enabled_Mask(void)
+{
+    return (uint8_t)(HAL_CMEN & 0xF0u);
+}
+
+uint8_t HAL_Smoke_Coil_Pin_Mask(void)
+{
+    return (uint8_t)(HAL_P4 & 0xF0u);
+}
+
+void HAL_Smoke_Trigger_CCU_Compare(uint8_t channel_mask)
+{
+    channel_mask &= 0xF0u;
+    HAL_P4 &= (uint8_t)~channel_mask;
+    HAL_IRCON1 = (uint8_t)((HAL_IRCON1 & 0x0Fu) | channel_mask);
+#if defined(__SDCC)
+    HAL_CCU_Compare_ISR();
+#else
+    ccu_compare_service();
+#endif
+}
+#endif
 
 #if !defined(ROTARY_ENGINE) || !defined(OPENJ7_COMPACT_COMPARE)
-static uint8_t schedule_compare_event(
-    OPENJ7_XDATA hal_compare_event_t *event,
+static uint8_t schedule_compare_event(uint8_t channel,
     uint16_t start_deadline, uint16_t pulse_ticks)
 {
+    OPENJ7_XDATA hal_compare_event_t *event = &output_events[channel];
     uint16_t now;
     uint8_t output_mask;
+    uint8_t channel_number;
 
     if (pulse_ticks == 0u || event->state != 0u) {
         return 0u;
     }
 
+    channel_number = channel;
+#if !defined(OPENJ7_COMPACT_COMPARE)
+    channel_number = event->channel_number;
     output_mask = event->output_mask;
+#else
+    output_mask = (uint8_t)(1u << channel);
+#endif
     now = HAL_Timer2_Get();
+#if defined(OPENJ7_COMPACT_COMPARE) && !defined(ROTARY_ENGINE)
+    if ((int16_t)(now - start_deadline) >= 0) {
+#else
     if (timer_deadline_reached(now, start_deadline) != 0u) {
+#endif
         start_deadline = (uint16_t)(now + HAL_COMPARE_ARM_DELAY);
     }
 
     event->start_deadline = start_deadline;
     event->stop_deadline = (uint16_t)(start_deadline + pulse_ticks);
     event->state = 1u;
-    write_compare_register(event->channel_number, event->start_deadline);
+    write_compare_register(channel_number, event->start_deadline);
     HAL_CMEN |= output_mask;
+#if defined(OPENJ7_COMPACT_COMPARE)
+    HAL_P4 |= output_mask;
+#else
     write_p4_mask(output_mask, 1u);
+#endif
     return 1u;
 }
 #endif
@@ -659,6 +1055,21 @@ static void service_compare_event(OPENJ7_XDATA hal_compare_event_t *event)
     }
 }
 #endif
+#endif
+
+#if !defined(OPENJ7_CCU_OUTPUTS)
+void HAL_Ignition_Arm_Compare(uint8_t channel_mask, uint16_t compare,
+    uint8_t output_level)
+{
+    (void)channel_mask;
+    (void)compare;
+    (void)output_level;
+}
+
+void HAL_Ignition_Set_Compare_Interrupt(uint8_t enabled)
+{
+    (void)enabled;
+}
 #endif
 
 void HAL_Init(void)
@@ -928,6 +1339,7 @@ void HAL_Compare_Init(void)
     HAL_CMEN = 0u;
     HAL_CMSEL = 0u;
     HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+    HAL_IRCON1 &= 0x0Fu;
     if (Sensors_CTP_Momentary_Idle_Enabled() != 0u) {
         HAL_P5 &= (uint8_t)~0x06u;
         HAL_CC4EN = 0x80u;
@@ -955,7 +1367,7 @@ void HAL_Compare_Init(void)
     coil4_event.output_mask = 1u << HAL_CCU_CM_COIL_4;
 #endif
     /* Стартовые состояния XDATA обнуляет startup-код до вызова HAL_Init. */
-    HAL_P4 = 0u;
+    HAL_P4 = (uint8_t)((HAL_P4 & 0x0Fu) | 0xF0u);
 #endif
 }
 
@@ -1098,7 +1510,7 @@ void HAL_Rotary_Schedule_Pulse(uint8_t channel, uint16_t end, uint16_t ticks)
     /* Событие, которое уже опоздало к программированию, пропускается. */
     if (!timer_deadline_reached((uint16_t)(HAL_Timer2_Get() + HAL_COMPARE_ARM_DELAY),
                                 start)) {
-        (void)schedule_compare_event(&output_events[channel], start, ticks);
+                (void)schedule_compare_event(channel, start, ticks);
     }
 }
 #endif
@@ -1118,17 +1530,19 @@ void HAL_Schedule_Events(void)
         for (channel = 0u; channel < 4u; ++channel) {
             uint16_t start = g_injector_compare_deadlines[channel];
             if (start != 0u) {
-                (void)schedule_compare_event(&injector_events[channel],
-                    start, g_injector_pulse_ticks);
+                uint8_t compare_channel = channel < 3u
+                    ? (uint8_t)(2u - channel) : 3u;
+                (void)schedule_compare_event(compare_channel, start,
+                    g_injector_pulse_ticks);
             }
         }
     }
-    /* TODO: Stage 4 — raw УОЗ×2 и фиксированный хвост не задают штатную фазу/dwell. */
+    /* Стандартный профиль программирует события по фронтам ДПКВ. */
     if (g_ignition_advance_ticks != 0u && g_ignition_dwell_ticks != 0u) {
         for (channel = 0u; channel < 4u; ++channel) {
             uint16_t start = g_ignition_compare_deadlines[channel];
             if (start != 0u) {
-                (void)schedule_compare_event(&coil_events[channel],
+                (void)schedule_compare_event((uint8_t)(channel + 4u),
                     start, g_ignition_dwell_ticks);
             }
         }
@@ -1155,11 +1569,13 @@ void HAL_Compare_Service(void)
 #endif
 }
 
-void HAL_Watchdog_Request_Reset(void)
+void HAL_Watchdog_Request_Reset(void) __naked
 {
-    HAL_Watchdog_Feed();
-    for (;;) {
-    }
+    __asm
+001$:
+        lcall _HAL_Watchdog_Feed
+        sjmp 001$
+    __endasm;
 }
 
 void HAL_Watchdog_Feed(void)

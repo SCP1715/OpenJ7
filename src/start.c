@@ -14,6 +14,7 @@ OPENJ7_BIT volatile g_start_starter_active;
 OPENJ7_XDATA volatile uint8_t g_start_fuel_request;
 OPENJ7_XDATA volatile uint8_t g_start_idle_position;
 OPENJ7_XDATA volatile int8_t g_start_ignition_raw;
+OPENJ7_XDATA volatile uint8_t g_state_2a3;
 
 static OPENJ7_XDATA volatile uint16_t start_rpm;
 static OPENJ7_XDATA volatile uint8_t start_coolant_index;
@@ -81,6 +82,7 @@ void Start_Notify_Power_Recovery(void)
     g_start_starter_on_ticks = 0u;
     start_rpm_dwell_ticks = 0u;
     g_start_starter_active = 1u;
+    g_state_2a3 = 1u;
 }
 
 static void start_enter_cranking(void)
@@ -97,6 +99,7 @@ static void start_enter_cranking(void)
     start_run_elapsed_subticks = 0u;
     start_counter = 0u;
     g_start_starter_active = 1u;
+    g_state_2a3 = 1u;
 }
 
 static void start_enter_run(void)
@@ -123,6 +126,7 @@ void Start_Init(void)
     g_start_fuel_request = 0u;
     g_start_idle_position = 0u;
     g_start_ignition_raw = 0;
+    g_state_2a3 = 1u;
     start_rpm = 0u;
     start_coolant_index = 0u;
     start_rpm_index = 0u;
@@ -168,6 +172,13 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
     uint16_t sync_rpm;
 
     start_rpm = rpm;
+
+    /* RAM2A.3 остаётся установленным до порога полного выхода из пуска. */
+    if (g_state_2a3 != 0u
+            && rpm >= (uint16_t)Map_J7_023_oboroty_polnogo_vykhoda_iz_rezhima_puska[
+                start_coolant_index] * 10u) {
+        g_state_2a3 = 0u;
+    }
 
     /* code_3E22 raises RAM_29.1 on each 50th 20-ms pass; code_4F05
      * decrements F890 only on that pulse, then code_4F04 latches RAM_2A.7. */

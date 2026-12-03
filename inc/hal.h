@@ -22,7 +22,14 @@ void HAL_DA10_Stop_Engine_Outputs(void);
 void HAL_DA10_Apply_Engine_Stop_Output_State(void);
 void HAL_DA10_Read_Diagnostics(void);
 uint8_t HAL_Idle_Stepper_Fault_Inputs(void);
+#if defined(OPENJ7_FIXED_LAYOUT)
+extern volatile uint8_t g_hal_idle_stepper_diagnostic_pending;
+#define HAL_Idle_Stepper_Take_Diagnostic_Pending() \
+    (g_hal_idle_stepper_diagnostic_pending != 0u \
+        ? (g_hal_idle_stepper_diagnostic_pending = 0u, 1u) : 0u)
+#else
 uint8_t HAL_Idle_Stepper_Take_Diagnostic_Pending(void);
+#endif
 void HAL_Idle_Stepper_Set_Enabled(uint8_t enabled);
 void HAL_Idle_Stepper_Advance(uint8_t phase_offset);
 void HAL_Timer_Start(void);
@@ -34,11 +41,16 @@ void HAL_Test_Set_Reset_State(uint8_t cause, uint8_t marker);
 #endif
 #if defined(__SDCC)
 void HAL_Timer1_ISR(void) __interrupt (3);
+void HAL_CCU_Compare_ISR(void) __interrupt (18);
 #elif defined(__C51__)
 void HAL_Timer1_ISR(void) interrupt 3;
+void HAL_CCU_Compare_ISR(void) interrupt 18;
 #endif
 uint16_t HAL_Timer2_Get(void);
 void HAL_Compare_Init(void);
+void HAL_Ignition_Arm_Compare(uint8_t channel_mask, uint16_t compare,
+    uint8_t output_level);
+void HAL_Ignition_Set_Compare_Interrupt(uint8_t enabled);
 void HAL_DRT_Output_Pulse(uint8_t accumulator_high);
 #if defined(ROTARY_ENGINE)
 /* Каналы 0–3 — форсунки, 4–7 — катушки. */
@@ -79,6 +91,7 @@ extern OPENJ7_XDATA uint8_t g_hal_processor_reset;
 /* Отдельные дедлайны стендовых каналов; фаза пока общая, хранение раздельное. */
 extern OPENJ7_XDATA volatile uint16_t g_injector_compare_deadlines[4];
 extern OPENJ7_XDATA volatile uint16_t g_ignition_compare_deadlines[4];
+void HAL_Clear_Engine_Compare_Deadlines(void);
 
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
     || defined(OPENJ7_DEBUG)
@@ -86,6 +99,12 @@ void HAL_Smoke_Advance_Timer2(uint16_t ticks);
 uint8_t HAL_Smoke_Injector_Active(void);
 uint8_t HAL_Smoke_Coil_Active(void);
 uint8_t HAL_Smoke_Coil_Active_Mask(void);
+#endif
+#if defined(OPENJ7_TEST_PHASE)
+uint16_t HAL_Smoke_Read_Compare(uint8_t channel);
+uint8_t HAL_Smoke_Compare_Enabled_Mask(void);
+uint8_t HAL_Smoke_Coil_Pin_Mask(void);
+void HAL_Smoke_Trigger_CCU_Compare(uint8_t channel_mask);
 #endif
 
 #endif /* OPENJ7_HAL_H */

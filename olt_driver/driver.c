@@ -1,4 +1,12 @@
 #include "common.h"
+#include "xram_layout.h"
+
+/* Маркер в хвосте образа не даёт прошивке запустить неполный драйвер. */
+__code __at (OPENJ7_XRAM_BOOT_MARKER_ADDRESS) const uint8_t
+    OltDriver_Image_Marker[2] = {
+        OPENJ7_XRAM_BOOT_MARKER_FIRST,
+        OPENJ7_XRAM_BOOT_MARKER_SECOND
+    };
 
 /* При SWAP=1 MOVX обращается к Flash. Данные библиотеки живут в IDATA. */
 #undef OPENJ7_XDATA

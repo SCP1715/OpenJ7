@@ -95,10 +95,16 @@ Sensors_CTP_Flag Sensors_CTP_Phased_Start_Enabled(void);
     ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
         OPENJ7_CTP_FLAG_6051_CODE_ADDRESS) \
         & OPENJ7_CTP_AIR_TEMP_SENSOR_MASK) != 0u))
+#if defined(__SDCC)
+#define Sensors_CTP_Has_Phase_Input() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_6051_CODE_ADDRESS) & 0x20u) != 0u))
+#endif
 #else
 uint8_t Sensors_CTP_Coil_Paired_Mode_Enabled(void);
 uint8_t Sensors_CTP_HIP9011_Enabled(void);
 uint8_t Sensors_CTP_Has_Air_Temp_Sensor(void);
+Sensors_CTP_Flag Sensors_CTP_Has_Phase_Input(void);
 #endif
 void Phase_Sync_Init(uint8_t has_cam_sensor, uint8_t sync_by_misfire,
     uint8_t phased_start_enabled);
@@ -144,7 +150,6 @@ void Sensor_Update_Expected_Exhaust_Temp(uint16_t airflow_value,
 uint8_t Sensor_Get_Coolant_Temperature_Code(void);
 uint8_t Sensor_Get_Charge_Model_Temperature_Code(uint8_t coolant_code);
 uint16_t Sensor_Get_F94A_RPM(void);
-uint8_t Sensor_F94A_RPM_Index(uint16_t f94a_rpm);
 uint8_t Sensors_DPKV_Signal_Present(void);
 #if defined(OPENJ7_ENABLE_TEST_API)
 void Sensors_Set_Cam_Status(uint8_t configured, uint8_t valid);

@@ -33,6 +33,8 @@ void Knock_Process(void);
 void Knock_Update_Sensor_Diagnostic(uint8_t maf_fault);
 extern OPENJ7_XDATA uint8_t g_knock_sensor_error;
 uint8_t Knock_Get_Retard(uint8_t channel);
+uint8_t Knock_Update_Ignition_State(void);
+extern OPENJ7_XDATA volatile uint8_t g_state_2b5;
 extern OPENJ7_BIT g_knock_noise_low_error;
 extern OPENJ7_BIT g_knock_noise_high_error;
 #if defined(OPENJ7_TEST_DTC_MASK)
