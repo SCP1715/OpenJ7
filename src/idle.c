@@ -5,6 +5,7 @@
 #include "diagnostics.h"
 #include "fan.h"
 #include "fuel.h"
+#include "gtc.h"
 #include "hal.h"
 #include "olt.h"
 #include "sensors.h"
@@ -310,7 +311,10 @@ void Idle_Cancel_Engine_Stop_Synchronization(void)
 static void idle_abort_engine_stop(void)
 {
     HAL_Powerdown_Abort_To_Run();
-    Start_Notify_Power_Recovery();
+    g_start_starter_on_ticks = 0u;
+    g_start_rpm_dwell_ticks = 0u;
+    g_start_starter_active = 1u;
+    g_state_2a3 = 1u;
     g_sensor_poweroff_pending = 0u;
     idle_engine_stop_stage = 0u;
     idle_engine_seen_running = 0u;
@@ -889,7 +893,7 @@ void Idle_Calculate(void)
         Map_J7_061_diferentsialnyy_koeffitsient, p_index);
     if (Calibration_Map16_Sample(
             Map_J7_060_zhestkost_regulyatora_chastoty_vrascheniya,
-            rpm_q4, throttle_q4, &stiffness) == 0u) {
+            rpm_q4, g_gtc_gbc_coordinate, &stiffness) == 0u) {
         stiffness = 0x80u;
     }
     p_term = Calibration_Signed_Q8_Step(error_units, p_coefficient);

@@ -11,8 +11,9 @@ void Fuel_Rotary_Stop(void);
 void Fuel_Init(void);
 void Fuel_Update_Injection_Phase(uint16_t f94a_rpm);
 void Fuel_Calculate(void);
-void Fuel_Set_Start_Request(uint8_t request, uint8_t active);
-void Fuel_Set_Warmup_Correction(uint8_t factor_q7, uint8_t active);
+void Fuel_Set_Start_Request(uint8_t request);
+extern OPENJ7_XDATA uint8_t g_fuel_warmup_factor_q7;
+extern OPENJ7_XDATA uint8_t g_fuel_warmup_correction_active;
 
 #if defined(OPENJ7_TEST_PHASE)
 uint8_t Fuel_Phase_Smoke_Check(void);

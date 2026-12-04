@@ -792,6 +792,52 @@ def patch_linked_addresses(template: Path, items: list[dict[str, Any]],
                 f"по runtime-адресу CODE[0x{export_address:04X}]"
             )
 
+    manifest_items = {
+        int(item["record_index"]): item
+        for item in items
+    }
+    axis_metadata_rebindings: list[dict[str, Any]] = []
+
+    def patch_axis_string(record: dict[str, Any], key: str,
+                          field_offset: int, width: int,
+                          value: str) -> None:
+        previous = str(record.get(key, ""))
+        if previous == value:
+            return
+        write_fixed_string(output, field_offset, width, value)
+        record[key] = value
+        axis_metadata_rebindings.append({
+            "record_index": record["index"],
+            "field": key,
+            "from": previous,
+            "to": value,
+        })
+
+    for record in records:
+        if record.get("type") not in (1, 2):
+            continue
+        item = manifest_items.get(int(record["index"]))
+        axes = item.get("axes") if item is not None else None
+        if not isinstance(axes, dict):
+            continue
+        payload_start = int(record["payload_offset"], 16)
+        value_offset = payload_start + 16
+        x_axis = axes.get("x") or {}
+        x_axis_offset = value_offset + (3 * 33 if record["type"] == 2 else 2 * 33)
+        patch_axis_string(record, "x_units", value_offset, 32,
+                          str(x_axis.get("units", "")))
+        patch_axis_string(record, "y_units", value_offset + 33, 32,
+                          str(axes.get("value_units", "")))
+        patch_axis_string(record, "x_axis_table", x_axis_offset, 255,
+                          str(x_axis.get("descriptor", "")))
+        if record["type"] == 2:
+            y_axis = axes.get("y") or {}
+            patch_axis_string(record, "z_units", value_offset + 66, 32,
+                              str(y_axis.get("units", "")))
+            patch_axis_string(record, "z_axis_table",
+                              x_axis_offset + 1 + 255, 255,
+                              str(y_axis.get("descriptor", "")))
+
     # Ссылки на оси в строках !NNN-AAAA... тоже адресуют данные в BIN.
     source_targets: dict[int, set[int]] = {}
     for item in items:
@@ -888,6 +934,8 @@ def patch_linked_addresses(template: Path, items: list[dict[str, Any]],
         "record_count": len(records),
         "bound_calibration_records": len(updated),
         "addresses_changed": changed,
+        "axis_metadata_fields_updated": len(axis_metadata_rebindings),
+        "axis_metadata_rebindings": axis_metadata_rebindings,
         "axis_descriptors_rebased": len(axis_rebindings),
         "axis_descriptor_unresolved_addresses": [
             f"0x{address:04X}" for address in sorted(unresolved_axis_addresses)

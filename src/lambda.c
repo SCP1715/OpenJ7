@@ -21,6 +21,7 @@ OPENJ7_XDATA uint8_t g_lambda_measured_raw;
 OPENJ7_XDATA int8_t g_lambda_correction;
 OPENJ7_XDATA int8_t g_lambda_learning_table[256];
 OPENJ7_XDATA uint8_t g_lambda_learning_dirty;
+OPENJ7_BIT g_lambda_nb_learning_state_ready;
 
 static OPENJ7_XDATA uint8_t lambda_rpm_q4;
 static OPENJ7_XDATA uint8_t lambda_throttle_q4;
@@ -150,7 +151,7 @@ void Lambda_Notify_20ms_Tick(uint8_t heater_active)
     }
 }
 
-uint8_t Lambda_Startup_Lamp_Is_Active(void)
+OPENJ7_BIT Lambda_Startup_Lamp_Is_Active(void)
 {
     return lambda_uptime_seconds
         < Calibration_Scalar_J7_487_vremya_do_gasheniya_lampy_ce_pri_vkl_zazhiganiya[0];
@@ -253,6 +254,7 @@ void Lambda_Init(void)
     lambda_enabled = 0u;
     lambda_sample_ready = 0u;
     lambda_learning_enabled = 0u;
+    g_lambda_nb_learning_state_ready = 0u;
     lambda_learning_samples = 0u;
     lambda_current_cell = 0u;
     lambda_idle_active = 0u;
@@ -332,6 +334,12 @@ void Lambda_Calculate(void)
     uint16_t correction_product;
     uint8_t step;
     int16_t correction;
+
+    if (lambda_learning_enabled == 0u
+            || g_sensor_lambda_standard_thresholds == 0u
+            || g_sensor_rpm_raw == 0u) {
+        g_lambda_nb_learning_state_ready = 0u;
+    }
 
     if (lambda_extra_fuel_delay != 0u) {
         --lambda_extra_fuel_delay;
@@ -556,6 +564,8 @@ void Lambda_Calculate(void)
             && g_sensor_lambda_standard_thresholds != 0u
             && coolant_temperature
                 > Calibration_Scalar_J7_280_temperatura_razresheniya_obucheniya[0]) {
+        /* Аналог RAM_2B.4: защёлка появляется при входе в NB learning. */
+        g_lambda_nb_learning_state_ready = 1u;
         if (lambda_learning_stable_cycles
                 < Calibration_Scalar_J7_279_chislo_stabilnykh_tsiklov_dlya_obucheniya[0]) {
             lambda_learning_samples = 0u;

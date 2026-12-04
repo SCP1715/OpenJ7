@@ -222,8 +222,7 @@ def make_entry(record: dict[str, Any], image: bytes,
                          record.get("y_units", ""),
                 "descriptor": record.get("z_axis_table", "") if height > 1 else "",
             },
-            "value_units": record.get("z_units", "") if height > 1 else
-                           record.get("y_units", ""),
+            "value_units": record.get("y_units", ""),
         }
     else:
         entry["units"] = record.get("units", "")
@@ -388,10 +387,22 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
         entry, payload = make_entry(record, image, args.output, legacy,
                                     "map" if kind in ("1d-map", "2d-map") else "scalar")
         override = record_overrides.get(str(record["index"]), {})
-        if not isinstance(override, dict) or set(override) - {"compile_flag"}:
+        if not isinstance(override, dict) or set(override) - {
+                "compile_flag", "axes_y"}:
             raise ValueError(f"Недопустимое переопределение записи {record['index']}")
-        if override:
-            entry.update(override)
+        axes_y_override = override.get("axes_y")
+        if axes_y_override is not None:
+            if (entry["shape"] != "2D"
+                    or not isinstance(axes_y_override, dict)
+                    or set(axes_y_override) - {"units", "descriptor"}
+                    or any(not isinstance(value, str)
+                           for value in axes_y_override.values())):
+                raise ValueError(
+                    f"Некорректная ось Y для записи {record['index']}"
+                )
+            entry["axes"]["y"].update(axes_y_override)
+        if "compile_flag" in override:
+            entry["compile_flag"] = override["compile_flag"]
         if payload is not None:
             write_atomic(args.output / entry["file"], payload)
             written_payloads.append(payload)

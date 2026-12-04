@@ -351,8 +351,8 @@ static void update_injector_compare_deadlines(uint8_t slot)
 #endif
 OPENJ7_XDATA volatile Fuel_Source_Inputs fuel_inputs;
 OPENJ7_BIT volatile g_fuel_inputs_valid;
-static OPENJ7_XDATA uint8_t fuel_warmup_factor_q7;
-static OPENJ7_BIT fuel_warmup_correction_active;
+OPENJ7_XDATA uint8_t g_fuel_warmup_factor_q7;
+OPENJ7_XDATA uint8_t g_fuel_warmup_correction_active;
 OPENJ7_XDATA volatile Fuel_Injection_Inputs injector_inputs;
 OPENJ7_BIT volatile g_injector_inputs_valid;
 static OPENJ7_XDATA uint8_t start_request;
@@ -627,7 +627,8 @@ static uint8_t calculate_injector_pulse(void)
         return 0u;
     }
 
-    /* ASM публикует A071 в FAB1/FAB2; импульс масштабирует A051 ниже. */
+    /* ASM пишет A071 в FAB1/FAB2, но дальнейших чтений этих ячеек не найдено;
+     * для импульса в той же цепочке используется A051. */
     (void)Calibration_Map16_Sample(Map_Injector_Pressure_Surface_16x16,
         injector_inputs.rpm_q4, injector_inputs.gbc_q4,
         &inj_calc_a071_value);
@@ -847,16 +848,10 @@ void Fuel_Set_Injection_Inputs(
 }
 #endif
 
-void Fuel_Set_Start_Request(uint8_t request, uint8_t active)
+void Fuel_Set_Start_Request(uint8_t request)
 {
     start_request = request;
-    start_request_active = active != 0u ? 1u : 0u;
-}
-
-void Fuel_Set_Warmup_Correction(uint8_t factor_q7, uint8_t active)
-{
-    fuel_warmup_factor_q7 = factor_q7;
-    fuel_warmup_correction_active = active != 0u ? 1u : 0u;
+    start_request_active = Start_Is_Cranking();
 }
 
 void Fuel_Calculate(void)
@@ -1073,8 +1068,10 @@ void Fuel_Calculate(void)
             (uint16_t)Calibration_Scalar_J7_497_gb_pri_odnovremennom_otkaze_dmrv_i_dpdz[0]
             * Map_Fuel_Temperature_Coolant_39[
                 fuel_inputs.coolant_curve_index]) >> 6;
-        bcn_base = emergency_airflow > 0x1FE0u
-            ? 0xFFu : (uint8_t)(emergency_airflow >> 5);
+        /* ASM насыщает, когда старший байт после сдвига /64 выходит за 1;
+         * иначе публикует 16-битный результат, сдвинутый ещё на один бит. */
+        bcn_base = emergency_airflow > 0x01FFu
+            ? 0xFFu : (uint8_t)(emergency_airflow >> 1);
     }
     (void)Gtc_Update_Throttle_Enrichment(fuel_inputs.throttle_raw, bcn_base,
         fuel_inputs.coolant_curve_index, fuel_inputs.rpm);
@@ -1184,8 +1181,13 @@ void Fuel_Calculate(void)
             /* Результат MDU при нулевом делителе не определён контрактом. */
             return;
         }
-        derived_numerator = (uint32_t)1000u * g_fuel_filtered_fill;
-        derived = (uint16_t)(derived_numerator / crank_interval);
+        derived_numerator = ((uint32_t)1000u * g_fuel_filtered_fill)
+            / crank_interval;
+        if ((uint16_t)(derived_numerator >> 16) != 0u) {
+            derived = 0xFFFFu;
+        } else {
+            derived = (uint16_t)derived_numerator;
+        }
     } else {
         derived = 0u;
     }
@@ -1206,9 +1208,9 @@ void Fuel_Calculate(void)
         g_fuel_output_byte = Lambda_Apply_Fuel_Correction(
             g_fuel_output_byte);
     }
-    if (fuel_warmup_correction_active != 0u) {
+    if (g_fuel_warmup_correction_active != 0u) {
         g_fuel_output_byte = (uint8_t)(((uint16_t)g_fuel_output_byte
-            * fuel_warmup_factor_q7 + 0x40u) >> 7);
+            * g_fuel_warmup_factor_q7 + 0x40u) >> 7);
     }
     /* MOD06 добавляет масштабированную пару к базовой длительности; нулевой
      * F89D поэтому не должен обнулять базовую подачу топлива. */
@@ -1253,7 +1255,7 @@ void Fuel_Calculate(void)
     g_fuel_output_byte = fuel_saturate_u8(derived);
 
     gtc_air_coolant_q7 = Gtc_Update_Fuel_Air_Coolant_Correction(
-        fuel_inputs.runtime_speed_q4, g_gtc_gbc_coordinate,
+        fuel_inputs.runtime_speed_q4, g_gtc_gbc_coordinate, throttle_q4,
         fuel_inputs.coolant_curve_index,
         fuel_inputs.air_temperature_index,
         fuel_inputs.air_temperature_valid);

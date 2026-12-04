@@ -39,7 +39,7 @@ static OPENJ7_BIT launch_cut_active;
 static OPENJ7_XDATA uint8_t dsa_timer_count;
 static OPENJ7_XDATA uint8_t dsa_20ms_tick_count;
 static uint8_t dsa_motion_state;
-static uint8_t decel_ff3e;
+uint8_t g_decel_ff3e;
 
 static void reset_decel_cut(void)
 {
@@ -69,15 +69,8 @@ void Cutoff_Init(void)
     dsa_motion_state = 0u;
     g_dsa_diag_state = 0u;
     /* FF3E получает ID 215 при старте; code_4B85 заменяет его картой 216. */
-    decel_ff3e = Calibration_Scalar_J7_215_hachalnaya_zaderzhka_otklyucheniya_toplivopodachi[0];
+    g_decel_ff3e = Calibration_Scalar_J7_215_hachalnaya_zaderzhka_otklyucheniya_toplivopodachi[0];
     reset_decel_cut();
-}
-
-void Cutoff_Notify_Idle_Exit(uint16_t rpm)
-{
-    /* code_4B85 заменяет FF3E табличным значением только при выходе с ХХ. */
-    decel_ff3e = Map_J7_216_zaderzhka_otklyucheniya_toplivopodachi[
-        Calibration_Rpm_Runtime32(rpm)];
 }
 
 void Cutoff_DSA_20ms_Tick(void)
@@ -319,7 +312,7 @@ void Cutoff_Calculate(void)
     if (delay_allowed != 0u && decel_cut_pending != 0u
             && g_decel_cut_active == 0u) {
         ++decel_cut_elapsed_ticks;
-        if (decel_cut_elapsed_ticks >= decel_ff3e) {
+        if (decel_cut_elapsed_ticks >= g_decel_ff3e) {
             decel_cut_pending = 0u;
             g_decel_cut_active = 1u;
             g_decel_cut_stage = 1u;

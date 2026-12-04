@@ -8,10 +8,10 @@ extern OPENJ7_BIT volatile g_overrev_cut_active;
 extern OPENJ7_BIT volatile g_overheat_cut_active;
 extern OPENJ7_BIT volatile g_decel_cut_active;
 extern OPENJ7_XDATA volatile uint8_t g_decel_cut_stage;
+extern uint8_t g_decel_ff3e;
 
 void Cutoff_Calculate(void);
 void Cutoff_Update_Overrev(void);
-void Cutoff_Notify_Idle_Exit(uint16_t rpm);
 void Cutoff_Init(void);
 void Cutoff_Notify_20ms_Tick(void);
 void Cutoff_DSA_20ms_Tick(void);

@@ -7,6 +7,7 @@
 #include "gtc.h"
 #include "knock.h"
 #include "idle.h"
+#include "lambda.h"
 #include "sensors.h"
 #include "start.h"
 
@@ -629,12 +630,14 @@ void Diagnostics_Update_Lambda_Monitor(uint8_t afr_raw,
         }
     }
 
-    /* 5F90 в ASM зависит от ветви NBL_LEARN и состояния RAM_2B.4.
-     * Валидность АФР не заменяет эти условия. Здесь перенесены только
-     * простые пороги уровня: 5FA1 для низкого и 5FA2 для высокого. */
+    /* В ASM CODE[0x5F90] выбирается внутри NBL_LEARN при RAM_2B.4.
+     * C-эквивалент этой защёлки ставится только при входе в NB learning. */
     if (candidate == 3u) {
         timeout_ticks =
             Calibration_Scalar_J7_474_maks_vremya_neakt_dk_diag_nagrevatelya[0];
+    } else if (g_lambda_nb_learning_state_ready != 0u) {
+        timeout_ticks =
+            Calibration_Scalar_J7_480_vremya_dlya_fiksatsii_oshibki_dk[0];
     } else if (candidate == 1u) {
         timeout_ticks =
             Calibration_Scalar_J7_481_period_diagn_oshibki_nizkogo_urovnya_dk[0];

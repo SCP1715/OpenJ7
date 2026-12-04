@@ -1557,7 +1557,7 @@ void HAL_Compare_Service(void)
     defined(OPENJ7_SCHEDULER_ENABLE)
 #if defined(OPENJ7_COMPACT_COMPARE)
     uint8_t channel;
-    for (channel = 0u; channel < 8u; ++channel) {
+    for (channel = 0u; channel != 8u; ++channel) {
         service_compare_event(channel);
     }
 #else

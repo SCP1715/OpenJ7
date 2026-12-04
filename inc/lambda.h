@@ -21,7 +21,7 @@ void Lambda_Reset_Learning(void);
 void Lambda_Set_Idle_Context(uint8_t idle_active,
     uint8_t coolant_index);
 void Lambda_Notify_20ms_Tick(uint8_t heater_active);
-uint8_t Lambda_Startup_Lamp_Is_Active(void);
+OPENJ7_BIT Lambda_Startup_Lamp_Is_Active(void);
 void Lambda_Calculate(void);
 #if defined(OPENJ7_TEST_BENCH)
 int8_t Lambda_Get_Correction(void);
@@ -33,5 +33,6 @@ extern OPENJ7_XDATA uint8_t g_lambda_measured_raw;
 extern OPENJ7_XDATA int8_t g_lambda_correction;
 extern OPENJ7_XDATA int8_t g_lambda_learning_table[256];
 extern OPENJ7_XDATA uint8_t g_lambda_learning_dirty;
+extern OPENJ7_BIT g_lambda_nb_learning_state_ready;
 
 #endif /* OPENJ7_LAMBDA_H */

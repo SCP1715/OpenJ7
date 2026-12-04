@@ -1,6 +1,7 @@
 #include "diagnostics.h"
 #include "cutoff.h"
 #include "calibration.h"
+#include "calibration_data.h"
 #include "boost.h"
 #include "eeprom_24lc04.h"
 #include "eeprom_store.h"
@@ -1566,7 +1567,9 @@ int main(void)
 
             if (Gtc_Update_Idle_Exit(g_idle_mode_active,
                     production_coolant_index) != 0u) {
-                Cutoff_Notify_Idle_Exit(production_rpm_value);
+                g_decel_ff3e =
+                    Map_J7_216_zaderzhka_otklyucheniya_toplivopodachi[
+                        production_rpm_index32];
             }
             start_state_snapshot = (uint8_t)Start_Get_State();
             Gtc_Update_Poststart_State(
@@ -1637,7 +1640,7 @@ int main(void)
                 (void)Diagnostics_Update_Rpm_Threshold_Lamp(
                     Sensors_Get_VSS_Speed_Index(), fuel_inputs.rpm);
             }
-            fuel_inputs.psm_q4 = production_rpm_coordinate;
+            fuel_inputs.psm_q4 = g_idle_psm;
             fuel_inputs.rpm_runtime32 = production_rpm_index32;
             fuel_inputs.pressure_base_low =
                 (uint8_t)production_pressure_base;
@@ -1689,11 +1692,11 @@ int main(void)
             injector_inputs.injector_disabled = 0u;
 
             Start_Calculate();
-            Fuel_Set_Start_Request(g_start_fuel_request,
-                Start_Is_Cranking());
-            Fuel_Set_Warmup_Correction(
-                Start_Get_Warmup_Correction_Q7(),
-                Start_Uses_Warmup_Correction());
+            Fuel_Set_Start_Request(g_start_fuel_request);
+            g_fuel_warmup_factor_q7 =
+                Start_Get_Warmup_Correction_Q7();
+            g_fuel_warmup_correction_active =
+                Start_Uses_Warmup_Correction();
             Ignition_Set_Start_Override(g_start_ignition_raw,
                 Start_Is_Active());
             Knock_Set_Runtime_State(production_rpm_value,

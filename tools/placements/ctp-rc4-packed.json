@@ -1,10 +1,20 @@
 {
   "format": "openj7-ctp-fixed-placement-v1",
   "profile": "RC4-10k-no-xramboot",
-  "note_ru": "Закреплены только CSEG, CONST и CTP-селектор фазового старта; адреса остальных функций упаковщик вычисляет для текущих адресов калибровок.",
+  "note_ru": "Закреплены CSEG, CONST, селектор фазового старта, OLT-трамплин, пять коротких сегментов и четыре объединённых блока вспомогательных функций в окне 0x5DE6–0x5EEF. Адреса калибровок, идентификации и векторов остаются фиксированными.",
   "placement": {
     "CSEG": 47693,
     "CONST": 4241,
-    "J_sensors_016": 29128
+    "J_sensors_016": 29128,
+    "J_olt_002": 23726,
+    "J_ignition_010": 24038,
+    "J_hal_022": 24057,
+    "J_calibration_003": 24076,
+    "J_fuel_004": 24090,
+    "J_small_helpers": 24112,
+    "J_small_ignition_helpers": 24170,
+    "J_small_runtime_helpers": 24210,
+    "J_small_start_helpers": 24263,
+    "J_boost_000": 24284
   }
 }

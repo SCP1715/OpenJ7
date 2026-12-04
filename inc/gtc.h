@@ -13,6 +13,7 @@ uint8_t Gtc_Update_Surface(uint8_t rpm_coordinate_q4,
 uint16_t Gtc_Update_GBC_State(uint16_t gbc_value);
 uint8_t Gtc_Update_Fuel_Air_Coolant_Correction(
     uint8_t rpm_coordinate_q4, uint8_t gbc_coordinate_q4,
+    uint8_t throttle_coordinate_q4,
     uint8_t coolant_index, uint8_t air_temperature_index,
     uint8_t air_temperature_valid);
 void Gtc_Update_Poststart_State(uint8_t start_active,

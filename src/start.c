@@ -26,7 +26,7 @@ static OPENJ7_XDATA volatile uint16_t start_crank_elapsed_ticks;
 static OPENJ7_XDATA volatile uint16_t start_sync_elapsed_ticks;
 OPENJ7_XDATA volatile uint16_t g_start_starter_on_ticks;
 static OPENJ7_XDATA volatile uint16_t start_starter_cooldown_ticks;
-static OPENJ7_XDATA volatile uint8_t start_rpm_dwell_ticks;
+OPENJ7_XDATA volatile uint8_t g_start_rpm_dwell_ticks;
 OPENJ7_XDATA uint8_t g_start_run_elapsed_seconds;
 static OPENJ7_XDATA uint8_t start_run_elapsed_subticks;
 static OPENJ7_XDATA volatile uint8_t start_f890_remaining;
@@ -59,7 +59,7 @@ static void start_reset_timers(void)
     start_sync_elapsed_ticks = 0u;
     g_start_starter_on_ticks = 0u;
     start_starter_cooldown_ticks = 0u;
-    start_rpm_dwell_ticks = 0u;
+    g_start_rpm_dwell_ticks = 0u;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
     start_f890_remaining = 0u;
@@ -75,14 +75,6 @@ static void start_reset_timers(void)
 static uint16_t start_get_duration_ticks(uint8_t seconds)
 {
     return (uint16_t)seconds * START_TICKS_PER_SECOND;
-}
-
-void Start_Notify_Power_Recovery(void)
-{
-    g_start_starter_on_ticks = 0u;
-    start_rpm_dwell_ticks = 0u;
-    g_start_starter_active = 1u;
-    g_state_2a3 = 1u;
 }
 
 static void start_enter_cranking(void)
@@ -249,15 +241,15 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
     if (start_rpm_condition_valid == 0u) {
         start_rpm_condition_below = rpm_is_below_threshold;
         start_rpm_condition_valid = 1u;
-        start_rpm_dwell_ticks = 0u;
+        g_start_rpm_dwell_ticks = 0u;
         rpm_condition_changed = 1u;
     } else if (start_rpm_condition_below != rpm_is_below_threshold) {
         start_rpm_condition_below = rpm_is_below_threshold;
-        start_rpm_dwell_ticks = 0u;
+        g_start_rpm_dwell_ticks = 0u;
         rpm_condition_changed = 1u;
     } else if (tick_20ms != 0u
-            && start_rpm_dwell_ticks < STARTER_RPM_DWELL_MAX_PERIODS) {
-        ++start_rpm_dwell_ticks;
+            && g_start_rpm_dwell_ticks < STARTER_RPM_DWELL_MAX_PERIODS) {
+        ++g_start_rpm_dwell_ticks;
     }
 
     if (cooldown_was_active != 0u
@@ -274,7 +266,7 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
         start_starter_cooldown_active = 1u;
         start_starter_cooldown_ticks = 0u;
     } else if (start_rpm_condition_valid != 0u
-            && (start_rpm_dwell_ticks >= rpm_delay_periods
+            && (g_start_rpm_dwell_ticks >= rpm_delay_periods
                 || (rpm_condition_changed != 0u
                     && start_state == OPENJ7_START_OFF))) {
         if (start_rpm_condition_below != 0u) {
@@ -434,9 +426,9 @@ uint8_t Start_Is_Active(void)
         || start_state == OPENJ7_START_RUN ? 1u : 0u;
 }
 
-uint8_t Start_Is_Cranking(void)
+OPENJ7_BIT Start_Is_Cranking(void)
 {
-    return start_state == OPENJ7_START_CRANKING ? 1u : 0u;
+    return start_state == OPENJ7_START_CRANKING;
 }
 
 uint8_t Start_Is_Idle_Override(void)

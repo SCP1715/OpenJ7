@@ -59,6 +59,8 @@ def read_manifest(path: Path, template: Path) -> tuple[dict[str, Any], list[dict
         raise ValueError("Ожидалась полная calibration_manifest.json версии v1")
     if sha256(template.read_bytes()) != manifest["j7"]["sha256"].upper():
         raise ValueError("SHA-256 шаблона .j7 не совпадает с manifest")
+    # Флаги комплектации не являются калибровочными характеристиками A2L;
+    # сюда попадают только карты и скалярные параметры из manifest.
     items = list(manifest.get("maps", [])) + list(manifest.get("parameters", []))
     if len(items) != 424:
         raise ValueError(f"В manifest ожидалось 424 карты/параметра, найдено {len(items)}")

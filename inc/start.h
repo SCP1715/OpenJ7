@@ -17,6 +17,7 @@ void Start_Set_Inputs(uint16_t rpm,
 extern OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
 extern OPENJ7_XDATA uint8_t g_start_run_elapsed_seconds;
 extern OPENJ7_XDATA volatile uint16_t g_start_starter_on_ticks;
+extern OPENJ7_XDATA volatile uint8_t g_start_rpm_dwell_ticks;
 extern OPENJ7_XDATA volatile uint8_t g_state_2a3;
 void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms);
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
@@ -25,11 +26,10 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms);
 #else
 uint8_t Start_Crank_DPKV_Qualified(void);
 #endif
-void Start_Notify_Power_Recovery(void);
 void Start_Calculate(void);
 uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate);
 uint8_t Start_Is_Active(void);
-uint8_t Start_Is_Cranking(void);
+OPENJ7_BIT Start_Is_Cranking(void);
 uint8_t Start_Is_Idle_Override(void);
 uint8_t Start_Uses_Warmup_Correction(void);
 uint8_t Start_Get_Warmup_Correction_Q7(void);

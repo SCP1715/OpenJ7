@@ -360,8 +360,8 @@ uint16_t Gtc_Update_GBC_State(uint16_t gbc_value)
 
 uint8_t Gtc_Update_Fuel_Air_Coolant_Correction(
     uint8_t rpm_coordinate_q4, uint8_t gbc_coordinate_q4,
-    uint8_t coolant_index, uint8_t air_temperature_index,
-    uint8_t air_temperature_valid)
+    uint8_t throttle_coordinate_q4, uint8_t coolant_index,
+    uint8_t air_temperature_index, uint8_t air_temperature_valid)
 {
     uint8_t current_coolant_coordinate = g_gtc_surface_secondary_q4;
     uint8_t coolant_weight;
@@ -403,7 +403,7 @@ uint8_t Gtc_Update_Fuel_Air_Coolant_Correction(
             air_temperature_index];
         if (Calibration_Map16_Sample(
                 Map_J7_123_mnozhitel_korrektsii_po_tvozd,
-                rpm_coordinate_q4, gbc_coordinate_q4,
+                rpm_coordinate_q4, throttle_coordinate_q4,
                 &air_target) != 0u) {
             g_gtc_fuel_air_state_q7 = Calibration_Blend_Q8(
                 g_gtc_fuel_air_state_q7, air_target, air_weight);

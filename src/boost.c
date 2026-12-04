@@ -28,8 +28,13 @@ static OPENJ7_XDATA volatile int16_t boost_previous_error;
 /* Вызовы делят значения до 25627; формула точна для этого диапазона. */
 static uint8_t boost_divide_by_255(uint16_t value)
 {
-    /* Для этого модуля аргумент не превышает 25500, поэтому формула точна. */
-    return (uint8_t)((value + (value >> 8) + 1u) >> 8);
+    uint8_t high = (uint8_t)(value >> 8);
+
+    /* value = 255*high + (high + low); все вызовы ограничены 25627. */
+    if ((uint8_t)value >= (uint8_t)(0xFFu - high)) {
+        ++high;
+    }
+    return high;
 }
 
 static uint8_t boost_rpm_index(uint16_t rpm)

@@ -26,6 +26,22 @@ RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
            ('mcs51', '__sdcc_atomic_maybe_rollback'), ('libint', '_mulint'),
            ('liblong', '_divulong'), ('mcs51', 'crtstart'),
            ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
+SMALL_HELPER_AREAS = {
+    'clear_injector_compare_deadlines': 'J_small_helpers',
+    'HAL_Watchdog_Request_Clean_Reset': 'J_small_helpers',
+    'HAL_Powerdown_Delay_Sample_Interval': 'J_small_helpers',
+    'Fuel_Set_Start_Request': 'J_small_helpers',
+    'eeprom24_start': 'J_small_helpers',
+    'Ignition_Set_Start_Override': 'J_small_ignition_helpers',
+    'HAL_Clear_Engine_Compare_Deadlines': 'J_small_ignition_helpers',
+    'Knock_Set_Sensor_Level': 'J_small_runtime_helpers',
+    'eeprom24_stop': 'J_small_runtime_helpers',
+    'HAL_Watchdog_Feed': 'J_small_runtime_helpers',
+    'Lambda_Startup_Lamp_Is_Active': 'J_small_runtime_helpers',
+    'clamp_index': 'J_small_start_helpers',
+}
+
+
 def run(command: list[str], **kwargs) -> str:
     result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, **kwargs)
@@ -71,9 +87,10 @@ def split_functions(text: str, module: str) -> tuple[str, dict[str, str]]:
         if match:
             pending = match[1]
         if pending and re.match(rf"_{re.escape(pending)}:\s*$", line):
-            area = f"J_{module}_{len(names):03d}"
+            area = SMALL_HELPER_AREAS.get(
+                pending, f"J_{module}_{len(names):03d}")
             output.append(f"\t.area {area} (CODE)")
-            names[area] = pending
+            names.setdefault(area, pending)
             pending = None
         output.append(line)
     if pending:

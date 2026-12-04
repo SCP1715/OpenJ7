@@ -173,7 +173,8 @@ def main() -> int:
                      "--build-dir", str(build_relative), "--sdcc", str(args.sdcc),
                      "--make", args.make, "--jobs", str(args.jobs),
                      "--ctp-identity", "--identity-template", str(args.identity_template),
-                     "--reserve-range", "0xFFFA:0x10000"]
+                     "--reserve-range", "0xFFFA:0x10000",
+                     "--reserve-range", "0x5FE6:0x5FE7"]
     if args.build_date:
         fixed_command.extend(("--build-date", args.build_date))
     fixed_command.extend(f"--make-arg={value}" for value in args.make_arg)
