@@ -20,6 +20,9 @@ OPENJ7_XDATA volatile uint16_t g_ignition_deadline;
 OPENJ7_XDATA volatile uint8_t g_ignition_raw_map_value;
 OPENJ7_XDATA volatile uint8_t g_ignition_dwell_raw_value;
 OPENJ7_XDATA volatile uint16_t g_ignition_input_rpm_raw;
+
+static void ignition_publish_active_dwell(uint16_t dwell);
+
 #if !defined(ROTARY_ENGINE)
 OPENJ7_BIT volatile g_ignition_paired_mode;
 
@@ -656,7 +659,7 @@ static void ignition_scheduler_initialize(void)
     ignition_ram68 = 0xFFu;
     ignition_ram69 = 0xFFu;
     ignition_phase_selector = 0u;
-    g_ignition_active_dwell_ticks = 0u;
+    ignition_publish_active_dwell(0u);
     ignition_active_flags = 0u;
     ignition_clear_active_event_slots();
     ignition_scheduler_initialized = 1u;
@@ -1356,22 +1359,21 @@ IGNEDGE_COPY_EVENTS:
         addc    a,#(_ignition_event_dwell >> 8)
         mov     dph,a
         movx    a,@dptr
+        mov     r5,a
+        inc     dptr
+        movx    a,@dptr
+        mov     r6,a
+        mov     c,0xaf
+        clr     0xaf
         mov     dptr,#_g_ignition_active_dwell_ticks
+        mov     a,r5
         movx    @dptr,a
         inc     dptr
-        mov     dptr,#_ignition_active_record
-        movx    a,@dptr
-        rl      a
-        add     a,#_ignition_event_dwell
-        inc     a
-        mov     dpl,a
-        clr     a
-        addc    a,#(_ignition_event_dwell >> 8)
-        mov     dph,a
-        movx    a,@dptr
-        mov     dptr,#_g_ignition_active_dwell_ticks
-        inc     dptr
+        mov     a,r6
         movx    @dptr,a
+        jnc     IGNEdge_DWELL_EA_WAS_DISABLED
+        setb    0xaf
+IGNEdge_DWELL_EA_WAS_DISABLED:
 
         mov     dptr,#_ignition_active_flags
         movx    a,@dptr
@@ -1484,7 +1486,7 @@ void Ignition_Process_Crank_Edge(uint16_t capture, uint16_t interval,
         active_events[2] = event_source[2];
         active_events[3] = event_source[3];
         ignition_active_flags = ignition_event_flags[bank];
-        g_ignition_active_dwell_ticks = ignition_event_dwell[bank];
+        ignition_publish_active_dwell(ignition_event_dwell[bank]);
         if ((ignition_active_flags & 0x02u) != 0u) {
             uint8_t launch_offset = g_ignition_launch_retard;
             uint8_t adjusted = (uint8_t)(active_events[0] + launch_offset);
@@ -1819,6 +1821,20 @@ void Ignition_Calculate(void)
     g_ignition_raw_map_value = value;
 #if defined(ROTARY_ENGINE)
     prepare_rotary_ignition((int8_t)value);
+#endif
+}
+
+static void ignition_publish_active_dwell(uint16_t dwell)
+{
+#if defined(__SDCC)
+    __critical {
+        g_ignition_active_dwell_ticks = dwell;
+    }
+#else
+    uint8_t previous_ea = HAL_Interrupts_Save();
+
+    g_ignition_active_dwell_ticks = dwell;
+    HAL_Interrupts_Restore(previous_ea);
 #endif
 }
 

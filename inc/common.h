@@ -53,25 +53,15 @@ typedef signed long int32_t;
 #define OPENJ7_CYLINDER_COUNT 4u
 #endif
 
-/* Адресная сборка читает те же байты, которые редактирует исходная .j7. */
-#if defined(OPENJ7_FIXED_LAYOUT)
-#define OPENJ7_CTP_FLAG_6051_CODE_ADDRESS 0x6051u
-#define OPENJ7_CTP_FLAG_6052_CODE_ADDRESS 0x6052u
-#define OPENJ7_CTP_FLAG_60DE_CODE_ADDRESS 0x60DEu
-#define OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS 0x5F00u
-#define OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS 0x5F01u
-#define OPENJ7_CTP_FLAG_5F02_CODE_ADDRESS 0x5F02u
-#define OPENJ7_CTP_FLAG_5F03_CODE_ADDRESS 0x5F03u
-#else
-/* Старые диагностические сборки сохраняют прежнее расположение флагов. */
+/* gen_j7 переносит изменяемые флаги из адресов J7ESA в хвост CODE.
+ * И прошивка, и CTP должны обращаться к одной и той же копии. */
 #define OPENJ7_CTP_FLAG_6051_CODE_ADDRESS 0xFFC8u
 #define OPENJ7_CTP_FLAG_6052_CODE_ADDRESS 0xFFC9u
 #define OPENJ7_CTP_FLAG_60DE_CODE_ADDRESS 0xFFCAu
+#define OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS 0xFFCBu
 #define OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS 0xFFCCu
 #define OPENJ7_CTP_FLAG_5F02_CODE_ADDRESS 0xFFCDu
 #define OPENJ7_CTP_FLAG_5F03_CODE_ADDRESS 0xFFCEu
-#define OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS 0xFFCBu
-#endif
 #define OPENJ7_CTP_HAS_PHASE_INPUT_MASK 0x20u
 #define OPENJ7_CTP_AIR_TEMP_SENSOR_MASK 0x10u
 #define OPENJ7_CTP_PHASED_START_MASK 0x80u

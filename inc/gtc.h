@@ -38,7 +38,7 @@ extern OPENJ7_XDATA uint8_t g_gtc_surface_secondary_q4;
 extern OPENJ7_XDATA uint8_t g_gtc_surface_output_852f;
 extern OPENJ7_XDATA uint8_t g_gtc_surface_output_736d;
 extern OPENJ7_XDATA uint8_t g_gtc_surface_current_output;
-extern OPENJ7_XDATA uint8_t g_gtc_gbc_coordinate;
+extern uint8_t g_gtc_gbc_coordinate;
 extern OPENJ7_XDATA uint8_t g_gtc_gbc_delta;
 extern OPENJ7_XDATA uint16_t g_gtc_gbc_table_value;
 extern OPENJ7_XDATA uint8_t g_gtc_idle_exit_state;

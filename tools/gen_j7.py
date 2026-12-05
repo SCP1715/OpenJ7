@@ -20,7 +20,7 @@ from calibration_export_common import (
     DMRV_SOURCE_LOW_BYTE, EXCLUDED_CALIBRATION_RECORD_INDICES,
     FLAG_STORAGE_BASE, atomic_write,
     collect_linked_image, load_linked_addresses, parse_ihx, sha256,
-    validate_image_extents,
+    relocated_flag_addresses, validate_image_extents,
 )
 
 
@@ -266,7 +266,7 @@ def patch_dmrv_metadata(output: bytearray, record: dict[str, Any]) -> None:
 
 def patch_flag_addresses(output: bytearray, records: list[dict[str, Any]],
                          source_image: bytes, flag_base: int) -> list[dict[str, Any]]:
-    addresses: dict[int, int] = {}
+    addresses = relocated_flag_addresses(records, flag_base)
     for record in records:
         if record.get("type") != 4:
             continue
@@ -280,15 +280,11 @@ def patch_flag_addresses(output: bytearray, records: list[dict[str, Any]],
                     f"Флаг записи {record['index']} ссылается за исходный BIN: "
                     f"0x{source_address:X}"
                 )
-            target_address = addresses.setdefault(
-                source_address, flag_base + len(addresses)
-            )
+            target_address = addresses[source_address]
             field_offset = payload_start + 4 + slot * 4
             stored = target_address ^ XOR_KEY if slot == 0 else target_address
             output[field_offset:field_offset + 4] = stored.to_bytes(4, "little")
 
-    if flag_base + len(addresses) > 0x10000:
-        raise ValueError("Область перенесённых флагов выходит за 64-КиБ CODE")
     return [
         {
             "source_address": f"0x{source_address:04X}",
@@ -326,30 +322,58 @@ def patch_configuration_flag_labels(output: bytearray,
             raise ValueError(f"Поле флага CODE[0x5F03].{bit} выходит за запись CTM")
         write_fixed_string(output, offset, 64, label)
         patched.append({"slot": slot, "bit": bit, "label": label})
-    if not large_pcn_maps:
-        pcn_slot = addresses.index("0x00005F02")
-        for bit in (3,):
-            offset = labels_base + (pcn_slot * 8 + bit) * 65
-            if offset + 65 > payload_start + int(record["record_length"]):
+    implemented_flag_labels = {
+        0x5F01: {
+            4: "Непрерывное самообучение по ДК",
+            5: "Таблица самообучения по давлению",
+        },
+        0x6051: {2: "Соленоид наддува"},
+        0x6052: {
+            2: "Не применять коррекцию асинхронной подачи по ТОЖ",
+            6: "Асинхронное обогащение при ускорении",
+        },
+    }
+    record_end = payload_start + int(record["record_length"])
+    for address, bit_labels in implemented_flag_labels.items():
+        address_text = f"0x{address:08X}"
+        if address_text not in addresses:
+            raise ValueError(
+                f"В группе флагов комплектации нет слота CODE[0x{address:04X}]")
+        flag_slot = addresses.index(address_text)
+        for bit, label in bit_labels.items():
+            offset = labels_base + (flag_slot * 8 + bit) * 65
+            if offset + 65 > record_end:
                 raise ValueError(
-                    f"Поле выбора большой карты 0x5F02.{bit} выходит за запись CTM")
+                    f"Поле флага CODE[0x{address:04X}].{bit} выходит за запись CTM")
+            write_fixed_string(output, offset, 64, label)
+            patched.append({"slot": flag_slot, "address": address_text,
+                            "bit": bit, "label": label})
+
+    hidden_bits = {}
+    if not large_pcn_maps:
+        hidden_bits[0x5F02] = (3, 4)
+
+    for address, bits in hidden_bits.items():
+        address_text = f"0x{address:08X}"
+        if address_text not in addresses:
+            raise ValueError(
+                f"В группе флагов комплектации нет слота CODE[0x{address:04X}]")
+        flag_slot = addresses.index(address_text)
+        for bit in bits:
+            offset = labels_base + (flag_slot * 8 + bit) * 65
+            if offset + 65 > record_end:
+                raise ValueError(
+                    f"Поле CODE[0x{address:04X}].{bit} выходит за запись CTM")
             write_fixed_string(output, offset, 64, "")
-            patched.append({"slot": pcn_slot, "bit": bit,
-                            "label": "", "disabled_by_profile": True})
-    pcn_slot = addresses.index("0x00005F02")
-    speed_offset = labels_base + (pcn_slot * 8 + 4) * 65
-    if speed_offset + 65 > payload_start + int(record["record_length"]):
-        raise ValueError("Поле CODE[0x5F02].4 выходит за запись CTM")
-    write_fixed_string(output, speed_offset, 64, "Датчик скорости")
-    patched.append({"slot": pcn_slot, "bit": 4,
-                    "label": "Датчик скорости"})
+            patched.append({"slot": flag_slot, "address": address_text,
+                            "bit": bit, "label": "", "hidden": True})
     return patched
 
 
 def clear_large_pcn_flags(image: bytearray,
                           flag_rebindings: list[dict[str, Any]],
                           large_pcn_maps: bool) -> dict[str, Any]:
-    """Очищает только selector 32x16; bit .4 управляет монитором скорости."""
+    """В малом профиле отключает оба селектора карт больше 16x16."""
     if large_pcn_maps:
         return {"enabled": True, "export_address": None,
                 "cleared_mask": "0x00"}
@@ -360,7 +384,7 @@ def clear_large_pcn_flags(image: bytearray,
     address = int(entry["export_address"], 16)
     if address >= len(image):
         raise ValueError("Байт выбора больших карт выходит за экспортный BIN")
-    mask = 0x08
+    mask = 0x18
     image[address] &= ~mask
     return {"enabled": False, "export_address": f"0x{address:04X}",
             "cleared_mask": f"0x{mask:02X}"}
@@ -784,6 +808,9 @@ def patch_linked_addresses(template: Path, items: list[dict[str, Any]],
         0x6052: flag_base + 1,
         0x60DE: flag_base + 2,
         0x5F00: flag_base + 3,
+        0x5F01: flag_base + 4,
+        0x5F02: flag_base + 5,
+        0x5F03: flag_base + 6,
     }
     for source_address, export_address in expected_runtime_flags.items():
         if flag_addresses.get(source_address) != export_address:

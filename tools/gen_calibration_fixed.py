@@ -32,9 +32,8 @@ def fixed_flag_value(address: int, value: int, large_pcn_maps: bool,
     if address == 0x5F03:
         value &= ~(0x08 | 0x10 | 0x80)
     if address == 0x5F02:
-        value |= 0x10
         if not large_pcn_maps:
-            value &= ~0x08
+            value &= ~0x18
     value |= DTC_ENABLED_BITS.get(address, 0)
     if address == 0x60DD and crank_interval_dtc:
         value |= 0x04

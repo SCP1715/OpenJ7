@@ -52,7 +52,7 @@ static OPENJ7_XDATA uint8_t olt_rx_frame[OLT_FRAME_MAX_LENGTH];
 static OPENJ7_XDATA uint8_t olt_tx_queue[OLT_TX_QUEUE_CAPACITY];
 #endif
 /* Состояние парсера вынесено в XDATA, чтобы сохранить внутренний стек C509. */
-static OPENJ7_XDATA uint16_t olt_rx_count;
+static uint16_t olt_rx_count;
 static OPENJ7_XDATA uint16_t olt_rx_expected;
 static OPENJ7_BIT olt_rx_ready;
 static OPENJ7_XDATA uint8_t olt_rx_timeout_ticks;
@@ -60,7 +60,7 @@ static OPENJ7_XDATA uint8_t olt_rx_timeout_ticks;
  * внутреннюю RAM под стек прерываний Timer-1 и захвата ДПКВ. */
 static OPENJ7_XDATA volatile uint16_t olt_tx_head;
 static OPENJ7_XDATA volatile uint16_t olt_tx_tail;
-static OPENJ7_XDATA uint8_t olt_last_status;
+static uint8_t olt_last_status;
 static OPENJ7_XDATA uint8_t olt_last_service;
 static OPENJ7_XDATA uint16_t olt_valid_frame_count;
 static OPENJ7_XDATA uint16_t olt_invalid_frame_count;

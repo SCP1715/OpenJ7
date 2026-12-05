@@ -37,10 +37,12 @@ static OPENJ7_BIT lambda_learning_enabled;
 #endif
 static OPENJ7_XDATA uint8_t lambda_learning_samples;
 static OPENJ7_XDATA uint8_t lambda_current_cell;
+static OPENJ7_BIT lambda_learning_inhibit;
+static OPENJ7_XDATA uint8_t lambda_learning_inhibit_counter;
 static OPENJ7_BIT lambda_idle_active;
 static OPENJ7_XDATA uint8_t lambda_idle_temperature_index;
 static OPENJ7_XDATA uint8_t lambda_last_direction;
-static OPENJ7_XDATA uint8_t lambda_transition_delay;
+static uint8_t lambda_transition_delay;
 static OPENJ7_XDATA uint8_t lambda_cycle_delay;
 static OPENJ7_XDATA uint8_t lambda_regulation_delay;
 static OPENJ7_XDATA uint8_t lambda_extra_fuel_delay;
@@ -55,7 +57,7 @@ static OPENJ7_XDATA uint8_t lambda_uptime_seconds;
 static uint8_t lambda_uptime_20ms_ticks;
 static OPENJ7_BIT lambda_resume_pending;
 static OPENJ7_BIT lambda_decel_resume_pending;
-static OPENJ7_BIT lambda_centered_once;
+static uint8_t lambda_centered_once;
 static OPENJ7_BIT lambda_stability_initialized;
 static OPENJ7_BIT lambda_centering_pending;
 
@@ -257,6 +259,7 @@ void Lambda_Init(void)
     g_lambda_nb_learning_state_ready = 0u;
     lambda_learning_samples = 0u;
     lambda_current_cell = 0u;
+    Lambda_Reset_Learning_Inhibit();
     lambda_idle_active = 0u;
     lambda_idle_temperature_index = 0u;
     lambda_last_direction = 0u;
@@ -279,6 +282,11 @@ void Lambda_Init(void)
     lambda_stability_initialized = 0u;
     lambda_centering_pending = 0u;
     Lambda_Reset_Learning();
+}
+
+void Lambda_Reset_Learning_Inhibit(void)
+{
+    lambda_learning_inhibit = 0u;
 }
 
 #if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
@@ -311,6 +319,7 @@ void Lambda_Set_Inputs(uint8_t rpm_q4, uint8_t throttle_q4,
 
 void Lambda_Calculate(void)
 {
+    Calibration_Map_Ptr target_map;
     uint8_t load_q4;
     uint8_t target;
     uint8_t coolant_index;
@@ -340,6 +349,15 @@ void Lambda_Calculate(void)
             || g_sensor_rpm_raw == 0u) {
         g_lambda_nb_learning_state_ready = 0u;
     }
+    if (lambda_learning_inhibit != 0u
+            && Calibration_Rpm_Quantize_6(g_sensor_rpm_raw)
+                <= Calibration_Scalar_J7_273_oboroty_otklyucheniya_kontrolya_detonatsii[0]) {
+        /* ASM keeps F889 until it wraps; RPM_1 is the 6-RPM coordinate. */
+        ++lambda_learning_inhibit_counter;
+        if (lambda_learning_inhibit_counter == 0u) {
+            lambda_learning_inhibit = 0u;
+        }
+    }
 
     if (lambda_extra_fuel_delay != 0u) {
         --lambda_extra_fuel_delay;
@@ -368,6 +386,12 @@ void Lambda_Calculate(void)
             Calibration_Scalar_J7_292_zaderzhka_posle_otsechki[0];
     }
 
+    if (lambda_enabled == 0u
+            || g_lambda_measured_raw < LAMBDA_MEASURED_MINIMUM
+            || g_lambda_measured_raw > LAMBDA_MEASURED_MAXIMUM) {
+        lambda_sample_ready = 0u;
+        goto open_loop;
+    }
     if (lambda_sample_ready == 0u) {
         return;
     }
@@ -382,9 +406,7 @@ void Lambda_Calculate(void)
             || lambda_extra_fuel_delay != 0u
             || lambda_regulation_delay != 0u
             || lambda_cycle_delay != 0u) {
-        lambda_last_direction = 0u;
-        lambda_transition_delay = 0u;
-        return;
+        goto open_loop;
     }
 
     /* code_4D9B выбирает 379/380 по TWAT<381 и ждёт F807 секунд. */
@@ -393,30 +415,23 @@ void Lambda_Calculate(void)
         ? Calibration_Scalar_J7_379_vremya_progreva_pri_nizkoy_temperature[0]
         : Calibration_Scalar_J7_380_vremya_progreva_pri_vysokoy_temperature[0];
     if (lambda_uptime_seconds < warmup_seconds) {
-        lambda_last_direction = 0u;
-        lambda_transition_delay = 0u;
-        return;
+        goto open_loop;
     }
 
-    if (lambda_enabled == 0u || g_fuel_cut_active != 0u
-        || Start_Is_Active() != 0u
-        || g_lambda_measured_raw < LAMBDA_MEASURED_MINIMUM
-        || g_lambda_measured_raw > LAMBDA_MEASURED_MAXIMUM) {
+    if (g_fuel_cut_active != 0u || Start_Is_Active() != 0u) {
         return;
     }
 
     if (lambda_use_pressure != 0u) {
         load_q4 = lambda_pressure_q4;
-        if (Calibration_Map16_Sample(Map_Target_AFR_Pressure_16x16,
-                lambda_rpm_q4, load_q4, &target) == 0u) {
-            return;
-        }
+        target_map = Map_Target_AFR_Pressure_16x16;
     } else {
         load_q4 = lambda_throttle_q4;
-        if (Calibration_Map16_Sample(Map_Target_AFR_Throttle_16x16,
-                lambda_rpm_q4, load_q4, &target) == 0u) {
-            return;
-        }
+        target_map = Map_Target_AFR_Throttle_16x16;
+    }
+    if (Calibration_Map16_Sample(target_map, lambda_rpm_q4, load_q4,
+            &target) == 0u) {
+        goto open_loop;
     }
     /* code_E984 подставляет CODE[0x5FFF] в ALF_1 при отказе ДМРВ/ДПДЗ;
      * далее это значение проходит штатные температурные коррекции смеси. */
@@ -424,11 +439,19 @@ void Lambda_Calculate(void)
             || Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) != 0u) {
         target = Calibration_Scalar_J7_491_sostav_smesi_v_avariynom_rezhime[0];
     }
-    lambda_current_cell = (uint8_t)(((load_q4 >> 4) << 4)
-        | (lambda_rpm_q4 >> 4));
     runtime_zone = (uint8_t)((lambda_rpm_q4 & 0xF0u)
         | ((load_q4 & 0xF0u) >> 4));
-    coordinate_gradient = lambda_update_stability(lambda_rpm_q4, load_q4);
+    if ((Sensors_Get_Options_5F01() & 0x20u) != 0u) {
+        lambda_current_cell = (uint8_t)((lambda_throttle_q4 & 0xF0u)
+            | (lambda_pressure_q4 >> 4));
+        coordinate_gradient = lambda_update_stability(
+            lambda_pressure_q4, lambda_throttle_q4);
+    } else {
+        lambda_current_cell = (uint8_t)((lambda_throttle_q4 & 0xF0u)
+            | (lambda_rpm_q4 >> 4));
+        coordinate_gradient = lambda_update_stability(
+            lambda_rpm_q4, lambda_throttle_q4);
+    }
     if ((Map_J7_276_zona_regulirovaniya[runtime_zone] & 0x04u) == 0u) {
         lambda_last_direction = 0u;
         lambda_transition_delay = 0u;
@@ -563,7 +586,8 @@ void Lambda_Calculate(void)
     if (lambda_learning_enabled != 0u
             && g_sensor_lambda_standard_thresholds != 0u
             && coolant_temperature
-                > Calibration_Scalar_J7_280_temperatura_razresheniya_obucheniya[0]) {
+                > Calibration_Scalar_J7_280_temperatura_razresheniya_obucheniya[0]
+            && lambda_learning_inhibit == 0u) {
         /* Аналог RAM_2B.4: защёлка появляется при входе в NB learning. */
         g_lambda_nb_learning_state_ready = 1u;
         if (lambda_learning_stable_cycles
@@ -610,8 +634,19 @@ void Lambda_Calculate(void)
             g_lambda_learning_table[lambda_current_cell] = (int8_t)learned;
             g_lambda_learning_dirty = 1u;
             lambda_centered_once = 1u;
+            if ((Sensors_Get_Options_5F01() & 0x10u) == 0u) {
+                lambda_learning_inhibit = 1u;
+                lambda_learning_inhibit_counter = 0u;
+            }
         }
     }
+    return;
+
+open_loop:
+    /* В C g_lambda_correction — знаковая дельта от нейтрального ALF=0x80. */
+    g_lambda_correction = 0;
+    lambda_last_direction = 0u;
+    lambda_transition_delay = 0u;
 }
 
 #if defined(OPENJ7_TEST_BENCH)
@@ -620,6 +655,39 @@ int8_t Lambda_Get_Correction(void)
     return g_lambda_correction;
 }
 #endif
+
+static int16_t lambda_effective_correction(void)
+{
+    int16_t correction = (int16_t)g_lambda_correction
+        + (int16_t)g_lambda_learning_table[lambda_current_cell];
+
+    if (correction > LAMBDA_CORRECTION_LIMIT) {
+        return LAMBDA_CORRECTION_LIMIT;
+    }
+    if (correction < -LAMBDA_CORRECTION_LIMIT) {
+        return -LAMBDA_CORRECTION_LIMIT;
+    }
+    return correction;
+}
+
+uint8_t Lambda_Get_Async_Injection_Factor(void)
+{
+    int8_t correction = (int8_t)lambda_effective_correction();
+    uint8_t magnitude;
+    uint8_t delta;
+
+    /* За ±44% выход прежней формулы уже ограничен диапазоном 0x0F–0xF0. */
+    if (correction <= -45) {
+        return 0x0Fu;
+    }
+    if (correction >= 44) {
+        return 0xF0u;
+    }
+    magnitude = (uint8_t)(correction < 0 ? -correction : correction);
+    delta = (uint8_t)(((uint16_t)magnitude * 41u) >> 4);
+    return correction < 0 ? (uint8_t)(0x80u - delta)
+        : (uint8_t)(0x80u + delta);
+}
 
 uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value)
 {
@@ -632,13 +700,7 @@ uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value)
     }
 
     lambda_limit_alf1();
-    correction = (int16_t)g_lambda_correction
-        + (int16_t)g_lambda_learning_table[lambda_current_cell];
-    if (correction > LAMBDA_CORRECTION_LIMIT) {
-        correction = LAMBDA_CORRECTION_LIMIT;
-    } else if (correction < -LAMBDA_CORRECTION_LIMIT) {
-        correction = -LAMBDA_CORRECTION_LIMIT;
-    }
+    correction = lambda_effective_correction();
     multiplier = (uint16_t)(100 + correction);
     result = (uint16_t)(((uint16_t)base_value * multiplier) / 100u);
     return result > 0xFFu ? 0xFFu : (uint8_t)result;

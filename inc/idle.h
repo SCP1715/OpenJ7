@@ -35,10 +35,10 @@ void Idle_Set_Mode_Active(uint8_t active);
 extern OPENJ7_BIT volatile g_idle_ac_active;
 void Idle_Apply_Fan_Step_Offset(uint8_t offset);
 
-extern OPENJ7_XDATA volatile uint8_t g_idle_steps;
+extern volatile uint8_t g_idle_steps;
 extern OPENJ7_XDATA volatile uint8_t g_idle_target_rpm_raw;
 extern OPENJ7_BIT volatile g_idle_mode_active;
-extern OPENJ7_XDATA volatile uint8_t g_idle_psm;
+extern volatile uint8_t g_idle_psm;
 extern OPENJ7_XDATA volatile uint8_t g_idle_etm_open_ratio;
 extern OPENJ7_XDATA volatile uint8_t g_idle_etm_command;
 

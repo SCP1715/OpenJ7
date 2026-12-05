@@ -4,6 +4,11 @@
 #include "common.h"
 
 void HAL_Init(void);
+void HAL_Interrupts_Enable(void);
+uint8_t HAL_Interrupts_Save(void);
+void HAL_Interrupts_Restore(uint8_t state);
+void HAL_Crank_Signal_Lost(void);
+void HAL_Crank_Signal_Restored(void);
 uint16_t HAL_ADC_Read(uint8_t channel);
 uint16_t HAL_ADC_Read_Request(uint8_t request);
 #if defined(OPENJ7_GENERIC_PIN_API)
@@ -33,6 +38,9 @@ uint8_t HAL_Idle_Stepper_Take_Diagnostic_Pending(void);
 void HAL_Idle_Stepper_Set_Enabled(uint8_t enabled);
 void HAL_Idle_Stepper_Advance(uint8_t phase_offset);
 void HAL_Timer_Start(void);
+void HAL_Boost_PWM_Set(uint8_t duty_percent, uint8_t enabled);
+void HAL_Request_Async_Injection(uint8_t compare_channel_mask,
+    uint16_t pulse_ticks);
 uint8_t HAL_Take_20ms_Tick(void);
 void HAL_Main_Cycle_Complete(void);
 #if defined(OPENJ7_TEST_DTC_MASK)
@@ -68,7 +76,7 @@ void HAL_Powerdown_Delay_Sample_Interval(void);
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 /* Fixed-layout встраивает эти три записи и убирает отдельный CALL/RET. */
 __sfr __at (0xC1) HAL_CCEN;
-__sfr __at (0xC4) HAL_CC4EN;
+__sfr __at (0xC9) HAL_CC4EN;
 __sfr __at (0xB1) HAL_SYSCON;
 #define HAL_Powerdown_Begin_Final_Wait() \
     do { \

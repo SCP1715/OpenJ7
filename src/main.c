@@ -116,16 +116,17 @@ static void smoke_advance_starter_20ms(uint8_t periods, uint16_t rpm)
     && !defined(OPENJ7_TEST_BENCH) && !defined(OPENJ7_TEST_CUTOFF) \
     && !defined(OPENJ7_TEST_PHASE) && !defined(OPENJ7_TEST_PUMP) \
     && !defined(OPENJ7_TEST_STACK_GUARD)
-static OPENJ7_XDATA uint16_t production_rpm_value;
-static OPENJ7_XDATA uint8_t production_rpm_coordinate;
-static OPENJ7_XDATA uint8_t production_rpm_index32;
+/* Снимки используются только главным циклом, поэтому допускают DATA. */
+static uint16_t production_rpm_value;
+static uint8_t production_rpm_coordinate;
+static uint8_t production_rpm_index32;
 static OPENJ7_XDATA uint8_t production_eeprom_save_delay;
-static OPENJ7_XDATA uint8_t production_throttle_for_map;
-static OPENJ7_XDATA uint8_t production_coolant_index;
-static OPENJ7_XDATA uint8_t production_coolant_code;
-static OPENJ7_XDATA uint8_t production_charge_temp_code;
-static OPENJ7_XDATA uint8_t production_air_temp_code;
-static OPENJ7_XDATA uint8_t production_pressure_coordinate;
+static uint8_t production_throttle_for_map;
+static uint8_t production_coolant_index;
+static uint8_t production_coolant_code;
+static uint8_t production_charge_temp_code;
+static uint8_t production_air_temp_code;
+static uint8_t production_pressure_coordinate;
 static OPENJ7_XDATA uint8_t production_heater_voltage_code;
 static OPENJ7_XDATA uint8_t production_heater_voltage_coordinate;
 static OPENJ7_XDATA uint16_t production_pressure_base;
@@ -195,6 +196,7 @@ static void production_observe_ignition_off(void)
     }
     production_ignition_was_on = ignition_on;
     if (ignition_on == 0u) {
+        Lambda_Reset_Learning_Inhibit();
         Lambda_Save_Learning();
         Idle_Begin_Engine_Stop_Synchronization();
     } else {
@@ -1412,9 +1414,11 @@ int main(void)
     Fan_Init();
     Pump_Init();
     Purge_Init();
+    HAL_Interrupts_Enable();
 
     while (1)
     {
+        Sensors_DPKV_Process_Timeout();
 #if defined(OPENJ7_XRAM_BOOTLOADER)
         if (XramBootloader_Is_Receiving() != 0u) {
             XramBootloader_Poll();
@@ -1516,7 +1520,9 @@ int main(void)
             g_idle_voltage_coordinate = production_heater_voltage_coordinate;
             Launch_Update(production_rpm_value,
                 Sensors_Get_VSS_Speed_Raw(), production_20ms_tick);
-            g_ignition_launch_retard = g_launch_ignition_retard;
+            g_ignition_launch_retard =
+                Sensors_CTP_Launch_Ignition_Retard_Enabled() != 0u
+                    ? g_launch_ignition_retard : 0u;
             /* RESET_0 ждёт RAM_29.0 перед обработкой ПХХ; задержка FF3E
              * поэтому должна считать проходы 20-мс цикла, а не обороты
              * быстрого цикла опроса C.
@@ -1743,6 +1749,8 @@ int main(void)
                 g_sensor_map_raw, production_air_temp_code,
                 g_sensor_air_temp_valid, 0u);
             Boost_Calculate();
+            HAL_Boost_PWM_Set(g_wgdc_duty,
+                (Sensors_Get_Hardware_6051() & 0x04u) != 0u ? 1u : 0u);
 #if !defined(ROTARY_ENGINE)
             HAL_Schedule_Events();
 #endif

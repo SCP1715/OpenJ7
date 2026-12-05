@@ -15,23 +15,31 @@ from gen_j7 import (  # noqa: E402
     apply_calibration_address_aliases,
     clear_large_pcn_flags,
     export_excluded_record_indices,
+    patch_configuration_flag_labels,
     remove_records,
     select_profile_items,
 )
-from gen_a2l import a2l_storage, raw_limits  # noqa: E402
+from gen_a2l import (  # noqa: E402
+    a2l_storage,
+    raw_limits,
+    select_a2l_items,
+)
 from gen_calibration_fixed import fixed_flag_value  # noqa: E402
 from build_ctp_rc2 import CODE_RESERVED_RANGES  # noqa: E402
 from calibration_export_common import (  # noqa: E402
-    EXCLUDED_CALIBRATION_RECORD_INDICES,
+    EXCLUDED_CALIBRATION_RECORD_INDICES, FLAG_STORAGE_BASE,
+    relocated_flag_addresses,
 )
 
 
 class GenJ7ProfileTest(unittest.TestCase):
-    def test_fixed_speed_flag_is_enabled_in_production_options(self):
+    def test_small_pcn_profile_clears_both_large_map_selectors(self):
         self.assertEqual(fixed_flag_value(0x5F02, 0x41, False, False),
-                         0x51)
+                         0x41)
         self.assertEqual(fixed_flag_value(0x5F02, 0x49, False, False),
-                         0x51)
+                         0x41)
+        self.assertEqual(fixed_flag_value(0x5F02, 0x59, True, False),
+                         0x59)
 
     @staticmethod
     def _seed_template(record_type, payload_length):
@@ -281,13 +289,76 @@ class GenJ7ProfileTest(unittest.TestCase):
         image[0xFFC9] = 0xFF
 
         result = clear_large_pcn_flags(image, flag_rebindings, False)
-        self.assertEqual(image[0xFFC9] & 0x18, 0x10)
-        self.assertEqual(result["cleared_mask"], "0x08")
+        self.assertEqual(image[0xFFC9] & 0x18, 0x00)
+        self.assertEqual(result["cleared_mask"], "0x18")
 
         image[0xFFC9] = 0x18
         result = clear_large_pcn_flags(image, flag_rebindings, True)
         self.assertEqual(image[0xFFC9] & 0x18, 0x18)
         self.assertEqual(result["cleared_mask"], "0x00")
+
+    def test_configuration_editor_exposes_implemented_flags(self):
+        addresses = [
+            "0x00005F03", "0x00005F02", "0x00005F01",
+            "0x00006051", "0x00006052",
+        ]
+        labels_base = 69 + 564
+        payload_length = 564 + len(addresses) * 8 * 65
+        output = bytearray(69 + payload_length)
+        record = {
+            "type": 4,
+            "name": "Флаги комплектации",
+            "address_entries_decoded": addresses,
+            "payload_offset": "0x45",
+            "record_length": payload_length,
+        }
+        for slot in range(len(addresses)):
+            for bit in range(8):
+                offset = labels_base + (slot * 8 + bit) * 65
+                output[offset] = 4
+                output[offset + 1:offset + 5] = b"Keep"
+
+        patch_configuration_flag_labels(output, [record], False)
+
+        def read_label(address, bit):
+            slot = addresses.index(address)
+            offset = labels_base + (slot * 8 + bit) * 65
+            length = output[offset]
+            return bytes(output[offset + 1:offset + 1 + length]).decode("cp1251")
+
+        self.assertEqual(read_label("0x00005F02", 3), "")
+        self.assertEqual(read_label("0x00005F02", 4), "")
+        self.assertEqual(read_label("0x00005F01", 2), "Keep")
+        self.assertEqual(
+            read_label("0x00005F01", 4),
+            "Не экстраполировать результат работы лямбда-регулятора")
+        self.assertEqual(read_label("0x00005F01", 5),
+                         "Таблица самообучения по давлению")
+        self.assertEqual(read_label("0x00005F01", 6), "Keep")
+        self.assertEqual(read_label("0x00006051", 2), "Соленоид наддува")
+        self.assertEqual(
+            read_label("0x00006052", 2),
+            "Не применять коррекцию асинхронной подачи по ТОЖ")
+        self.assertEqual(read_label("0x00006052", 6),
+                         "Асинхронное обогащение при ускорении")
+
+    def test_a2l_keeps_boost_calibration_records_visible(self):
+        items = [{"record_index": index} for index in range(223, 238)]
+        visible = select_a2l_items(items)
+        self.assertEqual(
+            [item["record_index"] for item in visible],
+            list(range(223, 238)))
+
+    def test_runtime_flag_relocation_order_matches_ctm_configuration(self):
+        addresses = [0x6051, 0x6052, 0x60DE, 0x5F00,
+                     0x5F01, 0x5F02, 0x5F03]
+        records = [{"type": 4,
+                    "address_entries_decoded": [f"0x{address:08X}"]}
+                   for address in addresses]
+        self.assertEqual(
+            relocated_flag_addresses(records),
+            {address: FLAG_STORAGE_BASE + index
+             for index, address in enumerate(addresses)})
 
     def test_confirmed_map_alias_uses_active_reader_address(self):
         items = [

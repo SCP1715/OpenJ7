@@ -8,6 +8,8 @@ void Lambda_Set_Inputs(uint8_t rpm_q4, uint8_t throttle_q4,
     uint8_t pressure_q4, uint8_t use_pressure, uint8_t measured_raw,
     uint8_t enabled, uint8_t sample_ready);
 void Lambda_Init(void);
+/* Сбрасывает только временный запрет обучения при выключении зажигания. */
+void Lambda_Reset_Learning_Inhibit(void);
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 extern OPENJ7_BIT g_lambda_learning_enabled;
 #define Lambda_Set_Learning_Enabled(enabled) \
@@ -23,6 +25,8 @@ void Lambda_Set_Idle_Context(uint8_t idle_active,
 void Lambda_Notify_20ms_Tick(uint8_t heater_active);
 OPENJ7_BIT Lambda_Startup_Lamp_Is_Active(void);
 void Lambda_Calculate(void);
+/* Коэффициент RAM_6F в формате знакового отклонения от 0x80. */
+uint8_t Lambda_Get_Async_Injection_Factor(void);
 #if defined(OPENJ7_TEST_BENCH)
 int8_t Lambda_Get_Correction(void);
 #endif

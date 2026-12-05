@@ -17,6 +17,7 @@ __sfr __at (0xE8) HAL_P4;
 __sfr __at (0x88) HAL_TCON;
 __sfr __at (0xA8) HAL_IE;
 __sfr __at (0xA9) HAL_IP0;
+__sfr __at (0xB9) HAL_IP1;
 __sfr __at (0x89) HAL_TMOD;
 __sfr __at (0x8A) HAL_TL0;
 __sfr __at (0x8B) HAL_TL1;
@@ -55,7 +56,7 @@ __sfr __at (0xF5) HAL_CMH7;
 __sfr __at (0xC2) HAL_CCL1;
 __sfr __at (0xC3) HAL_CCH1;
 #if !defined(OPENJ7_FIXED_LAYOUT)
-__sfr __at (0xC4) HAL_CC4EN;
+__sfr __at (0xC9) HAL_CC4EN;
 #endif
 __sfr __at (0xA3) HAL_COMCLRL;
 __sfr __at (0xA4) HAL_COMCLRH;
@@ -81,6 +82,7 @@ sfr HAL_P4 = 0xE8;
 sfr HAL_TCON = 0x88;
 sfr HAL_IE = 0xA8;
 sfr HAL_IP0 = 0xA9;
+sfr HAL_IP1 = 0xB9;
 sfr HAL_TMOD = 0x89;
 sfr HAL_TL0 = 0x8A;
 sfr HAL_TL1 = 0x8B;
@@ -114,7 +116,7 @@ sfr HAL_CML7 = 0xF4;
 sfr HAL_CMH7 = 0xF5;
 sfr HAL_CCL1 = 0xC2;
 sfr HAL_CCH1 = 0xC3;
-sfr HAL_CC4EN = 0xC4;
+sfr HAL_CC4EN = 0xC9;
 sfr HAL_COMCLRL = 0xA3;
 sfr HAL_COMCLRH = 0xA4;
 sfr HAL_CLRMSK = 0xA6;
@@ -135,6 +137,7 @@ sfr HAL_ADCON1 = 0xDC;
 #define HAL_TIMER_RUN_FLAGS_MASK 0xF0u
 #define HAL_TIMER_RUN_FLAGS 0x50u
 #define HAL_SYSCON_RMAP_MASK 0x10u
+#define HAL_SYSCON_PMOD_MASK 0x40u
 #define HAL_IEN2_ECMP_MASK 0x04u
 #define HAL_IEN1_EX6_MASK 0x20u
 #define HAL_IE_ET1_MASK 0x08u
@@ -144,6 +147,8 @@ sfr HAL_ADCON1 = 0xDC;
 OPENJ7_XDATA volatile uint16_t g_injector_compare_deadlines[4];
 OPENJ7_XDATA volatile uint16_t g_ignition_compare_deadlines[4];
 OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
+/* BIT_BANK занимает последний байт битовой области production. */
+static volatile uint8_t hal_crank_signal_lost;
 
 void HAL_Clear_Engine_Compare_Deadlines(void)
 #if defined(__SDCC)
@@ -209,6 +214,10 @@ typedef struct {
 } hal_compare_event_t;
 
 static OPENJ7_XDATA hal_compare_event_t output_events[8];
+#if !defined(ROTARY_ENGINE) && defined(OPENJ7_SCHEDULER_ENABLE)
+static OPENJ7_XDATA uint16_t async_injector_request_ticks;
+static OPENJ7_XDATA uint8_t async_injector_request_mask;
+#endif
 #define coil_events (output_events + 4)
 #define injector_event output_events[HAL_CCU_CM_INJECTOR_1]
 #define injector2_event output_events[HAL_CCU_CM_INJECTOR_2]
@@ -226,6 +235,9 @@ static OPENJ7_XDATA uint16_t smoke_timer2;
 #endif
 
 static volatile uint8_t hal_timer1_divider;
+static volatile uint8_t hal_boost_pwm_phase;
+static volatile uint8_t hal_boost_pwm_threshold;
+#define HAL_BOOST_PWM_OFF 0xFFu
 volatile OPENJ7_XDATA uint8_t g_hal_timer1_overrun;
 OPENJ7_XDATA uint8_t g_hal_main_cycle_overrun;
 OPENJ7_XDATA uint8_t g_hal_processor_reset;
@@ -522,6 +534,8 @@ void HAL_Ignition_Arm_Compare(uint8_t channel_mask, uint16_t compare,
     (void)compare;
     (void)output_level;
     __asm
+        mov     a,_hal_crank_signal_lost
+        jnz     HALARM_CRANK_SIGNAL_LOST
         mov     a,dpl
         anl     a,#0xf0
         mov     r7,a
@@ -598,13 +612,15 @@ HALARM_RESTORE:
         mov     a,r6
         orl     _HAL_SYSCON,a
         ret
+HALARM_CRANK_SIGNAL_LOST:
+        ret
     __endasm;
 #else
     uint8_t channel;
     uint8_t mask = (uint8_t)(channel_mask & 0xF0u);
     uint8_t rmap = (uint8_t)(HAL_SYSCON & HAL_SYSCON_RMAP_MASK);
 
-    if (mask == 0u) {
+    if (mask == 0u || hal_crank_signal_lost != 0u) {
         return;
     }
     HAL_SYSCON &= (uint8_t)~HAL_SYSCON_RMAP_MASK;
@@ -627,7 +643,7 @@ HALARM_RESTORE:
 
 void HAL_Ignition_Set_Compare_Interrupt(uint8_t enabled)
 {
-    if (enabled != 0u) {
+    if (enabled != 0u && hal_crank_signal_lost == 0u) {
         HAL_IEN2 |= HAL_IEN2_ECMP_MASK;
     } else {
         HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
@@ -640,6 +656,10 @@ static void ccu_compare_service(void)
 {
     uint8_t pending = (uint8_t)(HAL_IRCON1 & 0xF0u);
     uint8_t channel;
+    uint8_t previous_ea = HAL_Interrupts_Save();
+    uint16_t dwell_ticks = g_ignition_active_dwell_ticks;
+
+    HAL_Interrupts_Restore(previous_ea);
 
     for (channel = 4u; channel < 8u; ++channel) {
         uint8_t bit = (uint8_t)(1u << channel);
@@ -649,7 +669,7 @@ static void ccu_compare_service(void)
             if ((HAL_P4 & bit) == 0u) {
                 uint16_t compare = (uint16_t)(
                     read_compare_register(channel)
-                    + g_ignition_active_dwell_ticks);
+                    + dwell_ticks);
 
                 HAL_CMEN &= (uint8_t)~bit;
                 write_compare_register(channel, compare);
@@ -672,6 +692,7 @@ void HAL_CCU_Compare_ISR(void) __interrupt (18) __naked
         push    dph
         push    psw
         mov     psw,#0x00
+        /* ISR использует банк 0, но изменяет только R5–R7. */
         push    0x05
         push    0x06
         push    0x07
@@ -682,12 +703,17 @@ void HAL_CCU_Compare_ISR(void) __interrupt (18) __naked
         mov     a,_HAL_IRCON1
         anl     a,#0xf0
         mov     r6,a
+        mov     c,0xaf
+        clr     0xaf
         mov     dptr,#_g_ignition_active_dwell_ticks
         movx    a,@dptr
         mov     r7,a
         inc     dptr
         movx    a,@dptr
         mov     b,a
+        jnc     CCUISR_EA_WAS_DISABLED
+        setb    0xaf
+CCUISR_EA_WAS_DISABLED:
 
         mov     a,r6
         jnb     acc.4,CCUISR_CH5
@@ -798,12 +824,12 @@ CCUISR_ACK:
 #elif defined(__C51__)
 void HAL_CCU_Compare_ISR(void) __interrupt (18)
 {
-    uint8_t rmap = (uint8_t)(HAL_SYSCON & HAL_SYSCON_RMAP_MASK);
+    uint8_t pmod = (uint8_t)(HAL_SYSCON & HAL_SYSCON_PMOD_MASK);
 
-    HAL_SYSCON &= (uint8_t)~HAL_SYSCON_RMAP_MASK;
+    HAL_SYSCON &= (uint8_t)~HAL_SYSCON_PMOD_MASK;
     ccu_compare_service();
-    HAL_SYSCON = (uint8_t)((HAL_SYSCON & (uint8_t)~HAL_SYSCON_RMAP_MASK)
-        | rmap);
+    HAL_SYSCON = (uint8_t)((HAL_SYSCON & (uint8_t)~HAL_SYSCON_PMOD_MASK)
+        | pmod);
 }
 #endif
 #endif
@@ -847,7 +873,8 @@ static uint8_t schedule_compare_event(uint8_t channel,
     uint8_t output_mask;
     uint8_t channel_number;
 
-    if (pulse_ticks == 0u || event->state != 0u) {
+    if (hal_crank_signal_lost != 0u || pulse_ticks == 0u
+            || event->state != 0u) {
         return 0u;
     }
 
@@ -1074,18 +1101,30 @@ void HAL_Ignition_Set_Compare_Interrupt(uint8_t enabled)
 
 void HAL_Init(void)
 {
+    HAL_IE &= (uint8_t)~HAL_IE_EA_MASK;
     /* RESET_0/code_26CD: сначала причина сброса и старый маркер, затем ноль.
      * До HAL_Init startup очищает только DATA/IDATA, не этот XSEG-объект. */
     /* Ненулевой остаток одновременно хранит флаг и его 60-секундную выдержку. */
     g_hal_processor_reset = (HAL_IP0 & 0x40u) != 0u
         && hal_reset_marker != 0x55u ? 60u : 0u;
     hal_reset_marker = 0u;
+    /* Compare (IP1.2/IP0.2) должен прерывать длинный Timer1/ADC-путь.
+     * Сохраняем PDIR и другие приоритеты, не меняя reset-причины в IP0. */
+    HAL_IP1 |= 0x04u;
     /* Сохраняем BD/CLK и оставляем преобразование одиночным, внутренним. */
     HAL_ADCON0 &= (uint8_t)~(HAL_ADC_EXTERNAL_START_MASK |
         HAL_ADC_CONTINUOUS_MASK);
     HAL_ADCON1 = 0x40u;
     HAL_Timer_Start();
     hal_timer1_divider = 0u;
+    hal_crank_signal_lost = 0u;
+    hal_boost_pwm_phase = 0u;
+    hal_boost_pwm_threshold = HAL_BOOST_PWM_OFF;
+    HAL_P5 |= 0x04u;
+#if defined(OPENJ7_CCU_OUTPUTS) && !defined(ROTARY_ENGINE) \
+    && defined(OPENJ7_SCHEDULER_ENABLE)
+    async_injector_request_mask = 0u;
+#endif
     g_hal_timer1_overrun = 0u;
     /* До первого опроса DA10 нулевая XDATA не означает КЗ всех выходов.
      * Пара 11 нейтральна; реальное чтение заменит каждый из четырёх байтов. */
@@ -1104,14 +1143,36 @@ void HAL_Init(void)
     HAL_P6 &= (uint8_t)~0x26u;
 }
 
+void HAL_Interrupts_Enable(void)
+{
+    HAL_IE |= HAL_IE_EA_MASK;
+}
+
+void HAL_Boost_PWM_Set(uint8_t duty_percent, uint8_t enabled)
+{
+    if (enabled == 0u) {
+        hal_boost_pwm_threshold = HAL_BOOST_PWM_OFF;
+        HAL_P5 |= 0x04u;
+        return;
+    }
+    if (duty_percent > 100u) {
+        duty_percent = 100u;
+    }
+    /* 64/100 = 16/25. При нечётном делителе +12 округляет к ближайшему. */
+    hal_boost_pwm_threshold = (uint8_t)(
+        (((uint16_t)duty_percent << 4) + 12u) / 25u);
+}
+
 static void hal_timer1_service(void)
 {
     uint8_t timer_high;
     uint8_t timer_low;
+    uint8_t boost_phase;
+    uint8_t boost_threshold;
 
-    /* Сохраняем фазу reload из TF1_0: поздний вход не должен добавлять
-     * длительность обработчика к каждому периоду Timer-1. */
-    HAL_IE &= (uint8_t)~HAL_IE_EA_MASK;
+    /* Останавливаем Timer-1 только на согласованный снимок счётчика.
+     * EA не закрываем: INT6 и Compare не меняют TH1/TL1, а их задержка
+     * при выключенных прерываниях опаснее небольшой ошибки фазы тика. */
     HAL_TCON &= (uint8_t)~0x40u;
     timer_high = HAL_TH1;
     if (timer_high != 0u) {
@@ -1121,7 +1182,16 @@ static void hal_timer1_service(void)
     HAL_TL1 = timer_low;
     HAL_TH1 = (uint8_t)(0xFAu + (timer_low < 0xCBu ? 1u : 0u));
     HAL_TCON |= 0x40u;
-    HAL_IE |= HAL_IE_EA_MASK;
+    boost_threshold = hal_boost_pwm_threshold;
+    if (boost_threshold != HAL_BOOST_PWM_OFF) {
+        boost_phase = (uint8_t)((hal_boost_pwm_phase + 1u) & 0x3Fu);
+        hal_boost_pwm_phase = boost_phase;
+        if (boost_phase < boost_threshold) {
+            HAL_P5 &= (uint8_t)~0x04u;
+        } else {
+            HAL_P5 |= 0x04u;
+        }
+    }
 #if !defined(OPENJ7_TEST_BENCH)
     Sensors_VSS_Timer1_ISR((HAL_P3 & 0x20u) != 0u ? 1u : 0u);
     Sensors_Timer1_ISR();
@@ -1139,16 +1209,34 @@ static void hal_timer1_service(void)
 #if defined(__SDCC)
 void HAL_Timer1_ISR(void) __interrupt (3) __naked
 {
+    /* Обработчик и его C-вызовы собраны для банка 0. Банк 1
+     * не зарезервирован линкером и разделяет адреса с DATA. */
     __asm
         push 0x2F
         push acc
         push b
         push dpl
         push dph
+        push ar0
+        push ar1
+        push ar2
+        push ar3
+        push ar4
+        push ar5
+        push ar6
+        push ar7
         push psw
-        mov psw,#0x08
+        mov psw,#0x00
         lcall _hal_timer1_service
         pop psw
+        pop ar7
+        pop ar6
+        pop ar5
+        pop ar4
+        pop ar3
+        pop ar2
+        pop ar1
+        pop ar0
         pop dph
         pop dpl
         pop b
@@ -1187,15 +1275,14 @@ uint8_t HAL_Take_20ms_Tick(void)
 
     HAL_IE &= (uint8_t)~HAL_IE_EA_MASK;
     pending = hal_20ms_tick_pending;
-    hal_main_cycle_measured = pending;
     if (pending != 0u) {
         --hal_20ms_tick_pending;
-        pending = 1u;
     }
     if (previous_ea != 0u) {
         HAL_IE |= HAL_IE_EA_MASK;
     }
-    return pending;
+    hal_main_cycle_measured = pending;
+    return pending != 0u ? 1u : 0u;
 }
 
 uint16_t HAL_ADC_Read(uint8_t channel)
@@ -1330,22 +1417,22 @@ uint16_t HAL_Timer2_Get(void) __naked
 
 void HAL_Compare_Init(void)
 {
-    /* CM0..CM7 используют Timer 2 при CMSEL=0. Пока они оставлены
-     * выключенными: вычисленные g_*_ticks ещё не являются абсолютными
-     * compare-дедлайнами и не привязаны к слоту/физическому каналу.
-     * TODO: Stage 4 — связать слоты событий с абсолютным временем Timer 2.
-     */
+    /* CM0..CM7 используют Timer 2 при CMSEL=0; события включает общий
+     * планировщик после перевода длительностей в дедлайны Timer 2. */
     HAL_SYSCON &= (uint8_t)~HAL_SYSCON_RMAP_MASK;
     HAL_CMEN = 0u;
     HAL_CMSEL = 0u;
     HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
     HAL_IRCON1 &= 0x0Fu;
     if (Sensors_CTP_Momentary_Idle_Enabled() != 0u) {
-        HAL_P5 &= (uint8_t)~0x06u;
+        HAL_P5 &= (uint8_t)~0x02u;
         HAL_CC4EN = 0x80u;
     } else {
         HAL_P5 &= (uint8_t)~0x02u;
         HAL_CC4EN = 0x98u;
+    }
+    if (hal_boost_pwm_threshold == HAL_BOOST_PWM_OFF) {
+        HAL_P5 |= 0x04u;
     }
 #if defined(OPENJ7_CCU_OUTPUTS)
 #if !defined(OPENJ7_COMPACT_COMPARE)
@@ -1519,6 +1606,11 @@ void HAL_Rotary_Schedule_Pulse(uint8_t channel, uint16_t end, uint16_t ticks)
 #if !defined(ROTARY_ENGINE)
 void HAL_Schedule_Events(void)
 {
+    if (hal_crank_signal_lost != 0u) {
+        g_injector_deadline = 0u;
+        g_ignition_deadline = 0u;
+        return;
+    }
     g_injector_deadline = g_injector_compare_deadlines[0];
     g_ignition_deadline = g_ignition_compare_deadlines[0];
 
@@ -1537,6 +1629,21 @@ void HAL_Schedule_Events(void)
             }
         }
     }
+    if (async_injector_request_mask != 0u) {
+        uint8_t mask = async_injector_request_mask;
+        uint16_t start = (uint16_t)(HAL_Timer2_Get()
+            + HAL_COMPARE_ARM_DELAY);
+
+        /* ASM пытается поставить второй импульс после основного и
+         * пропускает занятый канал; отложенной очереди в оригинале нет. */
+        for (channel = 0u; mask != 0u; ++channel, mask >>= 1) {
+            if ((mask & 1u) != 0u) {
+                (void)schedule_compare_event(channel, start,
+                    async_injector_request_ticks);
+            }
+        }
+        async_injector_request_mask = 0u;
+    }
     /* Стандартный профиль программирует события по фронтам ДПКВ. */
     if (g_ignition_advance_ticks != 0u && g_ignition_dwell_ticks != 0u) {
         for (channel = 0u; channel < 4u; ++channel) {
@@ -1550,6 +1657,21 @@ void HAL_Schedule_Events(void)
 #endif
 }
 #endif
+
+void HAL_Request_Async_Injection(uint8_t compare_channel_mask,
+    uint16_t pulse_ticks)
+{
+#if defined(OPENJ7_CCU_OUTPUTS) && \
+    defined(OPENJ7_SCHEDULER_ENABLE) && !defined(ROTARY_ENGINE)
+    async_injector_request_ticks = pulse_ticks;
+    async_injector_request_mask = pulse_ticks != 0u
+        && hal_crank_signal_lost == 0u
+        ? (uint8_t)(compare_channel_mask & 0x0Fu) : 0u;
+#else
+    (void)compare_channel_mask;
+    (void)pulse_ticks;
+#endif
+}
 
 void HAL_Compare_Service(void)
 {
@@ -1806,4 +1928,60 @@ void HAL_Test_Set_20ms_Pending(uint8_t pending)
     hal_20ms_tick_pending = pending;
 }
 #endif
+
+#if !defined(__SDCC)
+uint8_t HAL_Interrupts_Save(void)
+{
+    uint8_t previous = (uint8_t)(HAL_IE & HAL_IE_EA_MASK);
+
+    HAL_IE &= (uint8_t)~HAL_IE_EA_MASK;
+    return previous;
+}
+
+void HAL_Interrupts_Restore(uint8_t state)
+{
+    if ((state & HAL_IE_EA_MASK) != 0u) {
+        HAL_IE |= HAL_IE_EA_MASK;
+    }
+}
+#endif
+
+void HAL_Crank_Signal_Lost(void)
+{
+    /* Вызывающий код уже выключил EX6 и ECMP короткой секцией; длительная
+     * очистка выходов не блокирует таймерные и последовательные прерывания. */
+    hal_crank_signal_lost = 1u;
+    HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+    HAL_DA10_Stop_Engine_Outputs();
+#if defined(OPENJ7_CCU_OUTPUTS)
+    {
+        uint8_t channel;
+        uint8_t saved_syscon = (uint8_t)(HAL_SYSCON
+            & (HAL_SYSCON_RMAP_MASK | HAL_SYSCON_PMOD_MASK));
+
+        HAL_SYSCON &= (uint8_t)~(HAL_SYSCON_RMAP_MASK
+            | HAL_SYSCON_PMOD_MASK);
+        for (channel = 0u; channel < 8u; ++channel) {
+            write_compare_register(channel, 0u);
+        }
+        HAL_SYSCON = (uint8_t)((HAL_SYSCON
+            & (uint8_t)~(HAL_SYSCON_RMAP_MASK | HAL_SYSCON_PMOD_MASK))
+            | saved_syscon);
+    }
+#if !defined(ROTARY_ENGINE) && defined(OPENJ7_SCHEDULER_ENABLE)
+    async_injector_request_mask = 0u;
+    async_injector_request_ticks = 0u;
+#endif
+#endif
+    HAL_IRCON1 &= 0x0Fu;
+    g_injector_pulse_ticks = 0u;
+    g_ignition_advance_ticks = 0u;
+    g_ignition_dwell_ticks = 0u;
+    g_ignition_active_dwell_ticks = 0u;
+}
+
+void HAL_Crank_Signal_Restored(void)
+{
+    hal_crank_signal_lost = 0u;
+}
 

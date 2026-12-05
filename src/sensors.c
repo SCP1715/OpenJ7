@@ -20,7 +20,10 @@ static OPENJ7_XDATA uint16_t rotary_tooth_period;
 #if defined(__SDCC)
 __sfr __at (0xB4) SENSOR_PRSC;
 __sfr __at (0xB8) SENSOR_IEN1;
+__sfr __at (0x9A) SENSOR_IEN2;
 __sfr __at (0xC0) SENSOR_IRCON0;
+__sbit __at (0xBD) SENSOR_EX6;
+__sbit __at (0xC5) SENSOR_IEX6;
 __sfr __at (0xC1) SENSOR_CCEN;
 __sfr __at (0xC6) SENSOR_CCL3;
 __sfr __at (0xC7) SENSOR_CCH3;
@@ -39,7 +42,10 @@ __sfr __at (0x90) SENSOR_P1;
 #elif defined(__C51__)
 sfr SENSOR_PRSC = 0xB4;
 sfr SENSOR_IEN1 = 0xB8;
+sfr SENSOR_IEN2 = 0x9A;
 sfr SENSOR_IRCON0 = 0xC0;
+sbit SENSOR_EX6 = SENSOR_IEN1 ^ 5;
+sbit SENSOR_IEX6 = SENSOR_IRCON0 ^ 5;
 sfr SENSOR_CCEN = 0xC1;
 sfr SENSOR_CCL3 = 0xC6;
 sfr SENSOR_CCH3 = 0xC7;
@@ -61,9 +67,11 @@ sfr SENSOR_P1 = 0x90;
 
 #define SENSOR_IEN0_EA 0x80u
 #define SENSOR_IEN1_EX6 0x20u
+#define SENSOR_IEN2_ECMP 0x04u
 #define SENSOR_IRCON0_IEX6 0x20u
 #define SENSOR_CCEN_CRANK_SOURCE 0x4Cu
 #define SENSOR_TIMER2_PRESCALER 0xD5u
+#define SENSOR_DPKV_TIMEOUT_TIMER1_TICKS 100u
 #define SENSOR_TIMER2_CONTROL 0x85u
 #define SENSOR_CAPTURE_TIMER_CONTROL 0xC3u
 #define SENSOR_PHASE_SECTOR_POSITIONS 30u
@@ -209,7 +217,6 @@ static OPENJ7_XDATA uint8_t throttle_adaptation_min;
 static OPENJ7_XDATA uint8_t throttle_adaptation_max;
 static OPENJ7_XDATA uint8_t throttle_adaptation_offset;
 static OPENJ7_XDATA uint8_t throttle_adaptation_reference;
-static OPENJ7_XDATA uint8_t throttle_adaptation_tick;
 static OPENJ7_XDATA uint8_t throttle_previous_position;
 static OPENJ7_XDATA uint8_t throttle_published_position;
 static OPENJ7_BIT throttle_position_initialized;
@@ -227,6 +234,8 @@ static volatile uint8_t dpkv_update_pending;
 static volatile uint16_t dpkv_previous_interval;
 static OPENJ7_BIT volatile sensor_capture_gap;
 static OPENJ7_BIT volatile dpkv_capture_initialized;
+/* 0 — не запущен, 1 — истёк, 2..101 — тики до истечения плюс один. */
+static volatile uint8_t dpkv_timeout;
 #if defined(TRIGGER_60_2)
 /* Диагностический автомат IEX6_0 держит отдельный предыдущий интервал.
  * Один отброшенный короткий импульс не сдвигает начало интервала. */
@@ -536,8 +545,12 @@ SENSOR_CAPTURE_LINKAGE void sensor_process_capture(uint16_t captured)
     dpkv_previous_capture = captured;
     dpkv_last_interval = current_interval;
     dpkv_previous_interval = current_interval;
+    dpkv_timeout = SENSOR_DPKV_TIMEOUT_TIMER1_TICKS + 1u;
     if (dpkv_update_pending != 0xFFu) {
         ++dpkv_update_pending;
+    }
+    if (sensor_capture_gap != 0u && dpkv_gap_seen == 0u) {
+        HAL_Crank_Signal_Restored();
     }
     sensor_process_crank_edge(captured);
     sensor_observe_misfire_interval();
@@ -1020,7 +1033,6 @@ void Sensors_Init(void)
     throttle_adaptation_offset =
         Calibration_Scalar_J7_336_nachalnoe_polozhenie_dpdz[0];
     throttle_adaptation_reference = throttle_adaptation_offset;
-    throttle_adaptation_tick = 0u;
     throttle_previous_position = 0u;
     throttle_published_position = 0u;
     throttle_position_initialized = 0u;
@@ -1105,6 +1117,7 @@ void Sensors_Init(void)
     dpkv_previous_interval = 0u;
     dpkv_update_pending = 0u;
     dpkv_capture_initialized = 0u;
+    dpkv_timeout = 0u;
 #if defined(TRIGGER_60_2)
     crank_diag_capture = 0u;
     crank_diag_interval = 0u;
@@ -1146,7 +1159,6 @@ void Sensors_Init(void)
     SENSOR_IRCON0 &= (uint8_t)~SENSOR_IRCON0_IEX6;
 #if !defined(OPENJ7_TEST_PHASE)
     SENSOR_IEN1 |= SENSOR_IEN1_EX6;
-    SENSOR_IEN0 |= SENSOR_IEN0_EA;
 #endif
 }
 
@@ -1177,12 +1189,7 @@ void Sensors_Update_VSS_20ms(void)
     uint16_t ratio;
     uint8_t threshold;
 
-    ++throttle_adaptation_tick;
-    if (throttle_adaptation_tick == 60u) {
-        throttle_adaptation_tick = 0u;
-    }
-
-    if ((Sensors_Get_Options_5F02() & 0x10u) == 0u || interval == 0u) {
+    if (Sensors_CTP_Has_VSS_Sensor() == 0u || interval == 0u) {
         g_sensor_vehicle_moving = 0u;
         g_sensor_vss_speed_q4 = 0u;
         g_sensor_vss_rpm_index = 0u;
@@ -1266,6 +1273,18 @@ uint8_t Sensors_Get_Options_5F02(void)
 #endif
 
 #if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
+uint8_t Sensors_Get_Options_5F01(void)
+{
+    return sensor_read_code_byte(OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS);
+}
+
+uint8_t Sensors_Get_Options_6052(void)
+{
+    return sensor_read_code_byte(OPENJ7_CTP_FLAG_6052_CODE_ADDRESS);
+}
+#endif
+
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 uint8_t Sensors_Get_Hardware_6051(void)
 {
     return sensor_read_code_byte(OPENJ7_CTP_FLAG_6051_CODE_ADDRESS);
@@ -1277,7 +1296,7 @@ uint8_t Sensors_Get_Hardware_6051(void)
 Sensors_CTP_Flag Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void) __naked
 {
     __asm
-        mov     dptr,#0x5F03
+        mov     dptr,#0xFFCE
         clr     a
         movc    a,@a+dptr
         mov     c,acc.3
@@ -1302,7 +1321,7 @@ uint8_t Sensors_CTP_Sync_Phase_By_Misfire_Enabled(void)
 Sensors_CTP_Flag Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void) __naked
 {
     __asm
-        mov     dptr,#0x5F03
+        mov     dptr,#0xFFCE
         clr     a
         movc    a,@a+dptr
         mov     c,acc.4
@@ -1313,7 +1332,7 @@ Sensors_CTP_Flag Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled(void) __naked
 Sensors_CTP_Flag Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void) __naked
 {
     __asm
-        mov     dptr,#0x5F03
+        mov     dptr,#0xFFCE
         clr     a
         movc    a,@a+dptr
         mov     c,acc.7
@@ -1334,11 +1353,31 @@ uint8_t Sensors_CTP_Launch_Cylinder_Cutoff_Enabled(void)
 }
 #endif
 
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
+uint8_t Sensors_CTP_Has_VSS_Sensor(void)
+{
+    return (uint8_t)((sensor_read_code_byte(
+        OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) & 0x10u) != 0u);
+}
+
+uint8_t Sensors_CTP_Launch_Ignition_Retard_Enabled(void)
+{
+    return (uint8_t)((sensor_read_code_byte(
+        OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS) & 0x04u) != 0u);
+}
+
+uint8_t Sensors_CTP_Idle_Adaptation_Disabled(void)
+{
+    return (uint8_t)((sensor_read_code_byte(
+        OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS) & 0x40u) != 0u);
+}
+#endif
+
 #if defined(__SDCC)
 Sensors_CTP_Flag Sensors_CTP_Phased_Start_Enabled(void) __naked
 {
     __asm
-        mov     dptr,#0x6052
+        mov     dptr,#0xFFC9
         clr     a
         movc    a,@a+dptr
         rlc     a
@@ -1372,14 +1411,6 @@ uint8_t Sensors_CTP_Momentary_Idle_Enabled(void)
 }
 #endif
 
-#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
-uint8_t Sensors_CTP_Launch_Enabled(void)
-{
-    /* FLAGS_INIT переносит CODE[0x6052].4 в Options.4. */
-    return (uint8_t)((sensor_read_code_byte(
-        OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) >> 4) & 1u);
-}
-#endif
 uint8_t Sensor_Read_AC_Request_Filter_Bit(void)
 {
     uint8_t options_5f03 = sensor_read_code_byte(
@@ -1509,6 +1540,7 @@ void Sensors_Reset_RPM_State(void)
     dpkv_update_pending = 0u;
     dpkv_previous_interval = 0u;
     dpkv_capture_initialized = 0u;
+    dpkv_timeout = 0u;
     dpkv_gap_seen = 0u;
     sensor_capture_gap = 0u;
     crank_tooth_in_revolution = 0u;
@@ -1689,8 +1721,7 @@ uint16_t Sensors_Get_DPKV_Interval(void)
 
 uint8_t Sensors_DPKV_Signal_Present(void)
 {
-    uint8_t interrupts_were_enabled =
-        (SENSOR_IEN0 & SENSOR_IEN0_EA) != 0u ? 1u : 0u;
+    uint8_t capture_was_enabled;
     uint8_t initialized;
     uint16_t last_capture;
     uint16_t interval;
@@ -1698,14 +1729,17 @@ uint8_t Sensors_DPKV_Signal_Present(void)
     uint16_t elapsed;
     uint16_t timeout;
 
-    SENSOR_IEN0 &= (uint8_t)~SENSOR_IEN0_EA;
+    /* Снимок коротко защищён только от нового захвата ДПКВ. */
+    capture_was_enabled = SENSOR_EX6 != 0u ? 1u : 0u;
+    SENSOR_EX6 = 0u;
     initialized = dpkv_capture_initialized;
     last_capture = dpkv_previous_capture;
     interval = dpkv_last_interval;
-    now = (uint16_t)(((uint16_t)SENSOR_T2H << 8) | SENSOR_T2L);
-    if (interrupts_were_enabled != 0u) {
-        SENSOR_IEN0 |= SENSOR_IEN0_EA;
+    if (capture_was_enabled != 0u) {
+        SENSOR_EX6 = 1u;
     }
+    /* Время читается после захвата, чтобы не вычитать будущее из прошлого. */
+    now = HAL_Timer2_Get();
 
     if (initialized == 0u || interval == 0u) {
         return 0u;
@@ -1854,12 +1888,6 @@ uint8_t Sensor_Read_Throttle(void)
                 && sample > throttle_adaptation_reference) {
             throttle_adaptation_reference = (uint8_t)(sample + 1u);
             throttle_adaptation_offset = throttle_adaptation_reference;
-        } else if (throttle_adaptation_tick == 0u
-                && (sensor_read_code_byte(
-                    OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) & 0x02u) != 0u
-                && throttle_adaptation_reference
-                    < Calibration_Scalar_J7_336_nachalnoe_polozhenie_dpdz[0]) {
-            ++throttle_adaptation_reference;
         }
     }
     sample = sample > throttle_adaptation_offset
@@ -2017,6 +2045,19 @@ void Sensors_Timer1_ISR(void)
     uint16_t airflow;
     uint16_t sum;
     uint8_t adc_index;
+#if defined(__SDCC)
+    __critical {
+#else
+    uint8_t previous_ea = HAL_Interrupts_Save();
+#endif
+    if (dpkv_timeout > 1u) {
+        --dpkv_timeout;
+    }
+#if defined(__SDCC)
+    }
+#else
+    HAL_Interrupts_Restore(previous_ea);
+#endif
 
     /* TF1_0: MAF samples use ADCON1=3 once per Timer-1 interrupt. */
     if ((Sensors_Get_Options_5F02() & 0x01u) != 0u) {
@@ -2076,31 +2117,30 @@ void Sensors_Update_MAF_Shutdown_Delay(uint8_t voltage_code)
 
 void Sensors_Update_MAF_Fuel_Load(void)
 {
-    uint8_t previous_ea;
+    uint8_t capture_was_enabled;
     uint8_t use_map_load;
     uint8_t sample_count;
     uint16_t rounded_sum;
     uint16_t mean;
 
     use_map_load = (uint8_t)(Sensors_Get_Options_5F02() & 0x01u);
-    previous_ea = (SENSOR_IEN0 & SENSOR_IEN0_EA) != 0u ? 1u : 0u;
-    SENSOR_IEN0 &= (uint8_t)~SENSOR_IEN0_EA;
-    if (maf_snapshot_ready == 0u
-            || use_map_load != 0u) {
-        if (use_map_load != 0u) {
-            g_sensor_maf_fuel_load = 0u;
-            g_sensor_maf_fuel_load_valid = 0u;
-        }
-        if (previous_ea != 0u) {
-            SENSOR_IEN0 |= SENSOR_IEN0_EA;
-        }
+    if (use_map_load != 0u) {
+        g_sensor_maf_fuel_load = 0u;
+        g_sensor_maf_fuel_load_valid = 0u;
         return;
     }
+    if (maf_snapshot_ready == 0u) {
+        return;
+    }
+
+    /* Снимок публикует INT6; не блокируем Timer1 и Compare глобально. */
+    capture_was_enabled = SENSOR_EX6 != 0u ? 1u : 0u;
+    SENSOR_IEN1 &= (uint8_t)~SENSOR_IEN1_EX6;
     rounded_sum = maf_snapshot_sum;
     sample_count = maf_snapshot_count;
     maf_snapshot_ready = 0u;
-    if (previous_ea != 0u) {
-        SENSOR_IEN0 |= SENSOR_IEN0_EA;
+    if (capture_was_enabled != 0u) {
+        SENSOR_IEN1 |= SENSOR_IEN1_EX6;
     }
     if (sample_count == 0u) {
         maf_sample_sum = 0u;
@@ -2671,4 +2711,41 @@ uint8_t Sensors_Bench_Set_Input(uint8_t channel, uint16_t value)
     return 1u;
 }
 #endif
+
+void Sensors_DPKV_Process_Timeout(void)
+{
+#if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_BENCH) \
+    || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_DEBUG)
+    return;
+#else
+    if (dpkv_timeout != 1u || SENSOR_EX6 == 0u || SENSOR_IEX6 != 0u) {
+        return;
+    }
+#if defined(__SDCC)
+    __critical {
+        /* Повторная проверка закрывает гонку с фронтом/Timer-1. */
+        if (dpkv_timeout == 1u && SENSOR_IEX6 == 0u) {
+            SENSOR_EX6 = 0u;
+            SENSOR_IEN2 &= (uint8_t)~SENSOR_IEN2_ECMP;
+        }
+    }
+#else
+    {
+        uint8_t previous_ea = HAL_Interrupts_Save();
+        if (dpkv_timeout == 1u && SENSOR_IEX6 == 0u) {
+            SENSOR_EX6 = 0u;
+            SENSOR_IEN2 &= (uint8_t)~SENSOR_IEN2_ECMP;
+        }
+        HAL_Interrupts_Restore(previous_ea);
+    }
+#endif
+    /* Очистка регистров Compare и состояния захвата длинная, поэтому она
+     * выполняется после восстановления EA. EX6/ECMP уже замаскированы. */
+    if (SENSOR_EX6 == 0u) {
+        HAL_Crank_Signal_Lost();
+        Sensors_Reset_RPM_State();
+        SENSOR_EX6 = 1u;
+    }
+#endif
+}
 

@@ -17,10 +17,11 @@ OPENJ7_XDATA volatile int8_t g_start_ignition_raw;
 OPENJ7_XDATA volatile uint8_t g_state_2a3;
 
 static OPENJ7_XDATA volatile uint16_t start_rpm;
-static OPENJ7_XDATA volatile uint8_t start_coolant_index;
+static volatile uint8_t start_coolant_index;
 static OPENJ7_XDATA volatile uint8_t start_rpm_index;
 OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
 static OPENJ7_XDATA volatile uint8_t start_counter;
+static uint8_t start_repeat_fuel_pending;
 static OPENJ7_XDATA volatile uint8_t start_idle_ramp_counter;
 static OPENJ7_XDATA volatile uint16_t start_crank_elapsed_ticks;
 static OPENJ7_XDATA volatile uint16_t start_sync_elapsed_ticks;
@@ -36,7 +37,7 @@ static OPENJ7_BIT volatile start_rpm_condition_valid;
 static OPENJ7_BIT volatile start_starter_cooldown_active;
 OPENJ7_BIT volatile g_start_drt_warmup_expired;
 static OPENJ7_BIT volatile start_f890_initialized;
-OPENJ7_XDATA OpenJ7_Start_State start_state;
+OpenJ7_Start_State start_state;
 static OPENJ7_XDATA volatile uint8_t start_poststart_remaining;
 static OPENJ7_XDATA volatile uint8_t start_poststart_last_phase;
 static OPENJ7_BIT volatile start_poststart_phase_valid;
@@ -79,10 +80,16 @@ static uint16_t start_get_duration_ticks(uint8_t seconds)
 
 static void start_enter_cranking(void)
 {
-    /* ASM code_43A4 задаёт F82C:F82D калибровкой стартового GBC. */
-    g_fuel_combined_fill =
+    uint16_t initial_fill =
         Calibration_Scalar_J7_018_tsilindrovoe_gbc_na_puske[0];
-    g_fuel_filtered_fill = g_fuel_combined_fill;
+    uint8_t was_running = start_state == OPENJ7_START_RUN
+        || start_state == OPENJ7_START_WARMUP
+        || start_state == OPENJ7_START_NORMAL;
+
+    start_repeat_fuel_pending = was_running;
+    /* ASM code_43A4 задаёт F82C:F82D калибровкой стартового GBC. */
+    Fuel_Publish_Combined_Fill(initial_fill);
+    g_fuel_filtered_fill = initial_fill;
     start_state = OPENJ7_START_CRANKING;
     start_crank_elapsed_ticks = 0u;
     start_sync_elapsed_ticks = 0u;
@@ -96,6 +103,7 @@ static void start_enter_cranking(void)
 
 static void start_enter_run(void)
 {
+    start_repeat_fuel_pending = 0u;
     start_state = OPENJ7_START_RUN;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
@@ -124,6 +132,7 @@ void Start_Init(void)
     start_rpm_index = 0u;
     g_start_throttle_raw = 0u;
     start_counter = 0u;
+    start_repeat_fuel_pending = 0u;
     start_poststart_remaining = 0u;
     start_poststart_last_phase = 0u;
     start_poststart_phase_valid = 0u;
@@ -381,9 +390,17 @@ void Start_Calculate(void)
     }
     base_fuel = apply_q7(base_fuel, correction);
 
-    async_fuel = Map_J7_007_asinkhronnaya_tsiklovaya_podacha[
-        start_coolant_index];
-    /* TODO: Stage 4 — подтверждение масштаба асинхронной добавки; пока 1/8 байта. */
+    async_fuel = 0u;
+    if (start_repeat_fuel_pending != 0u) {
+        async_fuel = Map_J7_007_asinkhronnaya_tsiklovaya_podacha[
+            start_coolant_index];
+        if ((Sensors_Get_Options_6052() & 0x04u) == 0u) {
+            async_fuel = apply_q7(async_fuel,
+                Map_J7_008_korrektsiya_gtca_po_tozh[start_coolant_index]);
+        }
+        start_repeat_fuel_pending = 0u;
+    }
+    /* ASM: установленный CODE[0x6052].2 пропускает поправку 008 по ТОЖ. */
     combined = (uint16_t)base_fuel + (uint16_t)(async_fuel >> 3);
     g_start_fuel_request = combined > 0xFFu ? 0xFFu : (uint8_t)combined;
     g_start_ignition_raw = Map_J7_019_uoz_na_puske[start_rpm_index];

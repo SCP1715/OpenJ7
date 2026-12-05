@@ -781,7 +781,7 @@ void Diagnostics_Update_Actuator_Monitors(uint8_t voltage_code,
     /* code_5617..565E: RPM_RT/GBC_RT — Q4-координаты, не сырой ADC.
      * Сброс условий выполняется каждые 20 мс; F8C0 растёт раз в секунду.
      * При уже активном отказе только движение снимает защёлку. */
-    if ((Sensors_Get_Options_5F02() & 0x10u) != 0u) {
+    if (Sensors_CTP_Has_VSS_Sensor() != 0u) {
         if (g_sensor_vehicle_moving != 0u) {
             vss_diagnostic_fault = 0u;
             vss_diagnostic_seconds = 0u;
@@ -818,7 +818,8 @@ void Diagnostics_Update_Actuator_Monitors(uint8_t voltage_code,
 #if !defined(ROTARY_ENGINE)
     HAL_DA10_Read_Diagnostics();
 #endif
-    configuration = ((Calibration_Map_Ptr)0x5F00u)[0];
+    configuration = ((Calibration_Map_Ptr)
+        OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS)[0];
     g_diagnostic_actuator_flags &= 0xF0u;
 
     if ((configuration & 0x01u) == 0u) {

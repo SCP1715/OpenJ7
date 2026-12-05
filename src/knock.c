@@ -548,8 +548,7 @@ void Knock_Request_Cycle_Update(void)
 
 void Knock_Process(void)
 {
-    knock_enter_critical();
-    uint8_t pending = knock_update_pending;
+    uint8_t pending;
     uint8_t events = (uint8_t)(g_knock_event_mask
         | (g_knock_event & KNOCK_EVENT_MASK));
     uint8_t channel;
@@ -571,16 +570,28 @@ void Knock_Process(void)
     uint8_t learning_index;
     uint8_t learning_value;
 
+#if defined(__SDCC)
+    /* Только этот флаг меняется из INT6; снимок и сброс должны быть атомарны. */
+    __critical {
+        pending = knock_update_pending;
+        knock_update_pending = 0u;
+    }
+#else
+    {
+        uint8_t previous_ea = HAL_Interrupts_Save();
+        pending = knock_update_pending;
+        knock_update_pending = 0u;
+        HAL_Interrupts_Restore(previous_ea);
+    }
+#endif
     if (g_knock_event != 0u) {
         pending = 1u;
     }
     g_knock_event = 0u;
-    knock_update_pending = 0u;
     g_knock_event_mask = 0u;
     sample_raw = knock_sample_raw;
     sample_valid = knock_sample_valid;
     knock_sample_valid = 0u;
-    knock_leave_critical();
 
     if (pending == 0u) {
         return;

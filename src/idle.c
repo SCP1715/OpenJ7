@@ -16,10 +16,10 @@
 #define IDLE_ADAPTATION_LIMIT 16
 #define IDLE_INTEGRAL_LIMIT 1024
 
-OPENJ7_XDATA volatile uint8_t g_idle_steps;
+volatile uint8_t g_idle_steps;
 OPENJ7_XDATA volatile uint8_t g_idle_target_rpm_raw;
 OPENJ7_BIT volatile g_idle_mode_active;
-OPENJ7_XDATA volatile uint8_t g_idle_psm;
+volatile uint8_t g_idle_psm;
 OPENJ7_XDATA volatile uint8_t g_idle_etm_open_ratio;
 OPENJ7_XDATA volatile uint8_t g_idle_etm_command;
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
@@ -29,7 +29,8 @@ OPENJ7_XDATA int16_t g_idle_integral_error;
 static OPENJ7_XDATA int16_t idle_integral_error;
 #endif
 static OPENJ7_XDATA int16_t idle_previous_error;
-static OPENJ7_XDATA int8_t idle_adaptation;
+/* Часто используемые состояния ХХ в DATA экономят обращения к DPTR. */
+static int8_t idle_adaptation;
 static OPENJ7_XDATA uint8_t idle_adaptation_counter;
 OPENJ7_BIT volatile g_idle_ac_active;
 static OPENJ7_BIT idle_ac_request;
@@ -38,16 +39,16 @@ static OPENJ7_BIT idle_ac_output;
 static OPENJ7_BIT idle_ac_second_pending;
 static OPENJ7_BIT idle_ac_idle_comp_active;
 static OPENJ7_XDATA uint8_t idle_ac_input_filter;
-static OPENJ7_XDATA uint8_t idle_engine_elapsed_seconds;
+static uint8_t idle_engine_elapsed_seconds;
 static OPENJ7_XDATA uint8_t idle_engine_elapsed_subticks;
-static OPENJ7_XDATA uint8_t idle_engine_stop_ticks;
+static uint8_t idle_engine_stop_ticks;
 static OPENJ7_XDATA uint8_t idle_ac_rpm_offset;
 static OPENJ7_XDATA uint8_t idle_ac_throttle_delay;
 static OPENJ7_XDATA uint8_t idle_ac_start_delay;
 static OPENJ7_XDATA uint8_t idle_ac_off_counter;
 static OPENJ7_BIT idle_engine_seen_running;
-static OPENJ7_XDATA uint8_t idle_rpm_setpoint;
-static OPENJ7_XDATA uint16_t idle_steps_filter_q8;
+static uint8_t idle_rpm_setpoint;
+static uint16_t idle_steps_filter_q8;
 static OPENJ7_BIT idle_rpm_setpoint_initialized;
 static OPENJ7_BIT idle_steps_filter_initialized;
 static OPENJ7_XDATA uint8_t idle_speed_ramp_counter;
@@ -60,7 +61,7 @@ static OPENJ7_XDATA uint16_t idle_etm_last_timer;
 static OPENJ7_XDATA uint16_t idle_etm_step_elapsed;
 static OPENJ7_BIT idle_etm_initialized;
 /* Часто проверяемая стадия хранится в IDATA, чтобы уменьшить ROM-переходы MOVX. */
-static OPENJ7_XDATA uint8_t idle_engine_stop_stage;
+static uint8_t idle_engine_stop_stage;
 static OPENJ7_XDATA uint8_t idle_engine_stop_saved_psm;
 OPENJ7_XDATA uint8_t g_idle_adaptation_override;
 OPENJ7_XDATA uint8_t g_idle_control_fault;
@@ -829,23 +830,18 @@ void Idle_Calculate(void)
         if (throttle_scaled >= idle_steps_filter_q8) {
             filter_delta = (uint16_t)(throttle_scaled
                 - idle_steps_filter_q8);
-            filter_step = (uint16_t)(filter_delta >> 8)
-                * filter_coefficient;
-            throttle_scaled = (uint16_t)(filter_delta & 0xFFu)
-                * filter_coefficient;
-            filter_step = (uint16_t)(filter_step
-                + (throttle_scaled >> 8));
+            filter_step = Calibration_Multiply_U16_Q8(
+                filter_delta, filter_coefficient);
             idle_steps_filter_q8 = (uint16_t)(idle_steps_filter_q8
                 + filter_step);
         } else {
             filter_delta = (uint16_t)(idle_steps_filter_q8
                 - throttle_scaled);
-            filter_step = (uint16_t)(filter_delta >> 8)
-                * filter_coefficient;
-            throttle_scaled = (uint16_t)(filter_delta & 0xFFu)
-                * filter_coefficient;
-            filter_step = (uint16_t)(filter_step
-                + ((throttle_scaled + 0xFFu) >> 8));
+            filter_step = Calibration_Multiply_U16_Q8(
+                filter_delta, filter_coefficient);
+            if ((uint8_t)((uint8_t)filter_delta * (uint16_t)filter_coefficient) != 0u) {
+                ++filter_step;
+            }
             idle_steps_filter_q8 = (uint16_t)(idle_steps_filter_q8
                 - filter_step);
         }
@@ -919,7 +915,8 @@ void Idle_Calculate(void)
         Calibration_Scalar_J7_056_temperatura_kholodnogo_puska_dlya_regulirovaniya[0]
         ? Calibration_Scalar_J7_067_zaderzhka_adaptatsii_rkhkh_kholodnogo_dvigatelya[0]
         : Calibration_Scalar_J7_066_zaderzhka_adaptatsii_rkhkh_goryachego_dvigatelya[0];
-    if (stable_error <= adaptation_error_limit
+    if (Sensors_CTP_Idle_Adaptation_Disabled() == 0u
+            && stable_error <= adaptation_error_limit
             && idle_engine_elapsed_seconds >= adaptation_delay) {
         temp_bucket = (uint8_t)(coolant_index / 7u);
         adaptation_period = Map_J7_053_period_umensheniya_ustavki_rkhkh[temp_bucket];

@@ -11,6 +11,7 @@ void Fuel_Rotary_Stop(void);
 void Fuel_Init(void);
 void Fuel_Update_Injection_Phase(uint16_t f94a_rpm);
 void Fuel_Calculate(void);
+void Fuel_Publish_Combined_Fill(uint16_t value);
 void Fuel_Set_Start_Request(uint8_t request);
 extern OPENJ7_XDATA uint8_t g_fuel_warmup_factor_q7;
 extern OPENJ7_XDATA uint8_t g_fuel_warmup_correction_active;
@@ -91,7 +92,7 @@ extern OPENJ7_XDATA volatile uint16_t g_fuel_combined_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_filtered_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_derived_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_hsp_additional_raw;
-extern OPENJ7_XDATA uint8_t g_fuel_output_byte;
+extern uint8_t g_fuel_output_byte;
 extern OPENJ7_XDATA uint8_t g_fuel_temperature_state;
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_TEST_PHASE) \

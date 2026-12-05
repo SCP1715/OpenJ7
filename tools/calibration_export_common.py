@@ -49,6 +49,24 @@ CALIBRATION_LINKER_ALIASES = {
 }
 
 
+def relocated_flag_addresses(records: list[dict[str, Any]],
+                             flag_base: int = FLAG_STORAGE_BASE) -> dict[int, int]:
+    """Строит единое соответствие исходных флагов адресам в экспортном BIN."""
+    addresses: dict[int, int] = {}
+    for record in records:
+        if record.get("type") != 4:
+            continue
+        for encoded in record.get("address_entries_decoded", []):
+            source_address = int(encoded, 16)
+            if source_address in (0, 0xFFFFFFFF):
+                continue
+            addresses.setdefault(source_address, flag_base + len(addresses))
+
+    if flag_base + len(addresses) > 0x10000:
+        raise ValueError("Область перенесённых флагов выходит за пределы CODE")
+    return addresses
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest().upper()
 

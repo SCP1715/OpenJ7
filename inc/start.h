@@ -42,7 +42,7 @@ extern OPENJ7_XDATA volatile uint8_t g_start_fuel_request;
 extern OPENJ7_XDATA volatile uint8_t g_start_idle_position;
 extern OPENJ7_XDATA volatile int8_t g_start_ignition_raw;
 extern OPENJ7_BIT volatile g_start_drt_warmup_expired;
-extern OPENJ7_XDATA OpenJ7_Start_State start_state;
+extern OpenJ7_Start_State start_state;
 #define Start_Get_State() (start_state)
 
 #endif /* OPENJ7_START_H */

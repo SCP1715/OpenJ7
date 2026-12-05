@@ -92,7 +92,7 @@ void Cutoff_DSA_20ms_Tick(void)
         : Calibration_Scalar_J7_376_verkhniy_porog_skorosti_priznaka_dvizheniya[0];
     dsa_motion_state = g_sensor_vss_speed_raw > motion_threshold ? 1u : 0u;
 
-    if (Sensors_CTP_Launch_Enabled() == 0u) {
+    if (Sensors_CTP_Has_VSS_Sensor() == 0u) {
         return;
     }
     if (dsa_motion_state != 0u) {
@@ -164,7 +164,7 @@ void Launch_Update(uint16_t f94a_rpm, uint8_t speed_raw,
     speed_threshold =
         Calibration_Scalar_J7_202_skorost_vkhoda_v_rezhim_launch_km_ch[0];
     /* code_2D0E сбрасывает таймер Launch при установленном RAM_25.6. */
-    if (Sensors_CTP_Launch_Enabled() == 0u
+    if (Sensors_CTP_Has_VSS_Sensor() == 0u
             || g_dsa_diag_state != 0u
             || g_sensor_vss_valid == 0u
             || speed_raw <= speed_threshold) {
@@ -279,7 +279,7 @@ void Cutoff_Calculate(void)
                 Calibration_Scalar_J7_212_temperatura_razresheniya_otklyucheniya_topliva[0]
             || phase_available == 0u) {
         reset_decel_cut();
-    } else if (Sensors_CTP_Launch_Enabled() != 0u
+    } else if (Sensors_CTP_Has_VSS_Sensor() != 0u
             && g_dsa_diag_state == 0u
             && g_sensor_vss_speed_raw
                 < Calibration_Scalar_J7_211_skorost_razresheniya_otklyucheniya_topliva[0]) {

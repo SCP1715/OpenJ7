@@ -12,6 +12,7 @@ typedef uint8_t Sensors_CTP_Flag;
 
 void Sensors_Init(void);
 void Sensors_Reset_RPM_State(void);
+void Sensors_DPKV_Process_Timeout(void);
 #if defined(TRIGGER_60_2)
 extern volatile OPENJ7_XDATA uint8_t g_crank_interval_fault;
 #endif
@@ -37,6 +38,15 @@ uint8_t Sensors_Get_VSS_Speed_Raw(void);
 #else
 uint8_t Sensors_Get_Options_5F02(void);
 #endif
+#if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
+#define Sensors_Get_Options_5F01() \
+    *((OPENJ7_CODE_CONST const uint8_t *)OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS)
+#define Sensors_Get_Options_6052() \
+    *((OPENJ7_CODE_CONST const uint8_t *)OPENJ7_CTP_FLAG_6052_CODE_ADDRESS)
+#else
+uint8_t Sensors_Get_Options_5F01(void);
+uint8_t Sensors_Get_Options_6052(void);
+#endif
 /* Прямое чтение CODE сохраняет точную проверку ASM без одноразовой обёртки. */
 #define Sensors_CTP_Ignition_Pressure_Mode_Enabled() \
     ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
@@ -48,12 +58,20 @@ uint8_t Sensors_Get_Options_5F02(void);
 uint8_t Sensors_Get_Hardware_6051(void);
 #endif
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
-/* В fixed-layout бит Launch читается напрямую из исходного байта CTP. */
-#define Sensors_CTP_Launch_Enabled() \
+/* Датчик скорости задаётся CODE[0x6052].4, а не селектором карты. */
+#define Sensors_CTP_Has_VSS_Sensor() \
     ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
         OPENJ7_CTP_FLAG_6052_CODE_ADDRESS) & 0x10u) != 0u))
+#define Sensors_CTP_Launch_Ignition_Retard_Enabled() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS) & 0x04u) != 0u))
+#define Sensors_CTP_Idle_Adaptation_Disabled() \
+    ((uint8_t)((*((OPENJ7_CODE_CONST const uint8_t *) \
+        OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS) & 0x40u) != 0u))
 #else
-uint8_t Sensors_CTP_Launch_Enabled(void);
+uint8_t Sensors_CTP_Has_VSS_Sensor(void);
+uint8_t Sensors_CTP_Launch_Ignition_Retard_Enabled(void);
+uint8_t Sensors_CTP_Idle_Adaptation_Disabled(void);
 #endif
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 /* Эти флаги читаются только в нескольких местах; прямое чтение убирает

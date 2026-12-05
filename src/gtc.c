@@ -13,7 +13,7 @@ OPENJ7_XDATA uint8_t g_gtc_surface_secondary_q4;
 OPENJ7_XDATA uint8_t g_gtc_surface_output_852f;
 OPENJ7_XDATA uint8_t g_gtc_surface_output_736d;
 OPENJ7_XDATA uint8_t g_gtc_surface_current_output;
-OPENJ7_XDATA uint8_t g_gtc_gbc_coordinate;
+uint8_t g_gtc_gbc_coordinate;
 OPENJ7_XDATA uint8_t g_gtc_gbc_delta;
 OPENJ7_XDATA uint16_t g_gtc_gbc_table_value;
 
