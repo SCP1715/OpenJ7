@@ -203,6 +203,15 @@ OPENJ7_XDATA uint8_t g_diagnostic_actuator_flags;
 /* Мониторы заполняют снимок, затем единый обход применяет маску и возраст DTC.
  * XDATA исключает сохранение живых локальных значений перед каждым вызовом. */
 static OPENJ7_XDATA uint8_t dtc_conditions[DTC_EEPROM_CODE_COUNT];
+/* Обработчик DTC вызывается из главного цикла; временные значения не нужны ISR. */
+static OPENJ7_XDATA uint16_t dtc_update_code;
+static OPENJ7_XDATA uint8_t dtc_update_old_status;
+static OPENJ7_XDATA uint8_t dtc_age_this_call;
+static OPENJ7_XDATA uint8_t dtc_throttle_low_fault;
+static OPENJ7_XDATA uint8_t dtc_throttle_high_fault;
+static OPENJ7_XDATA uint8_t dtc_coolant_high_fault;
+static OPENJ7_XDATA uint8_t dtc_crank_fault;
+static OPENJ7_XDATA uint8_t dtc_injector_status;
 static OPENJ7_XDATA uint8_t knock_diagnostic_pending;
 static OPENJ7_XDATA uint8_t vss_diagnostic_seconds;
 static OPENJ7_XDATA uint8_t vss_diagnostic_fault;
@@ -219,6 +228,8 @@ static uint8_t dtc_mask_enabled(uint8_t position)
 #endif
 
 #if defined(OPENJ7_TEST_DTC_MASK)
+static void update_dtc(uint8_t slot);
+
 void Diagnostics_Test_Set_DTC_Mask(uint8_t byte_index, uint8_t value)
 {
     if (byte_index < 8u) {
@@ -240,6 +251,14 @@ void Diagnostics_Test_Set_Map_Monitor_Enabled(uint8_t enabled)
 {
     dtc_test_map_monitor_enabled = enabled != 0u ? 1u : 0u;
 }
+
+void Diagnostics_Test_Process_Crank_Interval(void)
+{
+#if defined(TRIGGER_60_2)
+    dtc_conditions[DTC_SLOT_CRANK_INTERVAL] = g_crank_interval_fault;
+    update_dtc(DTC_SLOT_CRANK_INTERVAL);
+#endif
+}
 #endif
 
 #if defined(OPENJ7_TEST_DTC_MASK) || defined(OPENJ7_FIXED_LAYOUT)
@@ -252,7 +271,8 @@ static uint8_t dtc_slot_mask_enabled(uint8_t slot)
     }
     position = dtc_mask_positions[slot - DTC_SLOT_CRANK];
 #if defined(OPENJ7_TEST_DTC_MASK)
-    return dtc_mask_enabled(position);
+    return (uint8_t)((dtc_mask_test_bytes[position >> 3]
+        & (uint8_t)(1u << (position & 7u))) != 0u);
 #else
     return (uint8_t)(((Calibration_Map_Ptr)dtc_ctp_mask_addresses[position >> 3])[0]
         & (uint8_t)(1u << (position & 7u)));
@@ -265,41 +285,53 @@ static uint8_t dtc_slot_mask_enabled(uint8_t slot)
 #error DTC_mask_requires_fixed_layout_or_explicit_test_policy
 #endif
 
-static void update_dtc(uint8_t slot, uint8_t active, uint8_t age_tick)
+static void update_dtc(uint8_t slot)
 {
-    uint16_t code;
+    uint8_t active = dtc_conditions[slot];
+    uint8_t mask_position;
     OpenJ7_DTC_Entry OPENJ7_XDATA *entry;
-    uint8_t old_status;
 
     if (slot == DTC_SLOT_CAM) {
         g_cam_fault_active = active;
     }
-    if (active != 0u && dtc_slot_mask_enabled(slot) == 0u) {
-        active = 0u;
+    if (active != 0u && slot >= DTC_SLOT_CRANK) {
+        uint8_t mask_value;
+
+        mask_position = dtc_mask_positions[slot - DTC_SLOT_CRANK];
+#if defined(OPENJ7_TEST_DTC_MASK)
+        mask_value = dtc_mask_test_bytes[mask_position >> 3];
+#else
+        mask_value = ((Calibration_Map_Ptr)dtc_ctp_mask_addresses[
+            mask_position >> 3])[0];
+#endif
+        if ((mask_value & (uint8_t)(1u << (mask_position & 7u))) == 0u) {
+            active = 0u;
+        }
     }
-    code = dtc_eeprom_codes[slot];
+    dtc_update_code = dtc_eeprom_codes[slot];
     entry = &g_dtc_list[slot];
-    old_status = entry->status;
+    dtc_update_old_status = entry->status;
     if (active != 0u) {
-        if (entry->code != code || old_status != OPENJ7_DTC_STATUS_ACTIVE) {
+        if (entry->code != dtc_update_code
+                || dtc_update_old_status != OPENJ7_DTC_STATUS_ACTIVE) {
             g_dtc_eeprom_dirty = 1u;
         }
-        entry->code = code;
+        entry->code = dtc_update_code;
         entry->status = OPENJ7_DTC_STATUS_ACTIVE;
         entry->age = DTC_AGE_MAX;
         return;
     }
 
-    if (entry->code == code) {
+    if (entry->code == dtc_update_code) {
         if (entry->age > 1u) {
-            if (old_status != OPENJ7_DTC_STATUS_STORED) {
+            if (dtc_update_old_status != OPENJ7_DTC_STATUS_STORED) {
                 g_dtc_eeprom_dirty = 1u;
             }
             entry->status = OPENJ7_DTC_STATUS_STORED;
-            if (age_tick != 0u) {
+            if (dtc_age_this_call != 0u) {
                 --entry->age;
             }
-        } else if (age_tick != 0u) {
+        } else if (dtc_age_this_call != 0u) {
             entry->code = 0u;
             entry->status = OPENJ7_DTC_STATUS_INACTIVE;
             entry->age = 0u;
@@ -310,30 +342,42 @@ static void update_dtc(uint8_t slot, uint8_t active, uint8_t age_tick)
     }
 }
 
+#if defined(OPENJ7_ENABLE_TEST_API)
 uint16_t Diagnostics_DTC_Code_For_EEPROM_Index(uint8_t index)
 {
     return index < DTC_EEPROM_CODE_COUNT ? dtc_eeprom_codes[index] : 0u;
 }
 
 void Diagnostics_Load_EEPROM_DTC(uint8_t index, uint8_t status, uint8_t age)
+#else
+void Diagnostics_Restore_Saved_DTC(uint8_t index, uint8_t status)
+#endif
 {
-    uint16_t code = Diagnostics_DTC_Code_For_EEPROM_Index(index);
+    OPENJ7_XDATA OpenJ7_DTC_Entry *entry;
 
-    if (DTC_SENSOR_ID(index) == OPENJ7_DTC_SENSOR_NONE || code == 0u) {
+    if (DTC_SENSOR_ID(index) == OPENJ7_DTC_SENSOR_NONE) {
         return;
     }
     if (status == OPENJ7_DTC_STATUS_ACTIVE
-            && dtc_slot_mask_enabled(index) == 0u) {
+            && (index == DTC_SLOT_STACK || !dtc_slot_mask_enabled(index))) {
         status = OPENJ7_DTC_STATUS_STORED;
     }
-    if (code == OPENJ7_DTC_RAM_ERROR
-            && status == OPENJ7_DTC_STATUS_ACTIVE) {
-        status = OPENJ7_DTC_STATUS_STORED;
-    }
-    g_dtc_list[index].code = code;
-    g_dtc_list[index].status = status;
-    g_dtc_list[index].age = status == OPENJ7_DTC_STATUS_INACTIVE ? 0u : age;
+    entry = &g_dtc_list[index];
+    entry->code = dtc_eeprom_codes[index];
+    entry->status = status;
+#if defined(OPENJ7_ENABLE_TEST_API)
+    entry->age = status == OPENJ7_DTC_STATUS_INACTIVE ? 0u : age;
+#else
+    entry->age = status == OPENJ7_DTC_STATUS_INACTIVE ? 0u : DTC_AGE_MAX;
+#endif
 }
+
+#if defined(OPENJ7_ENABLE_TEST_API)
+void Diagnostics_Restore_Saved_DTC(uint8_t index, uint8_t status)
+{
+    Diagnostics_Load_EEPROM_DTC(index, status, DTC_AGE_MAX);
+}
+#endif
 
 void Diagnostics_Clear_All_DTCs(void)
 {
@@ -358,10 +402,7 @@ void DTC_Load_From_EEPROM(void)
 
 uint8_t DTC_Save_To_EEPROM(void)
 {
-    if (g_dtc_eeprom_dirty == 0u) {
-        return 1u;
-    }
-    return EEPROMStore_Commit_All();
+    return EEPROMStore_Commit_If_Dirty();
 }
 
 #if defined(OPENJ7_ENABLE_TEST_API)
@@ -410,34 +451,34 @@ void Diagnostics_Update_Throttle_Monitor(uint8_t throttle_code,
 
 void Diagnostics_Process(void)
 {
-    uint8_t dtc_age_this_call = 0u;
     uint8_t map_monitor_enabled;
     uint8_t throttle_period =
         Calibration_Scalar_J7_465_period_dlya_diagnostiki_dpdz[0];
-    uint8_t throttle_low_fault =
-        (uint8_t)(throttle_low_ticks > throttle_period);
-    uint8_t throttle_high_fault =
-        (uint8_t)(throttle_high_ticks > throttle_period);
     uint8_t map_fault;
     uint8_t coolant_min =
         Calibration_Scalar_J7_459_min_napryazhenie_atsp_dtozh_dlya_diagnostiki[0];
-    uint8_t coolant_max =
-        Calibration_Scalar_J7_460_maks_napryazhenie_atsp_dtozh_dlya_diagnostiki[0];
     uint8_t coolant_monitor_enabled = (uint8_t)(g_start_run_elapsed_seconds
         >= Calibration_Scalar_J7_329_zaderzhka_kontrolya_temperatury_dvigatelya_posle_puska[0]);
     uint8_t coolant_low_fault = (uint8_t)(coolant_monitor_enabled != 0u
         && g_sensor_coolant_raw < coolant_min);
-    uint8_t coolant_high_fault = (uint8_t)(coolant_monitor_enabled != 0u
-        && g_sensor_coolant_raw >= coolant_max);
     uint8_t maf_low_fault = 0u;
     uint8_t maf_high_fault = 0u;
-    uint8_t crank_fault = (g_start_starter_active != 0u
-        && Start_Crank_DPKV_Qualified() != 0u
-        && Sensors_DPKV_Signal_Present() == 0u) ? 1u : 0u;
     uint8_t cam_fault = (g_sensor_cam_input_configured != 0u
         && Calibration_Rpm_Runtime(g_sensor_rpm_raw)
             >= Calibration_Scalar_J7_486_porog_zapreta_diagnostiki_datchika_faz[0]
         && g_sensor_cam_input_valid == 0u) ? 1u : 0u;
+
+    dtc_age_this_call = 0u;
+    dtc_throttle_low_fault =
+        (uint8_t)(throttle_low_ticks > throttle_period);
+    dtc_throttle_high_fault =
+        (uint8_t)(throttle_high_ticks > throttle_period);
+    dtc_coolant_high_fault = (uint8_t)(coolant_monitor_enabled != 0u
+        && g_sensor_coolant_raw
+            >= Calibration_Scalar_J7_460_maks_napryazhenie_atsp_dtozh_dlya_diagnostiki[0]);
+    dtc_crank_fault = (g_start_starter_active != 0u
+        && Start_Crank_DPKV_Qualified() != 0u
+        && Sensors_DPKV_Signal_Present() == 0u) ? 1u : 0u;
 
     if (g_diagnostic_second_tick == 1u) {
         /* 2 означает, что секундное событие уже обработано. Остальные
@@ -467,13 +508,13 @@ void Diagnostics_Process(void)
     dtc_conditions[DTC_SLOT_MAP] = map_fault;
     dtc_conditions[DTC_SLOT_THROTTLE] = throttle_fault_active;
     dtc_conditions[DTC_SLOT_COOLANT] =
-        (uint8_t)(coolant_low_fault | coolant_high_fault);
-    dtc_conditions[DTC_SLOT_THROTTLE_LOW] = throttle_low_fault;
-    dtc_conditions[DTC_SLOT_THROTTLE_HIGH] = throttle_high_fault;
+        (uint8_t)(coolant_low_fault | dtc_coolant_high_fault);
+    dtc_conditions[DTC_SLOT_THROTTLE_LOW] = dtc_throttle_low_fault;
+    dtc_conditions[DTC_SLOT_THROTTLE_HIGH] = dtc_throttle_high_fault;
     dtc_conditions[DTC_SLOT_COOLANT_LOW] = coolant_low_fault;
-    dtc_conditions[DTC_SLOT_COOLANT_HIGH] = coolant_high_fault;
+    dtc_conditions[DTC_SLOT_COOLANT_HIGH] = dtc_coolant_high_fault;
     dtc_conditions[DTC_SLOT_CRANK] =
-        (uint8_t)(crank_fault != 0u || maf_crank_fault_active != 0u);
+        (uint8_t)(dtc_crank_fault != 0u || maf_crank_fault_active != 0u);
     dtc_conditions[DTC_SLOT_CAM] = cam_fault;
     dtc_conditions[DTC_SLOT_OXYGEN_LOW] =
         lambda_diagnostic_state == 0x81u;
@@ -529,14 +570,15 @@ void Diagnostics_Process(void)
         dtc_conditions[DTC_SLOT_AIR_TEMP_HIGH] = air_high_fault;
     }
     {
-        uint8_t injector_status = g_da10_diagnostic_status[0];
         uint8_t pair;
+
+        dtc_injector_status = g_da10_diagnostic_status[0];
 
         for (pair = 0u; pair < 4u; ++pair) {
             /* Пары DA10 от младшей к старшей относятся к цилиндрам 3, 2, 1, 4. */
             uint8_t cylinder = (uint8_t)((2u - pair) & 0x03u);
-            uint8_t status = (uint8_t)(injector_status & 0x03u);
-            injector_status >>= 2;
+            uint8_t status = (uint8_t)(dtc_injector_status & 0x03u);
+            dtc_injector_status >>= 2;
 
             /* code_B126 assigns state 1, 0 and 2 to F9C4, F9C4+4 and
              * F9C5 respectively; CTP masks those three bit banks. */
@@ -592,7 +634,7 @@ void Diagnostics_Process(void)
                         || slot == DTC_SLOT_AIR_TEMP_HIGH)) {
                 continue;
             }
-            update_dtc(slot, dtc_conditions[slot], dtc_age_this_call);
+            update_dtc(slot);
         }
     }
 }

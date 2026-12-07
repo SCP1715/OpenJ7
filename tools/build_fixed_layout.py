@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import random
 import re
 import shlex
 import subprocess
@@ -27,18 +28,132 @@ RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
            ('liblong', '_divulong'), ('mcs51', 'crtstart'),
            ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
 SMALL_HELPER_AREAS = {
-    'clear_injector_compare_deadlines': 'J_small_helpers',
-    'HAL_Watchdog_Request_Clean_Reset': 'J_small_helpers',
-    'HAL_Powerdown_Delay_Sample_Interval': 'J_small_helpers',
-    'Fuel_Set_Start_Request': 'J_small_helpers',
-    'eeprom24_start': 'J_small_helpers',
-    'Ignition_Set_Start_Override': 'J_small_ignition_helpers',
-    'HAL_Clear_Engine_Compare_Deadlines': 'J_small_ignition_helpers',
-    'Knock_Set_Sensor_Level': 'J_small_runtime_helpers',
-    'eeprom24_stop': 'J_small_runtime_helpers',
-    'HAL_Watchdog_Feed': 'J_small_runtime_helpers',
-    'Lambda_Startup_Lamp_Is_Active': 'J_small_runtime_helpers',
-    'clamp_index': 'J_small_start_helpers',
+    'clear_injector_compare_deadlines': 'J_small_emergency_final31',
+    'HAL_Watchdog_Request_Clean_Reset': 'J_small_emergency_final31',
+    'HAL_Powerdown_Delay_Sample_Interval': 'J_small_emergency_final31',
+    'Fuel_Set_Start_Request': 'J_small_emergency_final31',
+    'eeprom24_start': 'J_small_emergency_final31',
+    'Ignition_Set_Start_Override': 'J_small_emergency_final24',
+    'HAL_Clear_Engine_Compare_Deadlines': 'J_small_emergency_final24',
+    'Knock_Set_Sensor_Level': 'J_emergency_final_pack11',
+    'eeprom24_stop': 'J_emergency_final_pack11',
+    'HAL_Watchdog_Feed': 'J_emergency_final_pack11',
+    'Lambda_Startup_Lamp_Is_Active': 'J_emergency_final_pack11',
+    'clamp_index': 'J_small_emergency_final27',
+    'Start_Uses_Warmup_Correction': 'J_small_emergency_final27',
+    'HAL_Idle_Stepper_Set_Enabled': 'J_small_emergency_helpers',
+    'DTC_Save_To_EEPROM': 'J_small_emergency_helpers',
+    'Sensors_CTP_Phased_Start_Enabled': 'J_small_emergency_helpers',
+    'knock_enter_critical': 'J_small_emergency_helpers',
+    'knock_leave_critical': 'J_small_emergency_helpers',
+    'EEPROM24_Init': 'J_small_emergency_helpers',
+    'Idle_Begin_Engine_Stop_Synchronization': 'J_small_emergency_helpers',
+    'HAL_Idle_Stepper_Fault_Inputs': 'J_small_emergency_helpers',
+    'HAL_Compare_Service': 'J_small_emergency_helpers',
+    'Sensors_CTP_Sync_Phase_By_Misfire_Enabled': 'J_small_emergency_helpers',
+    'idle_powerdown_voltage_recovered': 'J_small_emergency_helpers',
+    'Fuel_Init': 'J_small_emergency_helpers',
+    'HAL_DA10_Apply_Engine_Stop_Output_State': 'J_small_emergency_helpers',
+    'Start_Get_Coolant_Fallback_Index': 'J_small_emergency_helpers',
+    'boost_divide_by_255': 'J_small_emergency_math',
+    'ignition_build_event_records': 'J_small_emergency_math',
+    'HAL_Timer_Start': 'J_emergency_final_pack5',
+    'fuel_saturate_u8': 'J_emergency_final_pack5',
+    'knock_hip9011_send': 'J_emergency_final_pack5',
+    'knock_hip9011_send_and_latch': 'J_emergency_final_pack',
+    'Idle_Cancel_Engine_Stop_Synchronization': 'J_emergency_final_pack',
+    'Diagnostics_Clear_All_DTCs': 'J_emergency_final_pack',
+    'OLT_XRAM_Image_CRC_Valid': 'J_emergency_final_pack',
+    'Sensors_DPKV_Process_Timeout': 'J_emergency_final_pack3',
+    'Fuel_Publish_Combined_Fill': 'J_emergency_final_pack3',
+    'Sensors_Phase_Sync_Should_Cut_Cylinder': 'J_emergency_final_pack3',
+    'Heater_Init': 'J_emergency_final_pack4',
+    'hal_da10_read_shift_byte': 'J_emergency_final_pack4',
+    'Knock_Load_Learning_Value': 'J_small_emergency_extra',
+    'ignition_publish_active_dwell': 'J_small_emergency_extra',
+    'Knock_Get_Retard': 'J_emergency_final_pack6',
+    'Idle_Apply_Fan_Step_Offset': 'J_emergency_final_pack6',
+    'Boost_Init': 'J_emergency_final_pack6',
+    'Diagnostics_Init': 'J_emergency_final_pack7',
+    'sensor_lambda_accumulate_flow': 'J_emergency_final_pack7',
+    'eeprom_store_read_header': 'J_emergency_final_pack8',
+    'Diagnostics_Update_Rpm_Threshold_Lamp': 'J_emergency_final_pack8',
+    'HAL_Powerdown_Enter_Final': 'J_emergency_final_pack9',
+    'hal_da10_publish': 'J_emergency_final_pack9',
+    'Sensor_Read_Knock': 'J_emergency_final_pack9',
+    'HAL_Powerdown_Abort_To_Run': 'J_emergency_final_pack10',
+    'Knock_Get_Learning_Value': 'J_emergency_final_pack10',
+    'apply_q7': 'J_emergency_final_pack10',
+    'Cutoff_Update_Overrev': 'J_emergency_final_pack14',
+    'HAL_Main_Cycle_Complete': 'J_emergency_final_pack14',
+    'sensor_arm_misfire_sync': 'J_emergency_final_pack14',
+    'Idle_Set_Mode_Active': 'J_emergency_final_pack14',
+    'Start_Is_Idle_Override': 'J_emergency_final_pack7',
+    'Sensor_Read_Voltage': 'J_emergency_final_pack7',
+    'Sensors_Get_DPKV_Interval': 'J_emergency_final_pack16',
+    'normalize_knock_phase': 'J_emergency_final_pack16',
+    'Sensor_Read_Air_Temp': 'J_emergency_final_pack16',
+    'boost_rpm_index': 'J_emergency_final_pack17',
+    'Start_Init': 'J_emergency_final_pack17',
+    'eeprom24_begin_read': 'J_emergency_final_pack19',
+    'start_reset_timers': 'J_emergency_final_pack19',
+    'idle_abort_engine_stop': 'J_emergency_final_pack18',
+    'saturating_double': 'J_emergency_final_pack18',
+    'HAL_Compare_Init': 'J_emergency_final_pack18',
+    'stack_guard_check': 'J_emergency_final_pack2',
+    'HAL_ADC_Read': 'J_emergency_final_pack2',
+    'Calibration_Fixed_MAF_Read': 'J_emergency_final_pack2',
+    'Start_Is_Cranking': 'J_emergency_final_pack2',
+    'Calibration_Signed_Q8_Step': 'J_emergency_final_pack11',
+    'Sensors_Map_Firing_Order_Slots': 'J_emergency_final_pack12',
+    'EEPROM24_Read_Byte': 'J_emergency_final_pack12',
+    'Sensors_Update_MAF_Shutdown_Delay': 'J_emergency_final_pack13',
+    'Cutoff_Init': 'J_emergency_final_pack13',
+    'subtract_knock_retard': 'J_emergency_final_pack15',
+    'fuel_apply_injector_correction': 'J_emergency_final_pack15',
+    'reset_decel_cut': 'J_emergency_final_pack20',
+    'Sensors_Take_DPKV_Update': 'J_emergency_final_pack20',
+    'Sensor_Read_Exhaust_Temp': 'J_emergency_final_pack20',
+    'HAL_Boost_PWM_Set': 'J_emergency_final_pack21',
+    'EEPROMStore_Load_All': 'J_emergency_final_pack21',
+    'HAL_DRT_Output_Pulse': 'J_small_emergency_final14',
+    'Gtc_Film_Calculation_Blocked': 'J_small_emergency_final14',
+    'Pump_Init': 'J_small_emergency_final15',
+    'Knock_Reset_Learning': 'J_small_emergency_final15',
+    'HAL_Idle_Stepper_Advance': 'J_small_emergency_final16',
+    'hal_da10_shift_byte': 'J_small_emergency_final16',
+    'Cutoff_Requires_Global_Injector_Cut': 'J_small_emergency_final16',
+    'Calibration_Throttle_Quantize': 'J_small_emergency_final17',
+    'diagnostic_delay_elapsed': 'J_small_emergency_final17',
+    'Calibration_Multiply_U16_Q8': 'J_small_emergency_final18',
+    'olt_tx_queue_empty': 'J_small_emergency_final18',
+    'lambda_limit_alf1': 'J_small_emergency_final19',
+    'boost_knock_level': 'J_small_emergency_final19',
+    'Sensors_Take_Crank_Fuel_Event': 'J_small_emergency_final20',
+    'Lambda_Set_Idle_Context': 'J_small_emergency_final20',
+    'eeprom_store_crc_step': 'J_small_emergency_final21',
+    'Purge_Init': 'J_small_emergency_final21',
+    'lambda_update_alf_limit': 'J_small_emergency_final22',
+    'Fan_Init': 'J_small_emergency_final22',
+    'production_observe_ignition_off': 'J_small_emergency_final23',
+    'start_enter_run': 'J_small_emergency_final23',
+    'Diagnostics_DTC_Code_For_EEPROM_Index': 'J_small_emergency_final24',
+    'Sensors_Get_Firing_Order_Cylinder': 'J_small_emergency_final24',
+    'HAL_Request_Async_Injection': 'J_small_emergency_final25',
+    'HAL_Take_20ms_Tick': 'J_small_emergency_final25',
+    'HAL_Prepare_XRAM_Boot_Handoff': 'J_small_emergency_final25',
+    'ignition_scheduler_initialize': 'J_small_emergency_final26',
+    'openj7_ccu_event_compare_value': 'J_small_emergency_final26',
+    'map_pressure_filter_step': 'J_small_emergency_final27',
+    'HAL_DA10_Set_LowBank_Mask': 'J_small_emergency_final28',
+    'Calibration_Rpm_Quantize_6': 'J_small_emergency_final28',
+    'sensor_sync_from_cam': 'J_small_emergency_final28',
+    'olt_xdata_range_fits': 'J_small_emergency_final29',
+    'HAL_DA10_Set_HighBank_Mask': 'J_small_emergency_final29',
+    'Sensor_Read_AC_Request_Filter_Bit': 'J_small_emergency_final30',
+    'HAL_DA10_Stop_Engine_Outputs': 'J_small_emergency_final30',
+    'Diagnostics_Any_DTC_Active': 'J_small_emergency_final31',
+    'Sensor_Read_Coolant': 'J_small_emergency_final31',
 }
 
 
@@ -87,8 +202,7 @@ def split_functions(text: str, module: str) -> tuple[str, dict[str, str]]:
         if match:
             pending = match[1]
         if pending and re.match(rf"_{re.escape(pending)}:\s*$", line):
-            area = SMALL_HELPER_AREAS.get(
-                pending, f"J_{module}_{len(names):03d}")
+            area = f"J_{module}_{len(names):03d}"
             output.append(f"\t.area {area} (CODE)")
             names.setdefault(area, pending)
             pending = None
@@ -113,42 +227,223 @@ def free_windows(used: set[int]) -> list[list[int]]:
     return out
 
 
+def repair_assignment(sizes: dict[str, int], windows: list[list[int]],
+                      bins: list[list[str]], missing: list[str]) -> bool:
+    capacities = [hi - lo for lo, hi in windows]
+    loads = [sum(sizes[name] for name in bucket) for bucket in bins]
+    original_bins = [bucket.copy() for bucket in bins]
+
+    for name in missing:
+        size = sizes[name]
+        ordered = sorted(range(len(bins)),
+                         key=lambda index: capacities[index] - loads[index],
+                         reverse=True)
+        destination = next((index for index in ordered
+                            if capacities[index] - loads[index] >= size), None)
+        if destination is not None:
+            bins[destination].append(name)
+            loads[destination] += size
+            continue
+
+        repaired = False
+        for source in ordered:
+            extra = size - (capacities[source] - loads[source])
+            victims = sorted((item for item in bins[source]
+                              if sizes[item] >= extra), key=sizes.__getitem__)
+            for victim in victims:
+                victim_size = sizes[victim]
+                target = next((index for index in ordered
+                               if index != source
+                               and capacities[index] - loads[index] >= victim_size),
+                              None)
+                if target is None:
+                    continue
+                bins[source].remove(victim)
+                loads[source] -= victim_size
+                bins[target].append(victim)
+                loads[target] += victim_size
+                bins[source].append(name)
+                loads[source] += size
+                repaired = True
+                break
+            if repaired:
+                break
+        if not repaired:
+            bins[:] = original_bins
+            loads[:] = [sum(sizes[item] for item in bucket)
+                        for bucket in original_bins]
+            return False
+    return True
+
+
 def pack(sizes: dict[str, int], used: set[int],
-         pinned: dict[str, int] | None = None) -> tuple[dict[str, int], list[list[int]]]:
-    used = set(used)
-    placement = dict(pinned or {})
-    for name, address in placement.items():
+         pinned: dict[str, int] | None = None,
+         allow_cluster: bool = True,
+         search_seeds: int = 64) -> tuple[dict[str, int], list[list[int]]]:
+    fixed = dict(pinned or {})
+    fixed_used = set(used)
+    for name, address in fixed.items():
         if name not in sizes:
             raise ValueError(f'Неизвестный закреплённый сегмент: {name}')
         end = address + sizes[name]
         if address < 0 or end > 65536:
             raise ValueError(f'Закреплённый сегмент вне ROM: {name}')
         region = set(range(address, end))
-        if used.intersection(region):
+        if fixed_used.intersection(region):
             raise ValueError(f'Закреплённый сегмент перекрывает данные или код: {name}')
-        used.update(region)
-    windows = free_windows(used)
-    missing = []
-    for name, size in sorted(sizes.items(),
-                             key=lambda pair: (pair[1], pair[0]),
-                             reverse=True):
-        if name in placement:
-            continue
-        fits = [i for i, (lo, hi) in enumerate(windows) if hi - lo >= size]
-        if not fits:
-            missing.append((name, size))
-            continue
-        # Best-fit minimizes leftover space and preserves large ROM windows.
-        # This reduces fragmentation around fixed calibration addresses.
-        index = min(fits, key=lambda i: (windows[i][1] - windows[i][0] - size,
-                                         windows[i][0]))
-        placement[name] = windows[index][0]
-        windows[index][0] += size
-    if missing:
-        report = {'not_placed': missing, 'free_windows': windows,
-                  'free_bytes': sum(hi - lo for lo, hi in windows)}
-        raise ValueError('Код не помещается после разделения по функциям: ' + json.dumps(report))
-    return placement, windows
+        fixed_used.update(region)
+
+    movable = [(name, size) for name, size in sizes.items()
+               if name not in fixed]
+    initial_windows = free_windows(fixed_used)
+    needed = sum(size for _, size in movable)
+    available = sum(hi - lo for lo, hi in initial_windows)
+    if needed > available:
+        raise ValueError(f'CODE requires {needed} bytes, only {available} available '
+                         f'(deficit {needed - available})')
+
+    if allow_cluster:
+        # Сначала пробуем дешёвую прямую раскладку. Большой перебор
+        # кластеров нужен только при неудаче, а не для каждой сборки.
+        try:
+            return pack(sizes, used, fixed, allow_cluster=False, search_seeds=4)
+        except ValueError:
+            pass
+
+    if allow_cluster:
+        # Целочисленная маска заменяет медленный перебор суммы всех областей.
+        cluster_windows = sorted(
+            (window for window in initial_windows
+             if window[1] - window[0] >= 1000),
+            key=lambda window: window[1] - window[0], reverse=True)[:2]
+        for window_start, window_end in cluster_windows:
+            capacity = window_end - window_start
+            forced = []
+            for reserve in (128, 64, 0):
+                for _ in range(8):
+                    forced_size = sum(sizes[name] for name in forced)
+                    remaining_capacity = capacity - forced_size - reserve
+                    if remaining_capacity < 0:
+                        break
+
+                    candidates = [(name, size) for name, size in movable
+                                  if name not in forced]
+                    limit = (1 << (remaining_capacity + 1)) - 1
+                    reachable = [1]
+                    for _, size in candidates:
+                        reachable.append((reachable[-1] |
+                                          (reachable[-1] << size)) & limit)
+
+                    target = reachable[-1].bit_length() - 1
+                    if target < 0:
+                        break
+                    selected = []
+                    current = target
+                    for index in range(len(candidates) - 1, -1, -1):
+                        previous = reachable[index]
+                        if (previous >> current) & 1:
+                            continue
+                        size = candidates[index][1]
+                        if current < size or not ((previous >> (current - size)) & 1):
+                            selected = []
+                            break
+                        selected.append(candidates[index][0])
+                        current -= size
+                    if current:
+                        break
+
+                    cluster = forced + selected
+                    candidate_pins = dict(fixed)
+                    address = window_start
+                    for name in sorted(cluster, key=lambda item: (-sizes[item], item)):
+                        candidate_pins[name] = address
+                        address += sizes[name]
+                    try:
+                        return pack(sizes, used, candidate_pins,
+                                    allow_cluster=False, search_seeds=search_seeds)
+                    except ValueError as error:
+                        try:
+                            report = json.loads(str(error).partition(': ')[2])
+                            missing = [name for name, _ in report['not_placed']
+                                       if name not in forced and name not in fixed]
+                        except (KeyError, json.JSONDecodeError):
+                            break
+                        if not missing:
+                            break
+                        forced.extend(missing)
+
+    attempts = []
+    orderings = []
+    for descending in (True, False):
+        orderings.append(sorted(movable,
+                                key=lambda pair: (pair[1], pair[0]),
+                                reverse=descending))
+    # Перемешивание порядка особенно важно, когда фиксированные данные
+    # разбивают ROM на почти полностью занятые окна разной длины.
+    for seed in range(search_seeds):
+        shuffled = movable.copy()
+        random.Random(seed).shuffle(shuffled)
+        orderings.append(shuffled)
+        for descending in (True, False):
+            orderings.append(sorted(shuffled, key=lambda pair: pair[1],
+                                    reverse=descending))
+        rng = random.Random(seed + 1000)
+        jittered = sorted(movable,
+                          key=lambda pair: pair[1] + rng.randint(-24, 24),
+                          reverse=True)
+        orderings.append(jittered)
+    for ordered in orderings:
+        for policy in ('best', 'first', 'largest'):
+            placement = dict(fixed)
+            windows = [window.copy() for window in initial_windows]
+            bins = [[] for _ in initial_windows]
+            missing = []
+            for name, size in ordered:
+                fits = [i for i, (lo, hi) in enumerate(windows)
+                        if hi - lo >= size]
+                if not fits:
+                    missing.append((name, size))
+                    continue
+                if policy == 'best':
+                    index = min(fits, key=lambda i:
+                                (windows[i][1] - windows[i][0] - size,
+                                 windows[i][0]))
+                elif policy == 'first':
+                    index = min(fits, key=lambda i: windows[i][0])
+                else:
+                    index = max(fits, key=lambda i:
+                                (windows[i][1] - windows[i][0],
+                                 -windows[i][0]))
+                placement[name] = windows[index][0]
+                windows[index][0] += size
+                bins[index].append(name)
+            if not missing:
+                return placement, windows
+            if repair_assignment(sizes, initial_windows, bins,
+                                 [name for name, _ in missing]):
+                placement = dict(fixed)
+                remaining = []
+                valid_assignment = True
+                for (start, end), bucket in zip(initial_windows, bins):
+                    if sum(sizes[name] for name in bucket) > end - start:
+                        valid_assignment = False
+                        break
+                    address = start
+                    for name in bucket:
+                        placement[name] = address
+                        address += sizes[name]
+                    remaining.append([address, end])
+                if valid_assignment:
+                    return placement, remaining
+            attempts.append((missing, windows))
+
+    missing, windows = min(attempts, key=lambda attempt:
+                           (sum(size for _, size in attempt[0]),
+                            len(attempt[0])))
+    report = {'not_placed': missing, 'initial_windows': initial_windows,
+              'free_windows': windows,
+              'free_bytes': sum(hi - lo for lo, hi in windows)}
+    raise ValueError('Код не помещается после разделения по функциям: ' + json.dumps(report))
 
 
 def verify_xram(build: Path, map_text: str, has_bootloader: bool) -> dict:
@@ -162,6 +457,9 @@ def verify_xram(build: Path, map_text: str, has_bootloader: bool) -> dict:
     state = limits['BOOT_STATE']
     boot_start = limits['BOOT_START']
     boot_end = boot_start + limits['BOOT_SIZE']
+    if not (boot_start < boot_end <= rx_start < tx_start < olt_end
+            <= staging < state <= 0x10000):
+        raise ValueError('Окна XRAM должны идти в порядке boot, OLT, staging, state')
     relocated = {}
     for name, start_text, size_text in XDATA_MAP_RE.findall(map_text):
         start, size = int(start_text, 16), int(size_text, 16)
@@ -183,7 +481,7 @@ def verify_xram(build: Path, map_text: str, has_bootloader: bool) -> dict:
             raise ValueError(f'Неверный адрес XRAM-объекта {symbol}, ожидался 0x{expected:04X}')
     return {'segments': relocated, 'olt_rx': [rx_start, tx_start],
             'olt_tx': [tx_start, olt_end],
-            'olt_write_windows': [[staging, rx_start], [olt_end, state]],
+            'olt_write_windows': [[staging, state]],
             'boot_driver': [boot_start, boot_end],
             'boot_state': [state, 0x10000]}
 
@@ -305,6 +603,8 @@ def main() -> None:
         if start < 0 or end <= start or end > 0x10000:
             raise ValueError(f'Reserved ROM range is outside ROM: {raw_range}')
         reserved_bytes.update(range(start, end))
+    # CTP может пересчитать служебный хвост при сохранении; код туда не кладём.
+    reserved_bytes.update(range(0xFFFA, 0x10000))
     if reserved_bytes.intersection(used):
         raise ValueError('Reserved ROM range overlaps fixed calibration data')
     used.update(reserved_bytes)

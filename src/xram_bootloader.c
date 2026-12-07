@@ -7,6 +7,7 @@
 
 __sfr __at (0x98) XRAM_S0CON;
 __sfr __at (0x99) XRAM_S0BUF;
+__sbit __at (0xAC) XRAM_ES0;
 
 #define XRAM_BOOT_WRITE_MAX_COUNT 96u
 #define XRAM_BOOT_RX_TIMEOUT_TICKS 16667u
@@ -35,31 +36,6 @@ enum {
     BOOT_IMAGE_SIZE_LOW = 12u
 };
 
-static void xram_clear_stage(void) __naked
-{
-    __asm
-        clr  0xAF
-        anl  0xD0,#0xE7
-        mov  dptr,#OPENJ7_XRAM_BOOT_START
-        mov  r6,#>OPENJ7_XRAM_BOOT_SIZE
-001$:
-        mov  r7,#0
-002$:
-        clr  a
-        movx @dptr,a
-        inc  dptr
-        djnz r7,002$
-        djnz r6,001$
-        mov  r7,#<OPENJ7_XRAM_BOOT_SIZE
-003$:
-        clr  a
-        movx @dptr,a
-        inc  dptr
-        djnz r7,003$
-        ret
-    __endasm;
-}
-
 static void xram_reset_parser(void)
 {
     uint8_t count = (uint8_t)(BOOT_RX_WRITE_VALID - BOOT_RX_STATE + 1u);
@@ -80,8 +56,12 @@ void XramBootloader_Init(void)
 
 void XramBootloader_Arm(void)
 {
+    /* UART обслуживается опросом, поэтому его прерывание отключается. */
+    XRAM_ES0 = 0u;
+    XRAM_S0CON &= (uint8_t)~XRAM_BOOT_RI;
     HAL_DA10_Stop_Engine_Outputs();
-    xram_clear_stage();
+    HAL_DA10_Apply_Engine_Stop_Output_State();
+    HAL_Boost_PWM_Set(0u, 0u);
     xram_reset_parser();
     XRAM_BOOT_STATE[BOOT_IMAGE_SIZE_HIGH] = 0u;
     XRAM_BOOT_STATE[BOOT_IMAGE_SIZE_LOW] = 0u;
@@ -115,6 +95,18 @@ static void xram_clear_partial_write(void)
         *memory = 0u;
         ++memory;
         --count;
+    }
+}
+
+static void xram_abort_receiver(void)
+{
+    if (XRAM_BOOT_STATE[BOOT_RX_WRITE_VALID] != 0u) {
+        xram_clear_partial_write();
+    }
+    xram_reset_parser();
+    xram_receiver_active = 0u;
+    HAL_Watchdog_Request_Clean_Reset();
+    for (;;) {
     }
 }
 
@@ -203,20 +195,29 @@ static void xram_finish_frame(uint8_t checksum_valid)
             XRAM_BOOT_STATE[BOOT_IMAGE_SIZE_LOW] = (uint8_t)size;
             HAL_Watchdog_Feed();
         } else {
-            xram_clear_partial_write();
             (void)xram_send_reply(OLT_STATUS_BOOTLOADER_REJECTED);
+            xram_abort_receiver();
         }
         xram_reset_parser();
         return;
     }
 
     if (checksum_valid != 0u
-            && xram_image_size() == OPENJ7_XRAM_BOOT_SIZE) {
+            && xram_image_size() == OPENJ7_XRAM_BOOT_SIZE
+            && OLT_XRAM_Image_CRC_Valid() != 0u) {
         if (xram_send_reply(OLT_STATUS_BOOTLOADER_STARTED) != 0u) {
+            HAL_Prepare_XRAM_Boot_Handoff();
+            HAL_Watchdog_Feed();
             xram_jump_to_image();
         }
     } else {
+        if (xram_image_size() == OPENJ7_XRAM_BOOT_SIZE) {
+            XRAM_BOOT_STATE[BOOT_IMAGE_SIZE_HIGH] = 0u;
+            XRAM_BOOT_STATE[BOOT_IMAGE_SIZE_LOW] = 0u;
+            HAL_Watchdog_Feed();
+        }
         (void)xram_send_reply(OLT_STATUS_BOOTLOADER_REJECTED);
+        xram_abort_receiver();
     }
     xram_reset_parser();
 }
@@ -251,20 +252,20 @@ static void xram_receive_byte(uint8_t byte)
         if (byte == 0x10u) {
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 2u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 2u:
         if (byte == 0xF1u) {
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 3u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 3u:
         if (long_frame != 0u) {
             if (byte < 6u || byte > 101u) {
-                xram_reset_parser();
+                xram_abort_receiver();
             } else {
                 XRAM_BOOT_STATE[BOOT_RX_LENGTH] = byte;
                 XRAM_BOOT_STATE[BOOT_RX_STATE] = 4u;
@@ -272,14 +273,14 @@ static void xram_receive_byte(uint8_t byte)
         } else if (byte == 0x30u) {
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 11u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 4u:
         if (byte == OLT_SERVICE_RAM_WRITE) {
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 5u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 5u:
@@ -287,7 +288,7 @@ static void xram_receive_byte(uint8_t byte)
             XRAM_BOOT_STATE[BOOT_RX_CAPTURE] = byte;
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 6u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 6u:
@@ -315,7 +316,7 @@ static void xram_receive_byte(uint8_t byte)
             XRAM_BOOT_STATE[BOOT_RX_WRITE_VALID] = 1u;
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 9u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 9u:
@@ -339,7 +340,7 @@ static void xram_receive_byte(uint8_t byte)
         if (byte == 0x71u) {
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 12u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 12u:
@@ -347,7 +348,7 @@ static void xram_receive_byte(uint8_t byte)
             XRAM_BOOT_STATE[BOOT_RX_CAPTURE] = byte;
             XRAM_BOOT_STATE[BOOT_RX_STATE] = 13u;
         } else {
-            xram_reset_parser();
+            xram_abort_receiver();
         }
         break;
     case 13u:
@@ -355,7 +356,7 @@ static void xram_receive_byte(uint8_t byte)
             ? 1u : 0u);
         break;
     default:
-        xram_reset_parser();
+        xram_abort_receiver();
         break;
     }
 }
@@ -377,11 +378,8 @@ void XramBootloader_Poll(void)
             && (uint16_t)(HAL_Timer2_Get() - xram_last_rx_timer)
                 >= XRAM_BOOT_RX_TIMEOUT_TICKS) {
         /* 100 мс по номинальному тику Timer 2; проверить cadence OpenOLT. */
-        if (XRAM_BOOT_STATE[BOOT_RX_WRITE_VALID] != 0u) {
-            xram_clear_partial_write();
-        }
         (void)xram_send_reply(OLT_STATUS_BOOTLOADER_REJECTED);
-        xram_reset_parser();
+        xram_abort_receiver();
     }
 }
 #else

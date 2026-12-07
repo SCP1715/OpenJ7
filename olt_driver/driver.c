@@ -1,14 +1,8 @@
 #include "common.h"
 #include "xram_layout.h"
 
-/* Маркер в хвосте образа не даёт прошивке запустить неполный драйвер. */
-__code __at (OPENJ7_XRAM_BOOT_MARKER_ADDRESS) const uint8_t
-    OltDriver_Image_Marker[2] = {
-        OPENJ7_XRAM_BOOT_MARKER_FIRST,
-        OPENJ7_XRAM_BOOT_MARKER_SECOND
-    };
-
-/* При SWAP=1 MOVX обращается к Flash. Данные библиотеки живут в IDATA. */
+/* CRC в хвосте защищает весь образ; при SWAP=1 MOVX обращается к Flash.
+ * Рабочие данные и стек standalone-драйвера остаются в IDATA. */
 #undef OPENJ7_XDATA
 #define OPENJ7_XDATA __idata
 #include "flash_m29f200.h"
@@ -22,19 +16,27 @@ __code __at (OPENJ7_XRAM_BOOT_MARKER_ADDRESS) const uint8_t
 #define BAD_CRC 0x80u
 #define BAD_DEVICE 0x81u
 #define BAD_MODE 0x82u
+#define BAD_IMAGE_CRC 0x83u
+#define BAD_IMAGE_RANGE 0x84u
+#define BOARD_FLASH_START 0x08000UL
 #define BOARD_FLASH_LIMIT 0x20000UL
+#define REQUIRED_ERASED_BLOCKS 0x03u
 
 __sfr __at (0x98) S0CON;
 __sfr __at (0x99) S0BUF;
+__sfr __at (0x86) DRIVER_WDTREL;
 __sfr __at (0xB2) SYSCON1;
 __sfr __at (0xFA) P6;
 __sbit __at (0x98) RI0;
 __sbit __at (0x99) TI0;
 __sbit __at (0x9C) REN0;
+__sbit __at (0xAE) DRIVER_WDT;
+__sbit __at (0xBE) DRIVER_SWDT;
 
 static __data uint8_t saved_bank;
+static __data uint8_t erased_required_blocks;
 static __data uint16_t checksum;
-static __idata M29F200_Bus flash;
+static __data uint16_t flash_offset;
 static __idata uint8_t request[5u + MAX_PAYLOAD];
 
 void OltDriver_Run(void);
@@ -95,6 +97,26 @@ static void send_byte(uint8_t value)
     wait_for_uart(2u);
 }
 
+static uint8_t flash_read(void)
+{
+    volatile uint8_t delay = 192u;
+
+    while (--delay != 0u) {
+    }
+    return *(volatile __xdata uint8_t *)flash_offset;
+}
+
+static void flash_command(uint8_t value)
+{
+    *(volatile __xdata uint8_t *)0xAAAu = value;
+}
+
+static void flash_unlock(void)
+{
+    flash_command(0xAAu);
+    *(volatile __xdata uint8_t *)0x555u = 0x55u;
+}
+
 static uint16_t crc_update(uint16_t crc, uint8_t byte)
 {
     uint8_t bit = 8u;
@@ -103,6 +125,32 @@ static uint16_t crc_update(uint16_t crc, uint8_t byte)
         crc = (crc & 0x8000u) != 0u
             ? (uint16_t)((crc << 1) ^ 0x1021u) : (uint16_t)(crc << 1);
     } while (--bit != 0u);
+    return crc;
+}
+
+static void watchdog_feed(void)
+{
+    DRIVER_WDTREL = 0x80u;
+    DRIVER_WDT = 1u;
+    DRIVER_SWDT = 1u;
+}
+
+static uint16_t flash_image_crc(void)
+{
+    uint8_t bank;
+    uint16_t crc = 0xFFFFu;
+
+    /* Два 16-битных обхода покрывают те же 96 КиБ без long-адресации. */
+    flash_offset = 0x8000u;
+    for (bank = 0u; bank < 2u; ++bank) {
+        select_bank(bank);
+        do {
+            crc = crc_update(crc, flash_read());
+            if (((uint8_t)flash_offset & 0x1Fu) == 0x1Fu) {
+                watchdog_feed();
+            }
+        } while (++flash_offset != 0u);
+    }
     return crc;
 }
 
@@ -129,76 +177,128 @@ static void reply(uint8_t command, uint8_t status)
     REN0 = 1;
 }
 
-static uint8_t flash_read(uint32_t address)
+/* Единственная плата использует байтовую шину и блоки 3/4. Команды
+ * идут в bank 0, опрос и проверка — в банк адресуемого блока. */
+static uint8_t flash_wait(uint8_t expected, uint8_t erase, uint16_t limit)
 {
-    uint8_t bank = (uint8_t)(address >> 16);
-    uint16_t offset = (uint16_t)address;
-    volatile uint8_t delay = 192u;
+    uint8_t first;
+    uint8_t second;
 
-    select_bank(bank);
-    /* Ограничение в 65535 опросов должно покрывать длительное стирание. */
-    while (--delay != 0u) {
-    }
-    /* Autoselect использует слово 1, в режиме x8 это адрес байта 2. */
-    if (bank == 0u && offset == 1u) {
-        offset = 2u;
-    }
-    return *(volatile __xdata uint8_t *)offset;
-}
-
-static void flash_write(uint32_t address, uint8_t value)
-{
-    uint8_t bank = (uint8_t)(address >> 16);
-    uint16_t offset = (uint16_t)address;
-
-    select_bank(bank);
-    /* Транслируем адреса команд библиотеки в byte-mode адреса микросхемы. */
-    if (bank == 0u) {
-        if (offset == 0x555u) {
-            offset = 0xAAAu;
-        } else if (offset == 0x2AAu) {
-            offset = 0x555u;
+    do {
+        watchdog_feed();
+        first = flash_read();
+        second = flash_read();
+        if (erase && !(second & 0x08u)) {
+            continue;
         }
-    }
-    *(volatile __xdata uint8_t *)offset = value;
+        if (second & 0x20u) {
+            /* DQ5 требует именно двух свежих чтений DQ6. */
+            first = flash_read();
+            second = flash_read();
+            if ((first ^ second) & 0x40u) {
+                break;
+            }
+        } else if ((first ^ second) & 0x40u) {
+            continue;
+        }
+        if ((second & 0x80u) == expected) {
+            return M29F200_OK;
+        }
+        break;
+    } while (--limit);
+    return !limit ? M29F200_TIMEOUT
+        : erase ? M29F200_ERASE_ERROR : M29F200_PROGRAM_ERROR;
 }
 
-static uint8_t handle_request(uint8_t command, uint8_t count, uint32_t address)
+static uint8_t flash_operation(uint8_t bank, uint8_t value, uint8_t erase)
+{
+    uint8_t result;
+
+    select_bank(0u);
+    flash_command(0xF0u);
+    flash_unlock();
+    if (erase) {
+        flash_command(0x80u);
+        flash_unlock();
+    } else {
+        flash_command(0xA0u);
+    }
+    select_bank(bank);
+    *(volatile __xdata uint8_t *)flash_offset = erase ? 0x30u : value;
+    result = flash_wait(erase ? 0x80u : value & 0x80u, erase,
+        erase ? 0xFFFFu : 1024u);
+    if (result == M29F200_OK && flash_read() != (erase ? 0xFFu : value)) {
+        result = M29F200_VERIFY_ERROR;
+    }
+    select_bank(0u);
+    flash_command(0xF0u);
+    return result;
+}
+
+static uint8_t handle_request(uint8_t command, uint8_t count)
 {
     uint8_t result;
     uint8_t index;
+    uint8_t bank = request[1];
+    uint8_t block_mask = bank ? 2u : 1u;
 
-    if (command == ERASE_CMD && count == 0u) {
-        if (address == 0x08000UL || address == 0x10000UL) {
-            return (uint8_t)M29F200_Erase_Block(&flash,
-                address == 0x08000UL ? 3u : 4u, 0xFFFFu);
+    flash_offset = ((uint16_t)request[2] << 8) | request[3];
+    if (command == ERASE_CMD && !count) {
+        if ((bank == 0u && flash_offset == 0x8000u)
+                || (bank == 1u && !flash_offset)) {
+            result = flash_operation(bank, 0u, 1u);
+            if (!result) {
+                erased_required_blocks |= block_mask;
+            }
+            return result;
         }
         return M29F200_INVALID_ARGUMENT;
     }
-    /* Адрес пришёл в трёх байтах, поэтому сложение с count не переполняется. */
-    if (command != PROGRAM_CMD || count == 0u
-            || address + count > BOARD_FLASH_LIMIT) {
+    if (command != PROGRAM_CMD || !count || bank > 1u
+            || (!bank && flash_offset < 0x8000u)
+            || (bank == 1u && flash_offset > (uint16_t)(0u - count))
+            || !(erased_required_blocks & block_mask)) {
         return M29F200_INVALID_ARGUMENT;
     }
     for (index = 0u; index < count; ++index) {
-        result = (uint8_t)M29F200_Program_Byte(&flash, address++,
-            request[5u + index], 1024u);
-        if (result != M29F200_OK) {
+        /* Кадр может пересечь границу банков; оба блока должны быть стёрты. */
+        if (!(erased_required_blocks & (bank ? 2u : 1u))) {
+            return M29F200_INVALID_ARGUMENT;
+        }
+        result = flash_operation(bank, request[5u + index], 0u);
+        if (result) {
             return result;
+        }
+        if (++flash_offset == 0u) {
+            ++bank;
         }
     }
     return M29F200_OK;
 }
 
+static uint8_t finish_request(uint8_t count)
+{
+    uint16_t expected_crc;
+
+    if (count != 2u || (request[1] | request[2] | request[3]) != 0u) {
+        return M29F200_INVALID_ARGUMENT;
+    }
+    if (erased_required_blocks != REQUIRED_ERASED_BLOCKS) {
+        return BAD_IMAGE_RANGE;
+    }
+    expected_crc = ((uint16_t)request[5] << 8) | request[6];
+    return flash_image_crc() == expected_crc ? M29F200_OK : BAD_IMAGE_CRC;
+}
+
 void OltDriver_Run(void)
 {
     uint16_t received_checksum;
-    uint32_t address;
     uint8_t command;
     uint8_t count;
     uint8_t result;
 
     saved_bank = P6 & 1u;
+    erased_required_blocks = 0u;
     RI0 = 0;
     if ((SYSCON1 & 0x03u) == 0x03u) {
         /* PRGEN0 разрешает штатный Programming Mode. SWAP уже установлен. */
@@ -213,8 +313,15 @@ void OltDriver_Run(void)
         reply(0u, BAD_MODE);
         wait_for_reset();
     }
-    result = (uint8_t)M29F200_Read_ID(&flash, &request[0], &request[1]);
-    if (result != M29F200_OK || request[0] != 0x01u || request[1] != 0x57u) {
+    select_bank(0u);
+    flash_unlock();
+    flash_command(0x90u);
+    flash_offset = 0u;
+    request[0] = flash_read();
+    flash_offset = 2u;
+    request[1] = flash_read();
+    flash_command(0xF0u);
+    if (request[0] != 0x01u || request[1] != 0x57u) {
         reply(0u, BAD_DEVICE);
         wait_for_reset();
     }
@@ -239,22 +346,22 @@ void OltDriver_Run(void)
             reply(command, BAD_CRC);
             continue;
         }
-        address = ((uint32_t)request[1] << 16)
-            | ((uint16_t)request[2] << 8) | request[3];
-        if (command == FINISH_CMD && count == 0u && address == 0u) {
-            reply(command, M29F200_OK);
-            wait_for_reset();
+        if (command == FINISH_CMD) {
+            result = finish_request(count);
+            reply(command, result);
+            if (result == M29F200_OK) {
+                wait_for_reset();
+            }
+            continue;
         }
         if ((SYSCON1 & 0x06u) != 0x06u) {
             reply(command, BAD_MODE);
             wait_for_reset();
         }
-        result = handle_request(command, count, address);
+        result = handle_request(command, count);
         reply(command, result);
         if (result >= M29F200_TIMEOUT && result <= M29F200_VERIFY_ERROR) {
             wait_for_reset();
         }
     }
 }
-
-#include "flash_m29f200_bound.inc"

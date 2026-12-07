@@ -596,7 +596,6 @@ static uint8_t fuel_saturate_u8(uint16_t value)
     return value > 0xFFu ? 0xFFu : (uint8_t)value;
 }
 
-
 static uint8_t apply_fuel_film(uint8_t request, uint8_t temperature_index)
 {
     uint8_t deposit_coefficient;
@@ -639,14 +638,7 @@ static uint8_t apply_fuel_film(uint8_t request, uint8_t temperature_index)
     return fuel_saturate_u8(result);
 }
 
-static uint16_t fuel_apply_static_injector_scale(uint16_t request)
-{
-    uint16_t coefficient = (uint16_t)(
-        (uint16_t)Calibration_Injector_Static_Coefficient_Bytes[0]
-        + ((uint16_t)Calibration_Injector_Static_Coefficient_Bytes[1] << 8));
-
-    return (uint16_t)(((uint32_t)request * coefficient) >> 16);
-}
+static uint16_t fuel_apply_static_injector_scale(uint16_t request);
 
 static uint16_t fuel_apply_injector_correction(uint16_t request,
     uint8_t factor)
@@ -784,6 +776,9 @@ static uint8_t calculate_injector_pulse(void)
     if (injector_inputs.injector_disabled != 0u) {
         inj_calc_value = 0u;
     }
+    if (inj_calc_value > 0xBFFFu) {
+        inj_calc_value = 0xBFFFu;
+    }
 
     g_injector_final_value = inj_calc_value;
     if (inj_calc_value == 0u) {
@@ -826,6 +821,9 @@ static uint16_t fuel_calculate_async_injection_ticks(void)
 
     scaled_request = (uint16_t)(fuel_apply_static_injector_scale(
         scaled_request) + fuel_voltage_addition);
+    if (scaled_request > 0xBFFFu) {
+        scaled_request = 0xBFFFu;
+    }
 
     /* ASM computes floor(16*P/12), then keeps the low 16 bits. */
     return (uint16_t)(scaled_request + scaled_request / 3u);
@@ -964,6 +962,7 @@ void Fuel_Calculate(void)
     uint16_t combined;
     uint16_t pressure_dynamic_addition;
     uint16_t throttle_dynamic_addition;
+    uint16_t dynamic_additions;
     uint16_t previous_fill;
     uint16_t crank_interval;
     uint16_t derived;
@@ -1225,11 +1224,22 @@ void Fuel_Calculate(void)
             fuel_inputs.rpm_runtime32, pressure_coordinate,
             (uint8_t)(fuel_inputs.options_5f02 & 0x01u));
     throttle_dynamic_addition = g_gtc_throttle_enrichment;
-    g_fuel_hsp_additional_raw = (uint16_t)(pressure_dynamic_addition
-        + throttle_dynamic_addition);
-    combined = (uint16_t)(combined + pressure_dynamic_addition);
-    combined = (uint16_t)(combined + throttle_dynamic_addition);
-    combined = (uint16_t)(combined + g_gtc_idle_exit_addition);
+    dynamic_additions = pressure_dynamic_addition
+        + throttle_dynamic_addition;
+    if (dynamic_additions < pressure_dynamic_addition) {
+        dynamic_additions = 0xFFFFu;
+    }
+    g_fuel_hsp_additional_raw = dynamic_additions;
+    pressure_dynamic_addition = dynamic_additions;
+    dynamic_additions += g_gtc_idle_exit_addition;
+    if (dynamic_additions < pressure_dynamic_addition) {
+        dynamic_additions = 0xFFFFu;
+    }
+    throttle_dynamic_addition = combined;
+    combined += dynamic_additions;
+    if (combined < throttle_dynamic_addition) {
+        combined = 0xFFFFu;
+    }
     Fuel_Publish_Combined_Fill(combined);
 #if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     g_fuel_throttle_factor = throttle_factor;
@@ -1283,9 +1293,9 @@ void Fuel_Calculate(void)
         /* MOD08 таблица заменяет базовый byte до injector scaling.
          * TODO: Stage 4 — соединить оставшиеся start-corrections/пару байт.
          */
-        g_fuel_output_byte = (uint8_t)(((uint16_t)start_request
+        g_fuel_output_byte = fuel_saturate_u8((uint16_t)(((uint16_t)start_request
             * Calibration_Scalar_J7_107_nachalnoe_znachenie_korrektsii_vremeni_vpryska[0]
-            + 0x40u) >> 7);
+            + 0x40u) >> 7));
     } else {
         g_fuel_output_byte = Lambda_Apply_Fuel_Correction(
             g_fuel_output_byte);
@@ -1395,3 +1405,68 @@ void Fuel_Publish_Combined_Fill(uint16_t value)
     HAL_Interrupts_Restore(previous_ea);
 #endif
 }
+
+#if defined(__SDCC_STACK_AUTO)
+static uint16_t fuel_apply_static_injector_scale(uint16_t request) __naked
+{
+    (void)request;
+    /* Старшее слово 16×16. Два переноса из младшего слова
+     * входят в результат до сложения со старшим произведением. */
+    __asm
+        mov r2,dpl
+        mov r3,dph
+        mov dptr,#_Calibration_Injector_Static_Coefficient_Bytes
+        clr a
+        movc a,@a+dptr
+        mov r4,a
+        mov a,#1
+        movc a,@a+dptr
+        mov r5,a
+
+        mov a,r2
+        mov b,r4
+        mul ab
+        mov r6,b
+
+        mov a,r2
+        mov b,r5
+        mul ab
+        add a,r6
+        mov r6,a
+        mov a,b
+        addc a,#0
+        mov r7,a
+
+        mov a,r3
+        mov b,r4
+        mul ab
+        add a,r6
+        mov a,b
+        addc a,r7
+        mov r7,a
+        clr a
+        rlc a
+        mov r6,a
+
+        mov a,r3
+        mov b,r5
+        mul ab
+        add a,r7
+        mov dpl,a
+        mov a,b
+        addc a,r6
+        mov dph,a
+        ret
+    __endasm;
+}
+#else
+static uint16_t fuel_apply_static_injector_scale(uint16_t request)
+{
+    uint16_t coefficient = (uint16_t)(
+        (uint16_t)Calibration_Injector_Static_Coefficient_Bytes[0]
+        + ((uint16_t)Calibration_Injector_Static_Coefficient_Bytes[1] << 8));
+
+    return (uint16_t)(((uint32_t)request * coefficient) >> 16);
+}
+
+#endif

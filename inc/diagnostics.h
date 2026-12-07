@@ -14,6 +14,7 @@ typedef struct {
 #define OPENJ7_DTC_STATUS_INACTIVE 0u
 #define OPENJ7_DTC_STATUS_ACTIVE 1u
 #define OPENJ7_DTC_STATUS_STORED 2u
+#define OPENJ7_DTC_SLOT_MAP 0u
 #define OPENJ7_DTC_SLOT_COOLANT 3u
 #define OPENJ7_DTC_CAM_SENSOR 0x0340u
 #define OPENJ7_DTC_MAP_SENSOR 0x0105u
@@ -114,15 +115,19 @@ void DTC_Load_From_EEPROM(void);
 #endif
 uint8_t DTC_Save_To_EEPROM(void);
 void Diagnostics_Clear_All_DTCs(void);
+void Diagnostics_Restore_Saved_DTC(uint8_t index, uint8_t status);
+#if defined(OPENJ7_ENABLE_TEST_API)
 uint16_t Diagnostics_DTC_Code_For_EEPROM_Index(uint8_t index);
 void Diagnostics_Load_EEPROM_DTC(uint8_t index, uint8_t status,
     uint8_t age);
+#endif
 uint8_t Diagnostics_Is_DTC_Active(uint16_t code);
 uint8_t Diagnostics_Any_DTC_Active(void);
 #if defined(OPENJ7_TEST_DTC_MASK)
 void Diagnostics_Test_Set_DTC_Mask(uint8_t byte_index, uint8_t value);
 void Diagnostics_Test_Set_Lambda_Diagnostic_State(uint8_t state);
 void Diagnostics_Test_Set_Map_Monitor_Enabled(uint8_t enabled);
+void Diagnostics_Test_Process_Crank_Interval(void);
 uint8_t Diagnostics_Test_DTC_Mask_Enabled(uint8_t position);
 #endif
 uint8_t Diagnostics_Update_Rpm_Threshold_Lamp(uint8_t rpm_index,

@@ -9,8 +9,10 @@ uint8_t HAL_Interrupts_Save(void);
 void HAL_Interrupts_Restore(uint8_t state);
 void HAL_Crank_Signal_Lost(void);
 void HAL_Crank_Signal_Restored(void);
+void HAL_Prepare_XRAM_Boot_Handoff(void);
 uint16_t HAL_ADC_Read(uint8_t channel);
 uint16_t HAL_ADC_Read_Request(uint8_t request);
+extern OPENJ7_BIT volatile g_hal_adc_busy;
 #if defined(OPENJ7_GENERIC_PIN_API)
 void HAL_Set_Pin(uint8_t port, uint8_t pin, uint8_t state);
 #endif

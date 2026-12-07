@@ -12,7 +12,6 @@
 #define LAMBDA_MEASURED_MINIMUM 0x0Au
 #define LAMBDA_MEASURED_MAXIMUM 0xEFu
 #define LAMBDA_STEP_MAXIMUM 4u
-#define LAMBDA_CORRECTION_LIMIT 100
 #define LAMBDA_MINIMUM_ALF1 (0x80u - LAMBDA_CORRECTION_LIMIT)
 #define LAMBDA_20MS_TICKS_PER_SECOND 50u
 
@@ -20,7 +19,7 @@ OPENJ7_XDATA uint8_t g_lambda_target_raw;
 OPENJ7_XDATA uint8_t g_lambda_measured_raw;
 OPENJ7_XDATA int8_t g_lambda_correction;
 OPENJ7_XDATA int8_t g_lambda_learning_table[256];
-OPENJ7_XDATA uint8_t g_lambda_learning_dirty;
+OPENJ7_BIT g_lambda_learning_dirty;
 OPENJ7_BIT g_lambda_nb_learning_state_ready;
 
 static OPENJ7_XDATA uint8_t lambda_rpm_q4;
@@ -57,7 +56,7 @@ static OPENJ7_XDATA uint8_t lambda_uptime_seconds;
 static uint8_t lambda_uptime_20ms_ticks;
 static OPENJ7_BIT lambda_resume_pending;
 static OPENJ7_BIT lambda_decel_resume_pending;
-static uint8_t lambda_centered_once;
+static OPENJ7_XDATA uint8_t lambda_centered_once;
 static OPENJ7_BIT lambda_stability_initialized;
 static OPENJ7_BIT lambda_centering_pending;
 
@@ -127,6 +126,7 @@ void Lambda_Notify_20ms_Tick(uint8_t heater_active)
      * code_AFFC, где увеличивается F834 и сравнивается с картой 219.
      * Поэтому один шаг F834 — именно тик 20 мс, а не событие ДПКВ.
      */
+
     /* code_B027 вызывается из RESET_0 при выходе из отсечки. Ставим
      * pending по состоянию ПХХ на том же 20-мс событии и обновляем F835
      * на первом проходе после снятия отсечки, а не на произвольном ДПКВ.
@@ -176,12 +176,16 @@ static uint8_t lambda_update_stability(uint8_t rpm_q4, uint8_t load_q4)
     uint8_t rpm = (uint8_t)(rpm_q4 >> 4);
     uint8_t load = (uint8_t)(load_q4 >> 4);
     uint8_t tolerance = Calibration_Scalar_J7_285_dopusk_na_statsionarnost_dlya_obucheniya[0];
-    uint8_t rpm_delta = rpm >= lambda_last_stable_rpm
-        ? (uint8_t)(rpm - lambda_last_stable_rpm)
-        : (uint8_t)(lambda_last_stable_rpm - rpm);
-    uint8_t load_delta = load >= lambda_last_stable_load
-        ? (uint8_t)(load - lambda_last_stable_load)
-        : (uint8_t)(lambda_last_stable_load - load);
+    /* Обе координаты — тетрады 0..15, signed-разность помещается в байт. */
+    uint8_t rpm_delta = (uint8_t)(rpm - lambda_last_stable_rpm);
+    uint8_t load_delta = (uint8_t)(load - lambda_last_stable_load);
+
+    if ((int8_t)rpm_delta < 0) {
+        rpm_delta = (uint8_t)(0u - rpm_delta);
+    }
+    if ((int8_t)load_delta < 0) {
+        load_delta = (uint8_t)(0u - load_delta);
+    }
 
     if (lambda_stability_initialized == 0u) {
         lambda_stability_initialized = 1u;
@@ -200,13 +204,18 @@ static uint8_t lambda_update_stability(uint8_t rpm_q4, uint8_t load_q4)
     return rpm_delta > load_delta ? rpm_delta : load_delta;
 }
 
+#if Map_J7_103_pamyat_obucheniya_tolko_j7olt_COUNT != 256
+#error Lambda learning requires exactly 256 cells
+#endif
+
 void Lambda_Reset_Learning(void)
 {
-    uint16_t cell;
+    uint8_t cell = 0u;
 
-    for (cell = 0u; cell < Map_J7_103_pamyat_obucheniya_tolko_j7olt_COUNT;
-            ++cell) {
-        int16_t initial = (int8_t)Calibration_Read_U8(
+    /* Ячейки содержат signed-байт; полный обход 256 элементов
+     * завершается переполнением индекса, без 16-битного счётчика. */
+    do {
+        int8_t initial = (int8_t)Calibration_Read_U8(
             Map_J7_103_pamyat_obucheniya_tolko_j7olt, (uint8_t)cell);
 
         if (initial > LAMBDA_CORRECTION_LIMIT) {
@@ -215,34 +224,16 @@ void Lambda_Reset_Learning(void)
             initial = -LAMBDA_CORRECTION_LIMIT;
         }
         g_lambda_learning_table[cell] = (int8_t)initial;
-    }
+    } while (++cell != 0u);
     g_lambda_learning_dirty = 0u;
 }
 
+#if defined(OPENJ7_ENABLE_TEST_API)
 uint8_t Lambda_Save_Learning(void)
 {
-    uint16_t cell;
-
-    if (g_lambda_learning_dirty == 0u
-            && g_dtc_eeprom_dirty == 0u) {
-        return 1u;
-    }
-
-    for (cell = 0u; cell < Map_J7_103_pamyat_obucheniya_tolko_j7olt_COUNT;
-            ++cell) {
-        int16_t value = g_lambda_learning_table[cell];
-
-        if (value > LAMBDA_CORRECTION_LIMIT) {
-            value = LAMBDA_CORRECTION_LIMIT;
-        } else if (value < -LAMBDA_CORRECTION_LIMIT) {
-            value = -LAMBDA_CORRECTION_LIMIT;
-        }
-        g_lambda_learning_table[cell] = (int8_t)value;
-    }
-
-    /* dirty очищается общей транзакцией лишь после ACK polling и read-back. */
-    return EEPROMStore_Commit_All();
+    return EEPROMStore_Commit_If_Dirty();
 }
+#endif
 
 void Lambda_Init(void)
 {
@@ -359,6 +350,12 @@ void Lambda_Calculate(void)
         }
     }
 
+    /* Эти задержки считает вызов автомата, как WBL_LEARN в ASM; их единица
+     * — вызов, а не физическое время. Частоту естественного caller нужно
+     * определять отдельно, она не подтверждена исходной спецификацией. */
+    if (lambda_transition_delay != 0u) {
+        --lambda_transition_delay;
+    }
     if (lambda_extra_fuel_delay != 0u) {
         --lambda_extra_fuel_delay;
     }
@@ -401,11 +398,7 @@ void Lambda_Calculate(void)
     if (coolant_temperature
             < Calibration_Scalar_J7_277_temperatura_vklyucheniya_regulirovaniya[0]
             || coolant_temperature
-                >= Calibration_Scalar_J7_278_porog_temperatury_dlya_otklyucheniya_regulirovaniya[0]
-            || lambda_after_cut_delay != 0u
-            || lambda_extra_fuel_delay != 0u
-            || lambda_regulation_delay != 0u
-            || lambda_cycle_delay != 0u) {
+                >= Calibration_Scalar_J7_278_porog_temperatury_dlya_otklyucheniya_regulirovaniya[0]) {
         goto open_loop;
     }
 
@@ -416,6 +409,15 @@ void Lambda_Calculate(void)
         : Calibration_Scalar_J7_380_vremya_progreva_pri_vysokoy_temperature[0];
     if (lambda_uptime_seconds < warmup_seconds) {
         goto open_loop;
+    }
+
+    /* Пауза регулирования сохраняет поправку; выход из контура выше
+     * сбрасывает её к нейтрали через open_loop. */
+    if (lambda_after_cut_delay != 0u
+            || lambda_extra_fuel_delay != 0u
+            || lambda_regulation_delay != 0u
+            || lambda_cycle_delay != 0u) {
+        return;
     }
 
     if (g_fuel_cut_active != 0u || Start_Is_Active() != 0u) {
@@ -518,9 +520,12 @@ void Lambda_Calculate(void)
     g_lambda_target_raw = target;
 
     if (Sensors_CTP_Wideband_Lambda_Enabled() == 0u) {
-        /* Шаг УДК всегда проходит зону нечувствительности. При 255
-         * величина 256, как прежде, превращается в нулевой байтовый шаг. */
-        step = (uint8_t)(Calibration_Scalar_J7_296_porog_nechuvstvitelnosti[0] + 1u);
+        /* Значение 255 не должно оборачиваться в нулевой шаг. Сатурация
+         * сохраняет смысл: результат всё равно ограничивается step_limit. */
+        step = Calibration_Scalar_J7_296_porog_nechuvstvitelnosti[0];
+        if (step != 0xFFu) {
+            ++step;
+        }
         direction = g_sensor_narrowband_lean != 0u ? 1u : 2u;
     } else {
         uint8_t measured = g_lambda_measured_raw;
@@ -544,7 +549,6 @@ void Lambda_Calculate(void)
             : Map_J7_289_zaderzhka_regulirovaniya_rich_lean[runtime_zone];
     }
     if (lambda_transition_delay != 0u) {
-        --lambda_transition_delay;
         return;
     }
 
@@ -656,8 +660,11 @@ int8_t Lambda_Get_Correction(void)
 }
 #endif
 
-static int16_t lambda_effective_correction(void)
+static int8_t lambda_effective_correction(void)
 {
+    if (lambda_enabled == 0u || g_sensor_afr_valid == 0u) {
+        return 0;
+    }
     int16_t correction = (int16_t)g_lambda_correction
         + (int16_t)g_lambda_learning_table[lambda_current_cell];
 

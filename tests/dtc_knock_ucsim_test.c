@@ -3,18 +3,18 @@
 #include "sensors.h"
 #include "dtc_flag_fixture.h"
 
+static uint8_t test_tick;
+
 int main(void)
 {
-    uint8_t tick;
-
     Diagnostics_Clear_All_DTCs();
     Knock_Init();
     g_sensor_coolant_raw = 64u;
     /* Перенесено из общего smoke без ослабления граничных проверок. */
-    for (tick = 0u; tick < 4u; ++tick) {
-        Knock_Test_Set_Diagnostic_Noise(tick, 8u);
+    for (test_tick = 0u; test_tick < 4u; ++test_tick) {
+        Knock_Test_Set_Diagnostic_Noise(test_tick, 8u);
     }
-    for (tick = 0u; tick < 255u; ++tick) {
+    for (test_tick = 0u; test_tick < 255u; ++test_tick) {
         Knock_Update_Sensor_Diagnostic(0u);
     }
     if (g_knock_sensor_error != 0u) {
@@ -39,10 +39,10 @@ int main(void)
             || g_dtc_list[49u].status != OPENJ7_DTC_STATUS_ACTIVE) {
         return 5;
     }
-    for (tick = 0u; tick < 4u; ++tick) {
-        Knock_Test_Set_Diagnostic_Noise(tick, 9u);
+    for (test_tick = 0u; test_tick < 4u; ++test_tick) {
+        Knock_Test_Set_Diagnostic_Noise(test_tick, 9u);
     }
-    for (tick = 0u; tick < 255u; ++tick) {
+    for (test_tick = 0u; test_tick < 255u; ++test_tick) {
         Knock_Update_Sensor_Diagnostic(0u);
     }
     if (g_knock_sensor_error == 0u) {

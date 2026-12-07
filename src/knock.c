@@ -33,7 +33,7 @@ OPENJ7_XDATA volatile uint8_t g_knock_retard[OPENJ7_KNOCK_CHANNEL_COUNT];
 OPENJ7_XDATA volatile uint16_t g_knock_noise_accumulator;
 OPENJ7_XDATA volatile uint8_t g_knock_rpm_1;
 OPENJ7_XDATA volatile uint8_t g_knock_zone_number;
-static OPENJ7_XDATA uint8_t knock_learning[KNOCK_LEARNING_CELLS];
+OPENJ7_XDATA uint8_t g_knock_learning_table[KNOCK_LEARNING_CELLS];
 OPENJ7_BIT volatile g_knock_learning_dirty;
 
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
@@ -66,11 +66,11 @@ OPENJ7_BIT g_knock_noise_low_error;
 OPENJ7_BIT g_knock_noise_high_error;
 static OPENJ7_XDATA uint16_t knock_noise_product;
 static OPENJ7_XDATA uint16_t knock_sample_threshold;
-static uint8_t knock_relative_threshold;
+static OPENJ7_XDATA uint8_t knock_relative_threshold;
 static uint8_t knock_integrator_time;
 static OPENJ7_BIT knock_runtime_state_valid;
-static uint8_t knock_window_start_initial;
-static uint8_t knock_window_end_initial;
+static OPENJ7_XDATA uint8_t knock_window_start_initial;
+static OPENJ7_XDATA uint8_t knock_window_end_initial;
 static OPENJ7_XDATA uint8_t knock_map_index;
 static OPENJ7_XDATA uint8_t knock_rpm1_index;
 static OPENJ7_XDATA uint8_t knock_hip_last_rpm1;
@@ -421,22 +421,25 @@ void Knock_Reset_Learning(void)
     uint8_t index;
 
     for (index = 0u; index < KNOCK_LEARNING_CELLS; ++index) {
-        knock_learning[index] = Map_J7_176_pamyat_obucheniya_detonatsii_tolko_j7olt[index];
+        g_knock_learning_table[index] = Map_J7_176_pamyat_obucheniya_detonatsii_tolko_j7olt[index];
     }
     g_knock_learning_dirty = 0u;
 }
 
+#if defined(OPENJ7_ENABLE_TEST_API)
 void Knock_Load_Learning_Value(uint8_t index, uint8_t value)
 {
     if (index < KNOCK_LEARNING_CELLS) {
-        knock_learning[index] = value;
+        g_knock_learning_table[index] = value;
     }
 }
 
 uint8_t Knock_Get_Learning_Value(uint8_t index)
 {
-    return index < KNOCK_LEARNING_CELLS ? knock_learning[index] : 0u;
+    return index < KNOCK_LEARNING_CELLS ? g_knock_learning_table[index] : 0u;
 }
+
+#endif
 
 #if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
 void Knock_Clear_Learning_Dirty(void)
@@ -628,7 +631,7 @@ void Knock_Process(void)
     if (g_knock_zone_number < KNOCK_LEARNING_ZONES) {
         learning_index = (uint8_t)(active_channel * KNOCK_LEARNING_ZONES
             + g_knock_zone_number);
-        learning_value = knock_learning[learning_index];
+        learning_value = g_knock_learning_table[learning_index];
         if (g_knock_retard[active_channel] != learning_value) {
             g_knock_retard[active_channel] = learning_value;
         }
@@ -759,8 +762,8 @@ void Knock_Process(void)
             }
             g_knock_retard[channel] = correction;
             if (learning_index != 0xFFu
-                    && knock_learning[learning_index] != correction) {
-                knock_learning[learning_index] = correction;
+                    && g_knock_learning_table[learning_index] != correction) {
+                g_knock_learning_table[learning_index] = correction;
                 g_knock_learning_dirty = 1u;
             }
             knock_recovery_count[channel] = 0u;
@@ -780,9 +783,9 @@ void Knock_Process(void)
         if (knock_recovery_count[channel] >= recovery_period) {
             --g_knock_retard[channel];
             if (learning_index != 0xFFu
-                    && knock_learning[learning_index]
+                    && g_knock_learning_table[learning_index]
                         != g_knock_retard[channel]) {
-                knock_learning[learning_index] = g_knock_retard[channel];
+                g_knock_learning_table[learning_index] = g_knock_retard[channel];
                 g_knock_learning_dirty = 1u;
             }
             knock_recovery_count[channel] = 0u;

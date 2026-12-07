@@ -21,7 +21,7 @@ static volatile uint8_t start_coolant_index;
 static OPENJ7_XDATA volatile uint8_t start_rpm_index;
 OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
 static OPENJ7_XDATA volatile uint8_t start_counter;
-static uint8_t start_repeat_fuel_pending;
+static OPENJ7_XDATA uint8_t start_repeat_fuel_pending;
 static OPENJ7_XDATA volatile uint8_t start_idle_ramp_counter;
 static OPENJ7_XDATA volatile uint16_t start_crank_elapsed_ticks;
 static OPENJ7_XDATA volatile uint16_t start_sync_elapsed_ticks;
@@ -448,17 +448,15 @@ OPENJ7_BIT Start_Is_Cranking(void)
     return start_state == OPENJ7_START_CRANKING;
 }
 
-uint8_t Start_Is_Idle_Override(void)
+OPENJ7_BIT Start_Is_Idle_Override(void)
 {
-    return start_state == OPENJ7_START_CRANKING
-        || start_state == OPENJ7_START_RUN
-        || start_state == OPENJ7_START_WARMUP ? 1u : 0u;
+    return start_state >= OPENJ7_START_CRANKING
+        && start_state <= OPENJ7_START_WARMUP;
 }
 
-uint8_t Start_Uses_Warmup_Correction(void)
+OPENJ7_BIT Start_Uses_Warmup_Correction(void)
 {
-    return start_state == OPENJ7_START_RUN
-        || start_state == OPENJ7_START_WARMUP ? 1u : 0u;
+    return ((uint8_t)start_state & 0xFEu) == OPENJ7_START_RUN;
 }
 
 uint8_t Start_Get_Warmup_Correction_Q7(void)

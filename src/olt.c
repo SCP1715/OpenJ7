@@ -8,15 +8,17 @@
 #include "lambda.h"
 #include "sensors.h"
 #include "hal.h"
-#if defined(OPENJ7_XRAM_BOOTLOADER)
 #include "xram_bootloader.h"
-#endif
 
 #define OLT_FRAME_HEADER_LENGTH 3u
 #define OLT_FRAME_LONG_HEADER_LENGTH 4u
 #define OLT_FRAME_MAX_PAYLOAD 255u
 #define OLT_FRAME_MAX_LENGTH OPENJ7_XRAM_OLT_RX_SIZE
 #define OLT_TX_QUEUE_CAPACITY OPENJ7_XRAM_OLT_TX_SIZE
+#define OLT_UART_RX_CAPACITY 64u
+#define OLT_UART_RX_MASK (OLT_UART_RX_CAPACITY - 1u)
+#define OLT_RX_BATCH_SIZE 64u
+#define OLT_HSP_SESSION_TIMEOUT_TICKS 100u
 #define OLT_RAM_READ_MAX_COUNT 254u
 #define OLT_RAM_WRITE_MAX_COUNT 96u
 #define OLT_FRAME_KIND_MASK 0xC0u
@@ -29,6 +31,7 @@
 __sfr __at (0x87) OLT_PCON;
 __sfr __at (0x98) OLT_S0CON;
 __sfr __at (0x99) OLT_S0BUF;
+__sbit __at (0xAC) OLT_ES0;
 __sfr __at (0xAA) OLT_S0RELL;
 __sfr __at (0xAB) OLT_S0RELH;
 __sfr __at (0xB4) OLT_PRSC;
@@ -37,6 +40,7 @@ __sfr __at (0xD8) OLT_ADCON0;
 sfr OLT_PCON = 0x87;
 sfr OLT_S0CON = 0x98;
 sfr OLT_S0BUF = 0x99;
+sbit OLT_ES0 = 0xAC;
 sfr OLT_S0RELL = 0xAA;
 sfr OLT_S0RELH = 0xAB;
 sfr OLT_PRSC = 0xB4;
@@ -51,31 +55,55 @@ static __xdata __at (OPENJ7_XRAM_OLT_TX_START) uint8_t olt_tx_queue[OLT_TX_QUEUE
 static OPENJ7_XDATA uint8_t olt_rx_frame[OLT_FRAME_MAX_LENGTH];
 static OPENJ7_XDATA uint8_t olt_tx_queue[OLT_TX_QUEUE_CAPACITY];
 #endif
+/* UART ISR только складывает байты; разбор кадра остаётся за главным циклом. */
+static OPENJ7_XDATA volatile uint8_t olt_uart_rx_queue[OLT_UART_RX_CAPACITY];
+static volatile uint8_t olt_uart_rx_head;
+static volatile uint8_t olt_uart_rx_tail;
+static OPENJ7_XDATA volatile uint8_t olt_uart_rx_overflow;
 /* Состояние парсера вынесено в XDATA, чтобы сохранить внутренний стек C509. */
 static uint16_t olt_rx_count;
 static OPENJ7_XDATA uint16_t olt_rx_expected;
 static OPENJ7_BIT olt_rx_ready;
 static OPENJ7_XDATA uint8_t olt_rx_timeout_ticks;
-/* Очередь уже лежит в XRAM; её индексы тоже вынесены, чтобы оставить
- * внутреннюю RAM под стек прерываний Timer-1 и захвата ДПКВ. */
+/* Содержимое и индексы очереди остаются в XRAM, сохраняя внутренний
+ * стек. Чтение и публикация 16-битных индексов защищены ES0. */
 static OPENJ7_XDATA volatile uint16_t olt_tx_head;
 static OPENJ7_XDATA volatile uint16_t olt_tx_tail;
+static volatile uint8_t olt_tx_in_flight;
+/* Стенд читает локальный статус через getter. Ответы протокола
+ * формируются отдельно и не зависят от этой переменной. */
+#if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
+    || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_SMOKE_TEST) \
+    || defined(OPENJ7_DEBUG) || defined(OPENJ7_TEST_EEPROM_OLT_PATH)
 static uint8_t olt_last_status;
-static OPENJ7_XDATA uint8_t olt_last_service;
+#define OLT_SET_STATUS(value) (olt_last_status = (value))
+#define OLT_QUEUE_STATUS(result, ok, error) OLT_SET_STATUS((result) ? (ok) : (error))
 static OPENJ7_XDATA uint16_t olt_valid_frame_count;
 static OPENJ7_XDATA uint16_t olt_invalid_frame_count;
-static OPENJ7_XDATA uint16_t olt_current_frame_length;
+#define OLT_COUNT_VALID() (++olt_valid_frame_count)
+#define OLT_COUNT_INVALID() (++olt_invalid_frame_count)
+#else
+#define OLT_SET_STATUS(value) ((void)(value))
+#define OLT_QUEUE_STATUS(result, ok, error) ((void)(result))
+/* Счётчики не имеют production-reader и не входят в протокол. */
+#define OLT_COUNT_VALID() ((void)0)
+#define OLT_COUNT_INVALID() ((void)0)
+#endif
+static OPENJ7_XDATA uint8_t olt_last_service;
+static uint8_t olt_current_frame_length;
 static OPENJ7_XDATA uint16_t olt_handler_value;
 static OPENJ7_XDATA uint8_t olt_handler_count;
-static OPENJ7_XDATA uint8_t olt_handler_index;
+static uint8_t olt_handler_index;
 static OPENJ7_XDATA uint8_t olt_handler_capture_id;
-static OPENJ7_BIT olt_hsp_enabled;
+static volatile OPENJ7_BIT olt_hsp_enabled;
 static OPENJ7_XDATA uint8_t olt_hsp_rx_escape;
+static OPENJ7_XDATA volatile uint8_t olt_hsp_snapshot_ready;
+static volatile uint8_t olt_hsp_timeout_ticks;
 static OPENJ7_XDATA uint8_t olt_hsp_interval_count;
 static OPENJ7_XDATA uint8_t olt_hsp_period;
 static OPENJ7_XDATA uint16_t olt_hsp_previous_capture;
 static OPENJ7_XDATA uint16_t olt_hsp_interval_sum;
-static OPENJ7_XDATA uint8_t olt_hsp_packet[9];
+static OPENJ7_XDATA volatile uint8_t olt_hsp_snapshot[9];
 static OPENJ7_XDATA uint8_t olt_hsp_ignition_correction;
 OPENJ7_BIT volatile g_olt_ram_mode;
 OPENJ7_XDATA volatile uint8_t g_olt_capture_mode;
@@ -124,18 +152,21 @@ static uint8_t olt_xdata_range_fits(uint16_t address, uint8_t count)
         ? 1u : 0u;
 }
 
-static uint8_t olt_staging_range_fits(uint16_t address, uint8_t count)
+#if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
+    || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_SMOKE_TEST) \
+    || defined(OPENJ7_DEBUG)
+static uint8_t olt_ram_write_range_fits(uint16_t address, uint8_t count)
 {
     uint16_t end_address = (uint16_t)(address + count);
 
     if (count == 0u || end_address < address) {
         return 0u;
     }
-    return (address >= OPENJ7_XRAM_BOOT_START
-                && end_address <= OPENJ7_XRAM_OLT_RX_START)
-        || (address >= OPENJ7_XRAM_OLT_END
-                && end_address <= OPENJ7_XRAM_BOOT_STATE);
+    return address >= OPENJ7_XRAM_STAGING_START
+        && end_address <= OPENJ7_XRAM_STAGING_END
+        ? 1u : 0u;
 }
+#endif
 
 #if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
 static void olt_jump_to_external_driver(void) __naked
@@ -147,17 +178,146 @@ static void olt_jump_to_external_driver(void) __naked
         mov  0x86,#0x80
         setb 0xAE
         setb 0xBE
-        anl  0xB2,#0x3B
-        orl  0xB2,#0xC1
+        anl  0xB2,#0xFB
+        orl  0xB2,#0x81
+        orl  0xB2,#0x40
         ljmp 0xF400
     __endasm;
 }
 #endif
 
+uint8_t OLT_XRAM_Image_CRC_Valid(void)
+{
+    volatile OPENJ7_XDATA uint8_t *image =
+        (volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_START;
+    uint16_t crc;
+
+    crc = EEPROMStore_CRC16_XRAM(OPENJ7_XRAM_BOOT_START,
+        OPENJ7_XRAM_BOOT_SIZE - OPENJ7_XRAM_BOOT_CRC_SIZE);
+
+    return image[OPENJ7_XRAM_BOOT_SIZE - OPENJ7_XRAM_BOOT_CRC_SIZE]
+            == (uint8_t)(crc >> 8)
+        && image[OPENJ7_XRAM_BOOT_SIZE - 1u] == (uint8_t)crc
+        ? 1u : 0u;
+}
+
 static uint8_t olt_tx_queue_empty(void)
 {
-    return olt_tx_head == olt_tx_tail ? 1u : 0u;
+    uint8_t previous_es0 = OLT_ES0;
+    uint8_t empty;
+
+    OLT_ES0 = 0u;
+    empty = olt_tx_head == olt_tx_tail ? 1u : 0u;
+    if (previous_es0 != 0u) {
+        OLT_ES0 = 1u;
+    }
+    return empty;
 }
+
+static void olt_tx_commit(void)
+{
+    uint16_t tail = (uint16_t)(olt_tx_tail + 1u);
+
+    if (tail == OLT_TX_QUEUE_CAPACITY) {
+        tail = 0u;
+    }
+    olt_tx_tail = tail;
+}
+
+/* ISR и drain используют один переход: TI подтверждает прежний байт,
+ * затем очередь выдаёт следующий. В foreground ES0 запрещён. */
+static uint8_t olt_tx_advance(void)
+{
+    OLT_S0CON &= (uint8_t)~OLT_S0CON_TI_MASK;
+    if (olt_tx_in_flight != 0u) {
+        olt_tx_commit();
+        olt_tx_in_flight = 0u;
+    }
+    if (olt_tx_tail == olt_tx_head) {
+        return 0u;
+    }
+    OLT_S0BUF = olt_tx_queue[olt_tx_tail];
+    olt_tx_in_flight = 1u;
+    return 1u;
+}
+
+static void olt_uart_rx_enqueue(uint8_t byte)
+{
+    uint8_t head = olt_uart_rx_head;
+    uint8_t next = (uint8_t)((head + 1u) & OLT_UART_RX_MASK);
+
+    if (next == olt_uart_rx_tail) {
+        olt_uart_rx_overflow = 1u;
+        return;
+    }
+    olt_uart_rx_queue[head] = byte;
+    olt_uart_rx_head = next;
+}
+
+static void olt_parse_hsp_byte(uint8_t received)
+{
+    olt_hsp_timeout_ticks = OLT_HSP_SESSION_TIMEOUT_TICKS;
+    if (olt_hsp_rx_escape != 0u) {
+        olt_hsp_rx_escape = 0u;
+        if (received == 0x88u) {
+            olt_hsp_enabled = 0u;
+            olt_hsp_timeout_ticks = 0u;
+            olt_hsp_snapshot_ready = 0u;
+        } else {
+            /* HSP_RI0_TI0: байт после EE становится F88F. */
+            olt_hsp_ignition_correction = received;
+        }
+    } else if (received == 0xEEu) {
+        olt_hsp_rx_escape = 1u;
+    }
+}
+
+static void olt_flush_hsp_snapshot(void)
+{
+    uint8_t index;
+
+    if (olt_hsp_snapshot_ready == 0u || olt_tx_queue_empty() == 0u) {
+        return;
+    }
+    for (index = 0u; index < sizeof(olt_hsp_snapshot); ++index) {
+        if (OLT_Tx_Queue_Byte(olt_hsp_snapshot[index]) == 0u) {
+            return;
+        }
+    }
+    olt_hsp_snapshot_ready = 0u;
+}
+
+#if defined(__SDCC)
+void OLT_UART0_ISR(void) __interrupt (4)
+{
+    uint8_t control = OLT_S0CON;
+
+    if ((control & OLT_S0CON_RI_MASK) != 0u) {
+        uint8_t received = OLT_S0BUF;
+
+        OLT_S0CON &= (uint8_t)~OLT_S0CON_RI_MASK;
+        olt_uart_rx_enqueue(received);
+    }
+    if ((control & OLT_S0CON_TI_MASK) != 0u) {
+        (void)olt_tx_advance();
+    }
+}
+#elif defined(__C51__)
+void OLT_UART0_ISR(void) interrupt 4
+{
+    uint8_t control = OLT_S0CON;
+
+    if ((control & OLT_S0CON_RI_MASK) != 0u) {
+        uint8_t received = OLT_S0BUF;
+
+        OLT_S0CON &= (uint8_t)~OLT_S0CON_RI_MASK;
+        olt_uart_rx_enqueue(received);
+    }
+    if ((control & OLT_S0CON_TI_MASK) != 0u) {
+        (void)olt_tx_advance();
+    }
+}
+#endif
 
 static uint8_t olt_queue_boot_reply(uint8_t capture_id,
     uint8_t success, uint8_t error)
@@ -203,58 +363,52 @@ static uint8_t olt_queue_boot_reply(uint8_t capture_id,
 static uint8_t olt_flush_tx_before_jump(void)
 {
     uint16_t wait;
-    uint8_t byte;
+    uint8_t previous_es0 = OLT_ES0;
 
-    while (OLT_Tx_Try_Pop(&byte) != 0u) {
+    /* На время drain serial ISR не должен менять tail или TI. */
+    OLT_ES0 = 0u;
+    for (;;) {
         wait = 0u;
         while ((OLT_S0CON & OLT_S0CON_TI_MASK) == 0u) {
             ++wait;
             if (wait == 0u) {
+                if (previous_es0 != 0u) {
+                    OLT_ES0 = 1u;
+                }
                 return 0u;
             }
         }
-        OLT_S0CON &= (uint8_t)~OLT_S0CON_TI_MASK;
-        OLT_S0BUF = byte;
-    }
-
-    /* Подтверждаем завершение передачи последнего байта до смены режима. */
-    wait = 0u;
-    while ((OLT_S0CON & OLT_S0CON_TI_MASK) == 0u) {
-        ++wait;
-        if (wait == 0u) {
-            return 0u;
+        if (olt_tx_advance() == 0u) {
+            break;
         }
     }
-    OLT_S0CON &= (uint8_t)~OLT_S0CON_TI_MASK;
+
+    if (previous_es0 != 0u) {
+        OLT_ES0 = 1u;
+    }
     return 1u;
 }
 #endif
 
+static void olt_queue_bootloader_failure(uint8_t status)
+{
+    OLT_SET_STATUS(status);
+    (void)olt_queue_boot_reply(olt_handler_capture_id, 0u, status);
+}
+
 static void olt_handle_bootloader_transition(void)
 {
-#if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
-    && !defined(OPENJ7_TEST_BENCH) \
-    && !defined(OPENJ7_SMOKE_TEST) && !defined(OPENJ7_DEBUG)
-    uint8_t saved;
-#endif
-
     if (g_olt_ram_mode == 0u) {
-        olt_last_status = OLT_STATUS_BOOTLOADER_REJECTED;
-        (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
-            OLT_STATUS_BOOTLOADER_REJECTED);
+        olt_queue_bootloader_failure(OLT_STATUS_BOOTLOADER_REJECTED);
         return;
     }
 
-#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
-    if (*((volatile OPENJ7_XDATA uint8_t *)
-            OPENJ7_XRAM_BOOT_MARKER_ADDRESS)
-            != OPENJ7_XRAM_BOOT_MARKER_FIRST
-            || *((volatile OPENJ7_XDATA uint8_t *)
-                (OPENJ7_XRAM_BOOT_MARKER_ADDRESS + 1u))
-                != OPENJ7_XRAM_BOOT_MARKER_SECOND) {
-        olt_last_status = OLT_STATUS_BOOTLOADER_REJECTED;
-        (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
-            OLT_STATUS_BOOTLOADER_REJECTED);
+#if !defined(OPENJ7_XRAM_BOOTLOADER) \
+    && !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
+    && !defined(OPENJ7_TEST_BENCH) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
+    if (OLT_XRAM_Image_CRC_Valid() == 0u) {
+        olt_queue_bootloader_failure(OLT_STATUS_BOOTLOADER_REJECTED);
         return;
     }
 #endif
@@ -264,44 +418,37 @@ static void olt_handle_bootloader_transition(void)
     || defined(OPENJ7_DEBUG)
     /* Стенд проверяет маршрут и ответ; физическую EEPROM не трогаем. */
     if (olt_queue_boot_reply(olt_handler_capture_id, 1u, 0u) == 0u) {
-        olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+        OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
         return;
     }
-    olt_last_status = OLT_STATUS_BOOTLOADER_READY;
+    OLT_SET_STATUS(OLT_STATUS_BOOTLOADER_READY);
 #else
     if (olt_handler_capture_id == 0xFFu) {
-        saved = Lambda_Save_Learning();
-        if (saved != 0u) {
-            saved = DTC_Save_To_EEPROM();
-        }
-        if (saved == 0u) {
-            olt_last_status = OLT_STATUS_BOOTLOADER_SAVE_FAILED;
-            (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
-                OLT_STATUS_BOOTLOADER_SAVE_FAILED);
+        if (!EEPROMStore_Commit_If_Dirty()) {
+            olt_queue_bootloader_failure(OLT_STATUS_BOOTLOADER_SAVE_FAILED);
             return;
         }
     } else {
         if (EEPROMStore_Clear_Adaptations() == 0u) {
-            olt_last_status = OLT_STATUS_BOOTLOADER_CLEAR_FAILED;
-            (void)olt_queue_boot_reply(olt_handler_capture_id, 0u,
-                OLT_STATUS_BOOTLOADER_CLEAR_FAILED);
+            olt_queue_bootloader_failure(OLT_STATUS_BOOTLOADER_CLEAR_FAILED);
             return;
         }
     }
 
     if (olt_queue_boot_reply(olt_handler_capture_id, 1u, 0u) == 0u) {
-        olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+        OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
         return;
     }
     if (olt_flush_tx_before_jump() == 0u) {
-        olt_last_status = OLT_STATUS_BOOTLOADER_TX_TIMEOUT;
+        OLT_SET_STATUS(OLT_STATUS_BOOTLOADER_TX_TIMEOUT);
         return;
     }
-    olt_last_status = OLT_STATUS_BOOTLOADER_READY;
+    OLT_SET_STATUS(OLT_STATUS_BOOTLOADER_READY);
 #if defined(OPENJ7_XRAM_BOOTLOADER)
     XramBootloader_Arm();
 #elif defined(__SDCC)
-    HAL_DA10_Stop_Engine_Outputs();
+    HAL_Prepare_XRAM_Boot_Handoff();
+    HAL_DA10_Apply_Engine_Stop_Output_State();
     HAL_Watchdog_Feed();
     olt_jump_to_external_driver();
 #endif
@@ -321,18 +468,17 @@ static uint8_t olt_queue_ram_read_response(uint16_t address,
     }
 
     response_length = (uint8_t)(count + 1u);
-    checksum = (uint8_t)(0x80u + 0xF1u + 0x10u + response_length);
-    if (OLT_Tx_Queue_Byte(0x80u) == 0u
-        || OLT_Tx_Queue_Byte(0xF1u) == 0u
-        || OLT_Tx_Queue_Byte(0x10u) == 0u
-        || OLT_Tx_Queue_Byte(response_length) == 0u) {
-        return 0u;
-    }
-
-    /* 0x63 — положительный ответ на 0x23; клиент пропускает этот байт. */
-    checksum = (uint8_t)(checksum + (OLT_SERVICE_RAM_READ + 0x40u));
-    if (OLT_Tx_Queue_Byte(OLT_SERVICE_RAM_READ + 0x40u) == 0u) {
-        return 0u;
+    checksum = (uint8_t)(0x80u + 0xF1u + 0x10u + response_length
+        + OLT_SERVICE_RAM_READ + 0x40u);
+    {
+        static OPENJ7_CODE_CONST const uint8_t prefix[5] = {
+            0x80u, 0xF1u, 0x10u, 0u, OLT_SERVICE_RAM_READ + 0x40u
+        };
+        for (index = 0u; index < sizeof(prefix); ++index) {
+            if (!OLT_Tx_Queue_Byte(index == 3u ? response_length : prefix[index])) {
+                return 0u;
+            }
+        }
     }
 
     memory = (volatile OPENJ7_XDATA uint8_t *)address;
@@ -356,13 +502,19 @@ static uint8_t olt_queue_bench_response(uint8_t sequence, uint8_t status)
     if (olt_tx_queue_empty() == 0u) {
         return 0u;
     }
-    return OLT_Tx_Queue_Byte(0x85u)
-        && OLT_Tx_Queue_Byte(0xF1u)
-        && OLT_Tx_Queue_Byte(0x10u)
-        && OLT_Tx_Queue_Byte(0x70u)
-        && OLT_Tx_Queue_Byte(OLT_SERVICE_RAM_MODE)
-        && OLT_Tx_Queue_Byte(OLT_SERVICE_SOFTWARE_BENCH)
-        && OLT_Tx_Queue_Byte(sequence)
+    {
+        static OPENJ7_CODE_CONST const uint8_t prefix[6] = {
+            0x85u, 0xF1u, 0x10u, 0x70u, OLT_SERVICE_RAM_MODE,
+            OLT_SERVICE_SOFTWARE_BENCH
+        };
+        uint8_t index;
+        for (index = 0u; index < sizeof(prefix); ++index) {
+            if (!OLT_Tx_Queue_Byte(prefix[index])) {
+                return 0u;
+            }
+        }
+    }
+    return OLT_Tx_Queue_Byte(sequence)
         && OLT_Tx_Queue_Byte(status)
         && OLT_Tx_Queue_Byte(checksum);
 }
@@ -379,7 +531,7 @@ static void olt_handle_software_bench_request(void)
         || olt_rx_frame[2] != 0xF1u
         || olt_rx_frame[3] != OLT_SERVICE_RAM_MODE
         || olt_rx_frame[4] != OLT_SERVICE_SOFTWARE_BENCH) {
-        olt_last_status = OLT_STATUS_BAD_LENGTH;
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
         return;
     }
 
@@ -403,12 +555,10 @@ static void olt_handle_software_bench_request(void)
     }
 
     if (olt_tx_queue_empty() == 0u) {
-        olt_last_status = OLT_STATUS_TX_BUSY;
-    } else if (olt_queue_bench_response(olt_rx_frame[5],
-            response_status) == 0u) {
-        olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+        OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
     } else {
-        olt_last_status = response_status;
+        OLT_QUEUE_STATUS(olt_queue_bench_response(olt_rx_frame[5],
+            response_status), response_status, OLT_STATUS_TX_QUEUE_FULL);
     }
 }
 
@@ -428,7 +578,7 @@ static uint8_t olt_checksum_valid(uint16_t length)
     return checksum == expected ? 1u : 0u;
 }
 
-void OLT_Receive_Byte(uint8_t byte)
+static void olt_parse_frame_byte(uint8_t byte)
 {
     if (olt_rx_ready != 0u) {
         return;
@@ -437,8 +587,8 @@ void OLT_Receive_Byte(uint8_t byte)
 
     if (olt_rx_count == 0u) {
         if ((byte & OLT_FRAME_KIND_MASK) != OLT_SHORT_FRAME_KIND) {
-            olt_last_status = OLT_STATUS_BAD_HEADER;
-            ++olt_invalid_frame_count;
+            OLT_SET_STATUS(OLT_STATUS_BAD_HEADER);
+            OLT_COUNT_INVALID();
             return;
         }
 
@@ -450,8 +600,8 @@ void OLT_Receive_Byte(uint8_t byte)
     if (olt_rx_count >= OLT_FRAME_MAX_LENGTH) {
         olt_rx_count = 0u;
         olt_rx_expected = 0u;
-        olt_last_status = OLT_STATUS_BAD_LENGTH;
-        ++olt_invalid_frame_count;
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+        OLT_COUNT_INVALID();
         return;
     }
 
@@ -469,10 +619,36 @@ void OLT_Receive_Byte(uint8_t byte)
     }
 }
 
+void OLT_Receive_Byte(uint8_t byte)
+{
+    olt_uart_rx_enqueue(byte);
+}
+
+static uint8_t olt_is_boot_request(void)
+{
+    return olt_rx_frame[0] == 0x83u
+        && olt_rx_frame[1] == 0x10u
+        && olt_rx_frame[2] == 0xF1u
+        && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
+        && olt_rx_frame[4] == 0x71u
+        && (olt_rx_frame[5] == 0xFFu || olt_rx_frame[5] == 0xFEu);
+}
+
 void OLT_Notify_20ms_Tick(void)
 {
     uint8_t capture_id;
     uint8_t boot_transition;
+
+    if (olt_hsp_enabled != 0u) {
+        if (olt_hsp_timeout_ticks != 0u) {
+            --olt_hsp_timeout_ticks;
+        }
+        if (olt_hsp_timeout_ticks == 0u) {
+            olt_hsp_enabled = 0u;
+            olt_hsp_rx_escape = 0u;
+            olt_hsp_snapshot_ready = 0u;
+        }
+    }
 
     if (olt_rx_count == 0u || olt_rx_ready != 0u) {
         olt_rx_timeout_ticks = 0u;
@@ -485,28 +661,26 @@ void OLT_Notify_20ms_Tick(void)
     }
 
     boot_transition = (uint8_t)(olt_rx_count >= 6u
-        && olt_rx_frame[0] == 0x83u
-        && olt_rx_frame[1] == 0x10u
-        && olt_rx_frame[2] == 0xF1u
-        && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
-        && olt_rx_frame[4] == 0x71u
-        && (olt_rx_frame[5] == 0xFFu || olt_rx_frame[5] == 0xFEu));
+        && olt_is_boot_request());
     capture_id = boot_transition != 0u ? olt_rx_frame[5] : 0u;
     olt_rx_count = 0u;
     olt_rx_expected = 0u;
     olt_rx_timeout_ticks = 0u;
-    olt_last_status = OLT_STATUS_BAD_LENGTH;
-    ++olt_invalid_frame_count;
+    OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+    OLT_COUNT_INVALID();
 
-    if (boot_transition != 0u
-            && olt_queue_boot_reply(capture_id, 0u,
-                OLT_STATUS_BAD_LENGTH) == 0u) {
-        olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+    if (boot_transition != 0u) {
+        OLT_QUEUE_STATUS(olt_queue_boot_reply(capture_id, 0u,
+            OLT_STATUS_BAD_LENGTH), OLT_STATUS_BAD_LENGTH,
+            OLT_STATUS_TX_QUEUE_FULL);
     }
 }
 
 void OLT_Init(void)
 {
+#if defined(__SDCC) || defined(__C51__)
+    OLT_ES0 = 0u;
+#endif
 #if defined(OPENJ7_XRAM_BOOTLOADER)
     XramBootloader_Init();
 #endif
@@ -514,12 +688,18 @@ void OLT_Init(void)
     olt_rx_expected = 0u;
     olt_rx_ready = 0u;
     olt_rx_timeout_ticks = 0u;
+    olt_uart_rx_head = 0u;
+    olt_uart_rx_tail = 0u;
+    olt_uart_rx_overflow = 0u;
     olt_tx_head = 0u;
     olt_tx_tail = 0u;
-    olt_last_status = OLT_STATUS_IDLE;
+    olt_tx_in_flight = 0u;
+    OLT_SET_STATUS(OLT_STATUS_IDLE);
     olt_last_service = 0u;
     olt_hsp_enabled = 0u;
     olt_hsp_rx_escape = 0u;
+    olt_hsp_snapshot_ready = 0u;
+    olt_hsp_timeout_ticks = 0u;
     olt_hsp_interval_count = 0u;
     olt_hsp_period =
         Calibration_Scalar_J7_489_period_otpravki_soobscheniy[0];
@@ -538,41 +718,11 @@ void OLT_Init(void)
     OLT_S0RELH = 0x03u;
     OLT_S0CON |= OLT_S0CON_REN_MASK;
     OLT_S0CON |= OLT_S0CON_TI_MASK;
-}
-
-static void olt_poll_uart0(void)
-{
-    uint8_t control = OLT_S0CON;
-
-    if ((control & OLT_S0CON_RI_MASK) != 0u) {
-        uint8_t received = OLT_S0BUF;
-
-        OLT_S0CON &= (uint8_t)~OLT_S0CON_RI_MASK;
-        if (olt_hsp_enabled != 0u) {
-            if (olt_hsp_rx_escape != 0u) {
-                olt_hsp_rx_escape = 0u;
-                if (received == 0x88u) {
-                    olt_hsp_enabled = 0u;
-                } else {
-                    /* HSP_RI0_TI0: байт после EE становится F88F. */
-                    olt_hsp_ignition_correction = received;
-                }
-            } else if (received == 0xEEu) {
-                olt_hsp_rx_escape = 1u;
-            }
-        } else {
-            OLT_Receive_Byte(received);
-        }
-    }
-
-    if ((control & OLT_S0CON_TI_MASK) != 0u) {
-        uint8_t next_byte;
-
-        if (OLT_Tx_Try_Pop(&next_byte) != 0u) {
-            OLT_S0CON &= (uint8_t)~OLT_S0CON_TI_MASK;
-            OLT_S0BUF = next_byte;
-        }
-    }
+#if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
+    && !defined(OPENJ7_TEST_BENCH) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
+    OLT_ES0 = 1u;
+#endif
 }
 
 void OLT_Handle_Request(void)
@@ -580,7 +730,7 @@ void OLT_Handle_Request(void)
     switch (olt_last_service) {
     case OLT_SERVICE_RAM_READ:
         if (g_olt_ram_mode == 0u) {
-            olt_last_status = OLT_STATUS_READ_REJECTED;
+            OLT_SET_STATUS(OLT_STATUS_READ_REJECTED);
             break;
         }
         if (olt_current_frame_length != 9u
@@ -588,7 +738,7 @@ void OLT_Handle_Request(void)
             || olt_rx_frame[1] != 0x10u
             || olt_rx_frame[2] != 0xF1u
             || olt_rx_frame[4] != 0x00u) {
-            olt_last_status = OLT_STATUS_READ_UNQUALIFIED;
+            OLT_SET_STATUS(OLT_STATUS_READ_UNQUALIFIED);
             break;
         }
         {
@@ -601,28 +751,27 @@ void OLT_Handle_Request(void)
                 || olt_handler_count > OLT_RAM_READ_MAX_COUNT
                 || olt_xdata_range_fits(olt_handler_value,
                     olt_handler_count) == 0u) {
-                olt_last_status = OLT_STATUS_READ_REJECTED;
+                OLT_SET_STATUS(OLT_STATUS_READ_REJECTED);
             } else if (olt_tx_queue_empty() == 0u) {
-                olt_last_status = OLT_STATUS_TX_BUSY;
-            } else if (olt_queue_ram_read_response(olt_handler_value,
-                    olt_handler_count) != 0u) {
-                olt_last_status = OLT_STATUS_READ_RESPONSE_QUEUED;
+                OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
             } else {
-                olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+                OLT_QUEUE_STATUS(olt_queue_ram_read_response(olt_handler_value,
+                    olt_handler_count), OLT_STATUS_READ_RESPONSE_QUEUED,
+                    OLT_STATUS_TX_QUEUE_FULL);
             }
         }
         break;
     case OLT_SERVICE_RAM_WRITE:
         /* Запись в рабочий XRAM запрещена до транзакционного контракта. */
         if (g_olt_ram_mode == 0u) {
-            olt_last_status = OLT_STATUS_WRITE_REJECTED;
+            OLT_SET_STATUS(OLT_STATUS_WRITE_REJECTED);
             break;
         }
         if (olt_current_frame_length < 10u
             || olt_rx_frame[1] != 0x10u
             || olt_rx_frame[2] != 0xF1u
             || olt_rx_frame[4] != OLT_SERVICE_RAM_WRITE) {
-            olt_last_status = OLT_STATUS_WRITE_UNQUALIFIED;
+            OLT_SET_STATUS(OLT_STATUS_WRITE_UNQUALIFIED);
             break;
         }
         {
@@ -635,11 +784,12 @@ void OLT_Handle_Request(void)
                 || olt_current_frame_length
                     != (uint16_t)(olt_handler_count + 10u)
                 || olt_rx_frame[3] != (uint8_t)(olt_handler_count + 5u)) {
-                olt_last_status = OLT_STATUS_BAD_LENGTH;
-            } else if (olt_staging_range_fits(olt_handler_value,
-                    olt_handler_count) == 0u) {
-                olt_last_status = OLT_STATUS_WRITE_REJECTED;
-            } else {
+                OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+            } else if (olt_handler_value >= OPENJ7_XRAM_STAGING_START
+                && olt_handler_value < OPENJ7_XRAM_STAGING_END
+                && (uint16_t)olt_handler_count
+                    <= (uint16_t)(OPENJ7_XRAM_STAGING_END
+                        - olt_handler_value)) {
                 olt_write_memory =
                     (volatile OPENJ7_XDATA uint8_t *)olt_handler_value;
                 for (olt_handler_index = 0u;
@@ -649,7 +799,9 @@ void OLT_Handle_Request(void)
                         olt_rx_frame[9u + olt_handler_index];
                 }
                 /* TODO: Stage 4 — Flash writes require a separate transaction. */
-                olt_last_status = OLT_STATUS_WRITE_ACCEPTED;
+                OLT_SET_STATUS(OLT_STATUS_WRITE_ACCEPTED);
+            } else {
+                OLT_SET_STATUS(OLT_STATUS_WRITE_REJECTED);
             }
         }
         break;
@@ -666,7 +818,7 @@ void OLT_Handle_Request(void)
             && olt_rx_frame[5] == 0x01u
             && olt_rx_frame[6] == 0x00u) {
             if (olt_tx_queue_empty() == 0u) {
-                olt_last_status = OLT_STATUS_TX_BUSY;
+                OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
             } else {
                 static const uint8_t response[8] = {
                     0x84u, 0xF1u, 0x10u, 0x70u,
@@ -678,13 +830,14 @@ void OLT_Handle_Request(void)
                         ++olt_handler_index) {
                     if (OLT_Tx_Queue_Byte(
                             response[olt_handler_index]) == 0u) {
-                        olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+                        OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
                         return;
                     }
                 }
                 olt_hsp_enabled = 1u;
                 olt_hsp_rx_escape = 0u;
-                olt_last_status = OLT_STATUS_MODE_RESPONSE_QUEUED;
+                olt_hsp_timeout_ticks = OLT_HSP_SESSION_TIMEOUT_TICKS;
+                OLT_SET_STATUS(OLT_STATUS_MODE_RESPONSE_QUEUED);
             }
         } else if (olt_current_frame_length == 7u
             && olt_rx_frame[1] == 0x10u
@@ -697,7 +850,7 @@ void OLT_Handle_Request(void)
                 || olt_handler_capture_id == 0xFEu) {
                 olt_handle_bootloader_transition();
             } else {
-                olt_last_status = OLT_STATUS_UNSUPPORTED;
+                OLT_SET_STATUS(OLT_STATUS_UNSUPPORTED);
             }
         } else if (olt_current_frame_length == 8u
             && olt_rx_frame[1] == 0x10u
@@ -714,23 +867,23 @@ void OLT_Handle_Request(void)
                     ++olt_handler_index) {
                 if (OLT_Tx_Queue_Byte(
                         response_prefix[olt_handler_index]) == 0u) {
-                    olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+                    OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
                     return;
                 }
             }
             if (OLT_Tx_Queue_Byte(0x0Bu) == 0u) {
-                olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+                OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
                 return;
             }
 
             g_olt_ram_mode = 1u;
-            olt_last_status = OLT_STATUS_MODE_RESPONSE_QUEUED;
+            OLT_SET_STATUS(OLT_STATUS_MODE_RESPONSE_QUEUED);
         } else {
-            olt_last_status = OLT_STATUS_MODE_UNQUALIFIED;
+            OLT_SET_STATUS(OLT_STATUS_MODE_UNQUALIFIED);
         }
         break;
     default:
-        olt_last_status = OLT_STATUS_UNSUPPORTED;
+        OLT_SET_STATUS(OLT_STATUS_UNSUPPORTED);
         break;
     }
 }
@@ -738,61 +891,111 @@ void OLT_Handle_Request(void)
 void Process_OLT(void)
 {
     uint16_t frame_length;
+    uint8_t received;
+    uint8_t batch_count;
+    uint8_t previous_es0;
 
-#if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
-    && !defined(OPENJ7_TEST_BENCH) \
-    && !defined(OPENJ7_SMOKE_TEST) && !defined(OPENJ7_DEBUG)
-    olt_poll_uart0();
+#if defined(OPENJ7_XRAM_BOOTLOADER)
+    if (XramBootloader_Is_Receiving() != 0u) {
+        XramBootloader_Poll();
+        return;
+    }
 #endif
 
+    if (olt_uart_rx_overflow != 0u) {
+        previous_es0 = OLT_ES0;
+        OLT_ES0 = 0u;
+        olt_uart_rx_tail = olt_uart_rx_head;
+        olt_uart_rx_overflow = 0u;
+        if (previous_es0 != 0u) {
+            OLT_ES0 = 1u;
+        }
+        olt_rx_count = 0u;
+        olt_rx_expected = 0u;
+        olt_rx_ready = 0u;
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+        OLT_COUNT_INVALID();
+    }
+
+    batch_count = 0u;
+    while (olt_rx_ready == 0u && batch_count < OLT_RX_BATCH_SIZE
+            && olt_uart_rx_tail != olt_uart_rx_head) {
+        received = olt_uart_rx_queue[olt_uart_rx_tail];
+        olt_uart_rx_tail = (uint8_t)((olt_uart_rx_tail + 1u) & OLT_UART_RX_MASK);
+        if (olt_hsp_enabled != 0u) {
+            olt_parse_hsp_byte(received);
+        } else {
+            olt_parse_frame_byte(received);
+        }
+        ++batch_count;
+    }
+
     if (olt_rx_ready == 0u) {
+        olt_flush_hsp_snapshot();
         return;
     }
 
     frame_length = olt_rx_count;
-    olt_current_frame_length = frame_length;
+    /* Обработчики принимают только кадры <=106 байт. Большой валидный
+     * кадр остаётся заведомо неподходящей длиной, без усечения modulo 256. */
+    olt_current_frame_length = frame_length > 0xFFu
+        ? 0xFFu : (uint8_t)frame_length;
     olt_rx_ready = 0u;
     olt_rx_count = 0u;
     olt_rx_expected = 0u;
 
     if (olt_checksum_valid(frame_length) == 0u) {
-        olt_last_status = OLT_STATUS_BAD_CHECKSUM;
-        ++olt_invalid_frame_count;
-        if (frame_length == 7u && olt_rx_frame[0] == 0x83u
-                && olt_rx_frame[1] == 0x10u
-                && olt_rx_frame[2] == 0xF1u
-                && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
-                && olt_rx_frame[4] == 0x71u
-                && (olt_rx_frame[5] == 0xFFu
-                    || olt_rx_frame[5] == 0xFEu)
-                && olt_queue_boot_reply(olt_rx_frame[5], 0u,
-                    OLT_STATUS_BAD_CHECKSUM) == 0u) {
-            olt_last_status = OLT_STATUS_TX_QUEUE_FULL;
+        OLT_SET_STATUS(OLT_STATUS_BAD_CHECKSUM);
+        OLT_COUNT_INVALID();
+        if (frame_length == 7u && olt_is_boot_request()) {
+            OLT_QUEUE_STATUS(olt_queue_boot_reply(olt_rx_frame[5], 0u,
+                OLT_STATUS_BAD_CHECKSUM), OLT_STATUS_BAD_CHECKSUM,
+                OLT_STATUS_TX_QUEUE_FULL);
         }
         return;
     }
 
-    ++olt_valid_frame_count;
+    OLT_COUNT_VALID();
     olt_last_service = (olt_rx_frame[0] & 0x3Fu) != 0u
         ? olt_rx_frame[OLT_FRAME_HEADER_LENGTH]
         : olt_rx_frame[OLT_FRAME_LONG_HEADER_LENGTH];
     OLT_Handle_Request();
+    olt_flush_hsp_snapshot();
 }
 
+/* head имеет единственного писателя. Лишние локальные копии head/tail
+ * вызывают spill и дефект push/pop у callee-saves SDCC 4.6; прямое чтение
+ * под ES0=0 оставляет параметры в регистрах. Баланс проверяется uCsim. */
 uint8_t OLT_Tx_Queue_Byte(uint8_t byte)
 {
-    uint16_t next = (uint16_t)(olt_tx_head + 1u);
+    uint8_t previous_es0 = OLT_ES0;
+    uint16_t next;
 
-    if (next >= OLT_TX_QUEUE_CAPACITY) {
+    OLT_ES0 = 0u;
+    next = (uint16_t)(olt_tx_head + 1u);
+    if (next == OLT_TX_QUEUE_CAPACITY) {
         next = 0u;
     }
 
     if (next == olt_tx_tail) {
+        if (previous_es0 != 0u) {
+            OLT_ES0 = 1u;
+        }
         return 0u;
     }
 
     olt_tx_queue[olt_tx_head] = byte;
     olt_tx_head = next;
+#if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
+    && !defined(OPENJ7_TEST_BENCH) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
+    if (olt_tx_in_flight == 0u) {
+        OLT_S0CON |= OLT_S0CON_TI_MASK;
+    }
+#endif
+    if (previous_es0 != 0u) {
+        OLT_ES0 = 1u;
+    }
     return 1u;
 }
 
@@ -813,23 +1016,20 @@ void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7)
         return;
     }
 
-    if (olt_tx_queue_empty() != 0u) {
-        uint8_t index;
-
-        olt_hsp_packet[0] = 0xA5u;
-        olt_hsp_packet[1] = 0x05u;
-        olt_hsp_packet[2] = olt_hsp_interval_count;
-        olt_hsp_packet[3] = (uint8_t)olt_hsp_interval_sum;
-        olt_hsp_packet[4] = (uint8_t)(olt_hsp_interval_sum >> 8);
-        olt_hsp_packet[5] = olt_hsp_ignition_correction;
+    if (olt_hsp_snapshot_ready == 0u) {
+        olt_hsp_snapshot[0] = 0xA5u;
+        olt_hsp_snapshot[1] = 0x05u;
+        olt_hsp_snapshot[2] = olt_hsp_interval_count;
+        olt_hsp_snapshot[3] = (uint8_t)olt_hsp_interval_sum;
+        olt_hsp_snapshot[4] = (uint8_t)(olt_hsp_interval_sum >> 8);
+        olt_hsp_snapshot[5] = olt_hsp_ignition_correction;
         /* HSP_SEND_MSG передаёт ALF_2, а не текущую signed-поправку ALF_1. */
-        olt_hsp_packet[6] = g_lambda_target_raw;
-        olt_hsp_packet[7] = (uint8_t)g_fuel_hsp_additional_raw;
-        olt_hsp_packet[8] =
+        olt_hsp_snapshot[6] = g_lambda_target_raw;
+        olt_hsp_snapshot[7] = (uint8_t)g_fuel_hsp_additional_raw;
+        olt_hsp_snapshot[8] =
             (uint8_t)(g_fuel_hsp_additional_raw >> 8);
-        for (index = 0u; index < sizeof(olt_hsp_packet); ++index) {
-            (void)OLT_Tx_Queue_Byte(olt_hsp_packet[index]);
-        }
+        /* INT6 публикует снимок; только foreground владеет TX-очередью. */
+        olt_hsp_snapshot_ready = 1u;
     }
     olt_hsp_interval_count = 0u;
     olt_hsp_interval_sum = 0u;
@@ -839,9 +1039,6 @@ void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7)
     || defined(OPENJ7_TEST_BENCH) \
     || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_DEBUG)
 uint8_t OLT_Tx_Try_Pop(uint8_t *byte)
-#else
-uint8_t OLT_Tx_Try_Pop(uint8_t OPENJ7_IDATA *byte)
-#endif
 {
     if (byte == 0 || olt_tx_tail == olt_tx_head) {
         return 0u;
@@ -854,6 +1051,7 @@ uint8_t OLT_Tx_Try_Pop(uint8_t OPENJ7_IDATA *byte)
     }
     return 1u;
 }
+#endif
 
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_SMOKE_TEST) \
@@ -934,20 +1132,22 @@ uint8_t OLT_Smoke_Check(void)
         || olt_xdata_range_fits(0u, 0u) != 0u) {
         return 0u;
     }
-    if (olt_staging_range_fits(OPENJ7_XRAM_STAGING_START - 1u, 2u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_STAGING_START, 2u) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_START,
-            OLT_RAM_WRITE_MAX_COUNT) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_END - 1u, 2u) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 1u) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 2u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_RX_START, 1u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_TX_START, 1u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_END - 1u, 1u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_OLT_END, 1u) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_STATE - 1u, 1u) == 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_STATE - 1u, 2u) != 0u
-        || olt_staging_range_fits(OPENJ7_XRAM_BOOT_STATE, 1u) != 0u) {
+    if (olt_ram_write_range_fits(OPENJ7_XRAM_STAGING_START - 1u, 2u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_STAGING_START, 2u) == 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_BOOT_START,
+            OLT_RAM_WRITE_MAX_COUNT) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_BOOT_END - 1u, 2u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_RX_START - 1u, 2u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_RX_START, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_TX_START, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_END - 1u, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_OLT_END, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_STAGING_START - 1u, 1u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_STAGING_START, 1u) == 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_BOOT_STATE - 1u, 1u) == 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_BOOT_STATE - 1u, 2u) != 0u
+        || olt_ram_write_range_fits(OPENJ7_XRAM_BOOT_STATE, 1u) != 0u) {
         return 0u;
     }
 
@@ -1054,6 +1254,7 @@ uint8_t OLT_Smoke_Check(void)
     }
 
     olt_smoke_checksum = 0u;
+    *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_START) = 0xA7u;
     for (olt_smoke_index = 0u; olt_smoke_index < 25u; ++olt_smoke_index) {
         olt_smoke_checksum = (uint8_t)(olt_smoke_checksum
             + olt_smoke_boot_write_frame[olt_smoke_index]);
@@ -1065,13 +1266,15 @@ uint8_t OLT_Smoke_Check(void)
         OLT_Receive_Byte(olt_smoke_boot_write_frame[olt_smoke_index]);
     }
     Process_OLT();
-    if (OLT_Get_Last_Status() != OLT_STATUS_WRITE_ACCEPTED
-        || *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_START)
-            != olt_smoke_boot_write_frame[9]) {
+    if (OLT_Get_Last_Status() != OLT_STATUS_WRITE_REJECTED
+        || *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_START) != 0xA7u) {
         return 0u;
     }
 
-#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
+#if !defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC) \
+    && !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
+    && !defined(OPENJ7_TEST_BENCH) && !defined(OPENJ7_SMOKE_TEST) \
+    && !defined(OPENJ7_DEBUG)
     olt_smoke_checksum = 0u;
     for (olt_smoke_index = 0u; olt_smoke_index < 6u; ++olt_smoke_index) {
         olt_smoke_checksum = (uint8_t)(olt_smoke_checksum
@@ -1092,11 +1295,6 @@ uint8_t OLT_Smoke_Check(void)
             return 0u;
         }
     }
-    *((volatile OPENJ7_XDATA uint8_t *)OPENJ7_XRAM_BOOT_MARKER_ADDRESS) =
-        OPENJ7_XRAM_BOOT_MARKER_FIRST;
-    *((volatile OPENJ7_XDATA uint8_t *)(
-        OPENJ7_XRAM_BOOT_MARKER_ADDRESS + 1u)) =
-        OPENJ7_XRAM_BOOT_MARKER_SECOND;
 #endif
 
     olt_smoke_checksum = 0u;

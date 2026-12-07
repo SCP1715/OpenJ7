@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--production-dir', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--timeout-ms', type=int, default=60000)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--driver', action='store_true')
     mode.add_argument('--delay-abi', action='store_true')
@@ -29,7 +30,8 @@ def main():
     subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
                     'tools/run_olt_ucsim.ps1', '-Image', str(image), '-Listing',
                     str(obj.with_suffix('.rst')), '-CheckName', f'EEPROM_{name}',
-                    '-CpuType', '52'], cwd=ROOT, check=True)
+                    '-CpuType', '52', '-TimeoutMilliseconds', str(args.timeout_ms)],
+                   cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

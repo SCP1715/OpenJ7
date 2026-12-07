@@ -353,8 +353,13 @@ uint16_t Gtc_Update_GBC_State(uint16_t gbc_value)
     dynamic_correction = (uint16_t)g_gtc_gbc_delta
         * correction_coefficient;
     dynamic_correction >>= 8;
-    g_gtc_gbc_table_value = (uint16_t)(g_gtc_gbc_table_value
-        + dynamic_correction + g_gtc_load_transition_coefficient);
+    dynamic_correction += g_gtc_load_transition_coefficient;
+    if (dynamic_correction >
+            (uint16_t)(0xFFFFu - g_gtc_gbc_table_value)) {
+        g_gtc_gbc_table_value = 0xFFFFu;
+    } else {
+        g_gtc_gbc_table_value += dynamic_correction;
+    }
     return g_gtc_gbc_table_value;
 }
 
@@ -506,14 +511,14 @@ uint16_t Gtc_Update_Throttle_Enrichment(uint8_t throttle_code,
     }
 
     if (rpm_1 > Calibration_Scalar_J7_273_oboroty_otklyucheniya_kontrolya_detonatsii[0]) {
-        goto done;
+        goto decay;
     }
 
     if (throttle_code < g_gtc_previous_throttle) {
         throttle_delta = (uint8_t)(g_gtc_previous_throttle - throttle_code);
         if (throttle_delta <=
                 Calibration_Scalar_J7_131_zona_nechuvstvitelnosti_po_drosselyu[0]) {
-            goto done;
+            goto decay;
         }
         base_delta = g_gtc_previous_base_gbc > base_gbc
             ? (uint8_t)(g_gtc_previous_base_gbc - base_gbc) : 0u;
@@ -535,7 +540,7 @@ uint16_t Gtc_Update_Throttle_Enrichment(uint8_t throttle_code,
     throttle_delta = (uint8_t)(throttle_code - g_gtc_previous_throttle);
     if (throttle_delta <=
             Calibration_Scalar_J7_126_zona_nechuvstvitelnosti_po_drosselyu[0]) {
-        goto done;
+        goto decay;
     }
 
     base_delta = base_gbc > g_gtc_previous_base_gbc
@@ -553,10 +558,11 @@ uint16_t Gtc_Update_Throttle_Enrichment(uint8_t throttle_code,
         Calibration_Scalar_J7_127_koeffitsient_umensheniya_gtcdr_1_pri_obogaschenii[0]);
     if (candidate >= result) {
         result = candidate;
-    } else {
-        result = Calibration_Multiply_U16_Q8(result,
-            Calibration_Scalar_J7_128_koeffitsient_umensheniya_gtcdr_2_pri_obogaschenii[0]);
+        goto store;
     }
+decay:
+    result = Calibration_Multiply_U16_Q8(result,
+        Calibration_Scalar_J7_128_koeffitsient_umensheniya_gtcdr_2_pri_obogaschenii[0]);
 store:
     g_gtc_throttle_enrichment = result;
 done:

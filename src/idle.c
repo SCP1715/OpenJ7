@@ -1,4 +1,5 @@
 #include "idle.h"
+#include "eeprom_store.h"
 
 #include "calibration.h"
 #include "cutoff.h"
@@ -33,8 +34,11 @@ static OPENJ7_XDATA int16_t idle_previous_error;
 static int8_t idle_adaptation;
 static OPENJ7_XDATA uint8_t idle_adaptation_counter;
 OPENJ7_BIT volatile g_idle_ac_active;
+#if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
+    || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
 static OPENJ7_BIT idle_ac_request;
 static OPENJ7_BIT idle_ac_manual_mode;
+#endif
 static OPENJ7_BIT idle_ac_output;
 static OPENJ7_BIT idle_ac_second_pending;
 static OPENJ7_BIT idle_ac_idle_comp_active;
@@ -245,8 +249,11 @@ void Idle_Init(void)
     idle_adaptation = 0;
     idle_adaptation_counter = 0u;
     g_idle_ac_active = 0u;
+#if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
+    || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
     idle_ac_request = 0u;
     idle_ac_manual_mode = 0u;
+#endif
     idle_ac_output = 0u;
     idle_ac_second_pending = 0u;
     idle_ac_idle_comp_active = 0u;
@@ -346,6 +353,11 @@ void Idle_Service_Engine_Stop_Synchronization(uint8_t coolant_twat_index)
             return;
         }
 
+        /* Отложенная запись идёт до финального ожидания, но отказ I2C
+         * не блокирует выключение ЭБУ. */
+        if (g_eeprom_store_error == 0u && EEPROMStore_Is_Busy()) {
+            return;
+        }
         HAL_Powerdown_Store_Checksum(g_start_run_elapsed_seconds);
         if (idle_powerdown_voltage_recovered() != 0u) {
             HAL_Watchdog_Request_Clean_Reset();
@@ -445,7 +457,7 @@ void Idle_Service_Engine_Stop_Synchronization(uint8_t coolant_twat_index)
     }
 }
 
-#if defined(OPENJ7_ENABLE_TEST_API) \
+#if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
     || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
 void Idle_Set_AC_Active(uint8_t active)
 {
@@ -461,9 +473,13 @@ void Idle_Update_AC_Controller(uint8_t throttle_code,
     uint8_t allowed;
 
     /* RAM_79.2 использует прямой вход только при заданном пине платы. */
+#if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
+    || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
     if (idle_ac_manual_mode != 0u) {
         allowed = idle_ac_request;
-    } else {
+    } else
+#endif
+    {
         uint8_t threshold;
         uint8_t input_bit = Sensor_Read_AC_Request_Filter_Bit();
 
@@ -805,6 +821,9 @@ void Idle_Calculate(void)
                 Calibration_Scalar_J7_409_minimalnoe_polozhenie_rkhkh_pri_konditsionirovanii[0];
         }
     }
+    if (minimum_steps > maximum_steps) {
+        minimum_steps = maximum_steps;
+    }
     if (idle_adaptation >= 0) {
         target_steps += (uint8_t)idle_adaptation;
     } else if (target_steps >= (uint8_t)(-idle_adaptation)) {
@@ -877,11 +896,6 @@ void Idle_Calculate(void)
     }
     derivative_units = (int16_t)(error_units - idle_previous_error);
     idle_previous_error = error_units;
-    if ((error_units < 0 ? -error_units : error_units)
-            <= Calibration_Scalar_J7_063_oshibka_zapreschayuschaya_regulirovanie[0]) {
-        idle_integral_error = 0;
-    }
-
     p_index = (uint8_t)(rpm_q4 >> 4);
     p_coefficient = Calibration_Read_U8(
         Map_J7_062_proportsionalnyy_koeffitsient, p_index);

@@ -106,7 +106,14 @@ class DTCBindingsTest(unittest.TestCase):
         self.assertGreaterEqual(capacity, len(CTP_CODES) + 5)
         self.assertLessEqual((capacity + 7) // 8, 0x20)
         storage = (ROOT / 'src/eeprom_store.c').read_text(encoding='utf-8')
-        self.assertIn('#define EEPROM_STORE_DTC_SLOT_COUNT OPENJ7_DTC_CAPACITY', storage)
+        # Формат v2 хранит ACTIVE и STORED в двух отдельных битовых страницах.
+        page_header = (ROOT / 'inc/eeprom_24lc04.h').read_text(encoding='utf-8')
+        page_size = int(re.search(r'#define EEPROM24_PAGE_SIZE (\d+)u', page_header)[1])
+        self.assertLessEqual(capacity, page_size * 8)
+        self.assertIn('OPENJ7_DTC_CAPACITY > 128u', storage)
+        self.assertIn('store_dtc[2u * EEPROM24_PAGE_SIZE]', storage)
+        self.assertEqual(storage.count('slot < OPENJ7_DTC_CAPACITY'), 2)
+        self.assertIn('store_dtc[EEPROM24_PAGE_SIZE + byte] |= mask', storage)
 
 
 if __name__ == '__main__':

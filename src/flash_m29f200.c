@@ -60,6 +60,7 @@ static M29F200_Result m29f200_wait_ready(
     uint8_t first;
     uint8_t second;
     uint8_t check;
+    uint8_t final_check;
     uint16_t poll;
 
     for (poll = 0u; poll < poll_limit; ++poll) {
@@ -69,19 +70,20 @@ static M29F200_Result m29f200_wait_ready(
         if (erase != 0u && (second & M29F200_DQ3) == 0u) {
             continue;
         }
-        if (((first ^ second) & M29F200_DQ6) != 0u) {
-            if ((second & M29F200_DQ5) != 0u) {
-                check = bus->read_byte(address);
-                if (((second ^ check) & M29F200_DQ6) != 0u) {
-                    return erase != 0u
-                        ? M29F200_ERASE_ERROR : M29F200_PROGRAM_ERROR;
-                }
-                if ((check & M29F200_DQ7) == expected_dq7) {
-                    return M29F200_OK;
-                }
+        if ((second & M29F200_DQ5) != 0u) {
+            check = bus->read_byte(address);
+            final_check = bus->read_byte(address);
+            if (((check ^ final_check) & M29F200_DQ6) != 0u) {
                 return erase != 0u
                     ? M29F200_ERASE_ERROR : M29F200_PROGRAM_ERROR;
             }
+            if ((final_check & M29F200_DQ7) == expected_dq7) {
+                return M29F200_OK;
+            }
+            return erase != 0u
+                ? M29F200_ERASE_ERROR : M29F200_PROGRAM_ERROR;
+        }
+        if (((first ^ second) & M29F200_DQ6) != 0u) {
             continue;
         }
 

@@ -7,8 +7,11 @@
 
 void Knock_Init(void);
 void Knock_Reset_Learning(void);
+extern OPENJ7_XDATA uint8_t g_knock_learning_table[48];
+#if defined(OPENJ7_ENABLE_TEST_API)
 void Knock_Load_Learning_Value(uint8_t index, uint8_t value);
 uint8_t Knock_Get_Learning_Value(uint8_t index);
+#endif
 extern OPENJ7_BIT volatile g_knock_learning_dirty;
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 /* Встроенный сброс исключает отдельный вызов через кодовый трамплин. */

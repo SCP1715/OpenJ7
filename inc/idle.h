@@ -14,7 +14,7 @@ void Idle_Test_Diagnostic_Step(uint8_t regulated, uint8_t coolant_code,
 #define Process_Idle() Idle_Calculate()
 #define Idle_Control() Idle_Calculate()
 void Idle_Init(void);
-#if defined(OPENJ7_ENABLE_TEST_API) \
+#if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
     || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
 void Idle_Set_AC_Active(uint8_t active);
 #endif

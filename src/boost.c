@@ -1,6 +1,7 @@
 #include "boost.h"
 
 #include "calibration.h"
+#include "diagnostics.h"
 #include "knock.h"
 #include "sensors.h"
 
@@ -20,7 +21,6 @@ static OPENJ7_XDATA volatile uint8_t boost_rpm_q4;
 static OPENJ7_XDATA volatile uint8_t boost_throttle_raw;
 static OPENJ7_XDATA volatile uint8_t boost_pressure_raw;
 static OPENJ7_XDATA volatile uint8_t boost_air_temp_raw;
-static OPENJ7_BIT volatile boost_air_temp_valid;
 static OPENJ7_XDATA volatile uint8_t boost_gear_index;
 static OPENJ7_XDATA volatile int16_t boost_integral_error;
 static OPENJ7_XDATA volatile int16_t boost_previous_error;
@@ -112,7 +112,6 @@ void Boost_Init(void)
     boost_throttle_raw = 0u;
     boost_pressure_raw = 0u;
     boost_air_temp_raw = 0u;
-    boost_air_temp_valid = 0u;
     boost_gear_index = 0u;
     boost_integral_error = 0;
     boost_previous_error = 0;
@@ -125,14 +124,13 @@ void Boost_Init(void)
 
 void Boost_Set_Inputs(uint16_t rpm, uint8_t rpm_q4,
     uint8_t throttle_raw, uint8_t pressure_raw, uint8_t air_temp_raw,
-    uint8_t air_temp_valid, uint8_t gear_index)
+    uint8_t gear_index)
 {
     boost_rpm = rpm;
     boost_rpm_q4 = rpm_q4;
     boost_throttle_raw = throttle_raw;
     boost_pressure_raw = pressure_raw;
     boost_air_temp_raw = air_temp_raw;
-    boost_air_temp_valid = air_temp_valid != 0u ? 1u : 0u;
     boost_gear_index = gear_index < Map_J7_226_korrektsiya_wgdc_po_peredache_COUNT
         ? gear_index
         : (Map_J7_226_korrektsiya_wgdc_po_peredache_COUNT - 1u);
@@ -166,6 +164,16 @@ void Boost_Calculate(void)
 #if defined(OPENJ7_DEBUG)
     g_boost_error_raw = 0;
 #endif
+    if (g_dtc_list[OPENJ7_DTC_SLOT_MAP].status
+                == OPENJ7_DTC_STATUS_ACTIVE
+            || boost_pressure_raw
+                <= Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0]
+            || boost_pressure_raw
+                > Calibration_Scalar_J7_352_maks_napryazhenie_atsp_dad_dlya_diagnostiki[0]) {
+        boost_integral_error = 0;
+        boost_previous_error = 0;
+        return;
+    }
     throttle_q4 = Map_Throttle_Quantizer_101[
         boost_divide_by_255((uint16_t)boost_throttle_raw * 100u)];
     if (Calibration_Map16_Sample(
@@ -185,7 +193,7 @@ void Boost_Calculate(void)
     rpm_index = boost_rpm_index(boost_rpm);
     base_raw = Map_J7_225_bazovyy_duty_wgdc[rpm_index];
     gear_factor = Map_J7_226_korrektsiya_wgdc_po_peredache[boost_gear_index];
-    if (boost_air_temp_valid != 0u) {
+    if (g_sensor_air_temp_valid != 0u) {
         duty = (int16_t)((uint16_t)boost_air_temp_raw * 38u);
         temp_index = boost_divide_by_255((uint16_t)duty);
         temp_fraction = (uint8_t)((uint16_t)duty

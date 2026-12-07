@@ -1,6 +1,6 @@
+#define OPENJ7_TEST_EEPROM_TRANSPORT 1
 #include "eeprom_24lc04.h"
 
-#define OPENJ7_TEST_EEPROM_TRANSPORT 1
 #include "../src/eeprom_24lc04.c"
 
 static OPENJ7_XDATA uint8_t memory[512];
@@ -139,6 +139,29 @@ int main(void)
             || EEPROM24_Read_Value != page[5]
             || EEPROM24_Read_Byte(512u) != EEPROM24_INVALID_ARGUMENT) {
         return 11;
+    }
+    for (index = 0u; index < EEPROM24_PAGE_SIZE; ++index) {
+        EEPROM24_Page[index] = (uint8_t)(31u + index);
+    }
+    received = 0u;
+    ack_error = 0u;
+    expected_length = EEPROM24_PAGE_SIZE;
+    if (EEPROM24_Write_Full_Page(31u) != EEPROM24_OK
+            || ack_error != 0u || received != EEPROM24_PAGE_SIZE) {
+        return 12;
+    }
+    received = 0u;
+    if (EEPROM24_Read_Page(31u) != EEPROM24_OK
+            || EEPROM24_Read_Page(32u) != EEPROM24_INVALID_ARGUMENT
+            || EEPROM24_Write_Full_Page(32u) != EEPROM24_INVALID_ARGUMENT
+            || ack_error != 0u || received != EEPROM24_PAGE_SIZE) {
+        return 13;
+    }
+    for (index = 0u; index < EEPROM24_PAGE_SIZE; ++index) {
+        if (EEPROM24_Page[index] != (uint8_t)(31u + index)
+                || memory[0x1F0u + index] != EEPROM24_Page[index]) {
+            return 14;
+        }
     }
     return 0;
 }

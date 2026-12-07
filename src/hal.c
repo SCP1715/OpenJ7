@@ -149,6 +149,7 @@ OPENJ7_XDATA volatile uint16_t g_ignition_compare_deadlines[4];
 OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
 /* BIT_BANK занимает последний байт битовой области production. */
 static volatile uint8_t hal_crank_signal_lost;
+OPENJ7_BIT volatile g_hal_adc_busy;
 
 void HAL_Clear_Engine_Compare_Deadlines(void)
 #if defined(__SDCC)
@@ -391,6 +392,37 @@ void HAL_DA10_Stop_Engine_Outputs(void)
 #endif
     HAL_P4 = 0xFFu;
 }
+
+#if defined(__SDCC)
+void HAL_Prepare_XRAM_Boot_Handoff(void) __naked
+{
+    __asm
+        ; Образ занимает XDATA приложения, поэтому перед LJMP нельзя вызывать C.
+        clr  0xAF
+        anl  0xA8,#0xF7
+        anl  0xB8,#0xDF
+        anl  0x9A,#0xFB
+        anl  0x88,#0x3F
+        anl  0xD1,#0x0F
+        mov  0xF6,#0x00
+        mov  0xE8,#0xFF
+        orl  0xF8,#0x04
+        ret
+    __endasm;
+}
+#else
+void HAL_Prepare_XRAM_Boot_Handoff(void)
+{
+    HAL_IE &= (uint8_t)~(HAL_IE_EA_MASK | HAL_IE_ET1_MASK);
+    HAL_IEN1 &= (uint8_t)~HAL_IEN1_EX6_MASK;
+    HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+    HAL_TCON &= (uint8_t)~(0x40u | HAL_TCON_TF1_MASK);
+    HAL_IRCON1 &= 0x0Fu;
+    HAL_CMEN = 0u;
+    HAL_P4 = 0xFFu;
+    HAL_P5 |= 0x04u;
+}
+#endif
 
 void HAL_DA10_Apply_Engine_Stop_Output_State(void)
 {
@@ -1115,6 +1147,7 @@ void HAL_Init(void)
     HAL_ADCON0 &= (uint8_t)~(HAL_ADC_EXTERNAL_START_MASK |
         HAL_ADC_CONTINUOUS_MASK);
     HAL_ADCON1 = 0x40u;
+    g_hal_adc_busy = 0u;
     HAL_Timer_Start();
     hal_timer1_divider = 0u;
     hal_crank_signal_lost = 0u;
@@ -1287,10 +1320,7 @@ uint8_t HAL_Take_20ms_Tick(void)
 
 uint16_t HAL_ADC_Read(uint8_t channel)
 {
-    if (channel > 14u) {
-        return 0u;
-    }
-
+    /* HAL_ADC_Read_Request повторно проверяет диапазон канала. */
     return HAL_ADC_Read_Request((uint8_t)(0x40u | channel));
 }
 
@@ -1298,6 +1328,7 @@ uint16_t HAL_ADC_Read_Request(uint8_t request)
 {
     uint8_t result_high;
     uint8_t result_low;
+    uint8_t timeout = 0xFFu;
 
     /* Разрешены обычные селекторы 0x40..0x4E и точные 0x52/0x56 из SPEC. */
     if (request != 0x02u && request != 0x03u && request != 0x07u
@@ -1307,13 +1338,26 @@ uint16_t HAL_ADC_Read_Request(uint8_t request)
         return 0u;
     }
 
+    /* Главный цикл может быть прерван Timer1, но сам не вытесняет ISR:
+     * одного volatile-флага достаточно, чтобы Timer1 пропустил выборку. */
+    if (g_hal_adc_busy != 0u) {
+        return 0u;
+    }
+    g_hal_adc_busy = 1u;
+
     HAL_ADCON1 = request;
     HAL_ADDATL = 0u;
     while ((HAL_ADCON0 & HAL_ADC_BUSY_MASK) != 0u) {
+        --timeout;
+        if (timeout == 0u) {
+            g_hal_adc_busy = 0u;
+            return 0u;
+        }
     }
 
     result_high = HAL_ADDATH;
     result_low = HAL_ADDATL;
+    g_hal_adc_busy = 0u;
     return (uint16_t)(((uint16_t)result_high << 2) |
         ((uint16_t)result_low >> 6));
 }
@@ -1695,7 +1739,6 @@ void HAL_Watchdog_Request_Reset(void) __naked
 {
     __asm
 001$:
-        lcall _HAL_Watchdog_Feed
         sjmp 001$
     __endasm;
 }

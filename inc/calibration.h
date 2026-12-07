@@ -77,8 +77,10 @@ uint8_t Calibration_Throttle_Quantize(uint8_t raw,
     uint8_t OPENJ7_IDATA *result);
 /* Масштаб порога 0x605C совпадает с соответствующим профилем J7ESA/сток. */
 #if defined(OPENJ7_MAP_7470_RPM)
+#define OPENJ7_RPM_SCALE_MAX 7470UL
 #define OPENJ7_LIMIT_RPM_PER_COUNT 30u
 #else
+#define OPENJ7_RPM_SCALE_MAX 10200UL
 #define OPENJ7_LIMIT_RPM_PER_COUNT 40u
 #endif
 uint8_t Calibration_Rpm_Runtime(uint16_t rpm);

@@ -2,6 +2,7 @@
 """Линкует отдельный XRAM-драйвер и проверяет его границы по IHX."""
 
 import argparse
+import binascii
 import os
 from pathlib import Path
 import re
@@ -19,16 +20,6 @@ def build_driver(sdcc: str, build: Path) -> None:
         layout, re.M)[1], 16) for field in ("START", "SIZE"))
     build.mkdir(parents=True, exist_ok=True)
     build_arg = Path(os.path.relpath(build, ROOT))
-    library = (ROOT / "src/flash_m29f200.c").read_text(encoding="utf-8")
-    # На плате только одна шина. Прямые вызовы позволяют отключить
-    # stack-auto и сохраняют алгоритм библиотеки без изменений в src.
-    for call in ("read", "write"):
-        library = library.replace(f"bus->{call}_byte(", f"flash_{call}(")
-    library = library.replace(
-        "return bus != 0 && bus->read_byte != 0 && bus->write_byte != 0;",
-        "return bus != 0;")
-    atomic_write(build / "flash_m29f200_bound.inc", library)
-
     flags = ["-mmcs51", "--model-small", "--std-c99", "--opt-code-size",
              "--fomit-frame-pointer", "--peep-return", "--no-xinit-opt",
              "--noinvariant", "--max-allocs-per-node", "10000",
@@ -46,19 +37,26 @@ def build_driver(sdcc: str, build: Path) -> None:
     entry = re.search(r"^C:\s+([0-9A-Fa-f]+)\s+_OltDriver_Entry\b", symbols, re.M)
     if not entry or int(entry[1], 16) != start or min(memory) != start:
         raise ValueError(f"Точка входа должна быть 0x{start:04X}")
-    if max(memory) >= start + capacity:
-        raise ValueError("Драйвер превышает выделенное окно XRAM")
+    crc_address = start + capacity - 2
+    if max(memory) >= crc_address:
+        raise ValueError("Код драйвера пересекает поле CRC образа")
     for size, area in re.findall(
             r"^C:\s+([0-9A-Fa-f]+)\s+l_(XSEG|XISEG|XINIT|XSTK|PSEG|GSINIT\d*|GSFINAL)\b",
             symbols, re.M):
         if int(size, 16):
             raise ValueError(f"{area} использует RAM или startup вне контракта драйвера")
-    payload = bytes(memory.get(address, 0xFF)
-                    for address in range(start, start + capacity))
+    payload_without_crc = bytes(memory.get(address, 0xFF)
+                                for address in range(start, crc_address))
+    crc = binascii.crc_hqx(payload_without_crc, 0xFFFF)
+    payload = payload_without_crc + crc.to_bytes(2, "big")
+    if binascii.crc_hqx(payload[:-2], 0xFFFF) != int.from_bytes(
+            payload[-2:], "big"):
+        raise ValueError("Не удалось подтвердить CRC16 образа")
     destination = build / "olt_driver.bin"
     atomic_write(destination, payload)
     print(f"{destination}: 0x{start:04X}, код и данные {len(memory)} Б, "
-          f"образ {len(payload)} Б, SHA-256 {sha256(payload)}")
+          f"образ {len(payload)} Б, CRC16 {crc:04X}, "
+          f"SHA-256 {sha256(payload)}")
 
 
 def main() -> None:

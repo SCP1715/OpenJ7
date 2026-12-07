@@ -40,7 +40,7 @@ int main(void)
     Diagnostics_Clear_All_DTCs();
     Lambda_Init();
     Knock_Init();
-    if (EEPROMStore_Commit_All() != 1u || memory[3] != 1u
+    if (EEPROMStore_Load_All() != 0u || EEPROMStore_Commit_All() != 1u
             || EEPROMStore_Load_All() != 1u) {
         return 1;
     }
@@ -52,7 +52,8 @@ int main(void)
     if (Lambda_Save_Learning() != 1u || g_lambda_learning_dirty != 0u) {
         return 3;
     }
-    if (EEPROMStore_Clear_Adaptations() != 1u || memory[3] != 0u) {
+    if (EEPROMStore_Clear_Adaptations() != 1u || EEPROMStore_Load_All() != 0u
+            || g_eeprom_store_error != 0u) {
         return 4;
     }
     g_dtc_eeprom_dirty = 1u;
@@ -78,7 +79,7 @@ int main(void)
     olt_rx_frame[6] = 0x24u;
     olt_rx_ready = 1u;
     Process_OLT();
-    if (g_lambda_learning_dirty != 0u || memory[3] != 1u
+    if (g_lambda_learning_dirty != 0u || !EEPROMStore_Load_All()
             || olt_last_status != OLT_STATUS_BOOTLOADER_TX_TIMEOUT) {
         return 6;
     }
@@ -89,7 +90,8 @@ int main(void)
     olt_rx_frame[6] = 0x23u;
     olt_rx_ready = 1u;
     Process_OLT();
-    if (memory[3] != 0u || olt_last_status != OLT_STATUS_BOOTLOADER_TX_TIMEOUT) {
+    if (EEPROMStore_Load_All() || g_eeprom_store_error
+            || olt_last_status != OLT_STATUS_BOOTLOADER_TX_TIMEOUT) {
         return 7;
     }
 #endif

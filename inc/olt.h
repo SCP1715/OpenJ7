@@ -35,20 +35,19 @@
 #define OLT_STATUS_BENCH_BAD_VALUE 24u
 #define OLT_STATUS_BENCH_SESSION_REQUIRED 25u
 
-/* RX-функцию вызывает foreground-транспорт при наличии принятого байта. */
+/* UART складывает байты в RX-кольцо; главный цикл разбирает кадры пачками. */
 void OLT_Init(void);
 void OLT_Receive_Byte(uint8_t byte);
 void OLT_Notify_20ms_Tick(void);
 void Process_OLT(void);
 void OLT_Handle_Request(void);
 uint8_t OLT_Tx_Queue_Byte(uint8_t byte);
+uint8_t OLT_XRAM_Image_CRC_Valid(void);
 void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7);
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_BENCH) \
     || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_DEBUG)
 uint8_t OLT_Tx_Try_Pop(uint8_t *byte);
-#else
-uint8_t OLT_Tx_Try_Pop(uint8_t OPENJ7_IDATA *byte);
 #endif
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_SMOKE_TEST) \

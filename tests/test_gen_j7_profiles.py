@@ -331,7 +331,7 @@ class GenJ7ProfileTest(unittest.TestCase):
         self.assertEqual(read_label("0x00005F01", 2), "Keep")
         self.assertEqual(
             read_label("0x00005F01", 4),
-            "Не экстраполировать результат работы лямбда-регулятора")
+            "Непрерывное самообучение по ДК")
         self.assertEqual(read_label("0x00005F01", 5),
                          "Таблица самообучения по давлению")
         self.assertEqual(read_label("0x00005F01", 6), "Keep")

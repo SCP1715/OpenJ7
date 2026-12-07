@@ -30,8 +30,8 @@ void Start_Calculate(void);
 uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate);
 uint8_t Start_Is_Active(void);
 OPENJ7_BIT Start_Is_Cranking(void);
-uint8_t Start_Is_Idle_Override(void);
-uint8_t Start_Uses_Warmup_Correction(void);
+OPENJ7_BIT Start_Is_Idle_Override(void);
+OPENJ7_BIT Start_Uses_Warmup_Correction(void);
 uint8_t Start_Get_Warmup_Correction_Q7(void);
 uint8_t Start_Get_Coolant_Fallback_Index(void);
 #define Start_Is_DRT_Warmup_Expired() (g_start_drt_warmup_expired)

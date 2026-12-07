@@ -19,10 +19,10 @@ CODE_RESERVED_RANGES = ((0x6002, 0x600E), (0x6020, 0x6028),
                         (0x8042, 0x804A), (0xFFFA, 0x10000))
 FOOTER_START = 0xFFFA
 FOOTER_LENGTH = 6
-DEFAULT_CTP_PLACEMENT = ROOT / "tools" / "placements" / "ctp-rc4-packed.json"
+DEFAULT_CTP_PLACEMENT = ROOT / "tools" / "placements" / "ctp-rc4-opt.json"
 OLT_TRAMPOLINE = bytes.fromhex(
     "C2 AF 53 D0 E7 75 81 54 75 86 80 D2 AE D2 BE "
-    "53 B2 3B 43 B2 C1 02 F4 00"
+    "53 B2 FB 43 B2 81 43 B2 40 02 F4 00"
 )
 
 

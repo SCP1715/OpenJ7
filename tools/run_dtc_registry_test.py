@@ -31,7 +31,8 @@ def main():
     if args.suite:
         for name in ('registry', 'reset', 'idle', 'knock', 'vss', 'crank_interval',
                      'injectors'):
-            objects = ['--exclude-object', 'sensors'] if name == 'crank_interval' else []
+            objects = (['--exclude-object', 'sensors', '--exclude-object',
+                        'diagnostics'] if name == 'crank_interval' else [])
             subprocess.run([sys.executable, str(Path(__file__).resolve()),
                             '--smoke-dir', str(args.smoke_dir), '--output-dir',
                             str(args.output_dir / name), '--test-source',

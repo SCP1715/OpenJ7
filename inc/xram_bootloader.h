@@ -5,7 +5,7 @@
 
 /* Сбрасывает состояние приёмника после аппаратного сброса. */
 void XramBootloader_Init(void);
-/* Очищает окно XRAM под образ и переключает приложение в режим приёма. */
+/* Сбрасывает состояние приёмника и включает отдельный режим загрузки. */
 void XramBootloader_Arm(void);
 #if defined(OPENJ7_XRAM_BOOTLOADER) && defined(__SDCC)
 #include "xram_layout.h"

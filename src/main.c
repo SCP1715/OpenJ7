@@ -25,6 +25,16 @@
 #include "start.h"
 #if defined(OPENJ7_TEST_STACK_GUARD) && defined(OPENJ7_TEST_DTC_MASK)
 #include "../tests/dtc_flag_fixture.h"
+static OPENJ7_XDATA uint8_t stack_guard_test_byte_index;
+static OPENJ7_XDATA uint8_t stack_guard_test_bit_index;
+static OPENJ7_XDATA uint8_t stack_guard_test_dtc_slot;
+static OPENJ7_XDATA uint8_t stack_guard_test_category;
+static OPENJ7_XDATA uint8_t stack_guard_test_cylinder;
+static OPENJ7_XDATA uint8_t stack_guard_test_bit_position;
+static OPENJ7_XDATA uint8_t stack_guard_test_slot;
+static OPENJ7_XDATA uint8_t stack_guard_test_mask_byte;
+static OPENJ7_XDATA uint8_t stack_guard_test_status;
+static OPENJ7_XDATA uint8_t stack_guard_test_expected;
 #endif
 #if defined(OPENJ7_XRAM_BOOTLOADER)
 #include "xram_bootloader.h"
@@ -197,7 +207,6 @@ static void production_observe_ignition_off(void)
     production_ignition_was_on = ignition_on;
     if (ignition_on == 0u) {
         Lambda_Reset_Learning_Inhibit();
-        Lambda_Save_Learning();
         Idle_Begin_Engine_Stop_Synchronization();
     } else {
         Idle_Cancel_Engine_Stop_Synchronization();
@@ -298,7 +307,7 @@ int main(void)
     g_knock_retard[1] = 0u;
     g_knock_retard[2] = 0u;
     g_knock_retard[3] = 0u;
-    Boost_Set_Inputs(7000u, 0xF0u, 178u, 0u, 0u, 0u, 0u);
+    Boost_Set_Inputs(7000u, 0xF0u, 178u, 0u, 0u, 0u);
     Boost_Calculate();
     if (g_wgdc_duty == 0u || g_boost_target_raw == 0u) {
         while (1) {
@@ -307,7 +316,7 @@ int main(void)
     {
         uint8_t low_throttle_duty = g_wgdc_duty;
 
-        Boost_Set_Inputs(7000u, 0xF0u, 255u, 0u, 0u, 0u, 0u);
+        Boost_Set_Inputs(7000u, 0xF0u, 255u, 0u, 0u, 0u);
         Boost_Calculate();
         if (g_wgdc_duty <= low_throttle_duty) {
             while (1) {
@@ -860,7 +869,7 @@ int main(void)
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_TEST_CUTOFF) \
     || defined(OPENJ7_TEST_PHASE) || defined(OPENJ7_TEST_PUMP) \
     || defined(OPENJ7_TEST_STACK_GUARD)
-    uint8_t result = 0u;
+    static OPENJ7_XDATA uint8_t result;
 
     HAL_Init();
     Diagnostics_Init();
@@ -1053,21 +1062,26 @@ int main(void)
 #endif
 #if defined(OPENJ7_TEST_DTC_MASK)
     {
-        uint8_t byte_index;
-        uint8_t bit_index;
-
-        for (byte_index = 0u; byte_index < 8u; ++byte_index) {
-            Diagnostics_Test_Set_DTC_Mask(byte_index, 0u);
-            for (bit_index = 0u; bit_index < 8u; ++bit_index) {
+        for (stack_guard_test_byte_index = 0u;
+                stack_guard_test_byte_index < 8u;
+                ++stack_guard_test_byte_index) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_byte_index, 0u);
+            for (stack_guard_test_bit_index = 0u;
+                    stack_guard_test_bit_index < 8u;
+                    ++stack_guard_test_bit_index) {
                 if (Diagnostics_Test_DTC_Mask_Enabled(
-                        (uint8_t)(byte_index * 8u + bit_index)) != 0u) {
+                        (uint8_t)(stack_guard_test_byte_index * 8u
+                            + stack_guard_test_bit_index)) != 0u) {
                     return 1;
                 }
             }
-            Diagnostics_Test_Set_DTC_Mask(byte_index, 0xFFu);
-            for (bit_index = 0u; bit_index < 8u; ++bit_index) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_byte_index, 0xFFu);
+            for (stack_guard_test_bit_index = 0u;
+                    stack_guard_test_bit_index < 8u;
+                    ++stack_guard_test_bit_index) {
                 if (Diagnostics_Test_DTC_Mask_Enabled(
-                        (uint8_t)(byte_index * 8u + bit_index)) == 0u) {
+                        (uint8_t)(stack_guard_test_byte_index * 8u
+                            + stack_guard_test_bit_index)) == 0u) {
                     return 1;
                 }
             }
@@ -1111,8 +1125,6 @@ int main(void)
         return 1;
     }
     {
-        uint8_t dtc_slot;
-
         Diagnostics_Clear_All_DTCs();
         g_diagnostic_actuator_flags = 0xFFu;
         Diagnostics_Test_Set_DTC_Mask(0u, 0x08u);
@@ -1121,22 +1133,30 @@ int main(void)
         Diagnostics_Test_Set_DTC_Mask(4u, 0x10u);
         Diagnostics_Test_Set_DTC_Mask(7u, 0x0Fu);
         Diagnostics_Process();
-        for (dtc_slot = 10u; dtc_slot < 18u; ++dtc_slot) {
-            if (g_dtc_list[dtc_slot].code
-                        != Diagnostics_DTC_Code_For_EEPROM_Index(dtc_slot)
-                    || g_dtc_list[dtc_slot].status
+        for (stack_guard_test_dtc_slot = 10u;
+                stack_guard_test_dtc_slot < 18u;
+                ++stack_guard_test_dtc_slot) {
+            if (g_dtc_list[stack_guard_test_dtc_slot].code
+                        != Diagnostics_DTC_Code_For_EEPROM_Index(
+                            stack_guard_test_dtc_slot)
+                    || g_dtc_list[stack_guard_test_dtc_slot].status
                         != OPENJ7_DTC_STATUS_ACTIVE) {
                 return 1;
             }
         }
 
         Diagnostics_Clear_All_DTCs();
-        for (dtc_slot = 0u; dtc_slot < 8u; ++dtc_slot) {
-            Diagnostics_Test_Set_DTC_Mask(dtc_slot, 0u);
+        for (stack_guard_test_dtc_slot = 0u;
+                stack_guard_test_dtc_slot < 8u;
+                ++stack_guard_test_dtc_slot) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_dtc_slot, 0u);
         }
         Diagnostics_Process();
-        for (dtc_slot = 10u; dtc_slot < 18u; ++dtc_slot) {
-            if (g_dtc_list[dtc_slot].status == OPENJ7_DTC_STATUS_ACTIVE) {
+        for (stack_guard_test_dtc_slot = 10u;
+                stack_guard_test_dtc_slot < 18u;
+                ++stack_guard_test_dtc_slot) {
+            if (g_dtc_list[stack_guard_test_dtc_slot].status
+                    == OPENJ7_DTC_STATUS_ACTIVE) {
                 return 1;
             }
         }
@@ -1146,42 +1166,53 @@ int main(void)
         static const uint8_t injector_pair_shifts[4] = { 4u, 2u, 0u, 6u };
         static const uint8_t injector_statuses[3] = { 1u, 0u, 2u };
         static const uint8_t injector_slot_bases[3] = { 26u, 30u, 34u };
-        uint8_t category;
-        uint8_t cylinder;
 
-        for (category = 0u; category < 3u; ++category) {
-            for (cylinder = 0u; cylinder < 4u; ++cylinder) {
-                uint8_t bit_position = (uint8_t)(40u
-                    + category * 4u + cylinder);
-                uint8_t slot = (uint8_t)(injector_slot_bases[category]
-                    + cylinder);
-                uint8_t mask_byte;
+        for (stack_guard_test_category = 0u;
+                stack_guard_test_category < 3u;
+                ++stack_guard_test_category) {
+            for (stack_guard_test_cylinder = 0u;
+                    stack_guard_test_cylinder < 4u;
+                    ++stack_guard_test_cylinder) {
+                stack_guard_test_bit_position = (uint8_t)(40u
+                    + stack_guard_test_category * 4u
+                    + stack_guard_test_cylinder);
+                stack_guard_test_slot = (uint8_t)(
+                    injector_slot_bases[stack_guard_test_category]
+                    + stack_guard_test_cylinder);
 
-                for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-                    Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+                for (stack_guard_test_mask_byte = 0u;
+                        stack_guard_test_mask_byte < 8u;
+                        ++stack_guard_test_mask_byte) {
+                    Diagnostics_Test_Set_DTC_Mask(
+                        stack_guard_test_mask_byte, 0u);
                 }
                 Diagnostics_Clear_All_DTCs();
                 g_diagnostic_actuator_flags = 0u;
                 g_da10_diagnostic_status[0] = (uint8_t)(
-                    injector_statuses[category]
-                    << injector_pair_shifts[cylinder]);
+                    injector_statuses[stack_guard_test_category]
+                    << injector_pair_shifts[stack_guard_test_cylinder]);
                 Diagnostics_Test_Set_DTC_Mask(
-                    (uint8_t)(bit_position >> 3),
-                    (uint8_t)(1u << (bit_position & 7u)));
+                    (uint8_t)(stack_guard_test_bit_position >> 3),
+                    (uint8_t)(1u << (stack_guard_test_bit_position & 7u)));
                 Diagnostics_Process();
-                if (g_dtc_list[slot].code
-                            != Diagnostics_DTC_Code_For_EEPROM_Index(slot)
-                        || g_dtc_list[slot].status
+                if (g_dtc_list[stack_guard_test_slot].code
+                            != Diagnostics_DTC_Code_For_EEPROM_Index(
+                                stack_guard_test_slot)
+                        || g_dtc_list[stack_guard_test_slot].status
                             != OPENJ7_DTC_STATUS_ACTIVE) {
                     return 1;
                 }
 
                 Diagnostics_Clear_All_DTCs();
-                for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-                    Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+                for (stack_guard_test_mask_byte = 0u;
+                        stack_guard_test_mask_byte < 8u;
+                        ++stack_guard_test_mask_byte) {
+                    Diagnostics_Test_Set_DTC_Mask(
+                        stack_guard_test_mask_byte, 0u);
                 }
                 Diagnostics_Process();
-                if (g_dtc_list[slot].status == OPENJ7_DTC_STATUS_ACTIVE) {
+                if (g_dtc_list[stack_guard_test_slot].status
+                        == OPENJ7_DTC_STATUS_ACTIVE) {
                     return 1;
                 }
             }
@@ -1189,12 +1220,12 @@ int main(void)
         g_da10_diagnostic_status[0] = 0xFFu;
     }
     {
-        uint8_t mask_byte;
-
         Diagnostics_Clear_All_DTCs();
         Knock_Test_Set_Noise_Diagnostic_Flags(0x03u);
-        for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-            Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+        for (stack_guard_test_mask_byte = 0u;
+                stack_guard_test_mask_byte < 8u;
+                ++stack_guard_test_mask_byte) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_mask_byte, 0u);
         }
         Diagnostics_Process();
         if (g_dtc_list[38u].status == OPENJ7_DTC_STATUS_ACTIVE
@@ -1217,12 +1248,12 @@ int main(void)
         Knock_Test_Set_Noise_Diagnostic_Flags(0u);
     }
     {
-        uint8_t mask_byte;
-
         Diagnostics_Clear_All_DTCs();
         Diagnostics_Test_Set_Lambda_Diagnostic_State(0x83u);
-        for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-            Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+        for (stack_guard_test_mask_byte = 0u;
+                stack_guard_test_mask_byte < 8u;
+                ++stack_guard_test_mask_byte) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_mask_byte, 0u);
         }
         Diagnostics_Process();
         if (g_dtc_list[40u].status == OPENJ7_DTC_STATUS_ACTIVE
@@ -1239,12 +1270,12 @@ int main(void)
         Diagnostics_Test_Set_Lambda_Diagnostic_State(0u);
     }
     {
-        uint8_t mask_byte;
-
         Diagnostics_Clear_All_DTCs();
         EEPROMStore_Test_Set_Error(1u);
-        for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-            Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+        for (stack_guard_test_mask_byte = 0u;
+                stack_guard_test_mask_byte < 8u;
+                ++stack_guard_test_mask_byte) {
+            Diagnostics_Test_Set_DTC_Mask(stack_guard_test_mask_byte, 0u);
         }
         Diagnostics_Process();
         if (g_dtc_list[41u].status == OPENJ7_DTC_STATUS_ACTIVE) {
@@ -1263,12 +1294,13 @@ int main(void)
         }
     }
     {
-        uint8_t mask_byte;
-
         Diagnostics_Clear_All_DTCs();
         g_voltage_monitor_expired = 1u;
-        for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-            Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+        for (stack_guard_test_mask_byte = 0u;
+                stack_guard_test_mask_byte < 8u;
+                ++stack_guard_test_mask_byte) {
+            Diagnostics_Test_Set_DTC_Mask(
+                stack_guard_test_mask_byte, 0u);
         }
         Diagnostics_Process();
         if (g_dtc_list[42u].status == OPENJ7_DTC_STATUS_ACTIVE) {
@@ -1284,32 +1316,42 @@ int main(void)
         Diagnostics_Process();
     }
     {
-        uint8_t status;
-        uint8_t slot;
-        uint8_t mask_byte;
-
-        for (status = 0u; status < 4u; ++status) {
-            g_da10_diagnostic_status[3] = (uint8_t)(status << 4);
-            for (slot = 43u; slot < 47u; ++slot) {
-                uint8_t expected = slot == 43u ? (uint8_t)(status != 3u)
-                    : (uint8_t)(status == (slot == 44u ? 1u
-                        : (slot == 45u ? 0u : 2u)));
+        for (stack_guard_test_status = 0u;
+                stack_guard_test_status < 4u;
+                ++stack_guard_test_status) {
+            g_da10_diagnostic_status[3] =
+                (uint8_t)(stack_guard_test_status << 4);
+            for (stack_guard_test_slot = 43u;
+                    stack_guard_test_slot < 47u;
+                    ++stack_guard_test_slot) {
+                stack_guard_test_expected = stack_guard_test_slot == 43u
+                    ? (uint8_t)(stack_guard_test_status != 3u)
+                    : (uint8_t)(stack_guard_test_status
+                        == (stack_guard_test_slot == 44u ? 1u
+                            : (stack_guard_test_slot == 45u ? 0u : 2u)));
 
                 Diagnostics_Clear_All_DTCs();
-                for (mask_byte = 0u; mask_byte < 8u; ++mask_byte) {
-                    Diagnostics_Test_Set_DTC_Mask(mask_byte, 0u);
+                for (stack_guard_test_mask_byte = 0u;
+                        stack_guard_test_mask_byte < 8u;
+                        ++stack_guard_test_mask_byte) {
+                    Diagnostics_Test_Set_DTC_Mask(
+                        stack_guard_test_mask_byte, 0u);
                 }
                 Diagnostics_Process();
-                if (g_dtc_list[slot].status == OPENJ7_DTC_STATUS_ACTIVE) {
+                if (g_dtc_list[stack_guard_test_slot].status
+                        == OPENJ7_DTC_STATUS_ACTIVE) {
                     return 1;
                 }
                 Diagnostics_Test_Set_DTC_Mask(6u,
-                    (uint8_t)(1u << (slot - 39u)));
+                    (uint8_t)(1u << (stack_guard_test_slot - 39u)));
                 Diagnostics_Process();
-                if ((g_dtc_list[slot].status == OPENJ7_DTC_STATUS_ACTIVE)
-                        != expected
-                        || (expected != 0u && g_dtc_list[slot].code
-                            != Diagnostics_DTC_Code_For_EEPROM_Index(slot))) {
+                if ((g_dtc_list[stack_guard_test_slot].status
+                            == OPENJ7_DTC_STATUS_ACTIVE)
+                        != stack_guard_test_expected
+                        || (stack_guard_test_expected != 0u
+                            && g_dtc_list[stack_guard_test_slot].code
+                                != Diagnostics_DTC_Code_For_EEPROM_Index(
+                                    stack_guard_test_slot))) {
                     return 1;
                 }
             }
@@ -1396,7 +1438,6 @@ int main(void)
     Gtc_Init();
     Knock_Init();
     (void)EEPROMStore_Load_All();
-    g_dtc_eeprom_dirty = 0u;
     Idle_Init();
     Start_Init();
     Cutoff_Init();
@@ -1418,13 +1459,14 @@ int main(void)
 
     while (1)
     {
-        Sensors_DPKV_Process_Timeout();
 #if defined(OPENJ7_XRAM_BOOTLOADER)
         if (XramBootloader_Is_Receiving() != 0u) {
             XramBootloader_Poll();
+            HAL_Watchdog_Feed();
             continue;
         }
 #endif
+        Sensors_DPKV_Process_Timeout();
         if (stack_guard_check() == 0u) {
             Process_Diagnostics();
             (void)DTC_Save_To_EEPROM();
@@ -1646,7 +1688,8 @@ int main(void)
                 (void)Diagnostics_Update_Rpm_Threshold_Lamp(
                     Sensors_Get_VSS_Speed_Index(), fuel_inputs.rpm);
             }
-            fuel_inputs.psm_q4 = g_idle_psm;
+            fuel_inputs.psm_q4 = g_idle_psm > 0xF0u
+                ? 0xF0u : g_idle_psm;
             fuel_inputs.rpm_runtime32 = production_rpm_index32;
             fuel_inputs.pressure_base_low =
                 (uint8_t)production_pressure_base;
@@ -1746,8 +1789,7 @@ int main(void)
             /* Передача не имеет подтверждённого датчика в этой плате. */
             Boost_Set_Inputs(production_rpm_value,
                 production_rpm_coordinate, g_sensor_throttle_raw,
-                g_sensor_map_raw, production_air_temp_code,
-                g_sensor_air_temp_valid, 0u);
+                g_sensor_map_raw, production_air_temp_code, 0u);
             Boost_Calculate();
             HAL_Boost_PWM_Set(g_wgdc_duty,
                 (Sensors_Get_Hardware_6051() & 0x04u) != 0u ? 1u : 0u);
@@ -1776,11 +1818,15 @@ int main(void)
         Sensors_Set_Idle_Active(g_idle_mode_active,
             g_cam_fault_active);
         production_observe_ignition_off();
+        if (g_sensor_poweroff_pending != 0u) {
+            EEPROMStore_Request_If_Dirty();
+        }
         Idle_Service_Engine_Stop_Synchronization(production_coolant_index);
         Process_OLT();
 #if defined(OPENJ7_XRAM_BOOTLOADER)
         /* После handoff первые байты XSEG заняты образом. */
         if (XramBootloader_Is_Receiving() != 0u) {
+            HAL_Watchdog_Feed();
             continue;
         }
 #endif
@@ -1789,12 +1835,14 @@ int main(void)
             if (production_eeprom_save_delay != 0u) {
                 --production_eeprom_save_delay;
             } else if (g_dtc_eeprom_dirty != 0u) {
-                /* Длительная транзакция вне замера 1611. ISR продолжает
-                 * складывать тики в очередь до выхода из записи. */
                 production_eeprom_save_delay = 49u;
-                (void)DTC_Save_To_EEPROM();
+                (void)EEPROMStore_Begin_Commit();
             }
         }
+        if (g_eeprom_store_error == 0u || production_20ms_tick != 0u) {
+            (void)EEPROMStore_Service();
+        }
+        HAL_Watchdog_Feed();
     }
 #endif
 }

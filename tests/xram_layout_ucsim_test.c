@@ -50,8 +50,8 @@ int main(void)
     XRAM_BYTE(0xFE00u) = 0xA6u;
     XramBootloader_Arm();
     if (XramBootloader_Is_Receiving() == 0u || xram_image_size() != 0u
-            || XRAM_BYTE(OPENJ7_XRAM_BOOT_START) != 0u
-            || XRAM_BYTE(OPENJ7_XRAM_BOOT_END - 1u) != 0u) {
+            || XRAM_BYTE(OPENJ7_XRAM_BOOT_START) != 0xFFu
+            || XRAM_BYTE(OPENJ7_XRAM_BOOT_END - 1u) != 0xFFu) {
         return 1;
     }
 

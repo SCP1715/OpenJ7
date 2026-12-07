@@ -16,6 +16,11 @@ class FixedPlacementTest(unittest.TestCase):
         self.assertEqual(sum(hi - lo for lo, hi in windows), 1)
         self.assertEqual(used, original)
 
+    def test_insufficient_total_space_is_rejected_before_search(self):
+        used = set(range(65536)) - set(range(0x100, 0x108))
+        with self.assertRaisesRegex(ValueError, 'deficit 1'):
+            pack({'function': 9}, used)
+
     def test_calibration_overlap_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'перекрывает'):
             pack({'delay': 9}, {0x105}, {'delay': 0x100})

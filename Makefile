@@ -123,6 +123,10 @@ SDCC_FLAGS += --max-allocs-per-node 10000
 SDCC_CALLEE_SAVES := Calibration_Map16_Sample,Calibration_Rpm_Runtime,Calibration_Rpm_Runtime32,Calibration_Linear_Sample,Calibration_Multiply_U16_Q8,Sensor_Get_Coolant_Temperature_Code,Sensors_Get_VSS_Speed_Raw,Sensors_Get_VSS_Speed_Index,Idle_Mode_Is_Active,Start_Is_Cranking,Start_Is_Active,Diagnostics_Is_DTC_Active,HAL_Timer2_Get,eeprom24_delay,eeprom24_stop,eeprom24_send_byte,knock_hip9011_delay,Sensors_Get_Firing_Order_Cylinder,Sensors_Get_Options_5F02,Sensors_Vehicle_Is_Moving,Start_Get_State,Sensors_CTP_Has_Phase_Input,Sensors_CTP_Sync_Phase_By_Misfire_Enabled,Sensors_CTP_Overrev_Cylinder_Cutoff_Enabled,Sensors_CTP_Launch_Cylinder_Cutoff_Enabled,Sensors_CTP_Phased_Start_Enabled,Sensors_CTP_Has_VSS_Sensor,Sensors_CTP_Launch_Ignition_Retard_Enabled,Sensors_CTP_Idle_Adaptation_Disabled,Sensors_CTP_Momentary_Idle_Enabled,Sensors_CTP_Coil_Paired_Mode_Enabled,Sensors_CTP_HIP9011_Enabled,Sensors_CTP_Has_Oxygen_Sensor,Sensors_CTP_Wideband_Lambda_Enabled,Sensors_CTP_Has_Air_Temp_Sensor,Sensors_CTP_Has_EGT_Sensor
 # Общий обход DTC хранит живым только индекс: обычный ABI не сохраняет
 # восемь регистров повторно вокруг вложенной проверки тестовой маски.
+SDCC_CALLEE_SAVES := $(SDCC_CALLEE_SAVES),HAL_Watchdog_Feed
+# TX вызывается из циклов сборки ответов; сохранение живых регистров
+# внутри enqueue короче повторных сохранений на каждом call site.
+SDCC_CALLEE_SAVES := $(SDCC_CALLEE_SAVES),OLT_Tx_Queue_Byte
 SDCC_FLAGS += --callee-saves $(SDCC_CALLEE_SAVES)
 
 ifeq ($(CCU_OUTPUTS),1)

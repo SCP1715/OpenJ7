@@ -355,29 +355,13 @@ uint8_t Calibration_Throttle_Quantize(uint8_t raw,
 
 uint8_t Calibration_Rpm_Runtime(uint16_t rpm)
 {
-#if defined(OPENJ7_MAP_7470_RPM)
-    uint8_t quantizer_index = rpm >= 7470u ? 255u
-        : (uint8_t)(((uint32_t)rpm * 255u) / 7470u);
-#else
-    uint16_t bounded_rpm = rpm > 10200u ? 10200u : rpm;
-    uint16_t rpm_units = bounded_rpm >> 3;
-    uint8_t units_high = (uint8_t)(rpm_units >> 8);
-    uint8_t units_low = (uint8_t)rpm_units;
-    uint16_t low_dividend = (uint16_t)units_low + units_high;
-    uint8_t low_quotient;
-    uint8_t quantizer_index;
+    uint32_t scaled_rpm;
 
-    /* floor(floor(rpm/8)/5) даёт floor(rpm/40); 256 = 5*51 + 1. */
-    if (low_dividend > 255u) {
-        low_quotient = 51u;
-    } else {
-        low_quotient = (uint8_t)(((uint16_t)(uint8_t)low_dividend * 205u)
-            >> 10);
+    if (rpm > OPENJ7_RPM_SCALE_MAX) {
+        rpm = (uint16_t)OPENJ7_RPM_SCALE_MAX;
     }
-    quantizer_index = (uint8_t)(units_high * 51u + low_quotient);
-#endif
-
-    return Map_Rpm_Quantizer_256[quantizer_index];
+    scaled_rpm = ((uint32_t)rpm * 255u) / OPENJ7_RPM_SCALE_MAX;
+    return Map_Rpm_Quantizer_256[(uint8_t)scaled_rpm];
 }
 
 uint8_t Calibration_Rpm_Runtime32(uint16_t rpm)

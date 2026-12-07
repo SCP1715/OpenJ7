@@ -2,182 +2,244 @@
 #include "eeprom_24lc04.h"
 #include "lambda.h"
 #include "knock.h"
+#include "hal.h"
 
-/* Модель микросхемы сохраняет формат и порядок операций реального store. */
+/* При обрыве модель портит остаток физической страницы.
+ * Load_All заново строит состояние из содержимого микросхемы. */
 static OPENJ7_XDATA uint8_t memory[EEPROM24_CAPACITY];
-static OPENJ7_XDATA uint8_t knock_values[48];
-static OPENJ7_XDATA uint16_t fail_address = 0xFFFFu;
+static OPENJ7_XDATA uint8_t baseline[EEPROM24_CAPACITY];
 static OPENJ7_XDATA uint16_t writes;
-OPENJ7_XDATA uint8_t EEPROM24_Read_Value;
+static OPENJ7_XDATA uint16_t cut_at_write;
+static OPENJ7_XDATA uint8_t surviving_prefix;
+static OPENJ7_XDATA uint8_t cut_phase;
+static OPENJ7_XDATA uint8_t journal_slot;
+
+OPENJ7_XDATA uint8_t EEPROM24_Page[EEPROM24_PAGE_SIZE];
 OPENJ7_XDATA OpenJ7_DTC_Entry g_dtc_list[OPENJ7_DTC_CAPACITY];
 OPENJ7_XDATA int8_t g_lambda_learning_table[256];
-OPENJ7_XDATA uint8_t g_lambda_learning_dirty;
+OPENJ7_XDATA uint8_t g_knock_learning_table[48];
+OPENJ7_BIT g_lambda_learning_dirty;
 OPENJ7_BIT g_dtc_eeprom_dirty;
+OPENJ7_BIT volatile g_knock_learning_dirty;
 
-uint16_t Diagnostics_DTC_Code_For_EEPROM_Index(uint8_t index)
-{
-    return (uint16_t)(0x200u + index);
-}
+void HAL_Watchdog_Feed(void) {}
+void HAL_Timer1_ISR(void) __interrupt (3) {}
+void HAL_CCU_Compare_ISR(void) __interrupt (18) {}
 
 void Diagnostics_Clear_All_DTCs(void)
 {
     uint8_t slot;
     for (slot = 0u; slot < OPENJ7_DTC_CAPACITY; ++slot) {
-        g_dtc_list[slot].code = Diagnostics_DTC_Code_For_EEPROM_Index(slot);
-        g_dtc_list[slot].status = 0u;
+        g_dtc_list[slot].status = OPENJ7_DTC_STATUS_INACTIVE;
     }
 }
 
-void Diagnostics_Load_EEPROM_DTC(uint8_t slot, uint8_t status, uint8_t age)
+void Diagnostics_Restore_Saved_DTC(uint8_t slot, uint8_t status)
 {
     g_dtc_list[slot].status = status;
-    g_dtc_list[slot].age = age;
 }
 
-void Lambda_Reset_Learning(void) {}
-void Knock_Reset_Learning(void) {}
-void Knock_Clear_Learning_Dirty(void) {}
-uint8_t Knock_Get_Learning_Value(uint8_t index) { return knock_values[index]; }
-void Knock_Load_Learning_Value(uint8_t index, uint8_t value)
+void Lambda_Reset_Learning(void)
 {
-    knock_values[index] = value;
+    uint8_t i = 0u;
+    do {
+        g_lambda_learning_table[i] = 0;
+    } while (++i != 0u);
 }
 
-EEPROM24_Result EEPROM24_Read_Byte(uint16_t address)
+void Knock_Reset_Learning(void)
 {
-    if (address == fail_address) {
-        return EEPROM24_NACK;
+    uint8_t i;
+    for (i = 0u; i < sizeof(g_knock_learning_table); ++i) {
+        g_knock_learning_table[i] = 0u;
     }
-    EEPROM24_Read_Value = memory[address];
+}
+
+#if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
+void Knock_Clear_Learning_Dirty(void) { g_knock_learning_dirty = 0u; }
+#endif
+
+EEPROM24_Result EEPROM24_Read_Page(uint8_t page)
+{
+    uint8_t i;
+    uint16_t address = (uint16_t)page * EEPROM24_PAGE_SIZE;
+
+    for (i = 0u; i < EEPROM24_PAGE_SIZE; ++i) {
+        EEPROM24_Page[i] = memory[address + i];
+    }
     return EEPROM24_OK;
 }
 
-EEPROM24_Result EEPROM24_Write_Page_Verified(uint16_t address,
-    const volatile OPENJ7_XDATA uint8_t *data, uint8_t length)
+EEPROM24_Result EEPROM24_Write_Full_Page(uint8_t page)
 {
-    uint8_t index;
-    if (address == fail_address) {
-        return EEPROM24_NACK;
-    }
-    for (index = 0u; index < length; ++index) {
-        memory[address + index] = data[index];
-    }
+    uint8_t i;
+    uint16_t address = (uint16_t)page * EEPROM24_PAGE_SIZE;
+
     ++writes;
+    if (writes == cut_at_write) {
+        for (i = 0u; i < EEPROM24_PAGE_SIZE; ++i) {
+            memory[address + i] = i < surviving_prefix
+                ? EEPROM24_Page[i] : (uint8_t)(EEPROM24_Page[i] ^ 0x80u);
+        }
+        return EEPROM24_VERIFY_ERROR;
+    }
+    for (i = 0u; i < EEPROM24_PAGE_SIZE; ++i) {
+        memory[address + i] = EEPROM24_Page[i];
+    }
     return EEPROM24_OK;
 }
 
-/* Включение реализации проверяет private-пути без тестовых API в production. */
 #include "../src/eeprom_store.c"
+
+static void legacy_image(void)
+{
+    uint8_t bit;
+    uint16_t i, crc = 0xFFFFu;
+
+    for (i = 0u; i < EEPROM24_CAPACITY; ++i) {
+        memory[i] = 0u;
+    }
+    memory[0] = 0x4Fu;
+    memory[1] = 0x4Au;
+    memory[2] = 1u;
+    memory[3] = 1u;
+    memory[0x010u] = 1u;
+    memory[0x030u] = 3u;
+    memory[0x055u] = 63u;
+    memory[0x0B0u] = (uint8_t)(int8_t)-37;
+    memory[0x0C0u] = 120u;
+    memory[0x0C1u] = (uint8_t)(int8_t)-120;
+    memory[0x15Au] = 37u;
+    memory[0x1FFu] = 0xA7u;
+    for (i = 0u; i < EEPROM24_CAPACITY; ++i) {
+        crc ^= (uint16_t)memory[i] << 8;
+        for (bit = 0u; bit < 8u; ++bit) {
+            crc = (crc & 0x8000u) != 0u
+                ? (uint16_t)((crc << 1) ^ 0x1021u) : (uint16_t)(crc << 1);
+        }
+    }
+    memory[4] = (uint8_t)crc;
+    memory[5] = (uint8_t)(crc >> 8);
+}
+
+static uint8_t service_all(void)
+{
+    uint8_t steps = 0u;
+    while (EEPROMStore_Is_Busy()) {
+        uint16_t before = writes;
+        uint8_t ok = EEPROMStore_Service();
+
+        if (writes - before > 1u || ++steps == 100u) {
+            return 2u;
+        }
+        if (!ok) {
+            return 0u;
+        }
+    }
+    return 1u;
+}
 
 int main(void)
 {
-    uint16_t index;
-    uint16_t expected;
-    uint16_t before;
-    uint16_t crc;
-    uint8_t bit;
-    uint16_t seed = 0xACE1u;
-    uint8_t value;
+    uint16_t i;
+    uint8_t expect_new;
 
-    writes = 0u;
-    g_eeprom_store_error = 0u;
-    for (index = 0u; index < 4096u; ++index) {
-        seed = (uint16_t)((seed >> 1)
-            ^ ((seed & 1u) != 0u ? 0xB400u : 0u));
-        value = (uint8_t)(seed ^ index);
-        crc = (uint16_t)(seed ^ ((uint16_t)value << 8));
-        for (bit = 0u; bit < 8u; ++bit) {
-            crc = (crc & 0x8000u) != 0u
-                ? (uint16_t)((crc << 1) ^ 0x1021u) : (uint16_t)(crc << 1);
-        }
-        if (eeprom_store_crc_step(seed, value) != crc) {
-            return 13;
-        }
-    }
-    for (index = 0u; index < 512u; ++index) {
-        memory[index] = 0xFFu;
-    }
-    Diagnostics_Clear_All_DTCs();
-    for (index = 0u; index < 69u; ++index) {
-        g_dtc_list[index].status = (uint8_t)(index % 3u);
-    }
-    for (index = 0u; index < 256u; ++index) {
-        g_lambda_learning_table[index] = (int8_t)(index ^ 0xA5u);
-    }
-    for (index = 0u; index < 48u; ++index) {
-        knock_values[index] = (uint8_t)(index * 7u + 3u);
-    }
-    if (EEPROMStore_Commit_All() != 1u || writes != 34u
-            || memory[3] != EEPROM_STORE_FLAG_VALID) {
+    legacy_image();
+    if (!EEPROMStore_Load_All() || g_lambda_learning_table[5] != 63
+            || g_lambda_learning_table[0x60u] != -37
+            || g_lambda_learning_table[0x70u] != 100
+            || g_lambda_learning_table[0x71u] != -100
+            || g_dtc_list[0].status != OPENJ7_DTC_STATUS_ACTIVE
+            || g_dtc_list[1].status != OPENJ7_DTC_STATUS_STORED
+            || g_knock_learning_table[10] != 37u) {
         return 1;
     }
-    for (index = 0u; index < 256u; ++index) {
-        if (memory[0x50u + index] != (uint8_t)(index ^ 0xA5u)) {
-            return 2;
+    writes = 0u;
+    cut_at_write = 1u;
+    surviving_prefix = 7u;
+    if (!EEPROMStore_Begin_Commit() || service_all() != 0u
+            || !EEPROMStore_Load_All() || g_lambda_learning_table[5] != 63) {
+        return 2;
+    }
+    cut_at_write = 0u;
+    if (!EEPROMStore_Begin_Commit() || service_all() != 1u
+            || !EEPROMStore_Load_All() || memory[0x1FFu] != 0xA7u) {
+        return 3;
+    }
+
+    /* Обе пары журнала, все длины частичной страницы и три этапа записи. */
+    for (journal_slot = 0u; journal_slot < 2u; ++journal_slot) {
+        for (i = 0u; i < EEPROM24_CAPACITY; ++i) {
+            baseline[i] = memory[i];
+        }
+        for (cut_phase = 1u; cut_phase <= 3u; ++cut_phase) {
+            for (surviving_prefix = 0u; surviving_prefix <= EEPROM24_PAGE_SIZE;
+                    ++surviving_prefix) {
+                for (i = 0u; i < EEPROM24_CAPACITY; ++i) {
+                    memory[i] = baseline[i];
+                }
+                if (!EEPROMStore_Load_All() || g_lambda_learning_table[5] != 63) {
+                    return 4;
+                }
+                g_lambda_learning_table[5] = -71;
+                writes = 0u;
+                cut_at_write = cut_phase;
+                if (!EEPROMStore_Begin_Commit() || service_all() != 0u
+                        || g_eeprom_store_error == 0u) {
+                    return 5;
+                }
+                cut_at_write = 0u;
+                expect_new = cut_phase == 3u
+                    || (cut_phase == 2u && surviving_prefix == EEPROM24_PAGE_SIZE);
+
+                /* Второй обрыв уже в ходе восстановления. */
+                if (cut_phase == 3u && surviving_prefix == 7u) {
+                    cut_at_write = writes + 1u;
+                    if (EEPROMStore_Load_All() || !g_eeprom_store_error) {
+                        return 6;
+                    }
+                    cut_at_write = 0u;
+                }
+                if (!EEPROMStore_Load_All() || g_eeprom_store_error
+                        || g_lambda_learning_table[5] != (expect_new ? -71 : 63)
+                        || g_lambda_learning_table[0x60u] != -37
+                        || g_knock_learning_table[10] != 37u
+                        || g_dtc_list[0].status != OPENJ7_DTC_STATUS_ACTIVE) {
+                    return 7;
+                }
+            }
+        }
+        for (i = 0u; i < EEPROM24_CAPACITY; ++i) {
+            memory[i] = baseline[i];
+        }
+        if (!EEPROMStore_Load_All()) {
+            return 8;
+        }
+        g_knock_learning_table[0] ^= 0x5Au;
+        if (!EEPROMStore_Begin_Commit() || service_all() != 1u) {
+            return 9;
         }
     }
-    /* Регрессия: каждый байт трёх страниц, включая индексы 15 и 16. */
-    for (index = 0u; index < 48u; ++index) {
-        if (memory[0x150u + index] != (uint8_t)(index * 7u + 3u)) {
-            return 3;
-        }
-    }
-    for (index = 0x180u; index < 512u; ++index) {
-        if (memory[index] != 0u) {
-            return 4;
-        }
-    }
-    /* CRC сверяется независимым исходным побитовым алгоритмом. */
-    crc = 0xFFFFu;
-    for (index = 0u; index < 512u; ++index) {
-        crc ^= (uint16_t)((index == 4u || index == 5u)
-            ? 0u : memory[index]) << 8;
-        for (bit = 0u; bit < 8u; ++bit) {
-            crc = (crc & 0x8000u) != 0u
-                ? (uint16_t)((crc << 1) ^ 0x1021u) : (uint16_t)(crc << 1);
-        }
-    }
-    expected = (uint16_t)memory[4] | ((uint16_t)memory[5] << 8);
-    if (crc != expected || EEPROMStore_Load_All() != 1u) {
-        return 5;
-    }
-    for (index = 0u; index < 69u; ++index) {
-        if (g_dtc_list[index].status != (uint8_t)(index % 3u)) {
-            return 6;
-        }
-    }
-    /* Повторный commit не трогает зарезервированный хвост валидного снимка. */
-    memory[0x180u] = 0xA7u;
-    eeprom_store_crc();
-    memory[4] = (uint8_t)eeprom_store_actual;
-    memory[5] = (uint8_t)(eeprom_store_actual >> 8);
-    before = writes;
-    if (EEPROMStore_Commit_All() != 1u || writes - before != 26u
-            || memory[0x180u] != 0xA7u) {
-        return 7;
-    }
-    /* Ошибка посередине записи оставляет DIRTY, не подтверждает снимок. */
-    fail_address = 0x160u;
-    if (EEPROMStore_Commit_All() != 0u || g_eeprom_store_error == 0u
-            || memory[3] != EEPROM_STORE_FLAG_DIRTY) {
-        return 8;
-    }
-    fail_address = 0xFFFFu;
-    if (EEPROMStore_Load_All() != 0u
-            || EEPROMStore_Commit_All() != 1u) {
-        return 9;
-    }
-    memory[0x170u] ^= 1u;
-    if (EEPROMStore_Load_All() != 0u || g_eeprom_store_error == 0u) {
+
+    writes = 0u;
+    memory[0x0B0u] ^= 1u;
+    if (EEPROMStore_Load_All() || !g_eeprom_store_error || writes != 0u) {
         return 10;
     }
-    if (EEPROMStore_Clear_Adaptations() != 1u || memory[3] != 0u) {
+    memory[0x0B0u] ^= 1u;
+    if (!EEPROMStore_Load_All() || !EEPROMStore_Clear_Adaptations()
+            || EEPROMStore_Load_All() || g_eeprom_store_error) {
         return 11;
     }
-    for (index = 0x50u; index < 512u; ++index) {
-        if (memory[index] != 0xFFu) {
+    for (i = 0x50u; i < EEPROM24_CAPACITY; ++i) {
+        if (memory[i] != 0xFFu) {
             return 12;
         }
+    }
+    g_lambda_learning_table[5] = 12;
+    if (!EEPROMStore_Begin_Commit() || service_all() != 1u
+            || !EEPROMStore_Load_All() || g_lambda_learning_table[5] != 12) {
+        return 13;
     }
     return 0;
 }

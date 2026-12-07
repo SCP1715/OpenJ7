@@ -601,6 +601,7 @@ void Sensors_Smoke_Trigger_Capture(uint16_t captured)
 #if defined(__SDCC)
 static void sensor_int6_capture(uint16_t captured) __naked
 {
+    (void)captured;
     /* IEX6_0, только ветки квалификации интервалов и CC3. Вход DPTR,
      * bank 0 уже сохранён ISR. R7:R6 — захват, R3:R2 — прежний интервал,
      * R1:R0 — новый интервал. Хвостовой переход не добавляет кадр стека. */
@@ -841,7 +842,9 @@ static void sensor_int6_capture(uint16_t captured) __naked
     00188$:
         mov dpl,r6
         mov dph,r7
-#if defined(OPENJ7_TEST_PHASE)
+#if defined(OPENJ7_TEST_DTC_MASK)
+        ret
+#elif defined(OPENJ7_TEST_PHASE)
         ljmp _Sensors_Smoke_Trigger_Capture
 #else
         ljmp _sensor_process_capture
@@ -1389,7 +1392,7 @@ Sensors_CTP_Flag Sensors_CTP_Phased_Start_Enabled(void) __naked
 Sensors_CTP_Flag Sensors_CTP_Momentary_Idle_Enabled(void) __naked
 {
     __asm
-        mov     dptr,#0x5F00
+        mov     dptr,#0xFFCB
         clr     a
         movc    a,@a+dptr
         mov     c,acc.0
@@ -1406,7 +1409,7 @@ uint8_t Sensors_CTP_Phased_Start_Enabled(void)
 
 uint8_t Sensors_CTP_Momentary_Idle_Enabled(void)
 {
-    return (uint8_t)((sensor_read_code_byte(
+    return (uint8_t)(sensor_read_code_byte(
         OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 1u);
 }
 #endif
@@ -2072,6 +2075,10 @@ void Sensors_Timer1_ISR(void)
         return;
     }
 
+    if (g_hal_adc_busy != 0u) {
+        g_sensor_maf_airflow_valid = 0u;
+        return;
+    }
     adc_index = (uint8_t)(HAL_ADC_Read_Request(0x03u) >> 2);
     g_sensor_maf_adc_code = adc_index;
     airflow = Calibration_MAF_Read(adc_index);
@@ -2174,6 +2181,10 @@ uint8_t Sensor_Read_Coolant(void)
     /* TODO: load table — возвращается исходный байт АЦП без шкалы температуры. */
     uint8_t sample = (uint8_t)(
         HAL_ADC_Read(OPENJ7_ADC_SELECTOR_COOLANT) >> 2);
+
+    if (sample < 2u || sample > 253u) {
+        return sample;
+    }
 
     /* Возвращается raw ADC8 после усреднения; физическая шкала в градусах
      * требует отдельной проверки на Stage 4. */
@@ -2324,6 +2335,7 @@ void Sensor_Update_Expected_Exhaust_Temp(uint16_t airflow_value,
 
 uint8_t Sensor_Read_AFR(uint8_t coolant_code)
 {
+    uint16_t adc_code;
     uint8_t voltage_q2;
     uint8_t lean_rich_threshold;
     uint8_t rich_lean_threshold;
@@ -2340,7 +2352,9 @@ uint8_t Sensor_Read_AFR(uint8_t coolant_code)
 #if defined(OPENJ7_WIDEBAND_ADC_REQUEST)
     if (Sensors_CTP_Wideband_Lambda_Enabled() != 0u) {
         g_sensor_lambda_narrowband_mode = 0u;
-        uint8_t adc_index = (uint8_t)(HAL_ADC_Read_Request(
+        uint8_t adc_index;
+
+        adc_index = (uint8_t)(HAL_ADC_Read_Request(
             (uint8_t)OPENJ7_WIDEBAND_ADC_REQUEST) >> 2);
 
         /* Source contract: high byte ADC indexes CODE[0x62AC..0x63AB]. */
@@ -2351,8 +2365,19 @@ uint8_t Sensor_Read_AFR(uint8_t coolant_code)
 #endif
 
     g_sensor_lambda_narrowband_mode = 1u;
-    /* code_E7C6: канал 2, результат — младшие 8 бит 10-битного ADC. */
-    voltage_q2 = (uint8_t)HAL_ADC_Read_Request(0x02u);
+    /* code_E7C6 возвращает ADDATH — старшие 8 бит 10-битного ADC. */
+    adc_code = HAL_ADC_Read_Request(0x02u);
+    if ((uint16_t)(adc_code - 0x028u) > (0x3BFu - 0x028u)) {
+        g_sensor_afr = 0xFFu;
+        g_sensor_afr_valid = 0u;
+        g_sensor_narrowband_lean = 0u;
+        sensor_lambda_filter_initialized = 0u;
+        sensor_lambda_ready_window = 0u;
+        sensor_lambda_ready_delay = 0u;
+        sensor_lambda_ready = 0u;
+        return g_sensor_afr;
+    }
+    voltage_q2 = (uint8_t)(adc_code >> 2);
     if (sensor_lambda_filter_initialized == 0u) {
         sensor_lambda_filtered = voltage_q2;
         sensor_lambda_filter_initialized = 1u;
@@ -2451,6 +2476,10 @@ uint8_t Sensor_Read_Knock(void)
 
 uint8_t Sensor_Get_Coolant_Temperature_Code(void)
 {
+    if (g_sensor_coolant_raw < 2u || g_sensor_coolant_raw > 253u) {
+        return 90u;
+    }
+
     /* Слот 3 закреплён за DTC ОЖ в update_dtc и EEPROM-таблице кодов. */
     if (g_dtc_list[OPENJ7_DTC_SLOT_COOLANT].code
             == OPENJ7_DTC_COOLANT_SENSOR
@@ -2498,7 +2527,7 @@ uint8_t Sensor_Get_Charge_Model_Temperature_Code(uint8_t coolant_code)
     uint8_t delta;
     uint16_t product;
 
-    if (index >= Map_J7_171_pereschet_tozh_dlya_modeli_tzaryada_COUNT) {
+    if (index >= Map_J7_171_pereschet_tozh_dlya_modeli_tzaryada_COUNT - 1u) {
         return Map_J7_171_pereschet_tozh_dlya_modeli_tzaryada[
             Map_J7_171_pereschet_tozh_dlya_modeli_tzaryada_COUNT - 1u];
     }
