@@ -42,7 +42,7 @@ extern uint8_t g_gtc_gbc_coordinate;
 extern OPENJ7_XDATA uint8_t g_gtc_gbc_delta;
 extern OPENJ7_XDATA uint16_t g_gtc_gbc_table_value;
 extern OPENJ7_XDATA uint8_t g_gtc_idle_exit_state;
-extern OPENJ7_XDATA uint16_t g_gtc_idle_exit_addition;
+extern OPENJ7_XDATA uint8_t g_gtc_idle_exit_addition;
 extern OPENJ7_XDATA uint16_t g_gtc_pressure_addition;
 extern OPENJ7_XDATA uint16_t g_gtc_pressure_previous;
 extern OPENJ7_XDATA uint8_t g_gtc_ff4d_coordinate;

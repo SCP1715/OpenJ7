@@ -27,6 +27,181 @@ RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
            ('mcs51', '__sdcc_atomic_maybe_rollback'), ('libint', '_mulint'),
            ('liblong', '_divulong'), ('mcs51', 'crtstart'),
            ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
+PACKING_AREA_OVERRIDES = {
+    'Calibration_Multiply_U16_Q8': 'J_tiny_aux',
+    'Gtc_Film_Calculation_Blocked': 'J_tiny_aux',
+    'EEPROMStore_Commit_All': 'J_tiny_tail',
+    'Calibration_Fixed_MAF_Read': 'J_tiny_tail',
+    'EEPROM24_Write_Full_Page': 'J_tiny_tail',
+    'EEPROMStore_Is_Busy': 'J_tiny_tail',
+    'store_advance_page': 'J_tiny_tail',
+    'sensor_lambda_invalidate_sample': 'J_tiny_tail',
+    'olt_queue_bootloader_failure': 'J_tiny_tail',
+    'fuel_publish_hsp_additional_raw': 'J_tiny_tail',
+    'store_fill_page': 'J_tiny_tail',
+    'ignition_publish_active_dwell': 'J_tiny_tail',
+    'Sensors_Publish_RPM_Raw': 'J_tiny_tail',
+    'eeprom24_send_page_address': 'J_tiny_tail',
+    'EEPROMStore_Commit_If_Dirty': 'J_tiny_tail',
+    'olt_uart_rx_enqueue': 'J_tiny_tail',
+    'ignition_clear_active_event_slots': 'J_tiny_tail',
+    'HAL_Quiesce_Engine_For_Service': 'J_tiny_tail',
+    'olt_tx_commit': 'J_tiny_tail',
+    'Sensors_Get_MAF_Airflow_Or': 'J_tiny_tail',
+    'stack_guard_check': 'J_tiny_tail',
+    'Start_Is_Cranking': 'J_tiny_tail',
+    'EEPROMStore_Begin_Commit': 'J_tiny_tail',
+    'olt_parse_hsp_byte': 'J_tiny_tail',
+    'eeprom24_ack_poll_once': 'J_tiny_tail',
+    'eeprom24_ack_poll': 'J_tiny_tail',
+    'store_crc': 'J_tiny_tail',
+    'olt_tx_queue_empty': 'J_tiny_tail',
+    'eeprom24_send_byte': 'J_tiny_tail',
+    'Diagnostics_Update_Rpm_Threshold_Lamp': 'J_tiny_tail',
+    'olt_flush_hsp_snapshot': 'J_tiny_tail',
+    'map_pressure_filter_step': 'J_tiny_tail',
+    'clamp_index': 'J_tiny_tail',
+    'Start_Uses_Warmup_Correction': 'J_tiny_tail',
+    'Sensors_Map_Firing_Order_Slots': 'J_tiny_tail',
+    'eeprom24_receive_byte': 'J_tiny_tail',
+    'fuel_apply_static_injector_scale': 'J_tiny_tail',
+    'eeprom24_recover_bus': 'J_tiny_tail',
+    'Lambda_Reset_Learning': 'J_tiny_tail',
+    'start_reset_timers': 'J_tiny_tail',
+    'olt_hsp_reset_session': 'J_tiny_tail',
+    'Knock_Reset_Learning': 'J_tiny_tail',
+    'Pump_Init': 'J_tiny_tail',
+    'olt_flush_tx_before_jump': 'J_tiny_tail',
+    'fuel_update_async_injection': 'J_tiny_tail',
+    'store_read_journal': 'J_tiny_aux',
+    'HAL_DA10_Read_Diagnostics': 'J_tiny_aux',
+    'sensor_lambda_update_threshold_mode': 'J_tiny_aux',
+    'Calibration_Blend_Q8': 'J_tiny_aux',
+    'Calibration_Throttle_Quantize': 'J_tiny_aux',
+    'diagnostic_delay_elapsed': 'J_tiny_aux',
+    'Sensors_Take_Crank_Fuel_Event': 'J_tiny_aux',
+    'Lambda_Set_Idle_Context': 'J_tiny_aux',
+    'lambda_limit_alf1': 'J_tiny_aux',
+    'boost_knock_level': 'J_tiny_aux',
+    'clamp_signed': 'J_tiny_aux',
+    'Sensors_Take_DPKV_Update': 'J_tiny_aux',
+    'Sensor_Read_Exhaust_Temp': 'J_tiny_aux',
+    'reset_decel_cut': 'J_micro_014',
+    'dtc_slot_mask_enabled': 'J_tiny_aux',
+    'Pump_Calculate': 'J_tiny_aux',
+    'Start_Set_Inputs': 'J_tiny_aux',
+    'Lambda_Apply_Fuel_Correction': 'J_tiny_aux',
+    'store_page_data': 'J_tiny_aux',
+    'olt_checksum_valid': 'J_tiny_aux',
+    'Boost_Set_Inputs': 'J_tiny_aux',
+    'Sensors_Lambda_Notify_Second_Tick': 'J_tiny_aux',
+    'Start_Get_Warmup_Correction_Q7': 'J_tiny_aux',
+    'EEPROMStore_Clear_Adaptations': 'J_tiny_aux',
+    'eeprom_store_crc_step': 'J_tiny_aux',
+    'Purge_Init': 'J_tiny_aux',
+    'olt_is_boot_request': 'J_tiny_aux',
+    'openj7_ccu_event_compare_value': 'J_tiny_aux',
+    'ignition_scheduler_initialize': 'J_tiny_aux',
+    'HAL_Powerdown_Abort_To_Run': 'J_tiny_aux',
+    'apply_q7': 'J_tiny_aux',
+    'OLT_UART0_ISR': 'J_tiny_aux',
+    'HAL_Powerdown_Store_Checksum': 'J_tiny_aux',
+    'Sensor_Read_MAP_Pressure': 'J_tiny_aux',
+    'write_compare_register': 'J_tiny_aux',
+    'lambda_update_alf_limit': 'J_tiny_aux',
+    'Fan_Init': 'J_tiny_aux',
+    'HAL_Timer1_ISR': 'J_tiny_aux',
+    'Lambda_Set_Inputs': 'J_tiny_aux',
+    'Diagnostics_Update_Cutoff_Lamp': 'J_tiny_aux',
+    'lambda_effective_correction': 'J_tiny_aux',
+    'Lambda_Get_Async_Injection_Factor': 'J_tiny_aux',
+    'knock_update_cylinder_noise': 'J_tiny_aux',
+    'EEPROMStore_CRC16_XRAM': 'J_tiny_aux',
+    'HAL_Timer_Start': 'J_tiny_aux',
+    'fuel_saturate_u8': 'J_tiny_aux',
+    'knock_hip9011_send': 'J_tiny_aux',
+    'HAL_Clear_Engine_Compare_Deadlines': 'J_tiny_aux',
+    'Sensors_Get_Firing_Order_Cylinder': 'J_tiny_aux',
+    'Ignition_Set_Start_Override': 'J_tiny_aux',
+    'Gtc_Update_Film_Block_State': 'J_tiny_aux',
+    'production_observe_ignition_off': 'J_micro_006',
+    'start_enter_run': 'J_tiny_aux',
+    'olt_tx_advance': 'J_tiny_aux',
+    'Cutoff_Notify_20ms_Tick': 'J_tiny_aux',
+    'HAL_DA10_Set_HighBank_Mask': 'J_tiny_aux',
+    'olt_xdata_range_fits': 'J_tiny_aux',
+    'Diagnostics_Is_DTC_Active': 'J_tiny_aux',
+    'purge_gbc_coordinate': 'J_tiny_aux',
+    'idle_signed_q7_step': 'J_tiny_aux',
+    'knock_hip9011_update_calibration': 'J_tiny_aux',
+    'Heater_Set_Inputs': 'J_tiny_aux',
+    'HAL_Crank_Signal_Lost': 'J_tiny_aux',
+    'Knock_Get_Retard': 'J_tiny_aux',
+    'Idle_Apply_Fan_Step_Offset': 'J_tiny_aux',
+    'Boost_Init': 'J_tiny_aux',
+    'Calibration_Rpm_Runtime': 'J_tiny_aux',
+    'Sensors_Phase_Sync_Should_Cut_Cylinder': 'J_tiny_aux',
+    'Sensors_DPKV_Process_Timeout': 'J_tiny_aux',
+    'Fuel_Publish_Combined_Fill': 'J_tiny_aux',
+    'sensor_align_phase_to_current_tooth': 'J_tiny_aux',
+    'store_transfer_payload': 'J_tiny_aux',
+    'Diagnostics_Update_Voltage_Monitor': 'J_tiny_aux',
+    'hal_da10_shift_byte': 'J_tiny_aux',
+    'HAL_Idle_Stepper_Advance': 'J_tiny_aux',
+    'Cutoff_Requires_Global_Injector_Cut': 'J_tiny_aux',
+    'Sensor_Get_F94A_RPM': 'J_tiny_aux',
+    'Sensors_DPKV_Signal_Present': 'J_tiny_aux',
+    'olt_handle_bootloader_transition': 'J_tiny_aux',
+    'Sensor_Get_Charge_Model_Temperature_Code': 'J_tiny_aux',
+    'sensor_lambda_accumulate_flow': 'J_tiny_aux',
+    'Sensor_Read_Voltage': 'J_tiny_aux',
+    'Start_Is_Idle_Override': 'J_tiny_aux',
+    'Diagnostics_Init': 'J_tiny_aux',
+    'HAL_DA10_Stop_Engine_Outputs': 'J_micro_013',
+    'Sensor_Read_AC_Request_Filter_Bit': 'J_tiny_aux',
+    'store_load_dtc': 'J_tiny_aux',
+    'Phase_Sync_Init': 'J_tiny_aux',
+    'olt_queue_bench_response': 'J_tiny_aux',
+    'hal_da10_read_shift_byte': 'J_tiny_aux',
+    'Heater_Init': 'J_tiny_aux',
+    'Gtc_Update_Dynamic_Ignition_Correction': 'J_tiny_aux',
+    'Diagnostics_Update_System_Voltage_Level': 'J_tiny_aux',
+    'hal_timer1_service': 'J_tiny_aux',
+    'hal_da10_publish': 'J_micro_013',
+    'HAL_Powerdown_Enter_Final': 'J_tiny_aux',
+    'HAL_ADC_Read_Request': 'J_tiny_aux',
+    'Sensor_Read_Knock': 'J_tiny_aux',
+    'HAL_Main_Cycle_Complete': 'J_tiny_aux',
+    'sensor_arm_misfire_sync': 'J_micro_pair',
+    'Cutoff_Update_Overrev': 'J_tiny_aux',
+    'Idle_Set_Mode_Active': 'J_micro_pair',
+    'HAL_Watchdog_Feed': 'J_micro_017',
+    'eeprom24_stop': 'J_micro_008',
+    'Calibration_Signed_Q8_Step': 'J_tiny_aux',
+    'Lambda_Startup_Lamp_Is_Active': 'J_tiny_aux',
+    'Knock_Set_Sensor_Level': 'J_tiny_aux',
+    'Knock_Set_Runtime_State': 'J_tiny_aux',
+    'olt_queue_ram_read_response': 'J_tiny_aux',
+    'knock_adjust_hip_integrator': 'J_tiny_aux',
+    'Sensors_VSS_Timer1_ISR': 'J_tiny_aux',
+    'Start_Apply_Idle_Position': 'J_tiny_aux',
+    'fuel_apply_injector_correction': 'J_tiny_aux',
+    'subtract_knock_retard': 'J_tiny_aux',
+    'knock_window_contains': 'J_tiny_aux',
+    'HAL_Prepare_XRAM_Boot_Handoff': 'J_tiny_aux',
+    'HAL_Take_20ms_Tick': 'J_tiny_aux',
+    'HAL_Request_Async_Injection': 'J_tiny_aux',
+    'fuel_update_drt': 'J_tiny_aux',
+    'fuel_async_compare_mask': 'J_tiny_aux',
+    'HAL_Compare_Init': 'J_tiny_tail',
+    'saturating_double': 'J_tiny_aux',
+    'idle_abort_engine_stop': 'J_micro_003',
+    'Sensors_Update_MAF_Shutdown_Delay': 'J_micro_004',
+    'Cutoff_Init': 'J_micro_005',
+    'boost_apply_transition_zone': 'J_tiny_aux',
+    'start_enter_cranking': 'J_tiny_aux',
+    'Start_Get_Poststart_Fuel_Addition': 'J_tiny_aux',
+}
 SMALL_HELPER_AREAS = {
     'clear_injector_compare_deadlines': 'J_small_emergency_final31',
     'HAL_Watchdog_Request_Clean_Reset': 'J_small_emergency_final31',
@@ -43,7 +218,6 @@ SMALL_HELPER_AREAS = {
     'Start_Uses_Warmup_Correction': 'J_small_emergency_final27',
     'HAL_Idle_Stepper_Set_Enabled': 'J_small_emergency_helpers',
     'DTC_Save_To_EEPROM': 'J_small_emergency_helpers',
-    'Sensors_CTP_Phased_Start_Enabled': 'J_small_emergency_helpers',
     'knock_enter_critical': 'J_small_emergency_helpers',
     'knock_leave_critical': 'J_small_emergency_helpers',
     'EEPROM24_Init': 'J_small_emergency_helpers',
@@ -117,7 +291,6 @@ SMALL_HELPER_AREAS = {
     'HAL_Boost_PWM_Set': 'J_emergency_final_pack21',
     'EEPROMStore_Load_All': 'J_emergency_final_pack21',
     'HAL_DRT_Output_Pulse': 'J_small_emergency_final14',
-    'Gtc_Film_Calculation_Blocked': 'J_small_emergency_final14',
     'Pump_Init': 'J_small_emergency_final15',
     'Knock_Reset_Learning': 'J_small_emergency_final15',
     'HAL_Idle_Stepper_Advance': 'J_small_emergency_final16',
@@ -125,8 +298,7 @@ SMALL_HELPER_AREAS = {
     'Cutoff_Requires_Global_Injector_Cut': 'J_small_emergency_final16',
     'Calibration_Throttle_Quantize': 'J_small_emergency_final17',
     'diagnostic_delay_elapsed': 'J_small_emergency_final17',
-    'Calibration_Multiply_U16_Q8': 'J_small_emergency_final18',
-    'olt_tx_queue_empty': 'J_small_emergency_final18',
+    'Calibration_Multiply_U16_Q8': 'J_tiny_aux',
     'lambda_limit_alf1': 'J_small_emergency_final19',
     'boost_knock_level': 'J_small_emergency_final19',
     'Sensors_Take_Crank_Fuel_Event': 'J_small_emergency_final20',
@@ -178,6 +350,7 @@ def split_functions(text: str, module: str) -> tuple[str, dict[str, str]]:
     output = []
     in_vectors = False
     vector_cursor = 0
+    function_index = 0
     for line in text.splitlines():
         if in_vectors and re.match(r'\s*\.area\b', line):
             in_vectors = False
@@ -202,9 +375,15 @@ def split_functions(text: str, module: str) -> tuple[str, dict[str, str]]:
         if match:
             pending = match[1]
         if pending and re.match(rf"_{re.escape(pending)}:\s*$", line):
-            area = f"J_{module}_{len(names):03d}"
+            area = PACKING_AREA_OVERRIDES.get(
+                pending, SMALL_HELPER_AREAS.get(
+                    pending, f"J_{module}_{function_index:03d}"))
+            function_index += 1
             output.append(f"\t.area {area} (CODE)")
-            names.setdefault(area, pending)
+            if area in names:
+                names[area] += ', ' + pending
+            else:
+                names[area] = pending
             pending = None
         output.append(line)
     if pending:
@@ -435,13 +614,13 @@ def pack(sizes: dict[str, int], used: set[int],
                     remaining.append([address, end])
                 if valid_assignment:
                     return placement, remaining
-            attempts.append((missing, windows))
+            attempts.append((missing, windows, placement.copy()))
 
-    missing, windows = min(attempts, key=lambda attempt:
-                           (sum(size for _, size in attempt[0]),
-                            len(attempt[0])))
+    missing, windows, partial_placement = min(
+        attempts, key=lambda attempt:
+        (sum(size for _, size in attempt[0]), len(attempt[0])))
     report = {'not_placed': missing, 'initial_windows': initial_windows,
-              'free_windows': windows,
+              'free_windows': windows, 'partial_placement': partial_placement,
               'free_bytes': sum(hi - lo for lo, hi in windows)}
     raise ValueError('Код не помещается после разделения по функциям: ' + json.dumps(report))
 
@@ -564,13 +743,20 @@ def main() -> None:
             objects.append(obj)
             split = obj.with_suffix('.asm').read_text(encoding='utf-8')
             for area, function in re.findall(r'\.area (J_\w+) \(CODE\)\s*\n_(\w+):', split):
-                all_functions[area] = function
+                if area in all_functions:
+                    all_functions[area] += ', ' + function
+                else:
+                    all_functions[area] = function
     else:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for obj, names, output in pool.map(compile_module, sources):
                 print(f'Compiled {obj.stem}: {len(names)} function segments', flush=True)
                 objects.append(obj)
-                all_functions.update(names)
+                for area, function in names.items():
+                    if area in all_functions:
+                        all_functions[area] += ', ' + function
+                    else:
+                        all_functions[area] = function
                 logs.append(output)
         write_atomic(build / 'compile.log', '\n'.join(logs))
     totals: dict[str, int] = {}
@@ -641,7 +827,9 @@ def main() -> None:
                 for phase_lo, phase_hi in initial_windows:
                     if phase_flag_area in (reset_area, feed_area):
                         break
-                    phase_addresses = {phase_lo, phase_hi - phase_flag_size}
+                    phase_addresses = ({pinned[phase_flag_area]}
+                                       if phase_flag_area in pinned else
+                                       {phase_lo, phase_hi - phase_flag_size})
                     for phase_address in sorted(phase_addresses):
                         if phase_flag_area not in sizes \
                                 or phase_address < phase_lo \

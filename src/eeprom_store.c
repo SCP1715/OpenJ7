@@ -743,6 +743,7 @@ static uint8_t store_prepare_page(void)
     return 1u;
 }
 
+
 static uint8_t store_failed(void)
 {
     /* Повторяем тот же шаг с тем же содержимым. После неясного ACK

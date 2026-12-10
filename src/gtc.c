@@ -6,6 +6,16 @@
 #include "openj7/pressure_axis_coordinate.h"
 #include "sensors.h"
 #include "start.h"
+/* Флаги GTC собраны в байт: последний байт битовой RAM нужен SDCC. */
+#define GTC_FLAG_IDLE_PREVIOUS_ACTIVE 0x01u
+#define GTC_FLAG_PRESSURE_INITIALIZED 0x02u
+#define GTC_FLAG_START_TEMP_INITIALIZED 0x04u
+#define GTC_FLAG_FILM_BLOCK_INITIALIZED 0x08u
+#define GTC_FLAG_THROTTLE_INITIALIZED 0x10u
+#define GTC_FLAG_ACCEL_PREVIOUS_VALID 0x20u
+#define GTC_FLAG_IS_SET(mask) ((gtc_state_flags & (mask)) != 0u)
+#define GTC_FLAG_SET(mask) (gtc_state_flags |= (mask))
+#define GTC_FLAG_CLEAR(mask) (gtc_state_flags &= (uint8_t)~(mask))
 
 OPENJ7_XDATA uint8_t g_gtc_surface_cycle;
 OPENJ7_XDATA uint8_t g_gtc_surface_limit;
@@ -18,10 +28,10 @@ OPENJ7_XDATA uint8_t g_gtc_gbc_delta;
 OPENJ7_XDATA uint16_t g_gtc_gbc_table_value;
 
 static OPENJ7_XDATA uint8_t g_gtc_gbc_previous_coordinate;
-static OPENJ7_BIT g_gtc_idle_previous_active;
+static uint8_t gtc_state_flags;
 static OPENJ7_BIT g_gtc_idle_exit_active;
 OPENJ7_XDATA uint8_t g_gtc_idle_exit_state;
-OPENJ7_XDATA uint16_t g_gtc_idle_exit_addition;
+OPENJ7_XDATA uint8_t g_gtc_idle_exit_addition;
 OPENJ7_XDATA uint16_t g_gtc_pressure_addition;
 OPENJ7_XDATA uint16_t g_gtc_pressure_previous;
 OPENJ7_XDATA uint8_t g_gtc_ff4d_coordinate;
@@ -32,8 +42,6 @@ OPENJ7_XDATA uint8_t g_gtc_dynamic_ignition_correction;
 OPENJ7_XDATA uint8_t g_gtc_acceleration_ignition_retard;
 
 static OPENJ7_XDATA uint16_t g_gtc_pressure_retained;
-static OPENJ7_BIT g_gtc_pressure_initialized;
-static OPENJ7_BIT g_gtc_start_temp_initialized;
 static OPENJ7_BIT g_gtc_load_transition_active;
 static OPENJ7_XDATA uint8_t g_gtc_load_transition_index;
 static OPENJ7_XDATA uint8_t g_gtc_load_transition_coefficient;
@@ -42,19 +50,17 @@ static OPENJ7_BIT g_gtc_poststart_active;
 static OPENJ7_XDATA uint8_t g_gtc_poststart_limit;
 static OPENJ7_XDATA uint8_t gtc_film_block_seconds;
 static OPENJ7_XDATA uint8_t gtc_film_block_subticks;
-static OPENJ7_BIT gtc_film_block_initialized;
 static OPENJ7_XDATA uint8_t gtc_second_tick;
 static OPENJ7_XDATA uint8_t g_gtc_previous_throttle;
 static OPENJ7_XDATA uint8_t g_gtc_previous_base_gbc;
-static OPENJ7_BIT g_gtc_throttle_initialized;
 static OPENJ7_XDATA uint8_t g_gtc_accel_previous_rpm;
-static OPENJ7_BIT g_gtc_accel_previous_valid;
 static OPENJ7_XDATA uint8_t g_gtc_accel_delay_count;
 static OPENJ7_XDATA uint8_t g_gtc_gbc_correction_cycles;
 static OPENJ7_XDATA uint8_t g_gtc_poststart_seconds;
 
 void Gtc_Init(void)
 {
+    gtc_state_flags = 0u;
     g_gtc_surface_cycle = 0u;
     g_gtc_surface_limit = 0u;
     g_gtc_surface_secondary_q4 = 0u;
@@ -65,21 +71,18 @@ void Gtc_Init(void)
     g_gtc_gbc_delta = 0u;
     g_gtc_gbc_table_value = 0u;
     g_gtc_gbc_previous_coordinate = 0u;
-    g_gtc_idle_previous_active = 0u;
     g_gtc_idle_exit_active = 0u;
     g_gtc_idle_exit_state = 0u;
     g_gtc_idle_exit_addition = 0u;
     g_gtc_pressure_addition = 0u;
     g_gtc_pressure_previous = 0u;
     g_gtc_pressure_retained = 0u;
-    g_gtc_pressure_initialized = 0u;
     g_gtc_ff4d_coordinate = 0u;
     g_gtc_ff4f_value = 0x80u;
     g_gtc_fuel_air_correction_q7 = 0x80u;
     g_gtc_throttle_enrichment = 0u;
     g_gtc_dynamic_ignition_correction = 0u;
     g_gtc_acceleration_ignition_retard = 0u;
-    g_gtc_start_temp_initialized = 0u;
     g_gtc_load_transition_active = 0u;
     g_gtc_load_transition_index = 0u;
     g_gtc_load_transition_coefficient = 0u;
@@ -88,13 +91,10 @@ void Gtc_Init(void)
     g_gtc_poststart_limit = 0xFFu;
     gtc_film_block_seconds = 0u;
     gtc_film_block_subticks = 0u;
-    gtc_film_block_initialized = 0u;
     gtc_second_tick = 0u;
     g_gtc_previous_throttle = 0u;
     g_gtc_previous_base_gbc = 0u;
-    g_gtc_throttle_initialized = 0u;
     g_gtc_accel_previous_rpm = 0u;
-    g_gtc_accel_previous_valid = 0u;
     g_gtc_accel_delay_count = 0u;
     g_gtc_gbc_correction_cycles = 0u;
     g_gtc_poststart_seconds = 0u;
@@ -143,11 +143,11 @@ void Gtc_Update_Film_Block_State(uint8_t coolant_temperature_index)
         coolant_temperature_index =
             Map_J7_112_blokirovka_raschetov_plenki_posle_puska_COUNT - 1u;
     }
-    if (gtc_film_block_initialized == 0u) {
+    if (!GTC_FLAG_IS_SET(GTC_FLAG_FILM_BLOCK_INITIALIZED)) {
         gtc_film_block_seconds =
             Map_J7_112_blokirovka_raschetov_plenki_posle_puska[
                 coolant_temperature_index];
-        gtc_film_block_initialized = 1u;
+        GTC_FLAG_SET(GTC_FLAG_FILM_BLOCK_INITIALIZED);
         gtc_film_block_subticks = 0u;
         return;
     }
@@ -178,14 +178,14 @@ uint8_t Gtc_Update_Idle_Exit(uint8_t idle_active,
     uint8_t state;
     uint8_t coolant_coefficient;
     uint8_t state_coefficient;
-    uint16_t base_product;
+    uint8_t base_product;
 
     if (coolant_temperature_index
             >= Map_J7_080_koeffitsient_korrektsii_gtcdr_pri_perekhode_ot_twat_COUNT) {
         coolant_temperature_index = Map_J7_080_koeffitsient_korrektsii_gtcdr_pri_perekhode_ot_twat_COUNT - 1u;
     }
     if (idle_active != 0u) {
-        g_gtc_idle_previous_active = 1u;
+        GTC_FLAG_SET(GTC_FLAG_IDLE_PREVIOUS_ACTIVE);
         g_gtc_idle_exit_active = 0u;
         g_gtc_idle_exit_state = 0u;
         g_gtc_idle_exit_addition = 0u;
@@ -194,8 +194,8 @@ uint8_t Gtc_Update_Idle_Exit(uint8_t idle_active,
         g_gtc_load_transition_coefficient = 0u;
         return 0u;
     }
-    if (g_gtc_idle_previous_active != 0u) {
-        g_gtc_idle_previous_active = 0u;
+    if (GTC_FLAG_IS_SET(GTC_FLAG_IDLE_PREVIOUS_ACTIVE)) {
+        GTC_FLAG_CLEAR(GTC_FLAG_IDLE_PREVIOUS_ACTIVE);
         g_gtc_idle_exit_active = 1u;
         g_gtc_idle_exit_state = 1u;
         g_gtc_load_transition_active = 1u;
@@ -243,8 +243,8 @@ uint8_t Gtc_Update_Idle_Exit(uint8_t idle_active,
     base_product >>= 8;
     state_coefficient =
         Map_J7_081_koeffitsient_umensheniya_gtc_1_pri_vykhode_iz_khkh[state];
-    g_gtc_idle_exit_addition = (uint16_t)(base_product
-        * state_coefficient) >> 8;
+    g_gtc_idle_exit_addition = (uint8_t)(((uint16_t)base_product
+        * state_coefficient) >> 8);
     return idle_exit_started;
 }
 
@@ -377,9 +377,9 @@ uint8_t Gtc_Update_Fuel_Air_Coolant_Correction(
     if (coolant_index >= Map_Fuel_Temperature_Coolant_39_COUNT) {
         coolant_index = Map_Fuel_Temperature_Coolant_39_COUNT - 1u;
     }
-    if (g_gtc_start_temp_initialized == 0u) {
+    if (!GTC_FLAG_IS_SET(GTC_FLAG_START_TEMP_INITIALIZED)) {
         g_gtc_ff4d_coordinate = current_coolant_coordinate;
-        g_gtc_start_temp_initialized = 1u;
+        GTC_FLAG_SET(GTC_FLAG_START_TEMP_INITIALIZED);
     }
 
     /* F87D/FF4D/FF4F: CODE[0x6713] затем CODE[0x8193], как code_46B8. */
@@ -430,18 +430,16 @@ uint16_t Gtc_Update_Pressure_State(uint16_t current_pressure,
     if (pressure_mode == 0u) {
         return g_gtc_pressure_addition;
     }
-    if (g_gtc_pressure_initialized == 0u) {
+    if (!GTC_FLAG_IS_SET(GTC_FLAG_PRESSURE_INITIALIZED)) {
         g_gtc_pressure_previous = current_pressure;
-        g_gtc_pressure_initialized = 1u;
+        GTC_FLAG_SET(GTC_FLAG_PRESSURE_INITIALIZED);
         g_gtc_pressure_addition = g_gtc_pressure_retained;
         return g_gtc_pressure_addition;
     }
 
     if (current_pressure < g_gtc_pressure_previous) {
         delta = (uint16_t)(g_gtc_pressure_previous - current_pressure);
-        if (delta != 0u) {
-            --delta;
-        }
+        --delta;
         if (delta >= Calibration_Scalar_J7_138_porog_nechuvstvitelnosti_po_skachku_davleniya_padenie[0]) {
             g_gtc_pressure_retained = 0u;
         } else {
@@ -469,11 +467,7 @@ uint16_t Gtc_Update_Pressure_State(uint16_t current_pressure,
                 Map_J7_136_koeffitsient_topliva_po_oborotam[rpm_runtime32]);
 
             pressure_index = (uint8_t)(pressure_coordinate + 4u);
-            pressure_index = (uint8_t)((pressure_index << 4)
-                | (pressure_index >> 4));
-            pressure_index = (uint8_t)((pressure_index << 1)
-                | (pressure_index >> 7));
-            pressure_index &= 0x1Fu;
+            pressure_index >>= 3;
             candidate = Calibration_Multiply_U16_Q8(candidate,
                 Map_J7_137_koeffitsient_topliva_po_davleniyu[
                     pressure_index]);
@@ -505,8 +499,8 @@ uint16_t Gtc_Update_Throttle_Enrichment(uint8_t throttle_code,
             Map_J7_125_ekstrapoliruyuschiy_koeffitsient_perescheta_gbc_dlya_obogascheni_COUNT) {
         coolant_index = Map_J7_125_ekstrapoliruyuschiy_koeffitsient_perescheta_gbc_dlya_obogascheni_COUNT - 1u;
     }
-    if (g_gtc_throttle_initialized == 0u) {
-        g_gtc_throttle_initialized = 1u;
+    if (!GTC_FLAG_IS_SET(GTC_FLAG_THROTTLE_INITIALIZED)) {
+        GTC_FLAG_SET(GTC_FLAG_THROTTLE_INITIALIZED);
         goto done;
     }
 
@@ -610,14 +604,14 @@ void Gtc_Update_Acceleration_Ignition_Retard(uint8_t rpm_runtime32,
     /* TODO: Stage 4 — сверить масштаб F94C и cadence RESET_0 на стенде. */
     if (speed_valid == 0u || speed_rpm_index == 0u) {
         g_gtc_accel_previous_rpm = rpm_runtime32;
-        g_gtc_accel_previous_valid = 1u;
+        GTC_FLAG_SET(GTC_FLAG_ACCEL_PREVIOUS_VALID);
         g_gtc_accel_delay_count = 0u;
         g_gtc_acceleration_ignition_retard = 0u;
         return;
     }
-    if (g_gtc_accel_previous_valid == 0u) {
+    if (!GTC_FLAG_IS_SET(GTC_FLAG_ACCEL_PREVIOUS_VALID)) {
         g_gtc_accel_previous_rpm = rpm_runtime32;
-        g_gtc_accel_previous_valid = 1u;
+        GTC_FLAG_SET(GTC_FLAG_ACCEL_PREVIOUS_VALID);
         g_gtc_acceleration_ignition_retard = 0u;
         return;
     }
@@ -648,8 +642,7 @@ void Gtc_Update_Acceleration_Ignition_Retard(uint8_t rpm_runtime32,
     rpm_delta = (uint8_t)(rpm_delta
         - Calibration_Scalar_J7_087_statsionarnost_po_oborotam[0]);
     scaled_delta = (uint16_t)rpm_delta << 3;
-    correction = (uint16_t)((scaled_delta >> 8) * coefficient)
-        + (uint16_t)(((uint16_t)(uint8_t)scaled_delta * coefficient) >> 8);
+    correction = Calibration_Multiply_U16_Q8(scaled_delta, coefficient);
     maximum = Calibration_Scalar_J7_090_maksimalnoe_zapazdyvanie_po_d_k_uoz_na_razgone[0];
     if (correction > maximum) {
         correction = maximum;

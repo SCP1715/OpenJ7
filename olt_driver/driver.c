@@ -260,6 +260,11 @@ static uint8_t handle_request(uint8_t command, uint8_t count)
             || !(erased_required_blocks & block_mask)) {
         return M29F200_INVALID_ARGUMENT;
     }
+    if (bank == 0u
+            && count > (uint16_t)(0u - flash_offset)
+            && (erased_required_blocks & 0x03u) != 0x03u) {
+        return M29F200_INVALID_ARGUMENT;
+    }
     for (index = 0u; index < count; ++index) {
         /* Кадр может пересечь границу банков; оба блока должны быть стёрты. */
         if (!(erased_required_blocks & (bank ? 2u : 1u))) {

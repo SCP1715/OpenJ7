@@ -27,7 +27,11 @@ OPENJ7_XDATA volatile uint8_t g_launch_ignition_retard;
 OPENJ7_XDATA volatile uint8_t g_launch_rpm_limit;
 OPENJ7_XDATA volatile uint8_t g_dsa_diag_state;
 
+#if defined(__SDCC)
+__data __at (0x49) uint8_t decel_last_phase;
+#else
 static uint8_t decel_last_phase;
+#endif
 static OPENJ7_BIT decel_cut_pending;
 static OPENJ7_XDATA uint8_t decel_cut_elapsed_ticks;
 static OPENJ7_XDATA uint8_t decel_ignition_subticks;
@@ -38,7 +42,11 @@ static OPENJ7_XDATA uint8_t launch_timer1_ticks;
 static OPENJ7_BIT launch_cut_active;
 static OPENJ7_XDATA uint8_t dsa_timer_count;
 static OPENJ7_XDATA uint8_t dsa_20ms_tick_count;
+#if defined(__SDCC)
+__data __at (0x4A) uint8_t dsa_motion_state;
+#else
 static uint8_t dsa_motion_state;
+#endif
 uint8_t g_decel_ff3e;
 
 static void reset_decel_cut(void)

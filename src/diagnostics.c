@@ -459,7 +459,8 @@ void Diagnostics_Process(void)
         Calibration_Scalar_J7_459_min_napryazhenie_atsp_dtozh_dlya_diagnostiki[0];
     uint8_t coolant_monitor_enabled = (uint8_t)(g_start_run_elapsed_seconds
         >= Calibration_Scalar_J7_329_zaderzhka_kontrolya_temperatury_dvigatelya_posle_puska[0]);
-    uint8_t coolant_low_fault = (uint8_t)(coolant_monitor_enabled != 0u
+    uint8_t coolant_low_fault = (uint8_t)(g_sensor_coolant_valid != 0u
+        && coolant_monitor_enabled != 0u
         && g_sensor_coolant_raw < coolant_min);
     uint8_t maf_low_fault = 0u;
     uint8_t maf_high_fault = 0u;
@@ -473,7 +474,8 @@ void Diagnostics_Process(void)
         (uint8_t)(throttle_low_ticks > throttle_period);
     dtc_throttle_high_fault =
         (uint8_t)(throttle_high_ticks > throttle_period);
-    dtc_coolant_high_fault = (uint8_t)(coolant_monitor_enabled != 0u
+    dtc_coolant_high_fault = (uint8_t)(g_sensor_coolant_valid != 0u
+        && coolant_monitor_enabled != 0u
         && g_sensor_coolant_raw
             >= Calibration_Scalar_J7_460_maks_napryazhenie_atsp_dtozh_dlya_diagnostiki[0]);
     dtc_crank_fault = (g_start_starter_active != 0u
@@ -499,6 +501,7 @@ void Diagnostics_Process(void)
         (uint8_t)((Sensors_Get_Options_5F02() & 0x01u) != 0u);
 #endif
     map_fault = (uint8_t)(map_monitor_enabled != 0u
+        && g_sensor_map_valid != 0u
         && (g_sensor_map_raw
             <= Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0]
         || g_sensor_map_raw
@@ -628,6 +631,17 @@ void Diagnostics_Process(void)
                 continue;
             }
             /* Прежний монитор ДТВ не менял возраст DTC без валидного входа. */
+            if ((slot == DTC_SLOT_MAP && g_sensor_map_valid == 0u)
+                    || ((slot == DTC_SLOT_THROTTLE
+                            || slot == DTC_SLOT_THROTTLE_LOW
+                            || slot == DTC_SLOT_THROTTLE_HIGH)
+                        && g_sensor_throttle_valid == 0u)
+                    || ((slot == DTC_SLOT_COOLANT
+                            || slot == DTC_SLOT_COOLANT_LOW
+                            || slot == DTC_SLOT_COOLANT_HIGH)
+                        && g_sensor_coolant_valid == 0u)) {
+                continue;
+            }
             if (g_sensor_air_temp_valid == 0u
                     && (slot == DTC_SLOT_AIR_TEMP
                         || slot == DTC_SLOT_AIR_TEMP_LOW
@@ -766,16 +780,13 @@ void Diagnostics_Update_MAF_Crank_Monitor(uint8_t engine_running,
 }
 
 void Diagnostics_Update_Voltage_Monitor(uint8_t voltage_raw,
-    uint8_t coolant_index, uint8_t engine_running, uint8_t tick_20ms)
+    uint8_t coolant_index, uint8_t engine_running)
 {
     uint8_t low_limit =
         Calibration_Scalar_J7_426_napryazhenie_otklyucheniya_pitaniya[0];
     uint8_t timeout;
     uint16_t timeout_ticks;
 
-    if (tick_20ms == 0u) {
-        return;
-    }
     if (engine_running != 0u || voltage_raw >= low_limit) {
         voltage_monitor_ticks = 0u;
         g_voltage_monitor_expired = 0u;

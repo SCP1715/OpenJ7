@@ -10,10 +10,10 @@
 OPENJ7_BIT g_fan_request;
 
 static OPENJ7_XDATA uint8_t fan_delay_elapsed;
-static uint8_t fan_delay_subticks;
-static uint8_t fan_aux_request;
-static uint8_t fan_ac_request;
-static uint8_t fan_ac_delay_elapsed;
+static OPENJ7_XDATA uint8_t fan_delay_subticks;
+static OPENJ7_XDATA uint8_t fan_aux_request;
+static OPENJ7_XDATA uint8_t fan_ac_request;
+static OPENJ7_XDATA uint8_t fan_ac_delay_elapsed;
 
 void Fan_Init(void)
 {
@@ -47,8 +47,8 @@ void Fan_Calculate(uint8_t coolant_temperature_code)
             sensor_fault = g_sensor_air_temp_valid == 0u ? 1u : 0u;
         } else {
             temperature = coolant_temperature_code;
-            sensor_fault = Diagnostics_Is_DTC_Active(
-                OPENJ7_DTC_COOLANT_SENSOR);
+            sensor_fault = (uint8_t)(g_sensor_coolant_valid == 0u
+                || Diagnostics_Is_DTC_Active(OPENJ7_DTC_COOLANT_SENSOR));
         }
         if (sensor_fault != 0u || temperature
                 >= Calibration_Scalar_J7_309_temperatura_vklyucheniya[0]) {

@@ -99,16 +99,32 @@ static volatile OPENJ7_BIT olt_hsp_enabled;
 static OPENJ7_XDATA uint8_t olt_hsp_rx_escape;
 static OPENJ7_XDATA volatile uint8_t olt_hsp_snapshot_ready;
 static volatile uint8_t olt_hsp_timeout_ticks;
-static OPENJ7_XDATA uint8_t olt_hsp_interval_count;
+static OPENJ7_XDATA volatile uint8_t olt_hsp_interval_count;
 static OPENJ7_XDATA uint8_t olt_hsp_period;
-static OPENJ7_XDATA uint16_t olt_hsp_previous_capture;
-static OPENJ7_XDATA uint16_t olt_hsp_interval_sum;
+static OPENJ7_XDATA volatile uint16_t olt_hsp_previous_capture;
+static OPENJ7_XDATA volatile uint16_t olt_hsp_interval_sum;
+static volatile OPENJ7_BIT olt_hsp_capture_initialized;
 static OPENJ7_XDATA volatile uint8_t olt_hsp_snapshot[9];
 static OPENJ7_XDATA uint8_t olt_hsp_ignition_correction;
 OPENJ7_BIT volatile g_olt_ram_mode;
 OPENJ7_XDATA volatile uint8_t g_olt_capture_mode;
 /* Парсер вызывается только из главного цикла; указатель вынесен из стека. */
 static volatile OPENJ7_XDATA uint8_t * OPENJ7_XDATA olt_write_memory;
+
+static void olt_hsp_reset_session(uint8_t enable)
+{
+    olt_hsp_enabled = 0u;
+    olt_hsp_rx_escape = 0u;
+    olt_hsp_snapshot_ready = 0u;
+    olt_hsp_timeout_ticks = enable != 0u
+        ? OLT_HSP_SESSION_TIMEOUT_TICKS : 0u;
+    olt_hsp_interval_count = 0u;
+    olt_hsp_previous_capture = 0u;
+    olt_hsp_interval_sum = 0u;
+    olt_hsp_capture_initialized = 0u;
+    olt_hsp_ignition_correction = 0u;
+    olt_hsp_enabled = enable != 0u ? 1u : 0u;
+}
 
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_BENCH) \
@@ -260,9 +276,7 @@ static void olt_parse_hsp_byte(uint8_t received)
     if (olt_hsp_rx_escape != 0u) {
         olt_hsp_rx_escape = 0u;
         if (received == 0x88u) {
-            olt_hsp_enabled = 0u;
-            olt_hsp_timeout_ticks = 0u;
-            olt_hsp_snapshot_ready = 0u;
+            olt_hsp_reset_session(0u);
         } else {
             /* HSP_RI0_TI0: байт после EE становится F88F. */
             olt_hsp_ignition_correction = received;
@@ -423,6 +437,7 @@ static void olt_handle_bootloader_transition(void)
     }
     OLT_SET_STATUS(OLT_STATUS_BOOTLOADER_READY);
 #else
+    HAL_Quiesce_Engine_For_Service();
     if (olt_handler_capture_id == 0xFFu) {
         if (!EEPROMStore_Commit_If_Dirty()) {
             olt_queue_bootloader_failure(OLT_STATUS_BOOTLOADER_SAVE_FAILED);
@@ -448,7 +463,6 @@ static void olt_handle_bootloader_transition(void)
     XramBootloader_Arm();
 #elif defined(__SDCC)
     HAL_Prepare_XRAM_Boot_Handoff();
-    HAL_DA10_Apply_Engine_Stop_Output_State();
     HAL_Watchdog_Feed();
     olt_jump_to_external_driver();
 #endif
@@ -644,9 +658,7 @@ void OLT_Notify_20ms_Tick(void)
             --olt_hsp_timeout_ticks;
         }
         if (olt_hsp_timeout_ticks == 0u) {
-            olt_hsp_enabled = 0u;
-            olt_hsp_rx_escape = 0u;
-            olt_hsp_snapshot_ready = 0u;
+            olt_hsp_reset_session(0u);
         }
     }
 
@@ -705,6 +717,7 @@ void OLT_Init(void)
         Calibration_Scalar_J7_489_period_otpravki_soobscheniy[0];
     olt_hsp_previous_capture = 0u;
     olt_hsp_interval_sum = 0u;
+    olt_hsp_capture_initialized = 0u;
     olt_hsp_ignition_correction = 0u;
     g_olt_ram_mode = 0u;
     g_olt_capture_mode = 0u;
@@ -834,9 +847,7 @@ void OLT_Handle_Request(void)
                         return;
                     }
                 }
-                olt_hsp_enabled = 1u;
-                olt_hsp_rx_escape = 0u;
-                olt_hsp_timeout_ticks = OLT_HSP_SESSION_TIMEOUT_TICKS;
+                olt_hsp_reset_session(1u);
                 OLT_SET_STATUS(OLT_STATUS_MODE_RESPONSE_QUEUED);
             }
         } else if (olt_current_frame_length == 7u
@@ -1003,7 +1014,12 @@ void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7)
 {
     uint16_t interval;
 
-    if ((r7 % 3u) != 0u) {
+    if (olt_hsp_enabled == 0u || (r7 % 3u) != 0u) {
+        return;
+    }
+    if (olt_hsp_capture_initialized == 0u) {
+        olt_hsp_previous_capture = timer2_capture;
+        olt_hsp_capture_initialized = 1u;
         return;
     }
 
@@ -1011,8 +1027,7 @@ void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7)
     olt_hsp_previous_capture = timer2_capture;
     ++olt_hsp_interval_count;
     olt_hsp_interval_sum = (uint16_t)(olt_hsp_interval_sum + interval);
-    if (olt_hsp_enabled == 0u
-        || (uint8_t)(olt_hsp_interval_sum >> 8) < olt_hsp_period) {
+    if ((uint8_t)(olt_hsp_interval_sum >> 8) < olt_hsp_period) {
         return;
     }
 

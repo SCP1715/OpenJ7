@@ -157,9 +157,7 @@ uint16_t Sensor_Read_MAP_Pressure(void);
 void Sensors_Update_MAF_Fuel_Load(void);
 uint8_t Sensor_Read_Coolant(void);
 uint8_t Sensor_Read_Voltage(void);
-void Sensor_Update_Heater_Voltage(uint16_t source_rpm_q,
-    uint8_t OPENJ7_XDATA *filtered_code,
-    uint8_t OPENJ7_XDATA *voltage_coordinate_q4);
+void Sensor_Update_Heater_Voltage(uint16_t source_rpm_q);
 uint8_t Sensor_Read_Air_Temp(void);
 uint8_t Sensor_Get_Air_Temperature_Code(void);
 uint8_t Sensor_Read_Exhaust_Temp(void);
@@ -168,6 +166,8 @@ void Sensor_Update_Expected_Exhaust_Temp(uint16_t airflow_value,
 uint8_t Sensor_Get_Coolant_Temperature_Code(void);
 uint8_t Sensor_Get_Charge_Model_Temperature_Code(uint8_t coolant_code);
 uint16_t Sensor_Get_F94A_RPM(void);
+void Sensors_Publish_RPM_Raw(uint16_t value);
+uint16_t Sensors_Get_MAF_Airflow_Or(uint16_t fallback);
 uint8_t Sensors_DPKV_Signal_Present(void);
 #if defined(OPENJ7_ENABLE_TEST_API)
 void Sensors_Set_Cam_Status(uint8_t configured, uint8_t valid);
@@ -177,23 +177,29 @@ void Sensors_Set_Cam_Status(uint8_t configured, uint8_t valid);
 #define Sensors_Read_DTOJ() ((int16_t)Sensor_Read_Coolant())
 
 /* Не нормализованные выборки доступны основному циклу и OLT. */
-extern OPENJ7_XDATA volatile uint8_t g_sensor_throttle_raw;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_throttle_adc_average;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_map_raw;
-extern OPENJ7_XDATA volatile uint16_t g_sensor_maf_airflow;
-extern OPENJ7_BIT volatile g_sensor_maf_airflow_valid;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_maf_adc_code;
-extern OPENJ7_XDATA volatile uint16_t g_sensor_maf_fuel_load;
-extern OPENJ7_BIT volatile g_sensor_maf_fuel_load_valid;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_coolant_raw;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_air_temp_raw;
-extern OPENJ7_BIT volatile g_sensor_air_temp_valid;
-extern OPENJ7_BIT volatile g_sensor_air_temp_selector_configured;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_air_temp_code;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_egt_code;
-extern OPENJ7_BIT volatile g_sensor_egt_valid;
-extern OPENJ7_XDATA volatile uint16_t g_sensor_egt_expected_q8;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_egt_airflow_index;
+extern OPENJ7_XDATA uint8_t g_sensor_throttle_raw;
+extern OPENJ7_BIT g_sensor_throttle_valid;
+extern OPENJ7_XDATA uint8_t g_sensor_throttle_adc_average;
+extern OPENJ7_XDATA uint8_t g_sensor_map_raw;
+extern OPENJ7_BIT g_sensor_map_valid;
+extern OPENJ7_BIT g_sensor_voltage_valid;
+extern OPENJ7_XDATA uint16_t g_sensor_maf_airflow;
+extern OPENJ7_BIT g_sensor_maf_airflow_valid;
+extern OPENJ7_XDATA uint8_t g_sensor_maf_adc_code;
+extern OPENJ7_XDATA uint16_t g_sensor_maf_fuel_load;
+extern OPENJ7_BIT g_sensor_maf_fuel_load_valid;
+extern OPENJ7_XDATA uint8_t g_sensor_coolant_raw;
+extern OPENJ7_BIT g_sensor_coolant_valid;
+extern OPENJ7_XDATA uint8_t g_sensor_heater_voltage_code;
+extern OPENJ7_XDATA uint8_t g_sensor_heater_voltage_coordinate;
+extern OPENJ7_XDATA uint8_t g_sensor_air_temp_raw;
+extern OPENJ7_BIT g_sensor_air_temp_valid;
+extern OPENJ7_BIT g_sensor_air_temp_selector_configured;
+extern OPENJ7_XDATA uint8_t g_sensor_air_temp_code;
+extern OPENJ7_XDATA uint8_t g_sensor_egt_code;
+extern OPENJ7_BIT g_sensor_egt_valid;
+extern OPENJ7_XDATA uint16_t g_sensor_egt_expected_q8;
+extern OPENJ7_XDATA uint8_t g_sensor_egt_airflow_index;
 extern OPENJ7_BIT volatile g_sensor_cam_input_configured;
 extern OPENJ7_BIT volatile g_sensor_cam_input_valid;
 extern OPENJ7_XDATA volatile uint16_t g_sensor_rpm_raw;
@@ -208,12 +214,12 @@ extern OPENJ7_XDATA volatile uint8_t g_phase_sync_cylinder;
 extern OPENJ7_BIT volatile g_phase_sync_injector_cut;
 uint8_t Sensors_Phase_Sync_Should_Cut_Cylinder(uint8_t cylinder);
 /* ШДК — внешний контроллер; в ЭБУ считывается его аналоговый выход. */
-extern OPENJ7_XDATA volatile uint8_t g_sensor_afr;
-extern OPENJ7_BIT volatile g_sensor_afr_valid;
-extern OPENJ7_BIT volatile g_sensor_lambda_standard_thresholds;
+extern OPENJ7_XDATA uint8_t g_sensor_afr;
+extern OPENJ7_BIT g_sensor_afr_valid;
+extern OPENJ7_BIT g_sensor_lambda_standard_thresholds;
 extern OPENJ7_XDATA volatile uint8_t g_sensor_drt_phase_reference;
-extern OPENJ7_XDATA volatile uint8_t g_sensor_knock_raw;
-extern OPENJ7_BIT volatile g_sensor_knock_valid;
+extern OPENJ7_XDATA uint8_t g_sensor_knock_raw;
+extern OPENJ7_BIT g_sensor_knock_valid;
 uint8_t Sensor_Read_AFR(uint8_t coolant_code);
 uint8_t Sensor_Read_AC_Request_Filter_Bit(void);
 void Sensors_Lambda_Notify_Second_Tick(uint8_t heater_active);

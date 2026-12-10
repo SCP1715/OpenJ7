@@ -848,11 +848,6 @@ extern __code __at (0xFD00) const uint8_t Map_J7_103_pamyat_obucheniya_tolko_j7o
 #define Calibration_Scalar_J7_503_napryazhenie_2_bortovoy_seti_pri_oshibke_COUNT 1u
 #define Calibration_Scalar_J7_504_granichnye_oboroty_vybora_napryazheniya_pri_oshibke_COUNT 1u
 uint16_t Calibration_Fixed_MAF_Read(uint8_t index);
-extern __code __at (0x6002) const uint8_t openj7_ctp_signature[12];
-extern __code __at (0x6020) const uint8_t openj7_ctp_vehicle_identifier[8];
-extern __code __at (0x6030) const uint8_t openj7_ctp_programming_date[10];
-extern __code __at (0x6040) const uint8_t openj7_ctp_blank_supplier_number[4];
-extern __code __at (0x8042) const uint8_t openj7_ctp_openolt_signature[8];
 #define Map_Firing_Order_COUNT 4u
 extern __code const uint8_t Map_Firing_Order[4];
 #define Sync_Crank_TDC_Tooth_COUNT 1u

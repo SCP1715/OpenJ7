@@ -4,6 +4,7 @@
 #include "ignition.h"
 #include "calibration.h"
 #include "sensors.h"
+#include "sensors_config.h"
 
 #if defined(__SDCC)
 __sfr __at (0x80) HAL_P0;
@@ -150,6 +151,7 @@ OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
 /* BIT_BANK занимает последний байт битовой области production. */
 static volatile uint8_t hal_crank_signal_lost;
 OPENJ7_BIT volatile g_hal_adc_busy;
+OPENJ7_BIT g_hal_adc_byte_valid;
 
 void HAL_Clear_Engine_Compare_Deadlines(void)
 #if defined(__SDCC)
@@ -423,6 +425,27 @@ void HAL_Prepare_XRAM_Boot_Handoff(void)
     HAL_P5 |= 0x04u;
 }
 #endif
+
+void HAL_Quiesce_Engine_For_Service(void)
+{
+#if defined(__SDCC)
+    __critical {
+        HAL_IEN1 &= (uint8_t)~HAL_IEN1_EX6_MASK;
+        HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+        HAL_IE &= (uint8_t)~HAL_IE_ET1_MASK;
+    }
+#else
+    uint8_t previous_ea = HAL_Interrupts_Save();
+
+    HAL_IEN1 &= (uint8_t)~HAL_IEN1_EX6_MASK;
+    HAL_IEN2 &= (uint8_t)~HAL_IEN2_ECMP_MASK;
+    HAL_IE &= (uint8_t)~HAL_IE_ET1_MASK;
+    HAL_Interrupts_Restore(previous_ea);
+#endif
+    HAL_Crank_Signal_Lost();
+    HAL_Boost_PWM_Set(0u, 0u);
+    HAL_DA10_Apply_Engine_Stop_Output_State();
+}
 
 void HAL_DA10_Apply_Engine_Stop_Output_State(void)
 {
@@ -1318,30 +1341,44 @@ uint8_t HAL_Take_20ms_Tick(void)
     return pending != 0u ? 1u : 0u;
 }
 
-uint16_t HAL_ADC_Read(uint8_t channel)
+#if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST)
+    || defined(OPENJ7_TEST_OLT) || defined(OPENJ7_TEST_EEPROM)
+    || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_DEBUG)
+int16_t HAL_ADC_Read(uint8_t channel)
 {
     /* HAL_ADC_Read_Request повторно проверяет диапазон канала. */
     return HAL_ADC_Read_Request((uint8_t)(0x40u | channel));
 }
+#endif
 
-uint16_t HAL_ADC_Read_Request(uint8_t request)
+int16_t HAL_ADC_Read_Request(uint8_t request)
 {
     uint8_t result_high;
     uint8_t result_low;
     uint8_t timeout = 0xFFu;
+    uint8_t high_byte_only = (uint8_t)(request & 0x80u);
+
+    g_hal_adc_byte_valid = 0u;
+    request &= 0x7Fu;
 
     /* Разрешены обычные селекторы 0x40..0x4E и точные 0x52/0x56 из SPEC. */
+#if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) \
+    || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_TEST_OLT) \
+    || defined(OPENJ7_TEST_EEPROM) || defined(OPENJ7_TEST_BENCH) \
+    || defined(OPENJ7_DEBUG)
+    /* В production каналы заданы константами и проверены в sensors_config.h. */
     if (request != 0x02u && request != 0x03u && request != 0x07u
             && !((request & 0xF0u) == 0x40u
             && (request & 0x0Fu) <= 14u)
             && request != 0x52u && request != 0x56u) {
-        return 0u;
+        return -1;
     }
+#endif
 
     /* Главный цикл может быть прерван Timer1, но сам не вытесняет ISR:
      * одного volatile-флага достаточно, чтобы Timer1 пропустил выборку. */
     if (g_hal_adc_busy != 0u) {
-        return 0u;
+        return -1;
     }
     g_hal_adc_busy = 1u;
 
@@ -1351,14 +1388,18 @@ uint16_t HAL_ADC_Read_Request(uint8_t request)
         --timeout;
         if (timeout == 0u) {
             g_hal_adc_busy = 0u;
-            return 0u;
+            return -1;
         }
     }
 
     result_high = HAL_ADDATH;
     result_low = HAL_ADDATL;
     g_hal_adc_busy = 0u;
-    return (uint16_t)(((uint16_t)result_high << 2) |
+    g_hal_adc_byte_valid = 1u;
+    if (high_byte_only != 0u) {
+        return (int16_t)result_high;
+    }
+    return (int16_t)(((uint16_t)result_high << 2) |
         ((uint16_t)result_low >> 6));
 }
 

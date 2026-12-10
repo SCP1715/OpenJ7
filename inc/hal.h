@@ -10,8 +10,17 @@ void HAL_Interrupts_Restore(uint8_t state);
 void HAL_Crank_Signal_Lost(void);
 void HAL_Crank_Signal_Restored(void);
 void HAL_Prepare_XRAM_Boot_Handoff(void);
-uint16_t HAL_ADC_Read(uint8_t channel);
-uint16_t HAL_ADC_Read_Request(uint8_t request);
+void HAL_Quiesce_Engine_For_Service(void);
+/* -1 означает ошибку выборки, занятой АЦП или таймаут. */
+#if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
+    || defined(OPENJ7_TEST_OLT) || defined(OPENJ7_TEST_EEPROM) \
+    || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_DEBUG)
+int16_t HAL_ADC_Read(uint8_t channel);
+#endif
+int16_t HAL_ADC_Read_Request(uint8_t request);
+#define HAL_ADC_Read_Byte(channel) \
+    ((uint8_t)HAL_ADC_Read_Request((uint8_t)(0xC0u | (channel))))
+extern OPENJ7_BIT g_hal_adc_byte_valid;
 extern OPENJ7_BIT volatile g_hal_adc_busy;
 #if defined(OPENJ7_GENERIC_PIN_API)
 void HAL_Set_Pin(uint8_t port, uint8_t pin, uint8_t state);

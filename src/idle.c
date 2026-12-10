@@ -29,10 +29,10 @@ OPENJ7_XDATA int16_t g_idle_integral_error;
 #else
 static OPENJ7_XDATA int16_t idle_integral_error;
 #endif
-static OPENJ7_XDATA int16_t idle_previous_error;
+static int16_t idle_previous_error;
 /* Часто используемые состояния ХХ в DATA экономят обращения к DPTR. */
 static int8_t idle_adaptation;
-static OPENJ7_XDATA uint8_t idle_adaptation_counter;
+static uint8_t idle_adaptation_counter;
 OPENJ7_BIT volatile g_idle_ac_active;
 #if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
     || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
@@ -44,7 +44,7 @@ static OPENJ7_BIT idle_ac_second_pending;
 static OPENJ7_BIT idle_ac_idle_comp_active;
 static OPENJ7_XDATA uint8_t idle_ac_input_filter;
 static uint8_t idle_engine_elapsed_seconds;
-static OPENJ7_XDATA uint8_t idle_engine_elapsed_subticks;
+static uint8_t idle_engine_elapsed_subticks;
 static uint8_t idle_engine_stop_ticks;
 static OPENJ7_XDATA uint8_t idle_ac_rpm_offset;
 static OPENJ7_XDATA uint8_t idle_ac_throttle_delay;
@@ -55,11 +55,11 @@ static uint8_t idle_rpm_setpoint;
 static uint16_t idle_steps_filter_q8;
 static OPENJ7_BIT idle_rpm_setpoint_initialized;
 static OPENJ7_BIT idle_steps_filter_initialized;
-static OPENJ7_XDATA uint8_t idle_speed_ramp_counter;
+static uint8_t idle_speed_ramp_counter;
 static OPENJ7_BIT idle_20ms_tick_pending;
 static OPENJ7_BIT idle_mode_off_pending;
-static OPENJ7_XDATA uint8_t idle_mode_off_ticks;
-static OPENJ7_XDATA uint8_t idle_decel_counter;
+static uint8_t idle_mode_off_ticks;
+static uint8_t idle_decel_counter;
 OPENJ7_XDATA uint8_t g_idle_voltage_coordinate;
 static OPENJ7_XDATA uint16_t idle_etm_last_timer;
 static OPENJ7_XDATA uint16_t idle_etm_step_elapsed;
@@ -330,8 +330,11 @@ static void idle_abort_engine_stop(void)
 
 static uint8_t idle_powerdown_voltage_recovered(void)
 {
-    return (uint8_t)(Sensor_Read_Voltage()
-        >= Calibration_Scalar_J7_426_napryazhenie_otklyucheniya_pitaniya[0]);
+    uint8_t voltage = Sensor_Read_Voltage();
+
+    return (uint8_t)(g_sensor_voltage_valid != 0u
+        && voltage
+            >= Calibration_Scalar_J7_426_napryazhenie_otklyucheniya_pitaniya[0]);
 }
 
 void Idle_Service_Engine_Stop_Synchronization(uint8_t coolant_twat_index)

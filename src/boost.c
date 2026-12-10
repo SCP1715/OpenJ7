@@ -11,19 +11,19 @@
 #define BOOST_Q7_ONE 0x80u
 
 OPENJ7_XDATA volatile uint8_t g_wgdc_duty;
-OPENJ7_XDATA volatile uint8_t g_boost_target_raw;
+OPENJ7_XDATA uint8_t g_boost_target_raw;
 #if defined(OPENJ7_DEBUG)
 OPENJ7_XDATA volatile int16_t g_boost_error_raw;
 #endif
 
-static OPENJ7_XDATA volatile uint16_t boost_rpm;
-static OPENJ7_XDATA volatile uint8_t boost_rpm_q4;
-static OPENJ7_XDATA volatile uint8_t boost_throttle_raw;
-static OPENJ7_XDATA volatile uint8_t boost_pressure_raw;
-static OPENJ7_XDATA volatile uint8_t boost_air_temp_raw;
-static OPENJ7_XDATA volatile uint8_t boost_gear_index;
-static OPENJ7_XDATA volatile int16_t boost_integral_error;
-static OPENJ7_XDATA volatile int16_t boost_previous_error;
+static OPENJ7_XDATA uint16_t boost_rpm;
+static OPENJ7_XDATA uint8_t boost_rpm_q4;
+static OPENJ7_XDATA uint8_t boost_throttle_raw;
+static OPENJ7_XDATA uint8_t boost_pressure_raw;
+static OPENJ7_XDATA uint8_t boost_air_temp_raw;
+static OPENJ7_XDATA uint8_t boost_gear_index;
+static OPENJ7_XDATA int16_t boost_integral_error;
+static OPENJ7_XDATA int16_t boost_previous_error;
 
 /* Вызовы делят значения до 25627; формула точна для этого диапазона. */
 static uint8_t boost_divide_by_255(uint16_t value)

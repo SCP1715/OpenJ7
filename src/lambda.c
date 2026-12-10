@@ -53,7 +53,11 @@ static OPENJ7_XDATA uint8_t lambda_last_stable_load;
 static OPENJ7_XDATA uint8_t lambda_f834;
 static OPENJ7_XDATA uint8_t lambda_f835;
 static OPENJ7_XDATA uint8_t lambda_uptime_seconds;
+#if defined(__SDCC)
+__data __at (0x4B) uint8_t lambda_uptime_20ms_ticks;
+#else
 static uint8_t lambda_uptime_20ms_ticks;
+#endif
 static OPENJ7_BIT lambda_resume_pending;
 static OPENJ7_BIT lambda_decel_resume_pending;
 static OPENJ7_XDATA uint8_t lambda_centered_once;
@@ -306,6 +310,13 @@ void Lambda_Set_Inputs(uint8_t rpm_q4, uint8_t throttle_q4,
     g_lambda_measured_raw = measured_raw;
     lambda_enabled = enabled != 0u ? 1u : 0u;
     lambda_sample_ready = sample_ready != 0u ? 1u : 0u;
+}
+
+void Lambda_Reset_Correction(void)
+{
+    g_lambda_correction = 0;
+    lambda_last_direction = 0u;
+    lambda_transition_delay = 0u;
 }
 
 void Lambda_Calculate(void)
@@ -647,10 +658,8 @@ void Lambda_Calculate(void)
     return;
 
 open_loop:
-    /* В C g_lambda_correction — знаковая дельта от нейтрального ALF=0x80. */
-    g_lambda_correction = 0;
-    lambda_last_direction = 0u;
-    lambda_transition_delay = 0u;
+    /* Ноль — нейтральная дельта от ALF=0x80. */
+    Lambda_Reset_Correction();
 }
 
 #if defined(OPENJ7_TEST_BENCH)
@@ -698,8 +707,8 @@ uint8_t Lambda_Get_Async_Injection_Factor(void)
 
 uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value)
 {
-    int16_t correction;
-    uint16_t multiplier;
+    int8_t correction;
+    uint8_t multiplier;
     uint16_t result;
 
     if (Start_Is_Active() != 0u) {

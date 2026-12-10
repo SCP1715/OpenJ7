@@ -9,7 +9,11 @@ OPENJ7_BIT g_pump_request;
 
 static OPENJ7_XDATA uint8_t pump_prime_seconds;
 static OPENJ7_XDATA uint8_t pump_prime_limit_seconds;
+#if defined(__SDCC)
+__data __at (0x48) uint8_t pump_20ms_subticks;
+#else
 static uint8_t pump_20ms_subticks;
+#endif
 
 void Pump_Init(void)
 {

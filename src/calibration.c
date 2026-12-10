@@ -355,12 +355,27 @@ uint8_t Calibration_Throttle_Quantize(uint8_t raw,
 
 uint8_t Calibration_Rpm_Runtime(uint16_t rpm)
 {
-    uint32_t scaled_rpm;
+    uint16_t remainder;
+    uint8_t scaled_rpm = 0u;
+    uint8_t bit = 8u;
 
     if (rpm > OPENJ7_RPM_SCALE_MAX) {
         rpm = (uint16_t)OPENJ7_RPM_SCALE_MAX;
     }
-    scaled_rpm = ((uint32_t)rpm * 255u) / OPENJ7_RPM_SCALE_MAX;
+    /* Делим rpm*256 на MAX_RPM двоичным шагом; остаток позволяет точно
+     * получить floor(rpm*255/MAX_RPM), не используя 32-битную арифметику. */
+    remainder = rpm;
+    do {
+        scaled_rpm <<= 1;
+        remainder <<= 1;
+        if (remainder >= OPENJ7_RPM_SCALE_MAX) {
+            remainder = (uint16_t)(remainder - OPENJ7_RPM_SCALE_MAX);
+            scaled_rpm |= 1u;
+        }
+    } while (--bit != 0u);
+    if (remainder < rpm) {
+        --scaled_rpm;
+    }
     return Map_Rpm_Quantizer_256[(uint8_t)scaled_rpm];
 }
 

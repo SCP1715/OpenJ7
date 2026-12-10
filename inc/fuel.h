@@ -91,7 +91,7 @@ extern OPENJ7_XDATA volatile uint16_t g_injector_static_scaled_value;
 extern OPENJ7_XDATA volatile uint16_t g_fuel_combined_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_filtered_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_derived_fill;
-extern OPENJ7_XDATA uint16_t g_fuel_hsp_additional_raw;
+extern OPENJ7_XDATA volatile uint16_t g_fuel_hsp_additional_raw;
 extern uint8_t g_fuel_output_byte;
 extern OPENJ7_XDATA uint8_t g_fuel_temperature_state;
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \

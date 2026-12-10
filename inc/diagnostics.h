@@ -99,7 +99,7 @@ void Diagnostics_Init(void);
 void Diagnostics_Update_Throttle_Monitor(uint8_t throttle_code,
     uint8_t tick_20ms);
 void Diagnostics_Update_Voltage_Monitor(uint8_t voltage_raw,
-    uint8_t coolant_index, uint8_t engine_running, uint8_t tick_20ms);
+    uint8_t coolant_index, uint8_t engine_running);
 void Diagnostics_Update_Lambda_Monitor(uint8_t afr_raw,
     uint8_t engine_running, uint8_t tick_20ms);
 void Diagnostics_Update_MAF_Crank_Monitor(uint8_t engine_running,

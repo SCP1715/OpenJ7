@@ -138,8 +138,22 @@ OPENJ7_XDATA uint16_t g_fuel_raw_load_value;
 OPENJ7_XDATA volatile uint16_t g_fuel_combined_fill;
 OPENJ7_XDATA uint16_t g_fuel_filtered_fill;
 OPENJ7_XDATA uint16_t g_fuel_derived_fill;
-OPENJ7_XDATA uint16_t g_fuel_hsp_additional_raw;
+OPENJ7_XDATA volatile uint16_t g_fuel_hsp_additional_raw;
 uint8_t g_fuel_output_byte;
+
+static void fuel_publish_hsp_additional_raw(uint16_t value)
+{
+#if defined(__SDCC)
+    __critical {
+        g_fuel_hsp_additional_raw = value;
+    }
+#else
+    uint8_t previous_ea = HAL_Interrupts_Save();
+
+    g_fuel_hsp_additional_raw = value;
+    HAL_Interrupts_Restore(previous_ea);
+#endif
+}
 
 #if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
 OPENJ7_XDATA uint8_t g_fuel_throttle_factor;
@@ -593,7 +607,7 @@ void Fuel_Init(void)
 
 static uint8_t fuel_saturate_u8(uint16_t value)
 {
-    return value > 0xFFu ? 0xFFu : (uint8_t)value;
+    return (uint8_t)(value >> 8) != 0u ? 0xFFu : (uint8_t)value;
 }
 
 static uint8_t apply_fuel_film(uint8_t request, uint8_t temperature_index)
@@ -662,7 +676,9 @@ static OPENJ7_XDATA uint8_t fuel_voltage_addition;
 
 static uint8_t calculate_injector_pulse(void)
 {
+#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     uint8_t inj_calc_a071_value = 0u;
+#endif
     uint8_t inj_calc_idle_correction;
     uint8_t inj_calc_voltage_addition;
     uint16_t inj_calc_minimum_time;
@@ -677,10 +693,10 @@ static uint8_t calculate_injector_pulse(void)
 
     /* ASM пишет A071 в FAB1/FAB2, но дальнейших чтений этих ячеек не найдено;
      * для импульса в той же цепочке используется A051. */
+#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     (void)Calibration_Map16_Sample(Map_Injector_Pressure_Surface_16x16,
         injector_inputs.rpm_q4, injector_inputs.gbc_q4,
         &inj_calc_a071_value);
-#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     g_injector_a071_value = inj_calc_a071_value;
 #endif
 
@@ -844,11 +860,12 @@ static void fuel_update_async_injection(uint8_t slot)
         HAL_Request_Async_Injection(mask, fuel_calculate_async_injection_ticks());
     }
 }
+
 #endif
 
 static uint16_t saturating_double(uint16_t value)
 {
-    if (value > 0x7FFFu) {
+    if ((value & 0x8000u) != 0u) {
         return 0xFFFFu;
     }
     return (uint16_t)(value << 1);
@@ -973,7 +990,6 @@ void Fuel_Calculate(void)
     uint8_t gtc_air_coolant_q7;
     uint8_t poststart_addition;
     uint32_t derived_numerator;
-    uint16_t gtc_low_product;
     int16_t difference;
     int16_t step;
 
@@ -990,7 +1006,7 @@ void Fuel_Calculate(void)
 #endif
     g_fuel_filtered_fill = 0u;
     g_fuel_derived_fill = 0u;
-    g_fuel_hsp_additional_raw = 0u;
+    fuel_publish_hsp_additional_raw(0u);
     g_fuel_output_byte = 0u;
 #if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     g_fuel_throttle_factor = 0u;
@@ -1009,8 +1025,6 @@ void Fuel_Calculate(void)
     crank_event_slot = Sensors_Take_Crank_Fuel_Event();
 
     if (Cutoff_Requires_Global_Injector_Cut() != 0u) {
-        g_injector_pulse_ticks = 0u;
-        g_injector_deadline = 0u;
         goto fuel_calculation_invalid;
     }
 
@@ -1080,7 +1094,6 @@ void Fuel_Calculate(void)
         fuel_inputs.air_temp_previous_filter, temperature_target,
         fuel_inputs.temp_filter_q8);
     g_fuel_temperature_state = temperature_target;
-
     temperature_index = (uint8_t)(temperature_target / 5u);
     if (temperature_index > 0x24u) {
         temperature_index = 0x24u;
@@ -1229,7 +1242,7 @@ void Fuel_Calculate(void)
     if (dynamic_additions < pressure_dynamic_addition) {
         dynamic_additions = 0xFFFFu;
     }
-    g_fuel_hsp_additional_raw = dynamic_additions;
+    fuel_publish_hsp_additional_raw(dynamic_additions);
     pressure_dynamic_addition = dynamic_additions;
     dynamic_additions += g_gtc_idle_exit_addition;
     if (dynamic_additions < pressure_dynamic_addition) {
@@ -1273,8 +1286,8 @@ void Fuel_Calculate(void)
             /* Результат MDU при нулевом делителе не определён контрактом. */
             return;
         }
-        derived_numerator = ((uint32_t)1000u * g_fuel_filtered_fill)
-            / crank_interval;
+            derived_numerator = ((uint32_t)1000u * g_fuel_filtered_fill)
+                / crank_interval;
         if ((uint16_t)(derived_numerator >> 16) != 0u) {
             derived = 0xFFFFu;
         } else {
@@ -1337,13 +1350,9 @@ void Fuel_Calculate(void)
         }
     }
     /* Разложение 8x16: (v*lo>>8 + v*hi) >> 7 эквивалентно v*q15>>15. */
-    gtc_low_product = (uint16_t)g_fuel_output_byte
-        * (uint8_t)gtc_gbc_q15;
-    gtc_air_coolant_product = (uint16_t)g_fuel_output_byte
-        * (uint8_t)(gtc_gbc_q15 >> 8);
-    derived = (uint16_t)(gtc_air_coolant_product
-        + (uint16_t)(gtc_low_product >> 8));
-    derived = (uint16_t)((derived >> 7) + g_fuel_output_byte);
+    derived = (uint16_t)(Calibration_Multiply_U16_Q8(
+        gtc_gbc_q15, g_fuel_output_byte) >> 7);
+    derived = (uint16_t)(derived + g_fuel_output_byte);
     g_fuel_output_byte = fuel_saturate_u8(derived);
 
     gtc_air_coolant_q7 = Gtc_Update_Fuel_Air_Coolant_Correction(
@@ -1371,14 +1380,12 @@ void Fuel_Calculate(void)
 #if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
     && !defined(OPENJ7_DEBUG)
     injector_inputs.request_before_static_scale = g_fuel_output_byte;
-    if (calculate_injector_pulse() == 0u) {
-        g_injector_pulse_ticks = 0u;
-        g_injector_deadline = 0u;
-    }
 #if !defined(ROTARY_ENGINE)
-    else {
+    if (calculate_injector_pulse() != 0u) {
         fuel_update_async_injection(crank_event_slot);
     }
+#else
+    (void)calculate_injector_pulse();
 #endif
     fuel_update_drt(crank_event_slot);
 #endif

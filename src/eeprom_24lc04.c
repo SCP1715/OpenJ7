@@ -19,6 +19,8 @@ uint8_t EEPROM24_Test_Receive(uint8_t acknowledge);
 #define eeprom24_delay() ((void)0)
 #define eeprom24_sda(high) ((void)0)
 #define eeprom24_scl(high) ((void)0)
+#define eeprom24_sda_is_high() 1u
+#define eeprom24_scl_is_high() 1u
 #else
 #if defined(__SDCC)
 __sbit __at (0xFE) EEPROM24_SCL;
@@ -66,6 +68,7 @@ static void eeprom24_delay(void)
     EEPROM24_SDA = (high) != 0u; \
 } while (0)
 #define eeprom24_sda_is_high() ((uint8_t)EEPROM24_SDA)
+#define eeprom24_scl_is_high() ((uint8_t)EEPROM24_SCL)
 
 static void eeprom24_start(void)
 {
@@ -215,7 +218,32 @@ static uint8_t eeprom24_receive_byte(uint8_t acknowledge)
 #define EEPROM24_CONTROL_BASE 0xA0u
 #define EEPROM24_ACK_POLL_LIMIT 255u
 
-static EEPROM24_Result eeprom24_ack_poll(uint8_t control)
+static uint8_t eeprom24_recover_bus(void)
+{
+    uint8_t clocks = 9u;
+
+    eeprom24_sda(1u);
+    eeprom24_scl(1u);
+    eeprom24_delay();
+    if (eeprom24_scl_is_high() == 0u) {
+        return 0u;
+    }
+    while (eeprom24_sda_is_high() == 0u && clocks != 0u) {
+        eeprom24_scl(0u);
+        eeprom24_delay();
+        eeprom24_scl(1u);
+        eeprom24_delay();
+        if (eeprom24_scl_is_high() == 0u) {
+            eeprom24_sda(1u);
+            return 0u;
+        }
+        --clocks;
+    }
+    eeprom24_stop();
+    return eeprom24_sda_is_high();
+}
+
+static EEPROM24_Result eeprom24_ack_poll_once(uint8_t control)
 {
     uint8_t attempt = EEPROM24_ACK_POLL_LIMIT;
 
@@ -231,12 +259,25 @@ static EEPROM24_Result eeprom24_ack_poll(uint8_t control)
     return EEPROM24_TIMEOUT;
 }
 
+static EEPROM24_Result eeprom24_ack_poll(uint8_t control)
+{
+    EEPROM24_Result result = eeprom24_ack_poll_once(control);
+
+    if (result == EEPROM24_TIMEOUT && eeprom24_sda_is_high() == 0u
+            && eeprom24_recover_bus() != 0u) {
+        result = eeprom24_ack_poll_once(control);
+    }
+    return result;
+}
+
 void EEPROM24_Init(void)
 {
     eeprom24_sda(1u);
     eeprom24_scl(1u);
-    /* После сброса контроллера EEPROM ещё может завершать свою запись. */
-    (void)eeprom24_ack_poll(EEPROM24_CONTROL_BASE);
+    if (eeprom24_recover_bus() != 0u) {
+        /* После сброса контроллера EEPROM ещё может завершать свою запись. */
+        (void)eeprom24_ack_poll(EEPROM24_CONTROL_BASE);
+    }
 }
 
 #if defined(OPENJ7_ENABLE_TEST_API) || defined(OPENJ7_TEST_EEPROM_TRANSPORT)

@@ -29,6 +29,7 @@ void Lambda_Set_Idle_Context(uint8_t idle_active,
 void Lambda_Notify_20ms_Tick(uint8_t heater_active);
 OPENJ7_BIT Lambda_Startup_Lamp_Is_Active(void);
 void Lambda_Calculate(void);
+void Lambda_Reset_Correction(void);
 /* Коэффициент RAM_6F в формате знакового отклонения от 0x80. */
 uint8_t Lambda_Get_Async_Injection_Factor(void);
 #if defined(OPENJ7_TEST_BENCH)

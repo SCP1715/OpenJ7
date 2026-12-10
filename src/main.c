@@ -130,18 +130,16 @@ static void smoke_advance_starter_20ms(uint8_t periods, uint16_t rpm)
 static uint16_t production_rpm_value;
 static uint8_t production_rpm_coordinate;
 static uint8_t production_rpm_index32;
-static OPENJ7_XDATA uint8_t production_eeprom_save_delay;
+static uint8_t production_eeprom_save_delay;
 static uint8_t production_throttle_for_map;
 static uint8_t production_coolant_index;
 static uint8_t production_coolant_code;
 static uint8_t production_charge_temp_code;
 static uint8_t production_air_temp_code;
 static uint8_t production_pressure_coordinate;
-static OPENJ7_XDATA uint8_t production_heater_voltage_code;
-static OPENJ7_XDATA uint8_t production_heater_voltage_coordinate;
-static OPENJ7_XDATA uint16_t production_pressure_base;
-static OPENJ7_XDATA uint16_t production_maf_fallback_fill;
-static OPENJ7_XDATA uint8_t production_maf_fallback_valid;
+static uint16_t production_pressure_base;
+static uint16_t production_maf_fallback_fill;
+static uint8_t production_maf_fallback_valid;
 #endif
 
 #if defined(OPENJ7_TEST_PHASE)
@@ -410,7 +408,7 @@ int main(void)
 
     /* Отказ ДФ после синхронизации оставляет фазу защёлкнутой. */
     Sensors_Set_Cam_Status(1u, 0u);
-    g_sensor_rpm_raw = 600u;
+    Sensors_Publish_RPM_Raw(600u);
     Diagnostics_Process();
     Sensors_Set_Idle_Active(1u, 1u);
     if (g_phase_state != OPENJ7_PHASE_SYNCED_CAM
@@ -424,7 +422,7 @@ int main(void)
     Sensors_Init();
     Phase_Sync_Init(1u, 1u, 0u);
     Sensors_Set_Cam_Status(1u, 0u);
-    g_sensor_rpm_raw = 600u;
+    Sensors_Publish_RPM_Raw(600u);
     Diagnostics_Process();
     if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_CAM_SENSOR) == 0u) {
         while (1) {
@@ -468,7 +466,7 @@ int main(void)
     Sensors_Init();
     Phase_Sync_Init(1u, 0u, 0u);
     Sensors_Set_Cam_Status(1u, 0u);
-    g_sensor_rpm_raw = 600u;
+    Sensors_Publish_RPM_Raw(600u);
     Diagnostics_Process();
     Sensors_Set_Idle_Active(1u, 1u);
     if (g_phase_state != OPENJ7_PHASE_WAIT_CAM
@@ -502,10 +500,10 @@ int main(void)
     g_sensor_throttle_raw = Sensor_Read_Throttle();
     g_sensor_map_raw = Sensor_Read_MAP();
     g_sensor_coolant_raw = Sensor_Read_Coolant();
-    g_sensor_rpm_raw = Sensor_Get_F94A_RPM();
+    (void)Sensor_Get_F94A_RPM();
     g_sensor_throttle_raw = 0u;
     g_sensor_coolant_raw = 0u;
-    g_sensor_rpm_raw = 1600u;
+    Sensors_Publish_RPM_Raw(1600u);
     Cutoff_Init();
     g_overrev_cut_active = 1u;
     if (Cutoff_Requires_Global_Injector_Cut() == 0u
@@ -691,8 +689,9 @@ int main(void)
         }
     }
 
-    g_sensor_rpm_raw = (uint16_t)Calibration_Scalar_J7_203_oboroty_blokirovki_vpryska[0]
-        * OPENJ7_LIMIT_RPM_PER_COUNT + 1u;
+    Sensors_Publish_RPM_Raw((uint16_t)
+        Calibration_Scalar_J7_203_oboroty_blokirovki_vpryska[0]
+        * OPENJ7_LIMIT_RPM_PER_COUNT + 1u);
     Cutoff_Calculate();
     if (g_fuel_cut_active == 0u) {
         while (1) {
@@ -703,7 +702,7 @@ int main(void)
         while (1) {
         }
     }
-    --g_sensor_rpm_raw;
+    Sensors_Publish_RPM_Raw((uint16_t)(g_sensor_rpm_raw - 1u));
     Cutoff_Calculate();
     if (g_fuel_cut_active != 0u) {
         while (1) {
@@ -790,7 +789,7 @@ int main(void)
     g_sensor_air_temp_raw = 0u;
     g_sensor_air_temp_valid = 1u;
     g_start_starter_active = 1u;
-    g_sensor_rpm_raw = 501u;
+    Sensors_Publish_RPM_Raw(501u);
     Sensors_Set_Cam_Status(1u, 0u);
     Diagnostics_Process();
     map_dtc_found = 0u;
@@ -808,7 +807,7 @@ int main(void)
         }
     }
 
-    g_sensor_rpm_raw = 850u;
+    Sensors_Publish_RPM_Raw(850u);
     Idle_Set_Mode_Active(1u);
     Idle_Calculate();
     if (g_idle_steps == 0u || g_idle_target_rpm_raw == 0u) {
@@ -904,13 +903,14 @@ int main(void)
         return 1;
     }
     g_sensor_throttle_raw = 1u;
-    g_sensor_rpm_raw = (uint16_t)Calibration_Scalar_J7_203_oboroty_blokirovki_vpryska[0]
-        * OPENJ7_LIMIT_RPM_PER_COUNT + 1u;
+    Sensors_Publish_RPM_Raw((uint16_t)
+        Calibration_Scalar_J7_203_oboroty_blokirovki_vpryska[0]
+        * OPENJ7_LIMIT_RPM_PER_COUNT + 1u);
     Cutoff_Update_Overrev();
     if (g_overrev_cut_active == 0u) {
         return 1;
     }
-    --g_sensor_rpm_raw;
+    Sensors_Publish_RPM_Raw((uint16_t)(g_sensor_rpm_raw - 1u));
     Cutoff_Update_Overrev();
     if (g_overrev_cut_active != 0u) {
         return 1;
@@ -988,7 +988,7 @@ int main(void)
         HAL_Compare_Init();
         Ignition_Scheduler_Reset();
         g_ignition_paired_mode = 1u;
-        g_sensor_rpm_raw = 3000u;
+        Sensors_Publish_RPM_Raw(3000u);
         g_gtc_acceleration_ignition_retard = 0u;
         Ignition_Test_Build_Events(80u, 1u);
         phase_smoke_capture = 0x1000u;
@@ -1426,8 +1426,6 @@ int main(void)
     uint8_t production_20ms_tick;
     uint16_t production_pressure_axis_value;
 
-    production_heater_voltage_code = 0u;
-    production_heater_voltage_coordinate = 0u;
     stack_guard_init();
     HAL_Init();
     Diagnostics_Init();
@@ -1475,6 +1473,7 @@ int main(void)
         g_sensor_throttle_raw = Sensor_Read_Throttle();
         if ((Sensors_Get_Options_5F02() & 0x01u) == 0u) {
             g_sensor_map_raw = 0u;
+            g_sensor_map_valid = 0u;
         } else {
             g_sensor_map_raw = Sensor_Read_MAP();
         }
@@ -1521,45 +1520,56 @@ int main(void)
         g_start_throttle_raw = production_throttle_for_map;
         production_20ms_tick = HAL_Take_20ms_Tick();
         if (production_20ms_tick != 0u) {
+            uint8_t voltage_raw = Sensor_Read_Voltage();
+            uint8_t voltage_valid = g_sensor_voltage_valid;
+
             OLT_Notify_20ms_Tick();
-            Diagnostics_Update_Throttle_Monitor(
-                g_sensor_throttle_adc_average, 1u);
-            Diagnostics_Update_Voltage_Monitor(Sensor_Read_Voltage(),
-                production_coolant_index,
-                production_rpm_value != 0u, 1u);
+            if (g_sensor_throttle_valid != 0u) {
+                Diagnostics_Update_Throttle_Monitor(
+                    g_sensor_throttle_adc_average, 1u);
+            }
+            if (voltage_valid != 0u) {
+                Diagnostics_Update_Voltage_Monitor(voltage_raw,
+                    production_coolant_index,
+                    production_rpm_value != 0u);
+            }
             Diagnostics_Update_Lambda_Monitor(g_sensor_afr,
                 production_rpm_value != 0u, 1u);
             Cutoff_Notify_20ms_Tick();
             Idle_Notify_20ms_Tick(production_rpm_value != 0u);
             Sensors_Update_VSS_20ms();
-            Idle_Update_AC_Controller(
-                Map_Throttle_Quantizer_101[production_throttle_for_map],
-                production_coolant_code, Sensor_Read_Voltage(),
-                Sensors_Get_VSS_Speed_Raw());
+            if (voltage_valid != 0u) {
+                Idle_Update_AC_Controller(
+                    Map_Throttle_Quantizer_101[
+                        production_throttle_for_map],
+                    production_coolant_code, voltage_raw,
+                    Sensors_Get_VSS_Speed_Raw());
+            }
             Gtc_Update_Acceleration_Ignition_Retard(
                 production_rpm_index32,
                 Sensors_Get_VSS_Speed_Index(), g_sensor_vss_valid);
             Gtc_Update_Film_Block_State(production_coolant_index);
-            Sensor_Update_Heater_Voltage(
-                production_rpm_value,
-                &production_heater_voltage_code,
-                &production_heater_voltage_coordinate);
-            Diagnostics_Update_System_Voltage_Level(
-                production_heater_voltage_code, production_20ms_tick);
-            Diagnostics_Update_Actuator_Monitors(
-                production_heater_voltage_code,
-                (uint8_t)(production_rpm_value != 0u),
-                production_20ms_tick);
+            if (voltage_valid != 0u) {
+                Sensor_Update_Heater_Voltage(production_rpm_value);
+                Diagnostics_Update_System_Voltage_Level(
+                    g_sensor_heater_voltage_code, production_20ms_tick);
+                Diagnostics_Update_Actuator_Monitors(
+                    g_sensor_heater_voltage_code,
+                    (uint8_t)(production_rpm_value != 0u),
+                    production_20ms_tick);
+            }
             Diagnostics_Update_MAF_Crank_Monitor(
                 (uint8_t)(production_rpm_value != 0u),
                 production_20ms_tick);
-            Sensors_Update_MAF_Shutdown_Delay(Sensor_Read_Voltage());
+            if (voltage_valid != 0u) {
+                Sensors_Update_MAF_Shutdown_Delay(voltage_raw);
+            }
             /* code_305D работает в RESET_0: один вызов на тик RAM_29.0. */
             (void)Gtc_Update_Surface(
                 production_rpm_coordinate,
                 production_coolant_code);
             Cutoff_DSA_20ms_Tick();
-            g_idle_voltage_coordinate = production_heater_voltage_coordinate;
+            g_idle_voltage_coordinate = g_sensor_heater_voltage_coordinate;
             Launch_Update(production_rpm_value,
                 Sensors_Get_VSS_Speed_Raw(), production_20ms_tick);
             g_ignition_launch_retard =
@@ -1573,11 +1583,12 @@ int main(void)
         }
         Heater_Set_Inputs(Sensors_CTP_Has_Oxygen_Sensor(),
             0u,
-            production_heater_voltage_code, production_coolant_code,
-            (uint8_t)(Sensors_CTP_Has_EGT_Sensor() != 0u
+            g_sensor_heater_voltage_code, production_coolant_code,
+            (uint8_t)(g_sensor_egt_valid != 0u
+                && Sensors_CTP_Has_EGT_Sensor() != 0u
                 && g_sensor_lambda_standard_thresholds != 0u),
             g_sensor_egt_code, 1u,
-            production_heater_voltage_coordinate);
+            g_sensor_heater_voltage_coordinate);
         /* В исходнике эти счётчики обновляются раз за цикл 20 мс. */
         /* Только логический запрос: DA10/OUT13 физически не пишется. */
         if (production_20ms_tick != 0u) {
@@ -1635,7 +1646,10 @@ int main(void)
             /* production_throttle_for_map заранее ограничен диапазоном 0..100. */
             production_throttle_axis_q4 = Map_Throttle_Quantizer_101[
                 production_throttle_for_map];
-            if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_MAP_SENSOR) != 0u
+            if (((g_sensor_map_valid == 0u
+                        && (Sensors_Get_Options_5F02() & 0x01u) != 0u)
+                    || Diagnostics_Is_DTC_Active(
+                        OPENJ7_DTC_MAP_SENSOR) != 0u)
                     && Calibration_Map16_Sample(
                         Map_J7_353_imitator_davleniya_pri_otkaze_dad,
                         production_rpm_coordinate,
@@ -1733,8 +1747,14 @@ int main(void)
             injector_inputs.request_before_static_scale = 0u;
             injector_inputs.rpm_q4 = production_rpm_coordinate;
             injector_inputs.gbc_q4 = g_gtc_gbc_coordinate;
-            injector_inputs.voltage_q4 =
-                (uint8_t)(Sensor_Read_Voltage() & 0xE0u);
+            {
+                uint8_t voltage_raw = Sensor_Read_Voltage();
+
+                if (g_sensor_voltage_valid != 0u) {
+                    injector_inputs.voltage_q4 =
+                        (uint8_t)(voltage_raw & 0xE0u);
+                }
+            }
             injector_inputs.paired_mode = (uint8_t)(
                 g_phase_state != OPENJ7_PHASE_SYNCED_CAM
                 && g_phase_state != OPENJ7_PHASE_SYNCED_MISFIRE);
@@ -1776,14 +1796,13 @@ int main(void)
                 production_pressure_coordinate,
                 production_coolant_index);
             Ignition_Set_Dwell_Inputs(production_rpm_coordinate,
-                production_heater_voltage_coordinate,
+                g_sensor_heater_voltage_coordinate,
                 Sensors_CTP_Coil_Paired_Mode_Enabled());
             Fuel_Calculate();
             Fuel_Update_Injection_Phase(production_rpm_value);
             /* Расчетная температура ОГ в ASM не зависит от наличия датчика ОГ. */
             Sensor_Update_Expected_Exhaust_Temp(
-                g_sensor_maf_airflow_valid != 0u
-                    ? g_sensor_maf_airflow : g_fuel_derived_fill,
+                Sensors_Get_MAF_Airflow_Or(g_fuel_derived_fill),
                 g_fuel_cut_active);
             Ignition_Calculate();
             /* Передача не имеет подтверждённого датчика в этой плате. */

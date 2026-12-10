@@ -54,7 +54,9 @@ static OPENJ7_XDATA uint8_t knock_sensor_error_count;
 OPENJ7_XDATA uint8_t g_knock_sensor_error;
 OPENJ7_XDATA volatile uint8_t g_state_2b5;
 /* Секции не вкладываются; общий байт хранит прежнее EA без передачи его через ABI. */
+#if defined(OPENJ7_ENABLE_TEST_API)
 static OPENJ7_XDATA volatile uint8_t knock_saved_interrupts_enabled;
+#endif
 static OPENJ7_XDATA uint8_t knock_sample_raw;
 static OPENJ7_BIT knock_sample_valid;
 static OPENJ7_BIT knock_control_zone_active;
@@ -76,7 +78,7 @@ static OPENJ7_XDATA uint8_t knock_rpm1_index;
 static OPENJ7_XDATA uint8_t knock_hip_last_rpm1;
 static OPENJ7_XDATA uint8_t knock_hip_last_rpm32;
 static OPENJ7_BIT knock_hip_config_valid;
-static uint8_t knock_hip9011_enabled;
+static OPENJ7_XDATA uint8_t knock_hip9011_enabled;
 
 /* Параметры 5F9D..5F9F из эталонного BIN; 5F9C остаётся калибруемым. */
 static OPENJ7_CODE_CONST const uint8_t knock_hip9011_attenuator = 0x98u;
@@ -127,6 +129,7 @@ static void knock_hip9011_initialize(void)
 {
     uint8_t initial_filter =
         Calibration_Scalar_J7_243_nachalnyy_nomer_tochki_nastroyki_filtra[0];
+    uint8_t adc_code;
 
     KNOCK_HIP_MOSI = 0;
     KNOCK_HIP_SCK = 0;
@@ -145,9 +148,15 @@ static void knock_hip9011_initialize(void)
     KNOCK_HIP_ENABLE = 1;
 
     /* Исходник считывает ADC7 после программирования, затем повторяет 5F9E. */
-    knock_adc_baseline = (uint8_t)(HAL_ADC_Read_Request(0x07u) >> 2);
-    if (knock_adc_baseline > 7u) {
-        knock_adc_baseline = 7u;
+    adc_code = HAL_ADC_Read_Byte(7u);
+    if (g_hal_adc_byte_valid == 0u) {
+        g_sensor_knock_valid = 0u;
+    } else {
+        g_sensor_knock_valid = 1u;
+        knock_adc_baseline = adc_code;
+        if (knock_adc_baseline > 7u) {
+            knock_adc_baseline = 7u;
+        }
     }
     knock_hip9011_delay(1u);
     KNOCK_HIP_ENABLE = 0;
@@ -448,6 +457,7 @@ void Knock_Clear_Learning_Dirty(void)
 }
 #endif
 
+#if defined(OPENJ7_ENABLE_TEST_API)
 #if defined(__SDCC)
 static void knock_enter_critical(void) __naked
 {
@@ -493,6 +503,7 @@ static void knock_leave_critical(void)
     }
 #endif
 }
+#endif
 #endif
 
 #if defined(OPENJ7_ENABLE_TEST_API)

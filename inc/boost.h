@@ -10,7 +10,7 @@ void Boost_Set_Inputs(uint16_t rpm, uint8_t rpm_q4,
 void Boost_Calculate(void);
 
 extern OPENJ7_XDATA volatile uint8_t g_wgdc_duty;
-extern OPENJ7_XDATA volatile uint8_t g_boost_target_raw;
+extern OPENJ7_XDATA uint8_t g_boost_target_raw;
 #if defined(OPENJ7_DEBUG)
 extern OPENJ7_XDATA volatile int16_t g_boost_error_raw;
 #endif
