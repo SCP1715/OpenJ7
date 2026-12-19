@@ -4,6 +4,7 @@
 #include "calibration_data.h"
 #include "hal.h"
 #include "sensors.h"
+#include "sensors_config.h"
 
 #if defined(__SDCC)
 __sfr __at (0xA8) KNOCK_IEN0;
@@ -147,9 +148,9 @@ static void knock_hip9011_initialize(void)
     knock_hip9011_delay(1u);
     KNOCK_HIP_ENABLE = 1;
 
-    /* Исходник считывает ADC7 после программирования, затем повторяет 5F9E. */
-    adc_code = HAL_ADC_Read_Byte(7u);
-    if (g_hal_adc_byte_valid == 0u) {
+    /* Схема заводит HIP9011 INTOUT на P7.7; J7ESA выбирает AN7. */
+    adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_HIP);
+    if (g_hal_adc_foreground_byte_valid == 0u) {
         g_sensor_knock_valid = 0u;
     } else {
         g_sensor_knock_valid = 1u;
@@ -364,13 +365,16 @@ void Knock_Init(void)
 {
     uint8_t channel;
 
+#ifndef OPENJ7_COLD_START
     knock_sensor_error_count = 0u;
     g_knock_sensor_error = 0u;
 
     g_knock_event_mask = 0u;
     g_knock_event = 0u;
+#endif
     g_knock_noise_accumulator =
         Calibration_Scalar_J7_247_nachalnyy_sredniy_uroven_shuma_dvigatelya[0];
+#ifndef OPENJ7_COLD_START
     g_knock_rpm_1 = 0u;
     g_knock_zone_number = 0u;
     knock_rpm_index = 0u;
@@ -390,6 +394,7 @@ void Knock_Init(void)
     g_knock_noise_low_error = 0u;
     g_knock_noise_high_error = 0u;
     knock_noise_product = 0u;
+#endif
     knock_sample_threshold = Calibration_Scalar_J7_264_nachalnyy_porog_detonatsii[0];
     knock_relative_threshold = Calibration_Scalar_J7_262_nachalnyy_otnositelnyy_porog_detonatsii[0];
     knock_integrator_time = 8u;
@@ -398,11 +403,13 @@ void Knock_Init(void)
         Calibration_Scalar_J7_257_nachalnaya_faza_nachala_izmereniya_detonatsii[0]);
     knock_window_end_initial = normalize_knock_phase(
         Calibration_Scalar_J7_259_nachalnaya_faza_okonchaniya_izmereniya_detonatsii[0]);
+#ifndef OPENJ7_COLD_START
     knock_map_index = 0u;
     knock_rpm1_index = 0u;
     knock_hip_last_rpm1 = 0u;
     knock_hip_last_rpm32 = 0u;
     knock_hip_config_valid = 0u;
+#endif
     Knock_Reset_Learning();
 #if defined(__SDCC) || defined(__C51__)
 #if defined(OPENJ7_TEST_PHASE)

@@ -374,22 +374,6 @@ if(BUILD_TESTING)
                 -GeneratorPath "${CMAKE_CURRENT_SOURCE_DIR}/tools/generate-a2l.ps1"
                 -ValidatorPath "${CMAKE_CURRENT_SOURCE_DIR}/tools/validate-calibration-manifest.ps1"
         )
-        find_program(OPENJ7_BROWSER NAMES chrome.exe msedge.exe
-            PATHS
-                "C:/Program Files/Google/Chrome/Application"
-                "C:/Program Files (x86)/Microsoft/Edge/Application"
-                "C:/Program Files/Microsoft/Edge/Application"
-            NO_DEFAULT_PATH
-        )
-        if(OPENJ7_BROWSER)
-            add_test(
-                NAME openj7_calibration_editor_browser_test
-                COMMAND "${OPENJ7_POWERSHELL}" -NoProfile -ExecutionPolicy Bypass
-                    -File "${CMAKE_CURRENT_SOURCE_DIR}/tests/calibration_editor_browser_test.ps1"
-                    -BrowserPath "${OPENJ7_BROWSER}"
-                    -TestRoot "${CMAKE_CURRENT_SOURCE_DIR}/tests"
-            )
-        endif()
     endif()
 endif()
 

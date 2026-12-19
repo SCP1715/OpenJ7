@@ -2,7 +2,6 @@
 
 #include "calibration.h"
 #include "calibration_data.h"
-#include "hal.h"
 #include "sensors.h"
 #include "fuel.h"
 #include "cutoff.h"
@@ -38,6 +37,7 @@ static uint8_t purge_gbc_coordinate(uint16_t gbc)
 
 void Purge_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     g_purge_request = 0u;
     g_purge_duty = 0u;
     purge_schedule_ready = 0u;
@@ -45,7 +45,7 @@ void Purge_Init(void)
     purge_time_remaining = 0u;
     purge_second_divider = 0u;
     purge_hardware_enabled = 0u;
-    HAL_DA10_Set_LowBank_Mask(0x20u, 0u);
+#endif
 }
 
 void Purge_Calculate(uint8_t tick_20ms)
@@ -110,7 +110,6 @@ void Purge_Calculate(uint8_t tick_20ms)
     }
 
     g_purge_duty = duty;
-    /* 8-bit Timer-2 phase provides a software PWM request; cadence is provisional. */
-    g_purge_request = (uint8_t)((HAL_Timer2_Get() & 0x00FFu) < duty);
-    HAL_DA10_Set_LowBank_Mask(0x20u, g_purge_request);
+    /* Таблица J7ESA задаёт порог 0..64 для общего PWM на P5.2. */
+    g_purge_request = (uint8_t)(purge_hardware_enabled != 0u && duty != 0u);
 }

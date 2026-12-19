@@ -122,11 +122,14 @@ uint8_t Start_Crank_DPKV_Qualified(void)
 
 void Start_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     g_start_starter_active = 0u;
     g_start_fuel_request = 0u;
     g_start_idle_position = 0u;
     g_start_ignition_raw = 0;
+#endif
     g_state_2a3 = 1u;
+#ifndef OPENJ7_COLD_START
     start_rpm = 0u;
     start_coolant_index = 0u;
     start_rpm_index = 0u;
@@ -136,6 +139,7 @@ void Start_Init(void)
     start_poststart_remaining = 0u;
     start_poststart_last_phase = 0u;
     start_poststart_phase_valid = 0u;
+#endif
     start_state = OPENJ7_START_OFF;
     start_reset_timers();
 }

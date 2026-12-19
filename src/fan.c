@@ -9,6 +9,10 @@
 
 OPENJ7_BIT g_fan_request;
 
+#define FAN_MAIN_OUTPUT_MASK 0x80u
+#define FAN_AUX_OUTPUT_MASK 0x80u /* F9A8.7: DA10 OUT16, XP1.29 */
+#define FAN_AC_OUTPUT_MASK 0x20u
+
 static OPENJ7_XDATA uint8_t fan_delay_elapsed;
 static OPENJ7_XDATA uint8_t fan_delay_subticks;
 static OPENJ7_XDATA uint8_t fan_aux_request;
@@ -17,14 +21,17 @@ static OPENJ7_XDATA uint8_t fan_ac_delay_elapsed;
 
 void Fan_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     fan_delay_elapsed = 0u;
     fan_delay_subticks = 0u;
     fan_aux_request = 0u;
     fan_ac_request = 0u;
     fan_ac_delay_elapsed = 0u;
     g_fan_request = 0u;
-    HAL_DA10_Set_LowBank_Mask(0x01u, 0u);
-    HAL_DA10_Set_HighBank_Mask(0x80u, 0u);
+#endif
+    HAL_DA10_Set_LowBank_Mask(
+        FAN_MAIN_OUTPUT_MASK | FAN_AC_OUTPUT_MASK, 0u);
+    HAL_DA10_Set_HighBank_Mask(FAN_AUX_OUTPUT_MASK, 0u);
 }
 
 void Fan_Calculate(uint8_t coolant_temperature_code)
@@ -111,7 +118,7 @@ void Fan_Calculate(uint8_t coolant_temperature_code)
     }
 
     /* Таймер вызова — 20 мс; карта задержки трактуется в секундах. */
-    HAL_DA10_Set_LowBank_Mask(0x01u, g_fan_request);
-    HAL_DA10_Set_HighBank_Mask(0x80u,
-        (uint8_t)(fan_aux_request != 0u || fan_ac_request != 0u));
+    HAL_DA10_Set_LowBank_Mask(FAN_MAIN_OUTPUT_MASK, g_fan_request);
+    HAL_DA10_Set_HighBank_Mask(FAN_AUX_OUTPUT_MASK, fan_aux_request);
+    HAL_DA10_Set_LowBank_Mask(FAN_AC_OUTPUT_MASK, fan_ac_request);
 }

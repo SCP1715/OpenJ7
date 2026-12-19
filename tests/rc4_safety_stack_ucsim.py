@@ -7,8 +7,7 @@ import re
 import subprocess
 
 
-RESET_SP = 0x5F
-CALL_SP = RESET_SP + 2
+RESET_SP: int
 RETURN_LOW = 0x00
 RETURN_HIGH = 0x01
 
@@ -69,7 +68,7 @@ def direct_call(address: int, data_writes: list[tuple[int, list[int]]] | None = 
     commands.extend(f"set mem bits 0x{address:02x} {value}"
                     for address, value in (bit_writes or []))
     commands.extend([
-        f"set mem sfr 0x81 0x{CALL_SP:02x}",
+        f"set mem sfr 0x81 0x{RESET_SP + 2:02x}",
         f"set mem iram 0x{RESET_SP + 1:02x} 0x{RETURN_LOW:02x} 0x{RETURN_HIGH:02x}",
         f"pc 0x{address:04x}",
         "step 100000",
@@ -105,6 +104,8 @@ def run_dpkv_recovery_test(simulator: str, image: Path,
                           code: dict[str, int], data: dict[str, int],
                           sensors: dict[str, int], fuel: dict[str, int],
                           hal: dict[str, int]) -> None:
+    counter = sensors["dpkv_timeout"]
+    bits = [sensors[name] for name in ("dpkv_capture_initialized", "dpkv_gap_seen")]
     runtime_state = fuel.get("fuel_runtime_state")
     lost_state = hal.get("hal_crank_signal_lost")
     rpm_address = data.get("g_sensor_rpm_raw")
@@ -116,7 +117,7 @@ def run_dpkv_recovery_test(simulator: str, image: Path,
     commands = [
         f"set mem xram 0x{rpm_address:04x} 0xff 0x1f",
         f"set mem xram 0x{runtime_state:04x} 0x34 0x12 0x56 0 0 0 0",
-        "set mem iram 0x39 1",
+        f"set mem iram 0x{counter:02x} 1",
         "set mem sfr 0xb8 0x20",
         "set mem bits 0xc5 0",
         "set mem sfr 0x9a 0x04",
@@ -136,8 +137,8 @@ def run_dpkv_recovery_test(simulator: str, image: Path,
         )
     commands += [
         f"dump iram 0x{lost_state:02x} 0x{lost_state:02x}",
-        "dump bits 0x1d 0x1e",
-        "dump iram 0x39 0x39",
+        *[f"dump bits 0x{bit:02x} 0x{bit:02x}" for bit in bits],
+        f"dump iram 0x{counter:02x} 0x{counter:02x}",
         f"dump xram 0x{runtime_state:04x} 0x{runtime_state + 1:04x}",
     ]
     _, output = run_case(simulator, image, commands)
@@ -153,11 +154,11 @@ def run_dpkv_recovery_test(simulator: str, image: Path,
         rf"(?m)^0x{runtime_state:04x}\s+([0-9a-fA-F]{{2}})\s+"
         rf"([0-9a-fA-F]{{2}})\b", output
     )
-    bit_values = re.findall(r"(?m)^0x1d\s+([01])\s+([01])\b", output)
-    timeout_values = re.findall(r"(?m)^0x39\s+([0-9a-fA-F]{2})\b", output)
-    if (lost_values != ["01", "00"] or rpm_values[-1] != ("00", "00")
+    bit_values = [re.findall(rf"(?m)^0x{bit:02x}\s+([01])\b", output) for bit in bits]
+    timeout_values = re.findall(rf"(?m)^0x{counter:02x}\s+([0-9a-fA-F]{{2}})\b", output)
+    if (lost_values != ["01", "00"] or rpm_values[-1:] != [("00", "00")]
             or film_values != [("34", "12")] * 3
-            or bit_values[-1] != ("1", "1") or timeout_values[-1] != "65"):
+            or any(values[-1:] != ["1"] for values in bit_values) or timeout_values[-1:] != ["65"]):
         raise SystemExit(
             "DPKV timeout/recovery check failed: "
             f"lost={lost_values}, rpm={rpm_values}, film={film_values}, "
@@ -177,6 +178,11 @@ def main() -> None:
     if not image.is_file() or not map_path.is_file():
         raise SystemExit(f"Build artifacts not found under {args.build}")
 
+    global RESET_SP
+    mem = (args.build / "openj7-fixed.mem").read_text(encoding="ascii")
+    RESET_SP = int(re.search(r"sp set to 0x([0-9a-fA-F]+)", mem)[1], 16)
+    if 0xFF - RESET_SP <= 150:
+        raise SystemExit("Required static stack capacity > 150 bytes")
     code = symbols_from_map(map_path, "C")
     data = symbols_from_map(map_path, "D")
     sensors = symbols_from_listing(args.build / "sensors.rst")

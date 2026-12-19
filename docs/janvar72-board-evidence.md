@@ -47,8 +47,8 @@ The pinned ASM has three effects of bit 2, none of which selects the starter:
 The current source's starter paths instead clear `F9A7.6` in `code_2FE9`
 (`j7es.asm:8304-8310`, BIN `0x24A8`) and set it in `code_3781`
 (`j7es.asm:9636-9641`, BIN `0x25DC`). Neither path tests `CODE[0x5F00].2`.
-Therefore the «ЭБУ Калина» bit is not evidence for selecting starter OUT2 vs
-OUT7. The C selector previously added on that assumption has been removed.
+Therefore the «ЭБУ Калина» bit is not evidence for selecting a starter output
+channel. The C selector previously added on that assumption has been removed.
 
 On the R11/124 netlist, OUT5 connects to XP1.31 and OUT11 to XP1.27; that is
 only the R11/124 board crosswalk, not proof of the 11183 board's internal
@@ -292,40 +292,35 @@ The R11/124 netlist provides a board-specific route: net `31` contains XP1.31,
 VD4 pin 2 and C31 pin 1; net `NET00025` contains DA10 pin 22 and VD4 pin 1.
 The TLE6240GP pin table names DA10 pin 22 as OUT5. Thus this revision has a
 dedicated electrical path XP1.31 ↔ VD4 ↔ DA10 OUT5; it does not share the
-starter's OUT2 path. OUT5 is serial-controlled, not one of the parallel PWM
-inputs. The DA10 byte maps channel 5 to bit 3 (channel 1 is bit 7). However,
-the pinned J7ESA ASM stores the CE-lamp state in `F9A7.4` at `code_58EE` and
-passes that byte unchanged to the DA10 publisher. Therefore the ASM logical
-CE request is bit 4, not the bit-3 mask for OUT5. The R11/124 schematic's
-XP1.31→OUT5 route and the ASM CE bit do not agree under the direct bit/channel
-mapping; do not claim that the ASM CE request drives XP1.31 without matching
-image/board evidence that resolves this discrepancy.
+starter's OUT7 path. OUT5 is serial-controlled, not one of the parallel PWM
+inputs. TLE6240GP data bit `n` controls channel `n+1`. The datasheet's example
+data byte `0x91` turns on channels 1, 5 and 8, confirming bit 0 → channel 1,
+bit 4 → channel 5, and bit 7 → channel 8. The pinned J7ESA ASM stores the
+check-engine-lamp state in `F9A7.4` at `code_58EE`; this is the correct OUT5
+bit and matches the R11/124 route to XP1.31. The earlier conclusion that the
+ASM bit and schematic disagreed reversed the bit/channel mapping.
 
-### Correction from the actual ECU — 2026-11-17
+### Starter output mapping correction — 2026-12-19
 
-The earlier conclusion that the starter request should be redirected to OUT7
-was a tracing error: it applied the R11/124 connector crosswalk to the user's
-actual ECU and treated the XP1.50 pinout label as decisive for that different
-hardware. The user reports that the original J7ESA operates the starter relay
-through `F9A7.6` / DA10 OUT2 on the actual board; the user also observes a dim
-indicator at pin 50 while the relay is off. This board-level behavior takes
-precedence for the OpenJ7 starter implementation. There is no `ЭБУ Калина`
-selector for the starter output in the ASM, and OpenJ7 must keep the J7ESA
-route on OUT2 (`F9A7.6`).
+The earlier mapping of `F9A7.6` to DA10 OUT2 was incorrect. J7ESA sets and
+clears this bit in the starter paths (`code_3781`, `code_2FE9`, and the stop
+path); the output publisher sends `F9A7` unchanged after command `0xF0`.
+Under the TLE6240GP data-bit mapping, bit 6 drives OUT7. The R11/124 netlist
+connects DA10 pin 32 (OUT7) to XP1.50, and the Январь 7.2 connector references
+identify XP1.50 as the additional starter-relay output. Thus the source ASM,
+OpenJ7's `0x40` mask, and the schematic agree; the apparent conflict came
+from interpreting MSB-first serial transfer as channel numbering.
 
-The exported R11/124 netlist itself still says OUT2→XP1.10 and OUT7→XP1.50.
-That crosswalk is retained as evidence for that schematic revision only; it
-is not evidence that XP1.50 is the starter relay on the user's fitted ECU.
-The prior mistake was not necessarily swapping TLE6240GP channel numbers in
-the netlist; it was assigning the reference pinout's meaning to the user's
-board without first following the proven J7ESA behavior. The dim lamp is a
-user observation, not a measured current path, so this note does not infer
-that the connector net has changed or specify its electrical cause.
+The same netlist maps OUT2 to XP1.10. That is a different output and is not
+the starter route. The user confirms the supplied schematic variants use the
+same starter connection. The netlist proves electrical routing for R11/124;
+it does not replace checking the fitted ECU and harness if their behavior is
+in question.
 
-This assignment follows the exported R11/124 netlist and the standard
-Январь 7.2 connector references. Verify the fitted DA10 suffix, diode/load
-polarity and XP1.31 waveform on the actual board before connecting a vehicle;
-the connector table is not a measurement of a specific ECU.
+This assignment follows the exported R11/124 netlist, the user-supplied
+schematic, and standard Январь 7.2 connector references. The pinout establishes
+the expected circuit route, not the electrical health or waveform of a
+particular fitted ECU.
 
 ## Conditional injector-channel crosswalk
 
@@ -613,3 +608,25 @@ logic and C509 P3.4/T0. onsemi's family datasheet identifies MC33204 as a quad
 rail-to-rail op amp; it does not provide this board's complete analog transfer
 curve. See the
 [onsemi MC33204 family datasheet](https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf).
+
+## Connector routing cross-check against J72_SE_R11.pdf
+
+This separate schematic was supplied for the user's ECU modification. Its
+connector and component routes are kept distinct from the R11/124 netlist
+above; they should not be combined into one assumed board revision.
+The local 81-pin contact-assignment table independently labels XP1.8 as the
+tachometer output, XP1.15/34 as crank-sensor contacts A/B, XP1.29 as the
+optional second-fan output, and XP1.59 as the vehicle-speed input. Those labels
+confirm connector function; the schematic supplies the internal board route.
+
+| Signal | Route shown in J72_SE_R11.pdf | OpenJ7 cross-check |
+|---|---|---|
+| Auxiliary fan | XP1.29 → R69 (0 Ω) → DA10 OUT16; DA10 OUT1 routes to XP1.8, the tachometer contact | `fan.c` now publishes the auxiliary-fan request on high-bank bit 7 (`F9A8.7`, OUT16), not low-bank bit 0 (OUT1) |
+| Vehicle speed | XP1.59 → R24 (22 kΩ) → C509 P3.5; C92 filters the input node | Timer-1 samples P3.5 and passes the level to `Sensors_VSS_Timer1_ISR()` |
+| Crank position | XP1.15/34 → DA1 (TA8025F) input/conditioning network; DA1 pin 6 output `P13` → C509 P1.3/CC3 | `sensors.c` configures P1.3 as capture input and uses CC3; XP1.34 is part of the conditioner route, not a second MCU digital input |
+| MAP option | XP1.37 → R9 → P7.3; XP1.55 → R19 → P7.5 | `Sensor_Read_MAP()` mirrors J7ESA's bit-4 selection of ADC request 3/5 |
+
+The ADC selector-to-pad mapping remains a documentation conflict: the C509-L
+selector table assigns AN5 to P7.3, while its pinout labels P7.5 as AN5. The
+OpenJ7 branch now sends the same ADCON1 values as J7ESA, but actual selection
+of P7.5 by request 5 requires measurement on the fitted ECU.

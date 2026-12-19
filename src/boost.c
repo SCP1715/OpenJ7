@@ -5,7 +5,11 @@
 #include "knock.h"
 #include "sensors.h"
 
-#define BOOST_RPM_AXIS_MAX 10200u
+#define BOOST_RPM_AXIS_MAX ((uint16_t)OPENJ7_RPM_SCALE_MAX)
+#define BOOST_RPM_AXIS_FLOOR ((uint16_t)(OPENJ7_RPM_SCALE_MAX / 31UL))
+#define BOOST_RPM_AXIS_BIAS ((uint16_t)(OPENJ7_RPM_SCALE_MAX % 31UL == 1UL))
+#define BOOST_RPM_AXIS_DIVISOR ((uint16_t)(BOOST_RPM_AXIS_FLOOR \
+    + (BOOST_RPM_AXIS_BIAS == 0u ? 1u : 0u)))
 #define BOOST_TD_ERROR_MIN (-40)
 #define BOOST_TD_ERROR_MAX 42
 #define BOOST_Q7_ONE 0x80u
@@ -39,12 +43,16 @@ static uint8_t boost_divide_by_255(uint16_t value)
 
 static uint8_t boost_rpm_index(uint16_t rpm)
 {
-    if (rpm > BOOST_RPM_AXIS_MAX) {
-        rpm = BOOST_RPM_AXIS_MAX;
+    if (rpm >= BOOST_RPM_AXIS_MAX) {
+        return 31u;
     }
-    /* Для диапазона 0..10200 множитель 3187/2^20 даёт точный индекс 0..31. */
-    /* 3187*329=2^20-53; на диапазоне оси порог индекса k — 329*k+1. */
-    return rpm == 0u ? 0u : (uint8_t)((rpm - 1u) / 329u);
+    if (rpm == 0u) {
+        return 0u;
+    }
+    /* Для 10200 используются (RPM-1)/329, для 7470 — RPM/241;
+     * обе формы дают floor(RPM*31/MAX), кроме верхней точки. */
+    return (uint8_t)((rpm - BOOST_RPM_AXIS_BIAS)
+        / BOOST_RPM_AXIS_DIVISOR);
 }
 
 static uint8_t boost_apply_transition_zone(uint8_t duty)
@@ -107,6 +115,7 @@ static int16_t clamp_signed(int16_t value, int16_t low, int16_t high)
 
 void Boost_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     boost_rpm = 0u;
     boost_rpm_q4 = 0u;
     boost_throttle_raw = 0u;
@@ -117,6 +126,7 @@ void Boost_Init(void)
     boost_previous_error = 0;
     g_wgdc_duty = 0u;
     g_boost_target_raw = 0u;
+#endif
 #if defined(OPENJ7_DEBUG)
     g_boost_error_raw = 0;
 #endif

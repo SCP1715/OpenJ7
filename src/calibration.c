@@ -479,36 +479,35 @@ uint8_t Calibration_Map16_Sample(Calibration_Map_Ptr cells, uint8_t x_q4,
     uint8_t weight;
     uint16_t weighted_sum;
 
-    if (result == 0 || cells == 0
-            || ((x_q4 & 0xF0u) == 0xF0u && x_fraction != 0u)
-            || ((y_q4 & 0xF0u) == 0xF0u && y_fraction != 0u)) {
+    /* 0xF0 — последняя точка. Ненулевая дробь требует соседа. */
+    if (!result || !cells || x_q4 > 0xF0u || y_q4 > 0xF0u) {
         return 0u;
     }
-
+    cells += base;
     if (x_fraction == 0u && y_fraction == 0u) {
-        *result = cells[base];
+        *result = cells[0];
         return 1u;
     }
 
     weight = (uint8_t)((uint16_t)(16u - x_fraction)
         * (uint16_t)(16u - y_fraction));
-    weighted_sum = (uint16_t)((uint16_t)cells[base] * weight);
+    weighted_sum = (uint16_t)((uint16_t)cells[0] * weight);
     if (x_fraction != 0u) {
         weight = (uint8_t)((uint16_t)x_fraction
             * (uint16_t)(16u - y_fraction));
         weighted_sum = (uint16_t)(weighted_sum
-            + (uint16_t)((uint16_t)cells[base + 1u] * weight));
+            + (uint16_t)((uint16_t)cells[1u] * weight));
     }
     if (y_fraction != 0u) {
         weight = (uint8_t)((uint16_t)(16u - x_fraction)
             * (uint16_t)y_fraction);
         weighted_sum = (uint16_t)(weighted_sum
-            + (uint16_t)((uint16_t)cells[base + 16u] * weight));
+            + (uint16_t)((uint16_t)cells[16u] * weight));
         if (x_fraction != 0u) {
             weight = (uint8_t)((uint16_t)x_fraction
                 * (uint16_t)y_fraction);
             weighted_sum = (uint16_t)(weighted_sum
-                + (uint16_t)((uint16_t)cells[base + 17u] * weight));
+                + (uint16_t)((uint16_t)cells[17u] * weight));
         }
     }
 

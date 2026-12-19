@@ -60,13 +60,16 @@ static OPENJ7_XDATA uint8_t g_gtc_poststart_seconds;
 
 void Gtc_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     gtc_state_flags = 0u;
     g_gtc_surface_cycle = 0u;
     g_gtc_surface_limit = 0u;
     g_gtc_surface_secondary_q4 = 0u;
     g_gtc_surface_output_852f = 0u;
     g_gtc_surface_output_736d = 0u;
+#endif
     g_gtc_surface_current_output = 0x80u;
+#ifndef OPENJ7_COLD_START
     g_gtc_gbc_coordinate = 0u;
     g_gtc_gbc_delta = 0u;
     g_gtc_gbc_table_value = 0u;
@@ -78,17 +81,21 @@ void Gtc_Init(void)
     g_gtc_pressure_previous = 0u;
     g_gtc_pressure_retained = 0u;
     g_gtc_ff4d_coordinate = 0u;
+#endif
     g_gtc_ff4f_value = 0x80u;
     g_gtc_fuel_air_correction_q7 = 0x80u;
+#ifndef OPENJ7_COLD_START
     g_gtc_throttle_enrichment = 0u;
     g_gtc_dynamic_ignition_correction = 0u;
     g_gtc_acceleration_ignition_retard = 0u;
     g_gtc_load_transition_active = 0u;
     g_gtc_load_transition_index = 0u;
     g_gtc_load_transition_coefficient = 0u;
+#endif
     g_gtc_fuel_air_state_q7 = 0x80u;
     g_gtc_poststart_active = 0u;
     g_gtc_poststart_limit = 0xFFu;
+#ifndef OPENJ7_COLD_START
     gtc_film_block_seconds = 0u;
     gtc_film_block_subticks = 0u;
     gtc_second_tick = 0u;
@@ -98,6 +105,7 @@ void Gtc_Init(void)
     g_gtc_accel_delay_count = 0u;
     g_gtc_gbc_correction_cycles = 0u;
     g_gtc_poststart_seconds = 0u;
+#endif
 }
 
 void Gtc_Update_Poststart_State(uint8_t start_active,
@@ -178,7 +186,7 @@ uint8_t Gtc_Update_Idle_Exit(uint8_t idle_active,
     uint8_t state;
     uint8_t coolant_coefficient;
     uint8_t state_coefficient;
-    uint8_t base_product;
+    uint16_t base_product;
 
     if (coolant_temperature_index
             >= Map_J7_080_koeffitsient_korrektsii_gtcdr_pri_perekhode_ot_twat_COUNT) {

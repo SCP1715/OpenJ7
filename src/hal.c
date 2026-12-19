@@ -1,4 +1,5 @@
 #include "hal.h"
+#include "xram_layout.h"
 
 #include "fuel.h"
 #include "ignition.h"
@@ -151,7 +152,7 @@ OPENJ7_XDATA volatile uint8_t g_da10_diagnostic_status[4];
 /* BIT_BANK занимает последний байт битовой области production. */
 static volatile uint8_t hal_crank_signal_lost;
 OPENJ7_BIT volatile g_hal_adc_busy;
-OPENJ7_BIT g_hal_adc_byte_valid;
+OPENJ7_BIT g_hal_adc_foreground_byte_valid;
 
 void HAL_Clear_Engine_Compare_Deadlines(void)
 #if defined(__SDCC)
@@ -260,7 +261,7 @@ static uint8_t hal_da10_channel_1_8_valid;
 static uint8_t hal_da10_channel_9_16_valid;
 #if defined(OPENJ7_GENERIC_PIN_API)
 static OPENJ7_CODE_CONST uint8_t hal_da10_output_masks[8] = {
-    0x80u, 0x40u, 0x20u, 0x10u, 0x08u, 0x04u, 0x02u, 0x01u
+    0x01u, 0x02u, 0x04u, 0x08u, 0x10u, 0x20u, 0x40u, 0x80u
 };
 #endif
 volatile uint8_t g_hal_idle_stepper_diagnostic_pending;
@@ -1160,8 +1161,19 @@ void HAL_Init(void)
     /* RESET_0/code_26CD: сначала причина сброса и старый маркер, затем ноль.
      * До HAL_Init startup очищает только DATA/IDATA, не этот XSEG-объект. */
     /* Ненулевой остаток одновременно хранит флаг и его 60-секундную выдержку. */
+#ifdef OPENJ7_COLD_START
+    /* Сохраняем маркер до очистки XSEG. Прерывания ещё запрещены,
+     * границы рабочей области проверяет сборщик по карте линкера. */
+    uint8_t reset_marker = hal_reset_marker;
+    volatile __xdata uint8_t *cursor = (volatile __xdata uint8_t *)OPENJ7_XRAM_BOOT_START;
+    while ((uint16_t)cursor < OPENJ7_XRAM_COLD_END) {
+        *cursor++ = 0u;
+    }
+#else
+    uint8_t reset_marker = hal_reset_marker;
+#endif
     g_hal_processor_reset = (HAL_IP0 & 0x40u) != 0u
-        && hal_reset_marker != 0x55u ? 60u : 0u;
+        && reset_marker != 0x55u ? 60u : 0u;
     hal_reset_marker = 0u;
     /* Compare (IP1.2/IP0.2) должен прерывать длинный Timer1/ADC-путь.
      * Сохраняем PDIR и другие приоритеты, не меняя reset-причины в IP0. */
@@ -1204,19 +1216,34 @@ void HAL_Interrupts_Enable(void)
     HAL_IE |= HAL_IE_EA_MASK;
 }
 
-void HAL_Boost_PWM_Set(uint8_t duty_percent, uint8_t enabled)
+void HAL_DA10_Set_P52_PWM_Ticks(uint8_t threshold_ticks, uint8_t enabled)
 {
     if (enabled == 0u) {
         hal_boost_pwm_threshold = HAL_BOOST_PWM_OFF;
         HAL_P5 |= 0x04u;
         return;
     }
+    if (threshold_ticks > 64u) {
+        threshold_ticks = 64u;
+    }
+    hal_boost_pwm_threshold = threshold_ticks;
+    if (threshold_ticks == 0u) {
+        HAL_P5 |= 0x04u;
+    }
+}
+
+void HAL_Boost_PWM_Set(uint8_t duty_percent, uint8_t enabled)
+{
+    if (enabled == 0u) {
+        HAL_DA10_Set_P52_PWM_Ticks(0u, 0u);
+        return;
+    }
     if (duty_percent > 100u) {
         duty_percent = 100u;
     }
     /* 64/100 = 16/25. При нечётном делителе +12 округляет к ближайшему. */
-    hal_boost_pwm_threshold = (uint8_t)(
-        (((uint16_t)duty_percent << 4) + 12u) / 25u);
+    HAL_DA10_Set_P52_PWM_Ticks((uint8_t)(
+        (((uint16_t)duty_percent << 4) + 12u) / 25u), 1u);
 }
 
 static void hal_timer1_service(void)
@@ -1341,8 +1368,9 @@ uint8_t HAL_Take_20ms_Tick(void)
     return pending != 0u ? 1u : 0u;
 }
 
-#if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST)
-    || defined(OPENJ7_TEST_OLT) || defined(OPENJ7_TEST_EEPROM)
+#if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) \
+    || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_TEST_OLT) \
+    || defined(OPENJ7_TEST_EEPROM) \
     || defined(OPENJ7_TEST_BENCH) || defined(OPENJ7_DEBUG)
 int16_t HAL_ADC_Read(uint8_t channel)
 {
@@ -1358,16 +1386,16 @@ int16_t HAL_ADC_Read_Request(uint8_t request)
     uint8_t timeout = 0xFFu;
     uint8_t high_byte_only = (uint8_t)(request & 0x80u);
 
-    g_hal_adc_byte_valid = 0u;
     request &= 0x7Fu;
 
-    /* Разрешены обычные селекторы 0x40..0x4E и точные 0x52/0x56 из SPEC. */
+    /* Разрешены режимы 0x40..0x4E, raw ADC8 selector и точные запросы SPEC. */
 #if !defined(OPENJ7_FIXED_LAYOUT) || defined(OPENJ7_TEST_ALL) \
     || defined(OPENJ7_SMOKE_TEST) || defined(OPENJ7_TEST_OLT) \
     || defined(OPENJ7_TEST_EEPROM) || defined(OPENJ7_TEST_BENCH) \
     || defined(OPENJ7_DEBUG)
     /* В production каналы заданы константами и проверены в sensors_config.h. */
     if (request != 0x02u && request != 0x03u && request != 0x07u
+            && !(high_byte_only != 0u && request <= 14u)
             && !((request & 0xF0u) == 0x40u
             && (request & 0x0Fu) <= 14u)
             && request != 0x52u && request != 0x56u) {
@@ -1395,12 +1423,23 @@ int16_t HAL_ADC_Read_Request(uint8_t request)
     result_high = HAL_ADDATH;
     result_low = HAL_ADDATL;
     g_hal_adc_busy = 0u;
-    g_hal_adc_byte_valid = 1u;
     if (high_byte_only != 0u) {
         return (int16_t)result_high;
     }
     return (int16_t)(((uint16_t)result_high << 2) |
         ((uint16_t)result_low >> 6));
+}
+
+uint8_t HAL_ADC_Read_Byte(uint8_t channel)
+{
+    int16_t result = HAL_ADC_Read_Request((uint8_t)(0xC0u | channel));
+
+    if (result < 0) {
+        g_hal_adc_foreground_byte_valid = 0u;
+        return 0u;
+    }
+    g_hal_adc_foreground_byte_valid = 1u;
+    return (uint8_t)result;
 }
 
 #if defined(OPENJ7_GENERIC_PIN_API)

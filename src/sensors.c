@@ -1032,15 +1032,18 @@ void Sensors_INT6_ISR(void) interrupt 13
 void Sensors_Init(void)
 {
     SENSOR_IEN0 &= (uint8_t)~SENSOR_IEN0_EA;
+#ifndef OPENJ7_COLD_START
     throttle_average_state.sum = 0u;
     throttle_average_state.count = 0u;
     throttle_average_state.position = 0u;
     coolant_average_state.sum = 0u;
     coolant_average_state.count = 0u;
     coolant_average_state.position = 0u;
+#endif
     throttle_adaptation_offset =
         Calibration_Scalar_J7_336_nachalnoe_polozhenie_dpdz[0];
     throttle_adaptation_reference = throttle_adaptation_offset;
+#ifndef OPENJ7_COLD_START
     throttle_previous_position = 0u;
     throttle_published_position = 0u;
     throttle_position_initialized = 0u;
@@ -1049,7 +1052,9 @@ void Sensors_Init(void)
     map_pressure_filter_q6 = 0u;
     map_pressure_filter_initialized = 0u;
     sensor_lambda_filtered = 0u;
+#endif
     g_sensor_afr = 0xFFu;
+#ifndef OPENJ7_COLD_START
     g_sensor_afr_valid = 0u;
     g_sensor_knock_raw = 0u;
     g_sensor_knock_valid = 0u;
@@ -1064,7 +1069,9 @@ void Sensors_Init(void)
     g_sensor_lambda_standard_thresholds = 0u;
     g_sensor_narrowband_lean = 0u;
     g_phase_index = 0u;
+#endif
     g_phase_state = OPENJ7_PHASE_UNKNOWN;
+#ifndef OPENJ7_COLD_START
     g_teeth_counter = 0u;
     g_cam_sync_valid = 0u;
     g_sensor_throttle_raw = 0u;
@@ -1073,11 +1080,15 @@ void Sensors_Init(void)
     g_sensor_map_raw = 0u;
     g_sensor_map_valid = 0u;
     g_sensor_voltage_valid = 0u;
+#endif
     sensor_voltage_last_code = 0x80u;
+#ifndef OPENJ7_COLD_START
     g_sensor_heater_voltage_code = 0u;
     g_sensor_heater_voltage_coordinate = 0u;
+#endif
     /* До первой выборки ось напряжения остаётся в середине. */
     injector_inputs.voltage_q4 = 0x80u;
+#ifndef OPENJ7_COLD_START
     g_sensor_coolant_raw = 0u;
     g_sensor_coolant_valid = 0u;
     g_sensor_air_temp_raw = 0u;
@@ -1105,17 +1116,21 @@ void Sensors_Init(void)
     vss_pulse_window[2] = 0u;
     vss_window_tick = 0u;
     vss_last_pulse_count = 0u;
+#endif
 #if defined(OPENJ7_ADC_SELECTOR_AIR_TEMP)
     g_sensor_air_temp_selector_configured = 1u;
 #else
     g_sensor_air_temp_selector_configured = 0u;
 #endif
+#ifndef OPENJ7_COLD_START
     g_sensor_air_temp_code = 0u;
     g_sensor_egt_code = 0u;
     g_sensor_egt_valid = 0u;
+#endif
     g_sensor_egt_expected_q8 = (uint16_t)
         Calibration_Scalar_J7_434_ozhidaemaya_temperatura_og_v_tochke_rosy[0]
         << 8;
+#ifndef OPENJ7_COLD_START
     g_sensor_egt_airflow_index = 0u;
     g_sensor_cam_input_configured = 0u;
     g_sensor_cam_input_valid = 0u;
@@ -1123,7 +1138,9 @@ void Sensors_Init(void)
     sensor_cam_reference_state = 0u;
     g_sensor_drt_phase_reference = 0u;
     g_phase_sync_active = 0u;
+#endif
     g_phase_sync_cylinder = 0xFFu;
+#ifndef OPENJ7_COLD_START
     g_phase_sync_injector_cut = 0u;
     phase_sync_by_misfire_enabled = 0u;
     phase_start_immediate_enabled = 0u;
@@ -1131,18 +1148,22 @@ void Sensors_Init(void)
     phase_interval_average = 0u;
     phase_interval_samples = 0u;
     phase_position_offset = 0u;
+#endif
 #if defined(ROTARY_ENGINE)
     Ignition_Rotary_Reset();
     Fuel_Rotary_Stop();
     rotary_tooth_period = 0u;
 #endif
+#ifndef OPENJ7_COLD_START
     dpkv_last_interval = 0u;
     dpkv_previous_capture = 0u;
     dpkv_previous_interval = 0u;
     dpkv_update_pending = 0u;
     dpkv_capture_initialized = 0u;
     dpkv_timeout = 0u;
+#endif
 #if defined(TRIGGER_60_2)
+#ifndef OPENJ7_COLD_START
     crank_diag_capture = 0u;
     crank_diag_interval = 0u;
     crank_diag_phase = 0u;
@@ -1150,23 +1171,30 @@ void Sensors_Init(void)
     crank_diag_short = 0u;
     g_crank_interval_fault = 0u;
 #endif
+#endif
+#ifndef OPENJ7_COLD_START
     dpkv_gap_seen = 0u;
     sensor_capture_gap = 0u;
     crank_tooth_in_revolution = 0u;
     crank_revolution_index = 0u;
     crank_fuel_event_pending = 0u;
     crank_fuel_event_slot = 0u;
+#endif
     phase_current_tooth = SENSOR_PHASE_INITIAL_TOOTH;
     phase_current_sector = SENSOR_PHASE_INITIAL_SECTOR;
     phase_next_tooth = SENSOR_PHASE_INITIAL_TOOTH;
     phase_next_sector = SENSOR_PHASE_INITIAL_SECTOR;
+#ifndef OPENJ7_COLD_START
     phase_skip_next_event = 0u;
     maf_window_armed = 0u;
+#endif
 #if defined(OPENJ7_SOFTWARE_BENCH)
+#ifndef OPENJ7_COLD_START
     sensor_bench_override_active = 0u;
     sensor_bench_throttle = 0u;
     sensor_bench_coolant = 0u;
     g_sensor_rpm_bench_input = 0u;
+#endif
 #endif
 
     /* P1.3 остается входом для аппаратного захвата CC3. */
@@ -1450,7 +1478,7 @@ uint8_t Sensor_Read_AC_Request_Filter_Bit(void)
     {
         uint8_t adc_code = HAL_ADC_Read_Byte(6u);
 
-        if (g_hal_adc_byte_valid == 0u) {
+        if (g_hal_adc_foreground_byte_valid == 0u) {
             return 0u;
         }
         return ((adc_code & 0x80u) == 0u) ? 1u : 0u;
@@ -1900,7 +1928,7 @@ uint8_t Sensor_Read_Throttle(void)
     uint8_t difference;
     uint16_t scaled;
 
-    if (g_hal_adc_byte_valid == 0u) {
+    if (g_hal_adc_foreground_byte_valid == 0u) {
         g_sensor_throttle_valid = 0u;
         return g_sensor_throttle_raw;
     }
@@ -1963,18 +1991,37 @@ uint8_t Sensor_Read_MAP(void)
     g_sensor_map_valid = 1u;
     return smoke_map;
 #else
-    uint8_t adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_MAP);
+    uint8_t map_selector =
+        (sensor_read_code_byte(OPENJ7_CTP_FLAG_5F00_CODE_ADDRESS) & 0x10u)
+            != 0u
+        ? OPENJ7_ADC_SELECTOR_MAP_ALT : OPENJ7_ADC_SELECTOR_MAP;
+    int16_t adc_result;
     uint8_t sample;
+    uint8_t minimum_code =
+        Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0];
+    uint8_t maximum_code =
+        Calibration_Scalar_J7_352_maks_napryazhenie_atsp_dad_dlya_diagnostiki[0];
     uint16_t sample_q6;
 
-    if (g_hal_adc_byte_valid == 0u) {
+    /* READ_ADC в J7ESA пишет selector 3/5 прямо в ADCON1 и возвращает ADDATH. */
+    adc_result = HAL_ADC_Read_Request((uint8_t)(0x80u | map_selector));
+    if (adc_result < 0) {
+        g_hal_adc_foreground_byte_valid = 0u;
         g_sensor_map_valid = 0u;
         g_sensor_map_raw = 0u;
         map_pressure_filter_q6 = 0u;
         map_pressure_filter_initialized = 0u;
         return 0u;
     }
-    sample = adc_code;
+    g_hal_adc_foreground_byte_valid = 1u;
+    sample = (uint8_t)adc_result;
+    if (minimum_code >= maximum_code || sample <= minimum_code
+            || sample > maximum_code) {
+        g_sensor_map_valid = 0u;
+        map_pressure_filter_q6 = 0u;
+        map_pressure_filter_initialized = 0u;
+        return sample;
+    }
     sample_q6 = (uint16_t)sample << 6;
 
     if (map_pressure_filter_initialized == 0u) {
@@ -2097,7 +2144,7 @@ void Sensors_Timer1_ISR(void)
     uint16_t airflow;
     uint16_t sum;
     uint8_t adc_index;
-    uint8_t adc_code;
+    int16_t adc_result;
 #if defined(__SDCC)
     __critical {
 #else
@@ -2130,13 +2177,13 @@ void Sensors_Timer1_ISR(void)
         return;
     }
     /* Старший байт прямого запроса 0x03 уже равен ADC >> 2. */
-    adc_code = HAL_ADC_Read_Byte(3u);
-    if (g_hal_adc_byte_valid == 0u) {
+    adc_result = HAL_ADC_Read_Request(0xC3u);
+    if (adc_result < 0) {
         g_sensor_maf_airflow_valid = 0u;
         g_sensor_maf_adc_code = 0u;
         return;
     }
-    adc_index = adc_code;
+    adc_index = (uint8_t)adc_result;
     g_sensor_maf_adc_code = adc_index;
     airflow = Calibration_MAF_Read(adc_index);
     g_sensor_maf_airflow = airflow;
@@ -2228,6 +2275,8 @@ void Sensors_Update_MAF_Fuel_Load(void)
     if (sample_count == 0u) {
         maf_sample_sum = 0u;
         maf_sample_count = 0u;
+        g_sensor_maf_fuel_load = 0u;
+        g_sensor_maf_fuel_load_valid = 0u;
         return;
     }
 
@@ -2256,22 +2305,22 @@ uint8_t Sensor_Read_Coolant(void)
     g_sensor_coolant_valid = 1u;
     return smoke_coolant;
 #else
-    /* TODO: load table — возвращается исходный байт АЦП без шкалы температуры. */
+    /* Возвращает усреднённый ADC8; температурная кривая применяется отдельно. */
     uint8_t adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_COOLANT);
     uint8_t sample;
 
-    if (g_hal_adc_byte_valid == 0u) {
+    if (g_hal_adc_foreground_byte_valid == 0u) {
         g_sensor_coolant_valid = 0u;
         return g_sensor_coolant_raw;
     }
-    g_sensor_coolant_valid = 1u;
     sample = adc_code;
     if (sample < 2u || sample > 253u) {
+        g_sensor_coolant_valid = 0u;
         return sample;
     }
 
-    /* Возвращается raw ADC8 после усреднения; физическая шкала в градусах
-     * требует отдельной проверки на Stage 4. */
+    g_sensor_coolant_valid = 1u;
+    /* Sensor_Get_Coolant_Temperature_Code применяет калибровочную кривую. */
     coolant_average_state.pending_sample = sample;
     return average_32(&coolant_average_state);
 #endif
@@ -2288,7 +2337,7 @@ uint8_t Sensor_Read_Air_Temp(void)
     {
         uint8_t adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_AIR_TEMP);
 
-        if (g_hal_adc_byte_valid == 0u) {
+        if (g_hal_adc_foreground_byte_valid == 0u) {
             g_sensor_air_temp_raw = 0u;
             g_sensor_air_temp_valid = 0u;
             return g_sensor_air_temp_raw;
@@ -2440,14 +2489,16 @@ uint8_t Sensor_Read_AFR(uint8_t coolant_code)
 #if defined(OPENJ7_WIDEBAND_ADC_REQUEST)
     if (Sensors_CTP_Wideband_Lambda_Enabled() != 0u) {
         g_sensor_lambda_narrowband_mode = 0u;
-        uint16_t adc_sample = (uint16_t)HAL_ADC_Read_Request(
+        int16_t adc_result = HAL_ADC_Read_Request(
             (uint8_t)OPENJ7_WIDEBAND_ADC_REQUEST);
+        uint16_t adc_sample;
         uint8_t adc_index;
 
-        if (g_hal_adc_byte_valid == 0u) {
+        if (adc_result < 0) {
             sensor_lambda_invalidate_sample();
             return g_sensor_afr;
         }
+        adc_sample = (uint16_t)adc_result;
         if (adc_sample <= 4u || adc_sample >= 1019u) {
             sensor_lambda_invalidate_sample();
             return g_sensor_afr;
@@ -2463,9 +2514,9 @@ uint8_t Sensor_Read_AFR(uint8_t coolant_code)
 
     g_sensor_lambda_narrowband_mode = 1u;
     /* code_E7C6 возвращает ADDATH — старшие 8 бит 10-битного ADC. */
-    adc_code = (uint16_t)HAL_ADC_Read_Request(0x02u);
-    if (g_hal_adc_byte_valid == 0u
-            || (uint16_t)(adc_code - 0x028u)
+    adc_code = HAL_ADC_Read_Request(0x02u);
+    if (adc_code < 0
+            || (uint16_t)((uint16_t)adc_code - 0x028u)
                 > (0x3BFu - 0x028u)) {
         sensor_lambda_invalidate_sample();
         return g_sensor_afr;
@@ -2558,10 +2609,10 @@ uint8_t Sensor_Read_Knock(void)
     if (Sensors_CTP_HIP9011_Enabled() != 0u) {
         uint8_t adc_code;
 
-        /* SPEC-protect-001: HIP9011 analog output uses ADC request 0x07. */
-        /* Старший байт прямого запроса 0x07 уже равен ADC >> 2. */
-        adc_code = HAL_ADC_Read_Byte(7u);
-        if (g_hal_adc_byte_valid == 0u) {
+        /* HIP9011 INTOUT подключён к P7.7; используем selector AN7 из J7ESA. */
+        /* HAL возвращает старший байт выборки ADC, как и прямой запрос AN7. */
+        adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_HIP);
+        if (g_hal_adc_foreground_byte_valid == 0u) {
             g_sensor_knock_raw = 0u;
             g_sensor_knock_valid = 0u;
             return g_sensor_knock_raw;
@@ -2729,7 +2780,7 @@ uint8_t Sensor_Read_Voltage(void)
 {
     uint8_t adc_code = HAL_ADC_Read_Byte(OPENJ7_ADC_SELECTOR_VOLTAGE);
 
-    if (g_hal_adc_byte_valid == 0u) {
+    if (g_hal_adc_foreground_byte_valid == 0u) {
         g_sensor_voltage_valid = 0u;
         return sensor_voltage_last_code;
     }

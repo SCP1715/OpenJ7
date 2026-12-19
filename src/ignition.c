@@ -20,6 +20,8 @@ OPENJ7_XDATA volatile uint16_t g_ignition_deadline;
 OPENJ7_XDATA volatile uint8_t g_ignition_raw_map_value;
 OPENJ7_XDATA volatile uint8_t g_ignition_dwell_raw_value;
 OPENJ7_XDATA volatile uint16_t g_ignition_input_rpm_raw;
+static OPENJ7_BIT ignition_runtime_override_active;
+static OPENJ7_XDATA uint8_t ignition_runtime_override_raw;
 
 static void ignition_publish_active_dwell(uint16_t dwell);
 
@@ -61,7 +63,7 @@ static OPENJ7_XDATA volatile uint16_t ignition_edge_interval;
 static OPENJ7_XDATA volatile uint8_t ignition_edge_position;
 static OPENJ7_XDATA volatile uint8_t ignition_edge_r7;
 static OPENJ7_XDATA volatile uint8_t ignition_edge_phase;
-static OPENJ7_CODE_CONST uint8_t ignition_unpaired_channels[8] = {
+static OPENJ7_CODE_CONST const uint8_t ignition_unpaired_channels[8] = {
     0x00u, 0x80u, 0x00u, 0x10u, 0x40u, 0x00u, 0x20u, 0x00u
 };
 static OPENJ7_XDATA uint8_t ignition_phase_selector;
@@ -539,6 +541,29 @@ void Ignition_Set_Start_Override(int8_t raw_advance, uint8_t active)
 {
     ignition_start_override_raw = raw_advance;
     ignition_start_override_active = active != 0u ? 1u : 0u;
+}
+
+uint8_t Ignition_Runtime_Override_Apply(uint8_t operation,
+    uint8_t raw_advance)
+{
+    if (operation == 0u) {
+        uint8_t current = ignition_runtime_override_active != 0u
+            ? ignition_runtime_override_raw : g_ignition_raw_map_value;
+
+        ignition_runtime_override_active = 0u;
+        return current;
+    }
+    if (operation == 1u) {
+        return ignition_runtime_override_active != 0u
+            ? ignition_runtime_override_raw : g_ignition_raw_map_value;
+    } else if (operation == 7u) {
+        ignition_runtime_override_raw = raw_advance;
+        ignition_runtime_override_active = 1u;
+        g_ignition_raw_map_value = raw_advance;
+        return raw_advance;
+    }
+
+    return g_ignition_raw_map_value;
 }
 
 static uint8_t subtract_knock_retard(uint8_t raw_advance)
@@ -1553,7 +1578,8 @@ void Ignition_Calculate(void)
     ignition_scheduler_initialize();
 #endif
 
-    g_ignition_raw_map_value = 0u;
+    g_ignition_raw_map_value = ignition_runtime_override_active != 0u
+        ? ignition_runtime_override_raw : 0u;
     g_ignition_correction_f802 = 0u;
     g_ignition_dwell_raw_value = 0u;
     g_ignition_dwell_ticks = 0u;
@@ -1598,7 +1624,8 @@ void Ignition_Calculate(void)
         }
     }
 
-    if (ignition_start_override_active != 0u) {
+    if (ignition_start_override_active != 0u
+            && ignition_runtime_override_active == 0u) {
 #if defined(ROTARY_ENGINE)
         uint8_t raw_advance = (uint8_t)ignition_start_override_raw;
 #else
@@ -1659,7 +1686,9 @@ void Ignition_Calculate(void)
     }
     g_ignition_correction_f802 = correction;
 
-    if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) != 0u
+    if (ignition_runtime_override_active != 0u) {
+        value = ignition_runtime_override_raw;
+    } else if (Diagnostics_Is_DTC_Active(OPENJ7_DTC_THROTTLE_SENSOR) != 0u
             || Diagnostics_Is_DTC_Active(OPENJ7_DTC_MAF_SENSOR) != 0u) {
         /* CODE[0x7877] использует координату циклового наполнения GBC_RT. */
         load_q4 = g_gtc_gbc_coordinate;
@@ -1725,8 +1754,7 @@ void Ignition_Calculate(void)
             Map_J7_036_korrektsiya_uoz_na_khkh[
                 ignition_coolant_index];
 
-        /* GET_UOZ_XX: byte subtraction followed downstream by byte addition.
-         * TODO: Stage 4 — reproduce the source DEV_FLAGS.2 inhibit exactly. */
+        /* GET_UOZ_XX keeps the supplied UOZXX_1 base when DEV_FLAGS.2 is set. */
         value = (uint8_t)(value + (uint8_t)(idle_base
             - coolant_correction));
 

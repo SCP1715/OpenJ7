@@ -63,10 +63,13 @@ static void reset_decel_cut(void)
 
 void Cutoff_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     g_fuel_cut_active = 0u;
     g_overrev_cut_active = 0u;
     g_overheat_cut_active = 0u;
+#endif
     decel_last_phase = (uint8_t)(g_phase_index & 0x03u);
+#ifndef OPENJ7_COLD_START
     g_launch_active = 0u;
     g_launch_ignition_retard = 0u;
     g_launch_rpm_limit = 0u;
@@ -76,6 +79,7 @@ void Cutoff_Init(void)
     dsa_20ms_tick_count = 0u;
     dsa_motion_state = 0u;
     g_dsa_diag_state = 0u;
+#endif
     /* FF3E получает ID 215 при старте; code_4B85 заменяет его картой 216. */
     g_decel_ff3e = Calibration_Scalar_J7_215_hachalnaya_zaderzhka_otklyucheniya_toplivopodachi[0];
     reset_decel_cut();

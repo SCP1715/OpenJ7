@@ -7,32 +7,58 @@ static void reads_acknowledges_and_writes_each_signal(void)
     static const uint8_t initial_values[6] = {
         0x10U, 0x20U, 0x30U, 0x40U, 0x50U, 0x60U
     };
-    static const uint8_t commands[6] = { 'I', 'J', 'K', 'L', 'M', 'N' };
+    static const uint8_t slots[] = { 0U, 2U, 3U, 4U, 5U };
     static const uint8_t flags[6] = {
         0x01U, 0x04U, 0x08U, 0x02U, 0x10U, 0x80U
     };
     openj7_service_state state;
     uint8_t result = 0U;
-    uint8_t i;
+    uint8_t slot;
 
     openj7_service_state_init(&state, initial_values);
-    for (i = 0U; i < 6U; ++i) {
-        assert(openj7_service_apply_command(&state, commands[i], 1U,
+    for (slot = 0U; slot < sizeof(slots); ++slot) {
+        uint8_t i = slots[slot];
+        uint8_t command = (uint8_t)('I' + i);
+        assert(openj7_service_apply_command(&state, command, 1U,
             0xA5U, &result) == OPENJ7_SERVICE_OK);
         assert(result == initial_values[i]);
         assert(state.pending_flags == 0U);
 
-        assert(openj7_service_apply_command(&state, commands[i], 7U,
+        assert(openj7_service_apply_command(&state, command, 7U,
             (uint8_t)(0x70U + i), &result) == OPENJ7_SERVICE_OK);
         assert(result == (uint8_t)(0x70U + i));
         assert(state.values[i] == result);
         assert(state.pending_flags == flags[i]);
 
-        assert(openj7_service_apply_command(&state, commands[i], 0U,
+        assert(openj7_service_apply_command(&state, command, 0U,
             0U, &result) == OPENJ7_SERVICE_OK);
         assert(result == (uint8_t)(0x70U + i));
         assert(state.pending_flags == 0U);
     }
+}
+
+static void ignition_override_is_independent_of_signal_slots(void)
+{
+    const uint8_t initial[6] = { 0U, 0x20U, 0U, 0U, 0U, 0U };
+    openj7_service_state state;
+    uint8_t result = 0xFFU;
+
+    openj7_service_state_init(&state, initial);
+    assert(openj7_service_apply_command(&state, 'J', 1U, 0U, &result)
+        == OPENJ7_SERVICE_OK);
+    assert(result == 0U && state.ignition_override_active == 0U);
+    assert(openj7_service_apply_command(&state, 'J', 7U, 0x71U, &result)
+        == OPENJ7_SERVICE_OK);
+    assert(result == 0x71U && state.ignition_override_active == 1U);
+    assert(openj7_service_apply_command(&state, 'J', 2U, 0xA5U, &result)
+        == OPENJ7_SERVICE_BAD_OPERATION);
+    assert(openj7_service_apply_command(&state, 'J', 1U, 0U, &result)
+        == OPENJ7_SERVICE_OK);
+    assert(result == 0x71U && state.ignition_override_active == 1U);
+    assert(openj7_service_apply_command(&state, 'J', 0U, 0U, &result)
+        == OPENJ7_SERVICE_OK);
+    assert(result == 0x71U && state.ignition_override_active == 0U);
+    assert(state.values[1] == initial[1] && state.pending_flags == 0U);
 }
 
 static void rejects_unknown_commands_and_operations_without_mutation(void)
@@ -506,6 +532,7 @@ static void rejects_incomplete_or_unrelated_service_frames(void)
 int main(void)
 {
     reads_acknowledges_and_writes_each_signal();
+    ignition_override_is_independent_of_signal_slots();
     rejects_unknown_commands_and_operations_without_mutation();
     models_state_only_commands();
     models_auxiliary_41_42_state_effects_without_partial_replies();

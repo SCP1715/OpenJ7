@@ -241,6 +241,7 @@ void Idle_Apply_Fan_Step_Offset(uint8_t offset)
 
 void Idle_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     g_idle_steps = 0u;
     g_idle_target_rpm_raw = 0u;
     g_idle_mode_active = 0u;
@@ -249,11 +250,15 @@ void Idle_Init(void)
     idle_adaptation = 0;
     idle_adaptation_counter = 0u;
     g_idle_ac_active = 0u;
+#endif
 #if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
     || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
+#ifndef OPENJ7_COLD_START
     idle_ac_request = 0u;
     idle_ac_manual_mode = 0u;
 #endif
+#endif
+#ifndef OPENJ7_COLD_START
     idle_ac_output = 0u;
     idle_ac_second_pending = 0u;
     idle_ac_idle_comp_active = 0u;
@@ -279,7 +284,9 @@ void Idle_Init(void)
     g_idle_etm_open_ratio = 0u;
     g_idle_etm_command = 0u;
     g_idle_voltage_coordinate = 0u;
+#endif
     idle_etm_last_timer = HAL_Timer2_Get();
+#ifndef OPENJ7_COLD_START
     idle_etm_step_elapsed = 0u;
     idle_etm_initialized = 0u;
     idle_engine_stop_stage = 0u;
@@ -292,6 +299,7 @@ void Idle_Init(void)
     idle_diag_steady_target = 0u;
     idle_diag_filter_armed = 0u;
     idle_diag_fault_count = 0u;
+#endif
 }
 
 void Idle_Begin_Engine_Stop_Synchronization(void)

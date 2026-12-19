@@ -130,16 +130,16 @@ static void smoke_advance_starter_20ms(uint8_t periods, uint16_t rpm)
 static uint16_t production_rpm_value;
 static uint8_t production_rpm_coordinate;
 static uint8_t production_rpm_index32;
-static uint8_t production_eeprom_save_delay;
+static OPENJ7_XDATA uint8_t production_eeprom_save_delay;
 static uint8_t production_throttle_for_map;
 static uint8_t production_coolant_index;
 static uint8_t production_coolant_code;
-static uint8_t production_charge_temp_code;
+static OPENJ7_XDATA uint8_t production_charge_temp_code;
 static uint8_t production_air_temp_code;
 static uint8_t production_pressure_coordinate;
 static uint16_t production_pressure_base;
-static uint16_t production_maf_fallback_fill;
-static uint8_t production_maf_fallback_valid;
+static OPENJ7_XDATA uint16_t production_maf_fallback_fill;
+static OPENJ7_XDATA uint8_t production_maf_fallback_valid;
 #endif
 
 #if defined(OPENJ7_TEST_PHASE)
@@ -187,23 +187,19 @@ static OPENJ7_XDATA uint8_t phase_smoke_failure;
     && !defined(OPENJ7_TEST_CUTOFF) && !defined(OPENJ7_TEST_PHASE) \
     && !defined(OPENJ7_TEST_PUMP) && !defined(OPENJ7_TEST_STACK_GUARD) \
     && !defined(OPENJ7_SMOKE_TEST) && !defined(OPENJ7_DEBUG)
-static OPENJ7_BIT production_ignition_state_initialized;
-static uint8_t production_ignition_was_on;
+/* Ноль до первой выборки, затем 1 (выключено) или 2 (включено). */
+static OPENJ7_XDATA uint8_t production_ignition_state;
 
 static void production_observe_ignition_off(void)
 {
-    uint8_t ignition_on = g_sensor_poweroff_pending == 0u ? 1u : 0u;
+    uint8_t state = g_sensor_poweroff_pending ? 1u : 2u;
+    uint8_t previous = production_ignition_state;
 
-    if (production_ignition_state_initialized == 0u) {
-        production_ignition_was_on = ignition_on;
-        production_ignition_state_initialized = 1u;
+    production_ignition_state = state;
+    if (previous == 0u || previous == state) {
         return;
     }
-    if (production_ignition_was_on == ignition_on) {
-        return;
-    }
-    production_ignition_was_on = ignition_on;
-    if (ignition_on == 0u) {
+    if (state == 1u) {
         Lambda_Reset_Learning_Inhibit();
         Idle_Begin_Engine_Stop_Synchronization();
     } else {
@@ -1428,6 +1424,9 @@ int main(void)
 
     stack_guard_init();
     HAL_Init();
+    production_eeprom_save_delay = 0u;
+    production_ignition_state = 0u;
+    production_maf_fallback_fill = 0u;
     Diagnostics_Init();
     Sensors_Init();
     EEPROM24_Init();
@@ -1590,7 +1589,7 @@ int main(void)
             g_sensor_egt_code, 1u,
             g_sensor_heater_voltage_coordinate);
         /* В исходнике эти счётчики обновляются раз за цикл 20 мс. */
-        /* Только логический запрос: DA10/OUT13 физически не пишется. */
+        /* Heater_Process публикует запрос нагревателя на DA10/OUT13. */
         if (production_20ms_tick != 0u) {
             Heater_Process();
             Fan_Calculate(production_coolant_code);
@@ -1810,8 +1809,6 @@ int main(void)
                 production_rpm_coordinate, g_sensor_throttle_raw,
                 g_sensor_map_raw, production_air_temp_code, 0u);
             Boost_Calculate();
-            HAL_Boost_PWM_Set(g_wgdc_duty,
-                (Sensors_Get_Hardware_6051() & 0x04u) != 0u ? 1u : 0u);
 #if !defined(ROTARY_ENGINE)
             HAL_Schedule_Events();
 #endif
@@ -1826,6 +1823,17 @@ int main(void)
             }
         }
         Purge_Calculate(production_20ms_tick);
+        {
+            uint8_t hardware_flags = Sensors_Get_Hardware_6051();
+
+            if ((hardware_flags & 0x02u) != 0u) {
+                /* В J7ESA продувка имеет приоритет и использует P5.2/IN3. */
+                HAL_DA10_Set_P52_PWM_Ticks(g_purge_duty, 1u);
+            } else {
+                HAL_Boost_PWM_Set(g_wgdc_duty,
+                    (hardware_flags & 0x04u) != 0u ? 1u : 0u);
+            }
+        }
         HAL_Compare_Service();
         Process_Diagnostics();
         /* code_58EE публикует запрос CE через F9A7.4. */

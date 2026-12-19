@@ -106,6 +106,7 @@ static OPENJ7_XDATA volatile uint16_t olt_hsp_interval_sum;
 static volatile OPENJ7_BIT olt_hsp_capture_initialized;
 static OPENJ7_XDATA volatile uint8_t olt_hsp_snapshot[9];
 static OPENJ7_XDATA uint8_t olt_hsp_ignition_correction;
+static OPENJ7_XDATA uint8_t olt_extended_response[8];
 OPENJ7_BIT volatile g_olt_ram_mode;
 OPENJ7_XDATA volatile uint8_t g_olt_capture_mode;
 /* Парсер вызывается только из главного цикла; указатель вынесен из стека. */
@@ -696,6 +697,7 @@ void OLT_Init(void)
 #if defined(OPENJ7_XRAM_BOOTLOADER)
     XramBootloader_Init();
 #endif
+#ifndef OPENJ7_COLD_START
     olt_rx_count = 0u;
     olt_rx_expected = 0u;
     olt_rx_ready = 0u;
@@ -706,15 +708,19 @@ void OLT_Init(void)
     olt_tx_head = 0u;
     olt_tx_tail = 0u;
     olt_tx_in_flight = 0u;
+#endif
     OLT_SET_STATUS(OLT_STATUS_IDLE);
+#ifndef OPENJ7_COLD_START
     olt_last_service = 0u;
     olt_hsp_enabled = 0u;
     olt_hsp_rx_escape = 0u;
     olt_hsp_snapshot_ready = 0u;
     olt_hsp_timeout_ticks = 0u;
     olt_hsp_interval_count = 0u;
+#endif
     olt_hsp_period =
         Calibration_Scalar_J7_489_period_otpravki_soobscheniy[0];
+#ifndef OPENJ7_COLD_START
     olt_hsp_previous_capture = 0u;
     olt_hsp_interval_sum = 0u;
     olt_hsp_capture_initialized = 0u;
@@ -722,6 +728,7 @@ void OLT_Init(void)
     g_olt_ram_mode = 0u;
     g_olt_capture_mode = 0u;
 
+#endif
     /* Настройки UART0 перенесены из reset-контракта C509-L/J7ESA. */
     OLT_S0CON = 0x40u;
     OLT_PCON = 0x80u;
@@ -738,8 +745,103 @@ void OLT_Init(void)
 #endif
 }
 
+static uint8_t olt_queue_ignition_override_reply(uint8_t operation,
+    uint8_t value, uint8_t is_error)
+{
+    uint8_t length = is_error != 0u ? 7u : 8u;
+    uint8_t index;
+    uint8_t checksum = 0u;
+
+    if (olt_tx_queue_empty() == 0u) {
+        return 0u;
+    }
+
+    olt_extended_response[0] = is_error ? 0x83u : 0x84u;
+    olt_extended_response[1] = olt_rx_frame[2];
+    olt_extended_response[2] = 0x10u;
+    if (is_error != 0u) {
+        olt_extended_response[3] = 0x7Fu;
+        olt_extended_response[4] = OLT_SERVICE_RAM_MODE;
+        olt_extended_response[5] = 0x25u;
+    } else {
+        olt_extended_response[3] = 0x70u;
+        olt_extended_response[4] = OLT_COMMAND_IGNITION_OVERRIDE;
+        olt_extended_response[5] = operation;
+        olt_extended_response[6] = value;
+    }
+    --length;
+    for (index = 0u; index < length; ++index) {
+        uint8_t byte = olt_extended_response[index];
+        checksum += byte;
+        if (!OLT_Tx_Queue_Byte(byte)) {
+            return 0u;
+        }
+    }
+    return OLT_Tx_Queue_Byte(checksum);
+}
+
+static uint8_t olt_handle_ignition_override_request(void)
+{
+    uint8_t operation;
+    uint8_t raw_advance = 0u;
+    uint8_t response_value;
+
+    if (olt_current_frame_length < 6u
+        || (olt_rx_frame[0] != 0x84u && olt_rx_frame[0] != 0x85u)
+        || olt_rx_frame[1] != 0x10u || olt_rx_frame[3] != 0u
+        || olt_rx_frame[4] != OLT_SERVICE_RAM_MODE
+        || olt_rx_frame[5] != OLT_COMMAND_IGNITION_OVERRIDE) {
+        return 0u;
+    }
+    if (olt_current_frame_length < 7u) {
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+        return 1u;
+    }
+    if (olt_current_frame_length != 8u
+        && olt_current_frame_length != 9u) {
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+        return 1u;
+    }
+
+    operation = olt_rx_frame[6];
+    if ((operation == 0u || operation == 1u)
+        && olt_current_frame_length == 8u && olt_rx_frame[0] == 0x84u) {
+        /* Чтение и сброс без payload: последний байт — проверенная сумма. */
+    } else if (operation == 7u && olt_current_frame_length == 9u
+        && olt_rx_frame[0] == 0x85u) {
+        raw_advance = olt_rx_frame[7];
+    } else if (operation != 0u && operation != 1u && operation != 7u) {
+        if (olt_queue_ignition_override_reply(operation, 0u, 1u) == 0u) {
+            OLT_SET_STATUS(olt_tx_queue_empty() != 0u
+                ? OLT_STATUS_TX_QUEUE_FULL : OLT_STATUS_TX_BUSY);
+        } else {
+            OLT_SET_STATUS(OLT_STATUS_EXTENDED_STATUS_QUEUED);
+        }
+        return 1u;
+    } else {
+        OLT_SET_STATUS(OLT_STATUS_BAD_LENGTH);
+        return 1u;
+    }
+
+    if (olt_tx_queue_empty() == 0u) {
+        OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
+        return 1u;
+    }
+    response_value = Ignition_Runtime_Override_Apply(operation, raw_advance);
+    if (olt_queue_ignition_override_reply(operation, response_value, 0u) == 0u) {
+        OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
+    } else {
+        OLT_SET_STATUS(OLT_STATUS_EXTENDED_RESPONSE_QUEUED);
+    }
+    return 1u;
+}
+
 void OLT_Handle_Request(void)
 {
+    if (olt_handle_ignition_override_request() != 0u) {
+        return;
+    }
+
     switch (olt_last_service) {
     case OLT_SERVICE_RAM_READ:
         if (g_olt_ram_mode == 0u) {
@@ -822,72 +924,48 @@ void OLT_Handle_Request(void)
         if (olt_current_frame_length == 10u
             && olt_rx_frame[4] == OLT_SERVICE_SOFTWARE_BENCH) {
             olt_handle_software_bench_request();
-        } else if (olt_current_frame_length == 8u
-            && olt_rx_frame[0] == 0x84u
-            && olt_rx_frame[1] == 0x10u
-            && olt_rx_frame[2] == 0xF1u
-            && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
-            && olt_rx_frame[4] == 0x72u
-            && olt_rx_frame[5] == 0x01u
-            && olt_rx_frame[6] == 0x00u) {
-            if (olt_tx_queue_empty() == 0u) {
-                OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
-            } else {
-                static const uint8_t response[8] = {
-                    0x84u, 0xF1u, 0x10u, 0x70u,
-                    0x72u, 0x01u, 0x00u, 0x68u
-                };
-
-                for (olt_handler_index = 0u;
-                        olt_handler_index < sizeof(response);
-                        ++olt_handler_index) {
-                    if (OLT_Tx_Queue_Byte(
-                            response[olt_handler_index]) == 0u) {
-                        OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
-                        return;
-                    }
-                }
-                olt_hsp_reset_session(1u);
-                OLT_SET_STATUS(OLT_STATUS_MODE_RESPONSE_QUEUED);
-            }
-        } else if (olt_current_frame_length == 7u
-            && olt_rx_frame[1] == 0x10u
-            && olt_rx_frame[2] == 0xF1u
-            && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
-            && olt_rx_frame[4] == 0x71u) {
+        } else if ((olt_current_frame_length != 7u && olt_current_frame_length != 8u)
+                || olt_rx_frame[1] != 0x10u || olt_rx_frame[2] != 0xF1u
+                || olt_rx_frame[3] != OLT_SERVICE_RAM_MODE) {
+            OLT_SET_STATUS(OLT_STATUS_MODE_UNQUALIFIED);
+        } else if (olt_current_frame_length == 7u && olt_rx_frame[4] == 0x71u) {
             olt_handler_capture_id = olt_rx_frame[5];
-
-            if (olt_handler_capture_id == 0xFFu
-                || olt_handler_capture_id == 0xFEu) {
+            if (olt_handler_capture_id >= 0xFEu) {
                 olt_handle_bootloader_transition();
             } else {
                 OLT_SET_STATUS(OLT_STATUS_UNSUPPORTED);
             }
-        } else if (olt_current_frame_length == 8u
-            && olt_rx_frame[1] == 0x10u
-            && olt_rx_frame[2] == 0xF1u
-            && olt_rx_frame[3] == OLT_SERVICE_RAM_MODE
-            && olt_rx_frame[4] == 0x0Fu
-            && olt_rx_frame[5] == 0x06u
-            && olt_rx_frame[6] == 0x01u) {
-            static const uint8_t response_prefix[7] = {
-                0x84u, 0xF1u, 0x10u, 0x70u, 0x0Fu, 0x06u, 0x01u
+        } else if (olt_current_frame_length == 8u) {
+            static const uint8_t replies[16] = {
+                0x84u, 0xF1u, 0x10u, 0x70u, 0x0Fu, 0x06u, 0x01u, 0x0Bu,
+                0x84u, 0xF1u, 0x10u, 0x70u, 0x72u, 0x01u, 0x00u, 0x68u
             };
-            for (olt_handler_index = 0u;
-                    olt_handler_index < sizeof(response_prefix);
-                    ++olt_handler_index) {
-                if (OLT_Tx_Queue_Byte(
-                        response_prefix[olt_handler_index]) == 0u) {
+            uint8_t offset;
+            if (olt_rx_frame[0] == 0x84u && olt_rx_frame[4] == 0x72u
+                    && olt_rx_frame[5] == 1u && olt_rx_frame[6] == 0u) {
+                if (!olt_tx_queue_empty()) {
+                    OLT_SET_STATUS(OLT_STATUS_TX_BUSY);
+                    return;
+                }
+                offset = 8u;
+            } else if (olt_rx_frame[4] == 0x0Fu && olt_rx_frame[5] == 6u
+                    && olt_rx_frame[6] == 1u) {
+                offset = 0u;
+            } else {
+                OLT_SET_STATUS(OLT_STATUS_MODE_UNQUALIFIED);
+                return;
+            }
+            for (olt_handler_index = 0u; olt_handler_index < 8u; ++olt_handler_index) {
+                if (!OLT_Tx_Queue_Byte(replies[offset + olt_handler_index])) {
                     OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
                     return;
                 }
             }
-            if (OLT_Tx_Queue_Byte(0x0Bu) == 0u) {
-                OLT_SET_STATUS(OLT_STATUS_TX_QUEUE_FULL);
-                return;
+            if (offset) {
+                olt_hsp_reset_session(1u);
+            } else {
+                g_olt_ram_mode = 1u;
             }
-
-            g_olt_ram_mode = 1u;
             OLT_SET_STATUS(OLT_STATUS_MODE_RESPONSE_QUEUED);
         } else {
             OLT_SET_STATUS(OLT_STATUS_MODE_UNQUALIFIED);
@@ -967,9 +1045,16 @@ void Process_OLT(void)
     }
 
     OLT_COUNT_VALID();
-    olt_last_service = (olt_rx_frame[0] & 0x3Fu) != 0u
-        ? olt_rx_frame[OLT_FRAME_HEADER_LENGTH]
-        : olt_rx_frame[OLT_FRAME_LONG_HEADER_LENGTH];
+    if ((olt_rx_frame[0] == 0x84u || olt_rx_frame[0] == 0x85u)
+        && olt_rx_frame[1] == 0x10u && olt_current_frame_length >= 5u
+        && olt_rx_frame[3] == 0u
+        && olt_rx_frame[4] == OLT_SERVICE_RAM_MODE) {
+        olt_last_service = OLT_SERVICE_RAM_MODE;
+    } else {
+        olt_last_service = (olt_rx_frame[0] & 0x3Fu) != 0u
+            ? olt_rx_frame[OLT_FRAME_HEADER_LENGTH]
+            : olt_rx_frame[OLT_FRAME_LONG_HEADER_LENGTH];
+    }
     OLT_Handle_Request();
     olt_flush_hsp_snapshot();
 }

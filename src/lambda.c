@@ -243,6 +243,7 @@ void Lambda_Init(void)
 {
     g_lambda_target_raw = 0u;
     g_lambda_measured_raw = 0xFFu;
+#ifndef OPENJ7_COLD_START
     g_lambda_correction = 0;
     lambda_rpm_q4 = 0u;
     lambda_throttle_q4 = 0u;
@@ -254,7 +255,9 @@ void Lambda_Init(void)
     g_lambda_nb_learning_state_ready = 0u;
     lambda_learning_samples = 0u;
     lambda_current_cell = 0u;
+#endif
     Lambda_Reset_Learning_Inhibit();
+#ifndef OPENJ7_COLD_START
     lambda_idle_active = 0u;
     lambda_idle_temperature_index = 0u;
     lambda_last_direction = 0u;
@@ -268,7 +271,9 @@ void Lambda_Init(void)
     lambda_last_stable_rpm = 0u;
     lambda_last_stable_load = 0u;
     lambda_f834 = 0u;
+#endif
     lambda_f835 = 0xFFu;
+#ifndef OPENJ7_COLD_START
     lambda_uptime_seconds = 0u;
     lambda_uptime_20ms_ticks = 0u;
     lambda_resume_pending = 0u;
@@ -276,6 +281,7 @@ void Lambda_Init(void)
     lambda_centered_once = 0u;
     lambda_stability_initialized = 0u;
     lambda_centering_pending = 0u;
+#endif
     Lambda_Reset_Learning();
 }
 

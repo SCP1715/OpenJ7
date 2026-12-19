@@ -24,6 +24,8 @@ typedef enum openj7_service_dispatch_status {
 
 typedef struct openj7_service_state {
     uint8_t values[6];
+    uint8_t ignition_raw_advance;
+    uint8_t ignition_override_active;
     uint8_t pending_flags;
     uint8_t auxiliary_mode_selector;
     uint8_t special_mode_pending;

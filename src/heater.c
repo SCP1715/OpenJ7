@@ -12,6 +12,7 @@ static OPENJ7_XDATA uint8_t heater_voltage_code;
 static OPENJ7_XDATA uint8_t heater_coolant_code;
 #define HEATER_EGT_GUARD_MASK 0x01u
 #define HEATER_CYCLIC_MODE_MASK 0x02u
+#define HEATER_DA10_OUT13_MASK 0x10u
 /* Два редко меняемых бита вынесены в байт: у SDCC остаётся место
  * для временного битового регистра в адресуемой битовой области. */
 static OPENJ7_XDATA uint8_t heater_mode_flags;
@@ -22,9 +23,12 @@ static OPENJ7_XDATA uint16_t heater_pause_counter;
 
 void Heater_Init(void)
 {
+#ifndef OPENJ7_COLD_START
     g_heater_output_request = 0u;
     heater_enabled = 0u;
+#endif
     heater_diagnostic_inhibit = 1u;
+#ifndef OPENJ7_COLD_START
     heater_voltage_code = 0u;
     heater_coolant_code = 0u;
     heater_mode_flags = 0u;
@@ -32,7 +36,8 @@ void Heater_Init(void)
     heater_voltage_coordinate_q4 = 0u;
     heater_on_counter = 0u;
     heater_pause_counter = 0u;
-    HAL_DA10_Set_HighBank_Mask(0x08u, 0u);
+#endif
+    HAL_DA10_Set_HighBank_Mask(HEATER_DA10_OUT13_MASK, 0u);
 }
 
 void Heater_Set_Inputs(uint8_t enabled, uint8_t diagnostic_inhibit,
@@ -104,5 +109,6 @@ void Heater_Process(void)
             }
         }
     }
-    HAL_DA10_Set_HighBank_Mask(0x08u, g_heater_output_request);
+    HAL_DA10_Set_HighBank_Mask(HEATER_DA10_OUT13_MASK,
+        g_heater_output_request);
 }

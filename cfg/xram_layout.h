@@ -3,6 +3,7 @@
 
 /* Внутренняя XRAM C509-L. Интервалы задаются правой исключённой границей. */
 #define OPENJ7_XRAM_BOOT_START 0xF400
+#define OPENJ7_XRAM_COLD_END 0xFA00
 #define OPENJ7_XRAM_BOOT_SIZE 0x0773
 #define OPENJ7_XRAM_BOOT_END (OPENJ7_XRAM_BOOT_START + OPENJ7_XRAM_BOOT_SIZE)
 #define OPENJ7_XRAM_BOOT_CRC_SIZE 2

@@ -11,12 +11,23 @@
 #define OPENJ7_ADC_SELECTOR_MAP 3u
 #endif
 
+/* J7ESA переключает ДАД на селектор 5 битом CODE[0x5F00].4. */
+#ifndef OPENJ7_ADC_SELECTOR_MAP_ALT
+#define OPENJ7_ADC_SELECTOR_MAP_ALT 5u
+#endif
+
 #ifndef OPENJ7_ADC_SELECTOR_COOLANT
 #define OPENJ7_ADC_SELECTOR_COOLANT 4u
 #endif
 
 #ifndef OPENJ7_ADC_SELECTOR_VOLTAGE
 #define OPENJ7_ADC_SELECTOR_VOLTAGE 0u
+#endif
+
+/* HIP9011 INTOUT заведен на P7.7 (сеть P77) по схеме J72_SE_R11.
+ * J7ESA использует для этой выборки селектор AN7. */
+#ifndef OPENJ7_ADC_SELECTOR_HIP
+#define OPENJ7_ADC_SELECTOR_HIP 7u
 #endif
 
 /* J7ESA выбирает AN8 для ДТВ; R11/124 выводит AN8 на XP1.40.
@@ -48,8 +59,10 @@
 
 #if OPENJ7_ADC_SELECTOR_THROTTLE > 14u || \
     OPENJ7_ADC_SELECTOR_MAP > 14u || \
+    OPENJ7_ADC_SELECTOR_MAP_ALT > 14u || \
     OPENJ7_ADC_SELECTOR_COOLANT > 14u || \
-    OPENJ7_ADC_SELECTOR_VOLTAGE > 14u
+    OPENJ7_ADC_SELECTOR_VOLTAGE > 14u || \
+    OPENJ7_ADC_SELECTOR_HIP > 14u
 #error C509-L ADC selectors must be in the range 0..14
 #endif
 

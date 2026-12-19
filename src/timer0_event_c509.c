@@ -1,6 +1,7 @@
 #include "openj7/timer0_event_c509.h"
 
 #include "openj7/timer0_event.h"
+#include "sensors_config.h"
 
 #if defined(__C51__)
 #include <REG509.H>
@@ -126,7 +127,7 @@ uint8_t openj7_int6_event_route_c509_dispatch(uint8_t event_index,
 
     if (event_index == 6U) {
         OPENJ7_INT6_FLAGS_BYTE = (uint8_t)(flags_28 | 0x08U);
-        ADCON1 = 0x07U;
+        ADCON1 = OPENJ7_ADC_SELECTOR_HIP;
         ADDATL = 0U;
         remaining_poll_budget = adc_poll_budget;
         while ((ADCON0 & 0x10U) != 0U && remaining_poll_budget != 0U) {

@@ -142,6 +142,8 @@ void openj7_service_state_init(openj7_service_state *state,
         return;
     }
     state->pending_flags = 0U;
+    state->ignition_raw_advance = 0U;
+    state->ignition_override_active = 0U;
     state->auxiliary_mode_selector = 0U;
     state->special_mode_pending = 0U;
     state->auxiliary_pending_flags = 0U;
@@ -214,6 +216,20 @@ openj7_service_result openj7_service_apply_command(
             return OPENJ7_SERVICE_BAD_OPERATION;
         }
         return OPENJ7_SERVICE_STATE_ONLY;
+    }
+    if (command == 0x4AU) {
+        if (operation == 0U) {
+            state->ignition_override_active = 0U;
+        } else if (operation == 7U) {
+            state->ignition_raw_advance = input_value;
+            state->ignition_override_active = 1U;
+        } else if (operation != 1U) {
+            return OPENJ7_SERVICE_BAD_OPERATION;
+        }
+        if (result_value != 0) {
+            *result_value = state->ignition_raw_advance;
+        }
+        return OPENJ7_SERVICE_OK;
     }
     if (command == 0x0FU) {
         if (operation == 0U) {
@@ -383,7 +399,8 @@ openj7_service_dispatch_status openj7_service_dispatch_frame(
     subcommand = frame->bytes[subcommand_index];
     operation = frame->bytes[operation_index];
     if (((operation == 7U && ((subcommand >= 'I' && subcommand <= 'N')
-        || subcommand == 0x41U || subcommand == 0x42U))
+        || subcommand == 0x41U || subcommand == 0x42U
+        || subcommand == 0x4AU))
         || (operation == 6U
             && ((subcommand >= 0x01U && subcommand <= 0x06U)
                 || (subcommand >= 0x09U && subcommand <= 0x0CU)

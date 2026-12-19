@@ -22,6 +22,8 @@ void Ignition_Test_Build_Events(uint8_t raw_advance, uint8_t dwell_raw);
 void Ignition_Set_Production_Inputs(uint8_t rpm_q4,
     uint8_t throttle_raw, uint8_t pressure_q4, uint8_t coolant_index);
 void Ignition_Set_Start_Override(int8_t raw_advance, uint8_t active);
+uint8_t Ignition_Runtime_Override_Apply(uint8_t operation,
+    uint8_t raw_advance);
 extern OPENJ7_XDATA uint8_t g_ignition_launch_retard;
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \
     || defined(OPENJ7_DEBUG)

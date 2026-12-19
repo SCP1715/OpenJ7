@@ -18,9 +18,9 @@ void HAL_Quiesce_Engine_For_Service(void);
 int16_t HAL_ADC_Read(uint8_t channel);
 #endif
 int16_t HAL_ADC_Read_Request(uint8_t request);
-#define HAL_ADC_Read_Byte(channel) \
-    ((uint8_t)HAL_ADC_Read_Request((uint8_t)(0xC0u | (channel))))
-extern OPENJ7_BIT g_hal_adc_byte_valid;
+/* Читать только из основного цикла: Timer1 ISR использует signed API. */
+uint8_t HAL_ADC_Read_Byte(uint8_t channel);
+extern OPENJ7_BIT g_hal_adc_foreground_byte_valid;
 extern OPENJ7_BIT volatile g_hal_adc_busy;
 #if defined(OPENJ7_GENERIC_PIN_API)
 void HAL_Set_Pin(uint8_t port, uint8_t pin, uint8_t state);
@@ -50,6 +50,7 @@ void HAL_Idle_Stepper_Set_Enabled(uint8_t enabled);
 void HAL_Idle_Stepper_Advance(uint8_t phase_offset);
 void HAL_Timer_Start(void);
 void HAL_Boost_PWM_Set(uint8_t duty_percent, uint8_t enabled);
+void HAL_DA10_Set_P52_PWM_Ticks(uint8_t threshold_ticks, uint8_t enabled);
 void HAL_Request_Async_Injection(uint8_t compare_channel_mask,
     uint16_t pulse_ticks);
 uint8_t HAL_Take_20ms_Tick(void);

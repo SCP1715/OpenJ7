@@ -694,6 +694,12 @@ def main() -> None:
     flags = shlex.split(next(line.partition('=')[2] for line in flag_output.splitlines()
                              if line.startswith('SDCC_FLAGS=')))
     flags.append('-DOPENJ7_FIXED_LAYOUT')
+    # Только однократный запуск штатной прошивки. crtclear очищает IDATA,
+    # HAL_Init очищает XSEG до инициализации модулей и чтения EEPROM.
+    if args.ctp_identity and not any(flag.startswith(('-DOPENJ7_TEST', '-DOPENJ7_SMOKE',
+            '-DOPENJ7_DEBUG', '-DOPENJ7_SOFTWARE_BENCH', '-DROTARY_ENGINE',
+            '-DOPENJ7_8_CYLINDERS', '-DOPENJ7_XRAM_BOOTLOADER', '--xstack')) for flag in flags):
+        flags.append('-DOPENJ7_COLD_START')
     generator = [sys.executable, 'tools/gen_calibration_fixed.py', '--output', str(build)]
     if args.ctp_identity:
         generator.append('--ctp-identity')
@@ -899,6 +905,15 @@ def main() -> None:
         if not re.search(r'00005FE6\s+_Knock_Return_Trampoline\b', map_text, re.I):
             raise ValueError('В .map не найден кодовый RET-трамплин по 0x5FE6')
         code_overlay['0x5FE6'] = 'RET Knock_Return_Trampoline'
+    if '-DOPENJ7_COLD_START' in flags:
+        header = (ROOT / 'cfg/xram_layout.h').read_text(encoding='utf-8')
+        bounds = {k: int(v, 0) for k, v in re.findall(
+            r'^#define OPENJ7_XRAM_(\w+) (0x[0-9A-F]+|\d+)$', header, re.M)}
+        start, length = next((int(a, 16), int(b, 16))
+                             for n, a, b in XDATA_MAP_RE.findall(map_text) if n == 'XSEG')
+        if not (start == bounds['BOOT_START'] and start + length <= bounds['COLD_END']
+                <= bounds['OLT_RX_START']):
+            raise ValueError('Границы очистки XSEG не соответствуют карте памяти')
     xram_layout = verify_xram(build, map_text, '-DOPENJ7_XRAM_BOOTLOADER' in flags)
     code_areas = []
     for name, start_text, size_text in MAP_RE.findall(map_text):
@@ -914,8 +929,8 @@ def main() -> None:
         raise ValueError('Не все сегменты подтверждены в .map')
     mem_text = image.with_suffix('.mem').read_text(encoding='ascii')
     stack = int(re.search(r'with (\d+) bytes available', mem_text)[1])
-    if stack < 150:
-        raise ValueError(f'Стек ниже лимита: {stack}')
+    if stack <= 150:
+        raise ValueError(f'Стек должен быть больше 150 Б: {stack}')
     rows = []
     audit_count = layout['audit_count']
     for row in __import__('csv').DictReader(

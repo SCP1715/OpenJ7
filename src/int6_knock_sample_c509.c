@@ -1,5 +1,7 @@
 #include "openj7/int6_knock_sample_c509.h"
 
+#include "sensors_config.h"
+
 #if defined(__C51__)
 #include <REG509.H>
 #elif defined(__SDCC_mcs51)
@@ -25,7 +27,7 @@ uint8_t openj7_int6_knock_sample_c509(uint8_t event_index,
 
     started = (uint8_t)(knock_path_enabled != 0U && event_index == 6U);
     if (started != 0U) {
-        ADCON1 = 0x07U;
+        ADCON1 = OPENJ7_ADC_SELECTOR_HIP;
         ADDATL = 0U;
         while ((ADCON0 & 0x10U) != 0U && poll_budget != 0U) {
             --poll_budget;

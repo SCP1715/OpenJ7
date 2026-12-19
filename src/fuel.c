@@ -637,7 +637,7 @@ static uint8_t apply_fuel_film(uint8_t request, uint8_t temperature_index)
     increase = request > fuel_film_previous_request
         ? (uint8_t)(request - fuel_film_previous_request)
         : 0u;
-    /* TODO Stage 4: confirm both film maps' Q8 units against the source trace. */
+    /* Обе карты применяются как Q8-множители: берётся старший байт произведения. */
     deposit = (uint8_t)(((uint16_t)increase * deposit_coefficient) >> 8);
     film = fuel_film_storage;
     release = (uint8_t)((film * release_coefficient) >> 8);
