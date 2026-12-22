@@ -29,10 +29,17 @@ def main():
                         help='Выполнить все вынесенные DTC-тесты без потери покрытия smoke')
     args = parser.parse_args()
     if args.suite:
-        for name in ('registry', 'reset', 'idle', 'knock', 'vss', 'crank_interval',
-                     'injectors'):
-            objects = (['--exclude-object', 'sensors', '--exclude-object',
-                        'diagnostics'] if name == 'crank_interval' else [])
+        excluded_modules = (
+            'xram_bootloader', 'boost', 'heater', 'pump', 'purge',
+            'maf_fallback_fill', 'openj7_metadata',
+        )
+        for name in ('registry', 'reset', 'idle', 'knock', 'knock_mapping',
+                     'vss', 'crank_interval', 'injectors'):
+            objects = [argument for module in excluded_modules
+                       for argument in ('--exclude-object', module)]
+            if name == 'crank_interval':
+                objects += ['--exclude-object', 'sensors', '--exclude-object',
+                            'diagnostics']
             subprocess.run([sys.executable, str(Path(__file__).resolve()),
                             '--smoke-dir', str(args.smoke_dir), '--output-dir',
                             str(args.output_dir / name), '--test-source',
@@ -55,10 +62,12 @@ def main():
     obj = args.output_dir / 'dtc_registry_ucsim_test.rel'
     subprocess.run([compiler, *flags, '-c', '-o', str(obj),
                     str(args.test_source)], cwd=ROOT, check=True)
-    objects = [str(path) for path in sorted(args.smoke_dir.glob('*.rel'))
-               if path.stem not in ['main', *args.exclude_object]]
-    if len(objects) < 20:
-        raise ValueError('Нужны все объекты актуальной smoke-сборки')
+    # Берём только объекты фактической линковки.
+    link = args.smoke_dir / 'openj7-stage3-calibration.lk'
+    objects = [line for line in sorted(link.read_text().splitlines())
+               if line.endswith('.rel') and Path(line).stem not in ['main', *args.exclude_object]]
+    if not any(Path(path).stem == 'calibration_data' for path in objects):
+        raise ValueError('DTC-тест должен использовать реальные калибровки')
     image = args.output_dir / 'dtc-registry.ihx'
     subprocess.run([compiler, *flags, '-o', str(image), str(obj), *objects],
                    cwd=ROOT, check=True)
@@ -67,7 +76,8 @@ def main():
                     str(obj.with_suffix('.rst')), '-CheckName', args.check_name,
                     '-CpuType', '52', '-StackReserveBytes',
                     str(args.stack_reserve_bytes), '-MinimumStackBytes',
-                    str(args.minimum_stack_bytes)], cwd=ROOT, check=True)
+                    str(args.minimum_stack_bytes),
+                    *(['-XramResetScenario'] if args.test_source.name == 'xram_layout_ucsim_test.c' else [])], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

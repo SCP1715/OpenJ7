@@ -6,8 +6,9 @@
 /* Нулевой байт комплектации означает шаговый, а не моментный РХХ. */
 __code __at (0xFFCB) const uint8_t Idle_Test_Algorithm = 0u;
 static OPENJ7_XDATA uint8_t subsecond;
+static OPENJ7_XDATA uint16_t test_count;
 
-static void step(uint8_t regulated, uint8_t temperature)
+static inline void step(uint8_t regulated, uint8_t temperature)
 {
     g_diagnostic_second_tick = 0u;
     if (++subsecond == 50u) {
@@ -17,7 +18,7 @@ static void step(uint8_t regulated, uint8_t temperature)
     Idle_Test_Diagnostic_Step(regulated, temperature, 0u);
 }
 
-static void ticks(uint16_t count, uint8_t temperature)
+static inline void ticks(uint16_t count, uint8_t temperature)
 {
     do {
         step(1u, temperature);
@@ -37,8 +38,6 @@ static void setup(void)
 
 int main(void)
 {
-    uint16_t count;
-
     setup();
     ticks(1535u, 255u);
     if (g_idle_control_fault != 0u) {
@@ -100,7 +99,7 @@ int main(void)
         return 11;
     }
     setup();
-    for (count = 0u; count < 2048u; ++count) {
+    for (test_count = 0u; test_count < 2048u; ++test_count) {
         step(0u, 255u);
     }
     if (g_idle_control_fault != 0u) {

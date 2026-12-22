@@ -17,9 +17,7 @@ uint8_t openj7_pressure_axis_coordinate(uint16_t scaled_pressure,
     shifted = (uint16_t)(delta >> 3);
     shifted_high = (uint8_t)(shifted >> 8);
     integral = (uint16_t)shifted_high * coordinate_scale;
-    if (integral >= 0x00F0U) {
-        return 0xF0U;
-    }
+    /* До ограничения максимум равен (8191 * 255) >> 8 = 8159. */
     /* Разложение сохраняет Q8-округление без 32-битного умножения. */
     product = (uint16_t)(integral
         + (((uint16_t)(uint8_t)shifted * coordinate_scale) >> 8));

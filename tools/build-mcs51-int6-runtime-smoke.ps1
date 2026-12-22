@@ -25,6 +25,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $runtimeLibraryDirectory 'mcs51.lib'
 
 $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $includeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $outputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 
@@ -73,7 +74,7 @@ foreach ($relativeSource in $sources) {
         (Get-Item -LiteralPath $object).LastWriteTimeUtc) {
         & $SdccPath -mmcs51 --model-large --stack-auto --xstack `
             --xstack-loc 0xFC00 --std-c11 `
-            -I $includeDirectory -c -o $object $source
+            -I $includeDirectory -I $configurationIncludeDirectory -c -o $object $source
         if ($LASTEXITCODE -ne 0 -or
             -not (Test-Path -LiteralPath $object -PathType Leaf)) {
             throw "SDCC failed to compile the INT6 service module: $relativeSource"

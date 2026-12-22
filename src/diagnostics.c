@@ -288,23 +288,13 @@ static uint8_t dtc_slot_mask_enabled(uint8_t slot)
 static void update_dtc(uint8_t slot)
 {
     uint8_t active = dtc_conditions[slot];
-    uint8_t mask_position;
     OpenJ7_DTC_Entry OPENJ7_XDATA *entry;
 
     if (slot == DTC_SLOT_CAM) {
         g_cam_fault_active = active;
     }
     if (active != 0u && slot >= DTC_SLOT_CRANK) {
-        uint8_t mask_value;
-
-        mask_position = dtc_mask_positions[slot - DTC_SLOT_CRANK];
-#if defined(OPENJ7_TEST_DTC_MASK)
-        mask_value = dtc_mask_test_bytes[mask_position >> 3];
-#else
-        mask_value = ((Calibration_Map_Ptr)dtc_ctp_mask_addresses[
-            mask_position >> 3])[0];
-#endif
-        if ((mask_value & (uint8_t)(1u << (mask_position & 7u))) == 0u) {
+        if (dtc_slot_mask_enabled(slot) == 0u) {
             active = 0u;
         }
     }
@@ -1025,7 +1015,7 @@ void Diagnostics_Init(void)
 #endif
 }
 
-uint8_t Diagnostics_Is_DTC_Active(uint16_t code)
+OPENJ7_BIT Diagnostics_Is_DTC_Active(uint16_t code)
 {
     uint8_t i;
 

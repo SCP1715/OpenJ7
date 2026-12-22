@@ -1,16 +1,15 @@
 #include "fuel.h"
+#include "gtc.h"
 
 #define FUEL_TEST_VECTOR_COUNT 6u
-#define FUEL_TEST_INPUT_SIZE 132u
+#define FUEL_TEST_INPUT_SIZE \
+    (FUEL_TEST_VECTOR_COUNT * sizeof(Fuel_Source_Inputs))
 #define FUEL_TEST_OUTPUT_SIZE 79u
 
 __xdata __at (0xE000) volatile uint8_t fuel_test_inputs[FUEL_TEST_INPUT_SIZE];
 __xdata __at (0xE100) volatile uint8_t fuel_test_outputs[FUEL_TEST_OUTPUT_SIZE];
 
-uint16_t HAL_Timer2_Get(void)
-{
-    return 0u;
-}
+extern __xdata uint8_t fuel_probe_ff48;
 
 void main(void)
 {
@@ -18,6 +17,8 @@ void main(void)
 
     for (i = 0u; i < FUEL_TEST_VECTOR_COUNT; ++i) {
         uint16_t offset = (uint16_t)i * (uint16_t)sizeof(Fuel_Source_Inputs);
+        /* Каждый эталонный вектор начинается со сброса. */
+        Gtc_Init();
         Fuel_Set_Source_Inputs(
             (const volatile __xdata Fuel_Source_Inputs *)&fuel_test_inputs[offset]);
         Fuel_Calculate();
@@ -40,7 +41,7 @@ void main(void)
             (uint8_t)g_fuel_derived_fill;
         fuel_test_outputs[(uint16_t)i * 13u + 11u] =
             (uint8_t)(g_fuel_derived_fill >> 8);
-        fuel_test_outputs[(uint16_t)i * 13u + 12u] = g_fuel_output_byte;
+        fuel_test_outputs[(uint16_t)i * 13u + 12u] = fuel_probe_ff48;
     }
 
     fuel_test_outputs[FUEL_TEST_VECTOR_COUNT * 13u] = 0xA5u;

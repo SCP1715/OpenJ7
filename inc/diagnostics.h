@@ -121,7 +121,7 @@ uint16_t Diagnostics_DTC_Code_For_EEPROM_Index(uint8_t index);
 void Diagnostics_Load_EEPROM_DTC(uint8_t index, uint8_t status,
     uint8_t age);
 #endif
-uint8_t Diagnostics_Is_DTC_Active(uint16_t code);
+OPENJ7_BIT Diagnostics_Is_DTC_Active(uint16_t code);
 uint8_t Diagnostics_Any_DTC_Active(void);
 #if defined(OPENJ7_TEST_DTC_MASK)
 void Diagnostics_Test_Set_DTC_Mask(uint8_t byte_index, uint8_t value);

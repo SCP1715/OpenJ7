@@ -52,6 +52,7 @@ int main(void)
         return 3;
     }
     g_sensor_map_raw = 0x80u;
+    g_sensor_map_valid = 1u;
     g_dtc_eeprom_dirty = 0u;
     Diagnostics_Process();
     if (g_dtc_list[0].status != OPENJ7_DTC_STATUS_STORED

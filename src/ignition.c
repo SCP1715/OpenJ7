@@ -18,6 +18,9 @@ OPENJ7_XDATA volatile uint16_t g_ignition_dwell_ticks;
 OPENJ7_XDATA volatile uint16_t g_ignition_active_dwell_ticks;
 OPENJ7_XDATA volatile uint16_t g_ignition_deadline;
 OPENJ7_XDATA volatile uint8_t g_ignition_raw_map_value;
+#if defined(OPENJ7_FUNCTION_PROBE)
+OPENJ7_XDATA uint8_t ignition_probe_d62;
+#endif
 OPENJ7_XDATA volatile uint8_t g_ignition_dwell_raw_value;
 OPENJ7_XDATA volatile uint16_t g_ignition_input_rpm_raw;
 static OPENJ7_BIT ignition_runtime_override_active;
@@ -1744,6 +1747,10 @@ void Ignition_Calculate(void)
         value = (uint8_t)(value - correction);
     }
 
+#if defined(OPENJ7_FUNCTION_PROBE)
+    /* SPEC-ign-003, D:62 на выходе DEFB до регулятора ХХ и ограничителей. */
+    ignition_probe_d62 = value;
+#endif
     if (idle_active != 0u
             && ignition_coolant_index <
                 Map_J7_036_korrektsiya_uoz_na_khkh_COUNT) {

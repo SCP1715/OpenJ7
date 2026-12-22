@@ -76,6 +76,13 @@ endif
 ifeq ($(OPENJ7_BOOTLOADER),1)
 SOURCES += src/flash_m29f200.c
 endif
+# Модульные стенды сохраняют реальные карты и зависимости main.
+ifneq ($(filter 1,$(OPENJ7_TEST_CUTOFF) $(OPENJ7_TEST_PUMP) $(OPENJ7_TEST_PHASE) $(OPENJ7_TEST_STACK_GUARD)),)
+SOURCES := $(filter-out src/boost.c src/heater.c src/purge.c src/maf_fallback_fill.c src/openj7_metadata.c,$(SOURCES))
+ifneq ($(OPENJ7_TEST_PUMP),1)
+SOURCES := $(filter-out src/pump.c,$(SOURCES))
+endif
+endif
 OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.rel,$(SOURCES))
 
 # Stack-automatic locals are needed because the internal DATA area is full.
@@ -127,6 +134,7 @@ SDCC_CALLEE_SAVES := $(SDCC_CALLEE_SAVES),HAL_Watchdog_Feed
 # TX вызывается из циклов сборки ответов; сохранение живых регистров
 # внутри enqueue короче повторных сохранений на каждом call site.
 SDCC_CALLEE_SAVES := $(SDCC_CALLEE_SAVES),OLT_Tx_Queue_Byte
+SDCC_CALLEE_SAVES := $(SDCC_CALLEE_SAVES),boost_divide_by_255,olt_tx_queue_empty,Calibration_Read_Curve,Calibration_Signed_Q8_Step,Start_Get_Coolant_Fallback_Index,Calibration_Rpm_Quantize_6,idle_powerdown_voltage_recovered,start_get_duration_ticks
 SDCC_FLAGS += --callee-saves $(SDCC_CALLEE_SAVES)
 
 ifeq ($(CCU_OUTPUTS),1)
@@ -289,48 +297,35 @@ bench-smoke:
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 
 test-olt:
-	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 \
-		OPENJ7_ALLOW_UNMASKED_DTC=1 all
-	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
-		-Image "build-test-olt/openj7-stage3-calibration.ihx" \
-		-Listing "build-test-olt/main.rst" -CheckName OLT_Smoke_Check
+	"$(PYTHON)" tools/run_olt_queue_test.py --output-dir build-test-olt-queue
 
 test-olt-ucsim:
-	$(MAKE) BUILD_DIR=build-test-olt OPENJ7_TEST_OLT=1 \
-		OPENJ7_ALLOW_UNMASKED_DTC=1 all
-	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
-		-Image "build-test-olt/openj7-stage3-calibration.ihx" \
-		-Listing "build-test-olt/main.rst"
+	"$(PYTHON)" tools/run_olt_queue_test.py --smoke \
+		--output-dir build-test-olt-ucsim
 
 test-eeprom:
-	$(MAKE) BUILD_DIR=build-test-eeprom OPENJ7_TEST_EEPROM=1 \
-		OPENJ7_ALLOW_UNMASKED_DTC=1 all
-	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
-		-Image "build-test-eeprom/openj7-stage3-calibration.ihx" \
-		-Listing "build-test-eeprom/main.rst" -CheckName EEPROM24_Smoke_Check
+	"$(PYTHON)" tools/run_eeprom_regression.py --output-dir build-test-eeprom \
+		--driver
 
 test-bench:
-	$(MAKE) BUILD_DIR=build-test-bench OPENJ7_TEST_BENCH=1 \
-		OPENJ7_ALLOW_UNMASKED_DTC=1 all
-	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
-		-Image "build-test-bench/openj7-stage3-calibration.ihx" \
-		-Listing "build-test-bench/main.rst" -CheckName OLT_Bench_Smoke_Check
+	"$(PYTHON)" tools/run_olt_queue_test.py --bench \
+		--output-dir build-test-bench-olt
 
 test-cutoff:
-	$(MAKE) BUILD_DIR=build-test-cutoff OPENJ7_TEST_CUTOFF=1 \
+	$(MAKE) -B BUILD_DIR=build-test-cutoff OPENJ7_TEST_CUTOFF=1 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-cutoff/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-cutoff/main.rst" -CheckName Cutoff_Smoke_Check
 
 test-phase:
-	$(MAKE) BUILD_DIR=build-test-phase-soi OPENJ7_TEST_PHASE=1 \
+	$(MAKE) -B BUILD_DIR=build-test-phase-soi OPENJ7_TEST_PHASE=1 \
 		OPENJ7_INJECTION_CONVENTION_SOI=1 OPENJ7_INJECTION_CONVENTION_EOI=0 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-phase-soi/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-phase-soi/main.rst" -CheckName Phase_Smoke_SOI
-	$(MAKE) BUILD_DIR=build-test-phase-eoi OPENJ7_TEST_PHASE=1 \
+	$(MAKE) -B BUILD_DIR=build-test-phase-eoi OPENJ7_TEST_PHASE=1 \
 		OPENJ7_INJECTION_CONVENTION_SOI=0 OPENJ7_INJECTION_CONVENTION_EOI=1 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
@@ -338,14 +333,14 @@ test-phase:
 		-Listing "build-test-phase-eoi/main.rst" -CheckName Phase_Smoke_EOI
 
 test-pump:
-	$(MAKE) BUILD_DIR=build-test-pump OPENJ7_TEST_PUMP=1 \
+	$(MAKE) -B BUILD_DIR=build-test-pump OPENJ7_TEST_PUMP=1 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-pump/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-pump/main.rst" -CheckName Pump_Smoke_Check
 
 test-stack-guard:
-	$(MAKE) BUILD_DIR=build-test-stack-guard OPENJ7_TEST_STACK_GUARD=1 \
+	$(MAKE) -B BUILD_DIR=build-test-stack-guard OPENJ7_TEST_STACK_GUARD=1 \
 		EXTRA_SDCC_FLAGS="$(EXTRA_SDCC_FLAGS) -DOPENJ7_TEST_DTC_MASK" all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-stack-guard/openj7-stage3-calibration.ihx" \

@@ -44,7 +44,7 @@ void OLT_Receive_Byte(uint8_t byte);
 void OLT_Notify_20ms_Tick(void);
 void Process_OLT(void);
 void OLT_Handle_Request(void);
-uint8_t OLT_Tx_Queue_Byte(uint8_t byte);
+OPENJ7_BIT OLT_Tx_Queue_Byte(uint8_t byte);
 uint8_t OLT_XRAM_Image_CRC_Valid(void);
 void OLT_HSP_Observe_Capture(uint16_t timer2_capture, uint8_t r7);
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_TEST_OLT) \

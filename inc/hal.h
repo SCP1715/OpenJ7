@@ -61,10 +61,14 @@ void HAL_Test_Set_Reset_State(uint8_t cause, uint8_t marker);
 #endif
 #if defined(__SDCC)
 void HAL_Timer1_ISR(void) __interrupt (3);
+#if !defined(ROTARY_ENGINE)
 void HAL_CCU_Compare_ISR(void) __interrupt (18);
+#endif
 #elif defined(__C51__)
 void HAL_Timer1_ISR(void) interrupt 3;
+#if !defined(ROTARY_ENGINE)
 void HAL_CCU_Compare_ISR(void) interrupt 18;
+#endif
 #endif
 uint16_t HAL_Timer2_Get(void);
 void HAL_Compare_Init(void);

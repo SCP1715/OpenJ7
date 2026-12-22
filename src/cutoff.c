@@ -380,7 +380,7 @@ uint8_t Cutoff_Get_Decel_Ignition_Advance(uint16_t rpm,
     return 1u;
 }
 
-uint8_t Cutoff_Is_Cylinder_Cut(uint8_t cylinder, uint8_t slot)
+OPENJ7_BIT Cutoff_Is_Cylinder_Cut(uint8_t cylinder, uint8_t slot)
 {
     uint8_t paired;
     uint16_t firing_cylinders;

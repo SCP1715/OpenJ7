@@ -212,7 +212,7 @@ extern OPENJ7_BIT volatile g_sensor_vehicle_moving;
 extern OPENJ7_BIT volatile g_phase_sync_active;
 extern OPENJ7_XDATA volatile uint8_t g_phase_sync_cylinder;
 extern OPENJ7_BIT volatile g_phase_sync_injector_cut;
-uint8_t Sensors_Phase_Sync_Should_Cut_Cylinder(uint8_t cylinder);
+OPENJ7_BIT Sensors_Phase_Sync_Should_Cut_Cylinder(uint8_t cylinder);
 /* ШДК — внешний контроллер; в ЭБУ считывается его аналоговый выход. */
 extern OPENJ7_XDATA uint8_t g_sensor_afr;
 extern OPENJ7_BIT g_sensor_afr_valid;

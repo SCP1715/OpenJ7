@@ -20,7 +20,7 @@ uint8_t Cutoff_DSA_Smoke_Check(void);
 #endif
 void Launch_Update(uint16_t f94a_rpm, uint8_t speed_raw,
     uint8_t tick_20ms);
-uint8_t Cutoff_Is_Cylinder_Cut(uint8_t cylinder, uint8_t slot);
+OPENJ7_BIT Cutoff_Is_Cylinder_Cut(uint8_t cylinder, uint8_t slot);
 uint8_t Cutoff_Requires_Global_Injector_Cut(void);
 uint8_t Cutoff_Get_Decel_Ignition_Advance(uint16_t rpm,
     uint8_t OPENJ7_IDATA *raw_advance);

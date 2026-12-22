@@ -33,7 +33,7 @@ __sfr __at (0x98) OLT_S0CON;
 __sfr __at (0x99) OLT_S0BUF;
 __sbit __at (0xAC) OLT_ES0;
 __sfr __at (0xAA) OLT_S0RELL;
-__sfr __at (0xAB) OLT_S0RELH;
+__sfr __at (0xBA) OLT_S0RELH;
 __sfr __at (0xB4) OLT_PRSC;
 __sfr __at (0xD8) OLT_ADCON0;
 #elif defined(__C51__)
@@ -42,7 +42,7 @@ sfr OLT_S0CON = 0x98;
 sfr OLT_S0BUF = 0x99;
 sbit OLT_ES0 = 0xAC;
 sfr OLT_S0RELL = 0xAA;
-sfr OLT_S0RELH = 0xAB;
+sfr OLT_S0RELH = 0xBA;
 sfr OLT_PRSC = 0xB4;
 sfr OLT_ADCON0 = 0xD8;
 #endif
@@ -218,7 +218,7 @@ uint8_t OLT_XRAM_Image_CRC_Valid(void)
         ? 1u : 0u;
 }
 
-static uint8_t olt_tx_queue_empty(void)
+static OPENJ7_BIT olt_tx_queue_empty(void)
 {
     uint8_t previous_es0 = OLT_ES0;
     uint8_t empty;
@@ -243,7 +243,7 @@ static void olt_tx_commit(void)
 
 /* ISR и drain используют один переход: TI подтверждает прежний байт,
  * затем очередь выдаёт следующий. В foreground ES0 запрещён. */
-static uint8_t olt_tx_advance(void)
+static OPENJ7_BIT olt_tx_advance(void)
 {
     OLT_S0CON &= (uint8_t)~OLT_S0CON_TI_MASK;
     if (olt_tx_in_flight != 0u) {
@@ -334,7 +334,7 @@ void OLT_UART0_ISR(void) interrupt 4
 }
 #endif
 
-static uint8_t olt_queue_boot_reply(uint8_t capture_id,
+static OPENJ7_BIT olt_queue_boot_reply(uint8_t capture_id,
     uint8_t success, uint8_t error)
 {
     static OPENJ7_CODE_CONST const uint8_t ready_prefix[12] = {
@@ -375,7 +375,7 @@ static uint8_t olt_queue_boot_reply(uint8_t capture_id,
 }
 
 #if defined(__SDCC) || defined(__C51__)
-static uint8_t olt_flush_tx_before_jump(void)
+static OPENJ7_BIT olt_flush_tx_before_jump(void)
 {
     uint16_t wait;
     uint8_t previous_es0 = OLT_ES0;
@@ -470,7 +470,7 @@ static void olt_handle_bootloader_transition(void)
 #endif
 }
 
-static uint8_t olt_queue_ram_read_response(uint16_t address,
+static OPENJ7_BIT olt_queue_ram_read_response(uint16_t address,
     uint8_t count)
 {
     volatile OPENJ7_XDATA uint8_t *memory;
@@ -508,7 +508,7 @@ static uint8_t olt_queue_ram_read_response(uint16_t address,
     return OLT_Tx_Queue_Byte(checksum);
 }
 
-static uint8_t olt_queue_bench_response(uint8_t sequence, uint8_t status)
+static OPENJ7_BIT olt_queue_bench_response(uint8_t sequence, uint8_t status)
 {
     uint8_t checksum = (uint8_t)(0x85u + 0xF1u + 0x10u + 0x70u
         + OLT_SERVICE_RAM_MODE + OLT_SERVICE_SOFTWARE_BENCH
@@ -577,7 +577,7 @@ static void olt_handle_software_bench_request(void)
     }
 }
 
-static uint8_t olt_checksum_valid(uint16_t length)
+static OPENJ7_BIT olt_checksum_valid(uint16_t length)
 {
     uint8_t checksum = 0u;
     uint8_t expected;
@@ -639,7 +639,7 @@ void OLT_Receive_Byte(uint8_t byte)
     olt_uart_rx_enqueue(byte);
 }
 
-static uint8_t olt_is_boot_request(void)
+static OPENJ7_BIT olt_is_boot_request(void)
 {
     return olt_rx_frame[0] == 0x83u
         && olt_rx_frame[1] == 0x10u
@@ -734,8 +734,8 @@ void OLT_Init(void)
     OLT_PCON = 0x80u;
     OLT_ADCON0 = 0xC0u;
     OLT_PRSC = 0xD5u;
-    OLT_S0RELL = 0xD0u;
     OLT_S0RELH = 0x03u;
+    OLT_S0RELL = 0xD0u;
     OLT_S0CON |= OLT_S0CON_REN_MASK;
     OLT_S0CON |= OLT_S0CON_TI_MASK;
 #if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_TEST_OLT) \
@@ -745,7 +745,7 @@ void OLT_Init(void)
 #endif
 }
 
-static uint8_t olt_queue_ignition_override_reply(uint8_t operation,
+static OPENJ7_BIT olt_queue_ignition_override_reply(uint8_t operation,
     uint8_t value, uint8_t is_error)
 {
     uint8_t length = is_error != 0u ? 7u : 8u;
@@ -1062,7 +1062,7 @@ void Process_OLT(void)
 /* head имеет единственного писателя. Лишние локальные копии head/tail
  * вызывают spill и дефект push/pop у callee-saves SDCC 4.6; прямое чтение
  * под ES0=0 оставляет параметры в регистрах. Баланс проверяется uCsim. */
-uint8_t OLT_Tx_Queue_Byte(uint8_t byte)
+OPENJ7_BIT OLT_Tx_Queue_Byte(uint8_t byte)
 {
     uint8_t previous_es0 = OLT_ES0;
     uint16_t next;

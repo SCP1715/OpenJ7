@@ -365,7 +365,7 @@ void Start_Calculate(void)
     base_fuel = use_large_fuel != 0u
         ? Map_J7_010_bolshaya_tsiklovaya_podacha[start_coolant_index]
         : Map_J7_009_malaya_tsiklovaya_podacha[start_coolant_index];
-    correction = Calibration_Read_U8(
+    correction = Calibration_Read_Curve(
         Map_J7_013_korrektsiya_po_temperature_ozh,
         start_coolant_index);
     base_fuel = apply_q7(base_fuel, correction);
@@ -441,7 +441,7 @@ uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate)
     return Map_J7_221_dobavka_topliva_na_pervykh_4_taktakh[index];
 }
 
-uint8_t Start_Is_Active(void)
+OPENJ7_BIT Start_Is_Active(void)
 {
     return start_state == OPENJ7_START_CRANKING
         || start_state == OPENJ7_START_RUN ? 1u : 0u;

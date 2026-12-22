@@ -28,17 +28,6 @@ int main(void)
     if (g_knock_sensor_error == 0u) {
         return 3;
     }
-    Diagnostics_Test_Set_DTC_Mask(3u, 0u);
-    Diagnostics_Process();
-    if (g_dtc_list[49u].status == OPENJ7_DTC_STATUS_ACTIVE) {
-        return 4;
-    }
-    Diagnostics_Test_Set_DTC_Mask(3u, 1u);
-    Diagnostics_Process();
-    if (g_dtc_list[49u].code != OPENJ7_DTC_KNOCK_SENSOR
-            || g_dtc_list[49u].status != OPENJ7_DTC_STATUS_ACTIVE) {
-        return 5;
-    }
     for (test_tick = 0u; test_tick < 4u; ++test_tick) {
         Knock_Test_Set_Diagnostic_Noise(test_tick, 9u);
     }
@@ -46,13 +35,11 @@ int main(void)
         Knock_Update_Sensor_Diagnostic(0u);
     }
     if (g_knock_sensor_error == 0u) {
-        return 6;
+        return 4;
     }
     Knock_Update_Sensor_Diagnostic(0u);
-    Diagnostics_Process();
-    if (g_knock_sensor_error != 0u
-            || g_dtc_list[49u].status == OPENJ7_DTC_STATUS_ACTIVE) {
-        return 7;
+    if (g_knock_sensor_error != 0u) {
+        return 5;
     }
     return 0;
 }

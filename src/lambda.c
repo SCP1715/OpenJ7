@@ -327,7 +327,6 @@ void Lambda_Reset_Correction(void)
 
 void Lambda_Calculate(void)
 {
-    Calibration_Map_Ptr target_map;
     uint8_t load_q4;
     uint8_t target;
     uint8_t coolant_index;
@@ -443,14 +442,16 @@ void Lambda_Calculate(void)
 
     if (lambda_use_pressure != 0u) {
         load_q4 = lambda_pressure_q4;
-        target_map = Map_Target_AFR_Pressure_16x16;
+        if (!Calibration_Map16_Sample(Map_Target_AFR_Pressure_16x16,
+                lambda_rpm_q4, load_q4, &target)) {
+            goto open_loop;
+        }
     } else {
         load_q4 = lambda_throttle_q4;
-        target_map = Map_Target_AFR_Throttle_16x16;
-    }
-    if (Calibration_Map16_Sample(target_map, lambda_rpm_q4, load_q4,
-            &target) == 0u) {
-        goto open_loop;
+        if (!Calibration_Map16_Sample(Map_Target_AFR_Throttle_16x16,
+                lambda_rpm_q4, load_q4, &target)) {
+            goto open_loop;
+        }
     }
     /* code_E984 подставляет CODE[0x5FFF] в ALF_1 при отказе ДМРВ/ДПДЗ;
      * далее это значение проходит штатные температурные коррекции смеси. */

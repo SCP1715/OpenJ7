@@ -343,7 +343,7 @@ uint8_t Calibration_Linear_Sample(Calibration_Map_Ptr cells, uint8_t count,
 }
 #endif
 
-uint8_t Calibration_Throttle_Quantize(uint8_t raw,
+OPENJ7_BIT Calibration_Throttle_Quantize(uint8_t raw,
     uint8_t OPENJ7_IDATA *result)
 {
     if (result == 0 || raw >= Map_Throttle_Quantizer_101_COUNT) {
@@ -457,7 +457,7 @@ uint16_t Calibration_Multiply_U16_Q8(uint16_t value, uint8_t factor)
 }
 #endif
 
-uint8_t Calibration_Map16_Sample(Calibration_Map_Ptr cells, uint8_t x_q4,
+OPENJ7_BIT Calibration_Map16_Sample(Calibration_Map_Ptr cells, uint8_t x_q4,
     uint8_t y_q4, uint8_t OPENJ7_IDATA *result)
 {
 #if defined(OPENJ7_LARGE_PCN_MAPS)
@@ -544,3 +544,14 @@ uint16_t Test_Interpolate_Q4(uint8_t x_q4, uint8_t y_q4)
     return weighted_sum;
 }
 #endif
+
+/* Pass the CODE base in DPTR before adding the index, including page-aligned curves. */
+uint16_t Calibration_Read_U16(Calibration_Map_U16_Ptr cells, uint8_t index)
+{
+    return cells[index];
+}
+
+uint8_t Calibration_Read_Curve(Calibration_Map_Ptr cells, uint8_t index)
+{
+    return cells[index];
+}

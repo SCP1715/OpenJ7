@@ -437,7 +437,8 @@ void Knock_Reset_Learning(void)
     uint8_t index;
 
     for (index = 0u; index < KNOCK_LEARNING_CELLS; ++index) {
-        g_knock_learning_table[index] = Map_J7_176_pamyat_obucheniya_detonatsii_tolko_j7olt[index];
+        g_knock_learning_table[index] = Calibration_Read_Curve(
+            Map_J7_176_pamyat_obucheniya_detonatsii_tolko_j7olt, index);
     }
     g_knock_learning_dirty = 0u;
 }

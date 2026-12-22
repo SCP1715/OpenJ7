@@ -2387,9 +2387,13 @@ uint8_t Sensor_Get_Air_Temperature_Code(void)
 
 uint8_t Sensor_Read_Exhaust_Temp(void)
 {
-    /* В доступном листинге ASM нет запроса АЦП для ДТОГ; 0x59 невалиден. */
-    g_sensor_egt_code = 0u;
+    int16_t adc_code;
+
     g_sensor_egt_valid = 0u;
+    if (Sensors_CTP_Has_EGT_Sensor() && (adc_code = HAL_ADC_Read_Request(0xD9u)) >= 0) {
+        g_sensor_egt_code = Map_J7_444_tarirovka_dtog[(uint8_t)adc_code];
+        g_sensor_egt_valid = 1u;
+    }
     return g_sensor_egt_code;
 }
 
@@ -2434,7 +2438,7 @@ void Sensor_Update_Expected_Exhaust_Temp(uint16_t airflow_value,
         target = Map_J7_435_ozhidaemaya_temperatura_og_v_rabochikh_rezhimakh[
             g_sensor_egt_airflow_index];
     }
-    time_constant = Calibration_Read_U8(
+    time_constant = Calibration_Read_Curve(
         Map_J7_436_postoyannaya_vremeni_vypusknoy_truby,
         g_sensor_egt_airflow_index);
 
@@ -2628,11 +2632,6 @@ uint8_t Sensor_Read_Knock(void)
 
 uint8_t Sensor_Get_Coolant_Temperature_Code(void)
 {
-    if (g_sensor_coolant_valid == 0u
-            || g_sensor_coolant_raw < 2u || g_sensor_coolant_raw > 253u) {
-        return 90u;
-    }
-
     /* Слот 3 закреплён за DTC ОЖ в update_dtc и EEPROM-таблице кодов. */
     if (g_dtc_list[OPENJ7_DTC_SLOT_COOLANT].code
             == OPENJ7_DTC_COOLANT_SENSOR
@@ -2644,6 +2643,11 @@ uint8_t Sensor_Get_Coolant_Temperature_Code(void)
             index = Map_J7_499_raschetnaya_temperatura_pri_avarii_dtozh_COUNT - 1u;
         }
         return Map_J7_499_raschetnaya_temperatura_pri_avarii_dtozh[index];
+    }
+
+    if (g_sensor_coolant_valid == 0u
+            || g_sensor_coolant_raw < 2u || g_sensor_coolant_raw > 253u) {
+        return 90u;
     }
 
     uint8_t adc = g_sensor_coolant_raw;
@@ -2733,7 +2737,7 @@ void Sensors_Set_Cam_Status(uint8_t configured, uint8_t valid)
 
 #endif
 
-uint8_t Sensors_Phase_Sync_Should_Cut_Cylinder(uint8_t cylinder)
+OPENJ7_BIT Sensors_Phase_Sync_Should_Cut_Cylinder(uint8_t cylinder)
 {
     return (g_phase_sync_injector_cut != 0u
         && cylinder == g_phase_sync_cylinder) ? 1u : 0u;

@@ -12,6 +12,7 @@ if (-not (Test-Path -LiteralPath $SdccPath -PathType Leaf)) {
 $sdccBin = Split-Path -Parent $SdccPath
 $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $includeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $smokeSource = Join-Path $sourceRoot 'tests\mcs51_smoke.c'
 $c509RamSmokeSource = Join-Path $sourceRoot 'tests\c509_ram_smoke.c'
 $int6IgnitionSlotC509SmokeSource = Join-Path $sourceRoot 'tests\int6_ignition_slot_c509_smoke.c'
@@ -149,31 +150,31 @@ $extendedDiagObjectPath = Join-Path $outputDirectory 'service_commands.rel'
 $transportObjectPath = Join-Path $outputDirectory 'diag_link.rel'
 $uartObjectPath = Join-Path $outputDirectory 'serial_clock.rel'
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $coreObjectPath $coreSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the calibration core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $extendedDiagObjectPath $extendedDiagSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 extended-diagnostics core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ramObjectPath $ramSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the RAM calibration core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ramGridObjectPath $ramGridSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the RAM-backed grid sampler ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ramC509ObjectPath $ramC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 internal-XRAM calibration adapter ($LASTEXITCODE)."
@@ -187,197 +188,197 @@ if ($ramC509Symbols -notmatch '(?im)^\s*_openj7_calibration_c509_pool\s*=\s+00F4
     throw 'SDCC did not place the C509 calibration pool at XRAM address 0xF400.'
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $codeReadObjectPath $codeReadSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 code-space reader ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $map16ObjectPath $map16Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 map lookup core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $byteInterpolationObjectPath $byteInterpolationSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 byte interpolation core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $mathPrimitivesObjectPath $mathPrimitivesSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 math primitive core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $eventPeriodObjectPath $eventPeriodSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the event-period path ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $timer0EventObjectPath $timer0EventSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the Timer0 event planner ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseRecoveryObjectPath $int6PhaseRecoverySource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 phase recovery model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseRecoveryC509ObjectPath $int6PhaseRecoveryC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 INT6 phase-reset adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseEntryObjectPath $int6PhaseEntrySource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 phase-entry model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseIntervalObjectPath $int6PhaseIntervalSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 interval classifier ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseDecisionObjectPath $int6PhaseDecisionSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the composed INT6 phase decision ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseMachineObjectPath $int6PhaseMachineSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 phase-state machine ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6EventCounterObjectPath $int6EventCounterSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 event-counter model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6EventRuntimeObjectPath $int6EventRuntimeSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the composed INT6 event runtime ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6EventRuntimeC509ObjectPath $int6EventRuntimeC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 INT6 event runtime adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6RuntimeContextObjectPath $int6RuntimeContextSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the persistent INT6 runtime context ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6RuntimeContextC509ObjectPath $int6RuntimeContextC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the live C509 INT6 runtime ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6CommonStateObjectPath $int6CommonStateSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 common-state model ($LASTEXITCODE)."
 }
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6CommonStateC509ObjectPath `
     (Join-Path $sourceRoot 'src\int6_common_state_c509.c')
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 INT6 common-state adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6CaptureWindowObjectPath $int6CaptureWindowSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 capture-window model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6Cc1CaptureObjectPath $int6Cc1CaptureSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 CC1 capture model ($LASTEXITCODE)."
 }
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6Cc1CaptureC509ObjectPath $int6Cc1CaptureC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 CC1 capture adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6IgnitionSlotObjectPath $int6IgnitionSlotSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 ignition-slot model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6IgnitionSlotC509ObjectPath $int6IgnitionSlotC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 ignition-slot adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6KnockSampleObjectPath $int6KnockSampleSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 knock-sample model ($LASTEXITCODE)."
 }
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6KnockSampleC509ObjectPath $int6KnockSampleC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 INT6 knock-sample adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6EventCounterC509ObjectPath $int6EventCounterC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 INT6 event-counter adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $timer0EventC509ObjectPath $timer0EventC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 Timer0 adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ccuCompareC509ObjectPath $ccuCompareC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 compare adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6PhaseCompareC509ObjectPath $int6PhaseCompareC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 phase compare adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $int6CmuEventC509ObjectPath $int6CmuEventC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the INT6 CMU event adapter ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ccuEventValueObjectPath $ccuEventValueSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the event compare calculation ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ccuEventScheduleObjectPath $ccuEventScheduleSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the compare event scheduler ($LASTEXITCODE)."
@@ -398,109 +399,109 @@ foreach ($entry in @(
     }
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $idleIgnitionObjectPath $idleIgnitionSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 idle-ignition model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $mapSensorDiagnosticObjectPath $mapSensorDiagnosticSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 MAP diagnostic model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $pressureAxisCoordinateObjectPath $pressureAxisCoordinateSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 pressure-axis model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $afrMapSelectionObjectPath $afrMapSelectionSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 AFR map selector ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $specialXdataObjectPath $specialXdataSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 special-map XDATA reader ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $ignitionMapSelectionObjectPath $ignitionMapSelectionSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 ignition map selector ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $sparkTrimObjectPath $sparkTrimSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the spark-trim stage ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $byteStepObjectPath $byteStepSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the byte-state module ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $cycleFillMapSumObjectPath $cycleFillMapSumSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 cycle-fill map stage ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $q8SetpointBlendObjectPath $q8SetpointBlendSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 Q8 blend model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $addFuelStateObjectPath $addFuelStateSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 additive-fuel reset model ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $crankObjectPath $crankSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the crank trigger core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $nPlusOneObjectPath $nPlusOneSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the N+1 crank trigger core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $knockWindowObjectPath $knockWindowSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the knock-window index producer ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $knockWindowC509ObjectPath $knockWindowC509Source
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 knock-window initializer ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $transportObjectPath $transportSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 serial-frame core ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -c -o $uartObjectPath $uartSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the OpenJ7 UART baud calculator ($LASTEXITCODE)."
 }
 
-& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
     -o $imagePath $smokeSource $coreObjectPath $ramObjectPath `
     $ramGridObjectPath $ramC509ObjectPath $codeReadObjectPath `
     $crankObjectPath $nPlusOneObjectPath `
@@ -532,7 +533,7 @@ if (-not (Test-Path -LiteralPath $simulatorPath -PathType Leaf)) {
 }
 
 & $SdccPath -mmcs51 --model-large --stack-auto --std-c11 `
-    -I $includeDirectory -c -o $c509RamSmokeObjectPath $c509RamSmokeSource
+    -I $includeDirectory -I $configurationIncludeDirectory -c -o $c509RamSmokeObjectPath $c509RamSmokeSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 RAM runtime test ($LASTEXITCODE)."
 }
@@ -553,7 +554,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 & $SdccPath -mmcs51 --model-large --stack-auto --std-c11 `
-    -I $includeDirectory -c -o $knockWindowC509SmokeObjectPath `
+    -I $includeDirectory -I $configurationIncludeDirectory -c -o $knockWindowC509SmokeObjectPath `
     $knockWindowC509SmokeSource
 if ($LASTEXITCODE -ne 0) {
     throw "SDCC failed to compile the C509 knock-window smoke ($LASTEXITCODE)."
@@ -808,7 +809,7 @@ $slotScheduleObjectPaths = @()
 foreach ($slotScheduleObject in $slotScheduleSmokeObjects) {
     $slotScheduleObjectPath = Join-Path $outputDirectory `
         ($slotScheduleObject.Name + '.rel')
-    & $SdccPath -mmcs51 --model-large --std-c11 -I $includeDirectory `
+    & $SdccPath -mmcs51 --model-large --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
         -c -o $slotScheduleObjectPath $slotScheduleObject.Source
     if ($LASTEXITCODE -ne 0) {
         throw "SDCC failed to compile $($slotScheduleObject.Name) ($LASTEXITCODE)."

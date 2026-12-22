@@ -15,6 +15,7 @@ foreach ($tool in @($C51Path, $A51Path, $BL51Path)) {
 
 $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $projectIncludeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $outputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 
@@ -67,7 +68,7 @@ foreach ($relativeSource in $sources) {
     $object = Join-Path $outputDirectory "$name.obj"
     $listing = Join-Path $outputDirectory "$name.lst"
     & $C51Path $source 'LARGE' `
-        "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+        "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
         "OBJECT($object)" "PRINT($listing)"
     if ($LASTEXITCODE -ne 0 -or
         -not (Test-Path -LiteralPath $object -PathType Leaf)) {

@@ -75,7 +75,7 @@ static void publish_rotary_fuel(void)
     for (rotor = 0u; rotor < 2u; ++rotor) {
         uint8_t first = (uint8_t)(rotor << 1);
         rotary_cut_channels[rotor] = Cutoff_Is_Cylinder_Cut(first, rotor)
-            | (uint8_t)(Cutoff_Is_Cylinder_Cut((uint8_t)(first ^ 3u), rotor) << 1);
+            | (uint8_t)((uint8_t)Cutoff_Is_Cylinder_Cut((uint8_t)(first ^ 3u), rotor) << 1);
     }
     rotary_fuel_ready = 1u;
 }
@@ -135,11 +135,16 @@ OPENJ7_XDATA volatile uint8_t g_injector_voltage_addition;
 OPENJ7_XDATA volatile uint8_t g_injector_a071_value;
 OPENJ7_XDATA uint16_t g_fuel_raw_load_value;
 #endif
+static OPENJ7_XDATA volatile uint8_t fuel_a071_raw;
+static OPENJ7_XDATA volatile uint8_t fuel_a071_scaled;
 OPENJ7_XDATA volatile uint16_t g_fuel_combined_fill;
 OPENJ7_XDATA uint16_t g_fuel_filtered_fill;
 OPENJ7_XDATA uint16_t g_fuel_derived_fill;
 OPENJ7_XDATA volatile uint16_t g_fuel_hsp_additional_raw;
 uint8_t g_fuel_output_byte;
+#if defined(OPENJ7_FUNCTION_PROBE)
+OPENJ7_XDATA uint8_t fuel_probe_ff48;
+#endif
 
 static void fuel_publish_hsp_additional_raw(uint16_t value)
 {
@@ -674,11 +679,21 @@ static uint16_t fuel_apply_injector_correction(uint16_t request,
 static OPENJ7_XDATA uint8_t fuel_voltage_addition;
 #endif
 
+static void fuel_sample_injector_pressure(void)
+{
+    uint8_t value = 0u;
+    /* ??? ?????? ????????? Map16 ????????? ????????? ??? ?????????. */
+    (void)Calibration_Map16_Sample(Map_Injector_Pressure_Surface_16x16,
+        injector_inputs.rpm_q4, injector_inputs.gbc_q4, &value);
+    fuel_a071_raw = value;
+    fuel_a071_scaled = (uint8_t)(value >> 3);
+#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
+    g_injector_a071_value = value;
+#endif
+}
+
 static uint8_t calculate_injector_pulse(void)
 {
-#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
-    uint8_t inj_calc_a071_value = 0u;
-#endif
     uint8_t inj_calc_idle_correction;
     uint8_t inj_calc_voltage_addition;
     uint16_t inj_calc_minimum_time;
@@ -693,12 +708,7 @@ static uint8_t calculate_injector_pulse(void)
 
     /* ASM пишет A071 в FAB1/FAB2, но дальнейших чтений этих ячеек не найдено;
      * для импульса в той же цепочке используется A051. */
-#if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
-    (void)Calibration_Map16_Sample(Map_Injector_Pressure_Surface_16x16,
-        injector_inputs.rpm_q4, injector_inputs.gbc_q4,
-        &inj_calc_a071_value);
-    g_injector_a071_value = inj_calc_a071_value;
-#endif
+    fuel_sample_injector_pressure();
 
     inj_calc_input_request = injector_inputs.request_before_static_scale;
 #if !defined(OPENJ7_TEST_ALL) && !defined(OPENJ7_SMOKE_TEST) \
@@ -967,6 +977,7 @@ void Fuel_Calculate(void)
     uint8_t additive = 0u;
     uint8_t bcn_base;
     uint8_t maf_selected;
+    uint8_t dad_fill;
     uint8_t bcn_temperature_factor;
     uint8_t crank_event_slot;
     uint8_t valid;
@@ -999,6 +1010,8 @@ void Fuel_Calculate(void)
     g_injector_deadline = 0u;
     g_injector_final_value = 0u;
     g_injector_static_scaled_value = 0u;
+    fuel_a071_raw = 0u;
+    fuel_a071_scaled = 0u;
 #if defined(OPENJ7_FUEL_DIAGNOSTIC_OUTPUTS)
     g_injector_voltage_addition = 0u;
     g_injector_a071_value = 0u;
@@ -1046,6 +1059,8 @@ void Fuel_Calculate(void)
     maf_selected = (uint8_t)((fuel_inputs.options_5f02 & 0x01u) == 0u
         && g_sensor_maf_fuel_load_valid != 0u
         && maf_fault == 0u);
+    /* code_1666: Options.0 выбирает альтернативу ДМРВ, бит 1 — таблицу. */
+    dad_fill = (fuel_inputs.options_5f02 & 3u) == 1u && !throttle_fault;
     emergency_airflow = 0u;
     if (maf_selected == 0u
             && (fuel_inputs.options_5f02 & 0x01u) == 0u
@@ -1121,7 +1136,7 @@ void Fuel_Calculate(void)
     } else {
         pressure_base = (uint16_t)(((uint32_t)(
             ((uint16_t)fuel_inputs.pressure_base_high << 8)
-            | fuel_inputs.pressure_base_low) * 0xAF64UL) >> 16);
+            | fuel_inputs.pressure_base_low) * (uint32_t)Calibration_Scalar_J7_349_tsilindrovyy_obem_dvigatelya[0]) >> 16);
     }
 #endif
 
@@ -1177,8 +1192,9 @@ void Fuel_Calculate(void)
             : (uint16_t)(((uint16_t)bcn_base << 5)
                 + ((uint16_t)additive << 3));
     }
-    pressure_volume = Calibration_Multiply_U16_Q8(bcn_value,
-        bcn_temperature_factor);
+    /* SPEC-load-017, шаг 7. В production объём уже учтён датчиком. */
+    pressure_volume = dad_fill ? saturating_double(pressure_base)
+        : Calibration_Multiply_U16_Q8(bcn_value, bcn_temperature_factor);
     pressure_volume = Calibration_Multiply_U16_Q8(pressure_volume,
         temperature_fraction);
     if (maf_selected != 2u
@@ -1231,6 +1247,10 @@ void Fuel_Calculate(void)
     pressure_volume = Calibration_Multiply_U16_Q8(pressure_volume,
         pressure_factor);
     combined = Calibration_Multiply_U16_Q8(pressure_volume, coolant_factor);
+    if (dad_fill) {
+        /* CALC_DAD_GBC прибавляет 4*add после коррекции по ТОЖ. */
+        combined += (uint16_t)additive << 2;
+    }
     pressure_dynamic_addition = maf_selected != 0u ? 0u
         : Gtc_Update_Pressure_State(pressure_base,
             fuel_inputs.coolant_curve_index,
@@ -1302,6 +1322,10 @@ void Fuel_Calculate(void)
     } else {
         g_fuel_output_byte = (uint8_t)(derived >> 1);
     }
+#if defined(OPENJ7_FUNCTION_PROBE)
+    /* FF48 на выходе E49A до последующих коррекций запроса. */
+    fuel_probe_ff48 = g_fuel_output_byte;
+#endif
     if (start_request_active != 0u) {
         /* MOD08 таблица заменяет базовый byte до injector scaling.
          * TODO: Stage 4 — соединить оставшиеся start-corrections/пару байт.

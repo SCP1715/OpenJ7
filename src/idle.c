@@ -29,10 +29,16 @@ OPENJ7_XDATA int16_t g_idle_integral_error;
 #else
 static OPENJ7_XDATA int16_t idle_integral_error;
 #endif
-static int16_t idle_previous_error;
+/* Стендам DTC и фазы нужен стек для дополнительных вызовов. */
+#if defined(OPENJ7_TEST_STACK_GUARD) || defined(OPENJ7_TEST_PHASE)
+#define IDLE_LOCAL_STORAGE OPENJ7_XDATA
+#else
+#define IDLE_LOCAL_STORAGE
+#endif
+static IDLE_LOCAL_STORAGE int16_t idle_previous_error;
 /* Часто используемые состояния ХХ в DATA экономят обращения к DPTR. */
-static int8_t idle_adaptation;
-static uint8_t idle_adaptation_counter;
+static IDLE_LOCAL_STORAGE int8_t idle_adaptation;
+static IDLE_LOCAL_STORAGE uint8_t idle_adaptation_counter;
 OPENJ7_BIT volatile g_idle_ac_active;
 #if (defined(OPENJ7_ENABLE_TEST_API) && !defined(OPENJ7_TEST_STACK_GUARD)) \
     || (defined(OPENJ7_AC_INPUT_PORT) && defined(OPENJ7_AC_INPUT_PIN))
@@ -43,29 +49,30 @@ static OPENJ7_BIT idle_ac_output;
 static OPENJ7_BIT idle_ac_second_pending;
 static OPENJ7_BIT idle_ac_idle_comp_active;
 static OPENJ7_XDATA uint8_t idle_ac_input_filter;
-static uint8_t idle_engine_elapsed_seconds;
-static uint8_t idle_engine_elapsed_subticks;
-static uint8_t idle_engine_stop_ticks;
+static IDLE_LOCAL_STORAGE uint8_t idle_engine_elapsed_seconds;
+static IDLE_LOCAL_STORAGE uint8_t idle_engine_elapsed_subticks;
+static IDLE_LOCAL_STORAGE uint8_t idle_engine_stop_ticks;
 static OPENJ7_XDATA uint8_t idle_ac_rpm_offset;
 static OPENJ7_XDATA uint8_t idle_ac_throttle_delay;
 static OPENJ7_XDATA uint8_t idle_ac_start_delay;
 static OPENJ7_XDATA uint8_t idle_ac_off_counter;
 static OPENJ7_BIT idle_engine_seen_running;
-static uint8_t idle_rpm_setpoint;
-static uint16_t idle_steps_filter_q8;
+static IDLE_LOCAL_STORAGE uint8_t idle_rpm_setpoint;
+static IDLE_LOCAL_STORAGE uint16_t idle_steps_filter_q8;
 static OPENJ7_BIT idle_rpm_setpoint_initialized;
 static OPENJ7_BIT idle_steps_filter_initialized;
-static uint8_t idle_speed_ramp_counter;
+static IDLE_LOCAL_STORAGE uint8_t idle_speed_ramp_counter;
 static OPENJ7_BIT idle_20ms_tick_pending;
 static OPENJ7_BIT idle_mode_off_pending;
-static uint8_t idle_mode_off_ticks;
-static uint8_t idle_decel_counter;
+static IDLE_LOCAL_STORAGE uint8_t idle_mode_off_ticks;
+static IDLE_LOCAL_STORAGE uint8_t idle_decel_counter;
 OPENJ7_XDATA uint8_t g_idle_voltage_coordinate;
 static OPENJ7_XDATA uint16_t idle_etm_last_timer;
 static OPENJ7_XDATA uint16_t idle_etm_step_elapsed;
 static OPENJ7_BIT idle_etm_initialized;
 /* Часто проверяемая стадия хранится в IDATA, чтобы уменьшить ROM-переходы MOVX. */
-static uint8_t idle_engine_stop_stage;
+static IDLE_LOCAL_STORAGE uint8_t idle_engine_stop_stage;
+#undef IDLE_LOCAL_STORAGE
 static OPENJ7_XDATA uint8_t idle_engine_stop_saved_psm;
 OPENJ7_XDATA uint8_t g_idle_adaptation_override;
 OPENJ7_XDATA uint8_t g_idle_control_fault;
@@ -78,6 +85,34 @@ static OPENJ7_XDATA uint8_t idle_diag_fault_count;
 
 static void idle_update_control_diagnostic(uint8_t regulated,
     uint8_t coolant_code, uint8_t coolant_index);
+
+static uint8_t idle_rpm_xx_from_raw(uint16_t rpm_raw)
+{
+    return rpm_raw >= 509u
+        ? 0xFFu : (uint8_t)((rpm_raw + 1u) >> 1);
+}
+
+static uint8_t idle_rpm_error_magnitude(uint8_t rpm_xx)
+{
+    uint8_t target = g_idle_target_rpm_raw;
+    uint8_t error;
+
+    if (target >= rpm_xx) {
+        error = (uint8_t)(target - rpm_xx);
+        return error > 127u ? 127u : error;
+    }
+
+    error = (uint8_t)(rpm_xx - target);
+    return error > 128u ? 128u : error;
+}
+
+static OPENJ7_BIT idle_sample_regulator_stiffness(uint8_t rpm_q4,
+    uint8_t gbc_q4, uint8_t OPENJ7_IDATA *stiffness)
+{
+    return Calibration_Map16_Sample(
+        Map_J7_060_zhestkost_regulyatora_chastoty_vrascheniya,
+        rpm_q4, gbc_q4, stiffness);
+}
 
 #define IDLE_CAPTURE_WINDOW_ADDRESS 0xFE00u
 #define IDLE_CAPTURE_DUTY_MODE 15u
@@ -699,6 +734,7 @@ void Idle_Calculate(void)
     uint8_t filter_coefficient;
     uint8_t tick_pending = idle_20ms_tick_pending;
     uint8_t diagnostic_regulated = 0u;
+    uint8_t rpm_error_magnitude;
     uint16_t throttle_scaled;
     uint16_t target_steps;
     uint16_t target_rpm;
@@ -849,7 +885,7 @@ void Idle_Calculate(void)
         target_steps = minimum_steps;
     }
 
-    filter_coefficient = Calibration_Read_U8(
+    filter_coefficient = Calibration_Read_Curve(
         Map_J7_049_koeffitsient_filtra, speed_index);
     if (idle_steps_filter_initialized == 0u) {
         idle_steps_filter_q8 = (uint16_t)(target_steps << 8);
@@ -907,20 +943,26 @@ void Idle_Calculate(void)
     }
     derivative_units = (int16_t)(error_units - idle_previous_error);
     idle_previous_error = error_units;
-    p_index = (uint8_t)(rpm_q4 >> 4);
-    p_coefficient = Calibration_Read_U8(
-        Map_J7_062_proportsionalnyy_koeffitsient, p_index);
-    d_coefficient = Calibration_Read_U8(
-        Map_J7_061_diferentsialnyy_koeffitsient, p_index);
-    if (Calibration_Map16_Sample(
-            Map_J7_060_zhestkost_regulyatora_chastoty_vrascheniya,
-            rpm_q4, g_gtc_gbc_coordinate, &stiffness) == 0u) {
-        stiffness = 0x80u;
+    rpm_error_magnitude = idle_rpm_error_magnitude(idle_rpm_xx_from_raw(g_sensor_rpm_raw));
+    if (rpm_error_magnitude
+            < Calibration_Scalar_J7_063_oshibka_zapreschayuschaya_regulirovanie[0]) {
+        p_term = 0;
+        d_term = 0;
+    } else {
+        p_index = (uint8_t)(rpm_q4 >> 4);
+        p_coefficient = Calibration_Read_U8(
+            Map_J7_062_proportsionalnyy_koeffitsient, p_index);
+        d_coefficient = Calibration_Read_U8(
+            Map_J7_061_diferentsialnyy_koeffitsient, p_index);
+        if (idle_sample_regulator_stiffness(rpm_q4,
+                g_gtc_gbc_coordinate, &stiffness) == 0u) {
+            stiffness = 0x80u;
+        }
+        p_term = Calibration_Signed_Q8_Step(error_units, p_coefficient);
+        d_term = Calibration_Signed_Q8_Step(derivative_units, d_coefficient);
+        p_term = idle_signed_q7_step(p_term, stiffness);
+        d_term = idle_signed_q7_step(d_term, stiffness);
     }
-    p_term = Calibration_Signed_Q8_Step(error_units, p_coefficient);
-    d_term = Calibration_Signed_Q8_Step(derivative_units, d_coefficient);
-    p_term = idle_signed_q7_step(p_term, stiffness);
-    d_term = idle_signed_q7_step(d_term, stiffness);
 
     if ((error_units < 0 ? -error_units : error_units)
             < Calibration_Scalar_J7_075_otklonenie_oborotov_dlya_blokirovki_integratora[0]) {
@@ -983,7 +1025,7 @@ idle_apply_target:
 static void idle_update_control_diagnostic(uint8_t regulated,
     uint8_t coolant_code, uint8_t coolant_index)
 {
-    uint8_t rpm;
+    uint8_t rpm_xx;
     uint8_t error;
     uint8_t delay;
     uint8_t next_count;
@@ -1001,19 +1043,8 @@ static void idle_update_control_diagnostic(uint8_t regulated,
     }
     /* RPM_XX и DELTA_RPM_XX/code_A88F: не физические RPM
      * и не временное преобразование target*10 из текущего регулятора. */
-    rpm = g_sensor_rpm_raw >= 509u
-        ? 0xFFu : (uint8_t)((g_sensor_rpm_raw + 1u) >> 1);
-    if (g_idle_target_rpm_raw >= rpm) {
-        error = (uint8_t)(g_idle_target_rpm_raw - rpm);
-        if (error > 127u) {
-            error = 127u;
-        }
-    } else {
-        error = (uint8_t)(rpm - g_idle_target_rpm_raw);
-        if (error > 128u) {
-            error = 128u;
-        }
-    }
+    rpm_xx = idle_rpm_xx_from_raw(g_sensor_rpm_raw);
+    error = idle_rpm_error_magnitude(rpm_xx);
     /* code_AB08 сбрасывает окно, но затем тот же вызов начинает новое.
      * Сумма воздуха F854:F855 вне диагностического среза: ветка 0505
      * её не читает. Существующий контроллер адаптации здесь не изменяется. */
@@ -1053,7 +1084,7 @@ static void idle_update_control_diagnostic(uint8_t regulated,
         g_idle_control_fault = 0u;
         idle_diag_fault_count = 0u;
     }
-    if (rpm < idle_diag_steady_target) {
+    if (rpm_xx < idle_diag_steady_target) {
         idle_diag_filter_armed = 1u;
     }
 }

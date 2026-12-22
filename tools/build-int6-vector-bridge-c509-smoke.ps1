@@ -18,6 +18,7 @@ foreach ($tool in @($assemblerPath, $simulatorPath)) {
 
 $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $includeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $outputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 
@@ -30,7 +31,7 @@ $objects = @(
 foreach ($item in $objects) {
     $sourcePath = Join-Path $sourceRoot $item.Source
     $objectPath = Join-Path $outputDirectory ($item.Name + '.rel')
-    & $SdccPath -mmcs51 --model-large --std-c11 -I $includeDirectory `
+    & $SdccPath -mmcs51 --model-large --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
         -c -o $objectPath $sourcePath
     if ($LASTEXITCODE -ne 0 -or
         -not (Test-Path -LiteralPath $objectPath -PathType Leaf)) {

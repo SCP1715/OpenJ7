@@ -15,6 +15,7 @@ from _common import DEFAULT_BIN, sha256, write_json  # noqa: E402
 from emu import DEFAULT_HEADER, DEFAULT_UV4, execute, execute_batch  # noqa: E402
 from ihx_to_bin import convert  # noqa: E402
 from ignition_function_vectors import VECTORS  # noqa: E402
+from function_harness_build import build_function_harness  # noqa: E402
 
 DEFAULT_PROJECT = ROOT / "docs/spec/_generated/emu-runs/reset-device-package2-20261030/openj7_CFG-MOD00_FNDF24-BB_DF24-TAKEN.uvproj"
 WORK_DIR = Path(r"C:\OpenJ7RefSimProbe\iter7_6_ignition_function")
@@ -77,17 +78,9 @@ def run_c(args: argparse.Namespace) -> list[dict]:
     args.build_dir.mkdir(parents=True, exist_ok=True)
     ihx = args.build_dir / "ignition-function-test.ihx"
     image = args.build_dir / "ignition-function-test.bin"
-    flags = [str(args.sdcc), "-mmcs51", "--model-small", "--std-c99",
-             "--opt-code-size", "--code-size", "65536", "-Iinc", "-Icfg"]
-    objects = []
-    for source in ("tools/ignition_function_test_main.c", "src/ignition.c",
-                   "src/calibration.c", "src/calibration_data.c"):
-        obj = args.build_dir / (Path(source).stem + ".rel")
-        subprocess.run(flags + ["-c", "-o", str(obj), source],
-                       cwd=ROOT, check=True)
-        objects.append(obj)
-    subprocess.run(flags + ["-o", str(ihx), *(str(obj) for obj in objects)],
-                   cwd=ROOT, check=True)
+    build_function_harness(args.sdcc, args.build_dir,
+                           "tools/ignition_function_test_main.c", ihx,
+                           test_bench=False, reference_bin=args.bin)
     occupied, binary_hash = convert(ihx, image)
     inputs = [value for vector in VECTORS for value in vector["values"]]
     scenario = {

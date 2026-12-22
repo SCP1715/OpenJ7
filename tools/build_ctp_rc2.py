@@ -12,6 +12,9 @@ import sys
 from calibration_export_common import parse_ihx, sha256
 from gen_calibration_fixed import CTP_IDENTITY_TEMPLATE, IDENT_END, IDENT_START
 from ihx_to_bin import convert
+from test_calibration_reader_ranges import (
+    check_image as check_calibration_reader_ranges,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE_RESERVED_RANGES = ((0x6002, 0x600E), (0x6020, 0x6028),
@@ -19,7 +22,7 @@ CODE_RESERVED_RANGES = ((0x6002, 0x600E), (0x6020, 0x6028),
                         (0x8042, 0x804A), (0xFFFA, 0x10000))
 FOOTER_START = 0xFFFA
 FOOTER_LENGTH = 6
-DEFAULT_CTP_PLACEMENT = ROOT / "tools" / "placements" / "ctp-rc4-cold.json"
+DEFAULT_CTP_PLACEMENT = ROOT / "tools" / "placements" / "ctp-rc5-reader-windows.json"
 OLT_TRAMPOLINE = bytes.fromhex(
     "C2 AF 53 D0 E7 75 81 54 75 86 80 D2 AE D2 BE "
     "53 B2 FB 43 B2 81 43 B2 40 02 F4 00"
@@ -191,6 +194,8 @@ def main() -> int:
         if not isinstance(placement, dict) or not placement:
             raise ValueError("Файл размещения не содержит таблицу сегментов")
         placements.update(placement)
+        if "ROTARY_ENGINE=1" in args.make_arg:
+            placements.update(placement_data.get("rotary_placement", {}))
     # Это короткое чтение CTP-флага закреплено в исходном 16-байтовом окне.
     # Без закрепления жадная упаковка оставляет только фрагменты меньше 7 байт.
     for segment, address in placements.items():
@@ -224,6 +229,10 @@ def main() -> int:
     address_report["footer"] = result["footer"]
     address_report_path.write_text(
         json.dumps(address_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    expected = len(address_report["bindings"]) + len(address_report["custom_bindings"])
+    result["calibration_reader_sites"] = check_calibration_reader_ranges(
+        build / f"{args.name}.bin",
+        ROOT / "docs/spec/_generated/calibration_manifest.json", expected_count=expected, counts=result)
     (build / f"{args.name}.build.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

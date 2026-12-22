@@ -46,6 +46,7 @@ def main() -> int:
     flags = [
         str(args.sdcc), "-mmcs51", "--model-small", "--std-c99",
         "--opt-code-size", "--code-size", "65536", "-Iinc", "-Icfg",
+        "-DOPENJ7_SMOKE_TEST", "-DTRIGGER_60_2",
     ]
     objects = []
     for source in ("tools/interp_test_main.c", "src/calibration.c",

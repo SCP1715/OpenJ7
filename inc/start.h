@@ -28,7 +28,7 @@ uint8_t Start_Crank_DPKV_Qualified(void);
 #endif
 void Start_Calculate(void);
 uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate);
-uint8_t Start_Is_Active(void);
+OPENJ7_BIT Start_Is_Active(void);
 OPENJ7_BIT Start_Is_Cranking(void);
 OPENJ7_BIT Start_Is_Idle_Override(void);
 OPENJ7_BIT Start_Uses_Warmup_Correction(void);

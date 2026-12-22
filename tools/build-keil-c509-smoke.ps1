@@ -86,6 +86,7 @@ $transportSourcePath = Join-Path $sourceRoot 'src\diag_link.c'
 $uartSourcePath = Join-Path $sourceRoot 'src\serial_clock.c'
 $uartC509SourcePath = Join-Path $sourceRoot 'src\c509_serial.c'
 $projectIncludeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $outputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 $objectPath = Join-Path $outputDirectory 'keil_c509_smoke.obj'
@@ -210,7 +211,7 @@ $uartListingPath = Join-Path $outputDirectory 'serial_clock.lst'
 $uartC509ObjectPath = Join-Path $outputDirectory 'c509_serial.obj'
 $uartC509ListingPath = Join-Path $outputDirectory 'c509_serial.lst'
 
-& $C51Path $sourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($objectPath)" "PRINT($listingPath)"
+& $C51Path $sourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($objectPath)" "PRINT($listingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 SFR smoke test ($LASTEXITCODE)."
 }
@@ -220,7 +221,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Keil A51 failed to assemble the C509 reset startup ($LASTEXITCODE)."
 }
 
-& $C51Path $idataSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($idataObjectPath)" "PRINT($idataListingPath)"
+& $C51Path $idataSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($idataObjectPath)" "PRINT($idataListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 IDATA mirror ($LASTEXITCODE)."
 }
@@ -228,7 +229,7 @@ if (-not (Test-Path -LiteralPath $objectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $objectPath"
 }
 
-& $C51Path $crankSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($crankObjectPath)" "PRINT($crankListingPath)"
+& $C51Path $crankSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($crankObjectPath)" "PRINT($crankListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the crank trigger core ($LASTEXITCODE)."
 }
@@ -237,7 +238,7 @@ if (-not (Test-Path -LiteralPath $crankObjectPath -PathType Leaf)) {
 }
 
 & $C51Path $nPlusOneSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($nPlusOneObjectPath)" "PRINT($nPlusOneListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the N+1 crank trigger core ($LASTEXITCODE)."
@@ -247,7 +248,7 @@ if (-not (Test-Path -LiteralPath $nPlusOneObjectPath -PathType Leaf)) {
 }
 
 & $C51Path $knockWindowSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($knockWindowObjectPath)" "PRINT($knockWindowListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the knock-window index producer ($LASTEXITCODE)."
@@ -257,7 +258,7 @@ if (-not (Test-Path -LiteralPath $knockWindowObjectPath -PathType Leaf)) {
 }
 
 & $C51Path $knockWindowC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($knockWindowC509ObjectPath)" "PRINT($knockWindowC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 knock-window initializer ($LASTEXITCODE)."
@@ -267,100 +268,100 @@ if (-not (Test-Path -LiteralPath $knockWindowC509ObjectPath -PathType Leaf)) {
 }
 
 & $C51Path $timer0EventSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($timer0EventObjectPath)" "PRINT($timer0EventListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the Timer0 event planner ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseRecoverySourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseRecoveryObjectPath)" "PRINT($int6PhaseRecoveryListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 phase recovery model ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseRecoveryC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseRecoveryC509ObjectPath)" "PRINT($int6PhaseRecoveryC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 INT6 phase-reset adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseEntrySourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseEntryObjectPath)" "PRINT($int6PhaseEntryListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 phase-entry model ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseIntervalSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseIntervalObjectPath)" "PRINT($int6PhaseIntervalListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 interval classifier ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseDecisionSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseDecisionObjectPath)" "PRINT($int6PhaseDecisionListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the composed INT6 phase decision ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseMachineSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseMachineObjectPath)" "PRINT($int6PhaseMachineListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 phase-state machine ($LASTEXITCODE)."
 }
 & $C51Path $int6EventRuntimeSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6EventRuntimeObjectPath)" "PRINT($int6EventRuntimeListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the composed INT6 event runtime ($LASTEXITCODE)."
 }
 & $C51Path $int6RuntimeContextSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6RuntimeContextObjectPath)" "PRINT($int6RuntimeContextListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the persistent INT6 runtime context ($LASTEXITCODE)."
 }
 & $C51Path $int6EventCounterSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6EventCounterObjectPath)" "PRINT($int6EventCounterListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 event-counter model ($LASTEXITCODE)."
 }
 & $C51Path $int6CommonStateSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6CommonStateObjectPath)" "PRINT($int6CommonStateListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 common-state model ($LASTEXITCODE)."
 }
 & $C51Path $int6CommonStateC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6CommonStateC509ObjectPath)" `
     "PRINT($int6CommonStateC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 INT6 common-state adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6CaptureWindowSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6CaptureWindowObjectPath)" `
     "PRINT($int6CaptureWindowListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 capture-window model ($LASTEXITCODE)."
 }
 & $C51Path $int6Cc1CaptureSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6Cc1CaptureObjectPath)" "PRINT($int6Cc1CaptureListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 CC1 capture model ($LASTEXITCODE)."
 }
 & $C51Path $int6Cc1CaptureC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6Cc1CaptureC509ObjectPath)" `
     "PRINT($int6Cc1CaptureC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 CC1 capture adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6IgnitionSlotSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6IgnitionSlotObjectPath)" `
     "PRINT($int6IgnitionSlotListingPath)"
 if ($LASTEXITCODE -ne 0) {
@@ -368,7 +369,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 & $C51Path $int6IgnitionSlotC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6IgnitionSlotC509ObjectPath)" `
     "PRINT($int6IgnitionSlotC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
@@ -376,74 +377,74 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 & $C51Path $int6KnockSampleSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6KnockSampleObjectPath)" `
     "PRINT($int6KnockSampleListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 knock-sample model ($LASTEXITCODE)."
 }
 & $C51Path $int6KnockSampleC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6KnockSampleC509ObjectPath)" `
     "PRINT($int6KnockSampleC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 INT6 knock-sample adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6EventCounterC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6EventCounterC509ObjectPath)" `
     "PRINT($int6EventCounterC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 INT6 event-counter adapter ($LASTEXITCODE)."
 }
 & $C51Path $timer0EventC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($timer0EventC509ObjectPath)" "PRINT($timer0EventC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 Timer0 adapter ($LASTEXITCODE)."
 }
 & $C51Path $ccuCompareC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($ccuCompareC509ObjectPath)" "PRINT($ccuCompareC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 compare adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6PhaseCompareC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6PhaseCompareC509ObjectPath)" `
     "PRINT($int6PhaseCompareC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 phase compare adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6CmuEventC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6CmuEventC509ObjectPath)" `
     "PRINT($int6CmuEventC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the INT6 CMU event adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6EventRuntimeC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6EventRuntimeC509ObjectPath)" `
     "PRINT($int6EventRuntimeC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 INT6 event runtime adapter ($LASTEXITCODE)."
 }
 & $C51Path $int6RuntimeContextC509SourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($int6RuntimeContextC509ObjectPath)" `
     "PRINT($int6RuntimeContextC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the live C509 INT6 runtime ($LASTEXITCODE)."
 }
 & $C51Path $ccuEventValueSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($ccuEventValueObjectPath)" "PRINT($ccuEventValueListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the event compare calculation ($LASTEXITCODE)."
 }
 & $C51Path $ccuEventScheduleSourcePath `
-    "INCDIR($IncludeDirectory;$projectIncludeDirectory)" `
+    "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" `
     "OBJECT($ccuEventScheduleObjectPath)" "PRINT($ccuEventScheduleListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the compare event scheduler ($LASTEXITCODE)."
@@ -524,7 +525,7 @@ if (-not ($hexLines | Where-Object { $_ -match '^:03006B0002[0-9A-Fa-f]{4}[0-9A-
     throw 'Keil smoke HEX does not contain an LJMP at the C509 INT6 vector 0x006B.'
 }
 
-& $C51Path $gridSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($gridObjectPath)" "PRINT($gridListingPath)"
+& $C51Path $gridSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($gridObjectPath)" "PRINT($gridListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the calibration grid core ($LASTEXITCODE)."
 }
@@ -532,7 +533,7 @@ if (-not (Test-Path -LiteralPath $gridObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $gridObjectPath"
 }
 
-& $C51Path $ramSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($ramObjectPath)" "PRINT($ramListingPath)"
+& $C51Path $ramSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($ramObjectPath)" "PRINT($ramListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the RAM calibration core ($LASTEXITCODE)."
 }
@@ -540,12 +541,12 @@ if (-not (Test-Path -LiteralPath $ramObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $ramObjectPath"
 }
 
-& $C51Path $ramGridSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($ramGridObjectPath)" "PRINT($ramGridListingPath)"
+& $C51Path $ramGridSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($ramGridObjectPath)" "PRINT($ramGridListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the RAM-backed grid sampler ($LASTEXITCODE)."
 }
 
-& $C51Path $ramC509SourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($ramC509ObjectPath)" "PRINT($ramC509ListingPath)"
+& $C51Path $ramC509SourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($ramC509ObjectPath)" "PRINT($ramC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 internal-XRAM calibration adapter ($LASTEXITCODE)."
 }
@@ -556,7 +557,7 @@ if (-not (Test-Path -LiteralPath $ramGridObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $ramGridObjectPath"
 }
 
-& $C51Path $codeReadSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($codeReadObjectPath)" "PRINT($codeReadListingPath)"
+& $C51Path $codeReadSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($codeReadObjectPath)" "PRINT($codeReadListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 code-space reader ($LASTEXITCODE)."
 }
@@ -564,7 +565,7 @@ if (-not (Test-Path -LiteralPath $codeReadObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $codeReadObjectPath"
 }
 
-& $C51Path $tableLookupSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($tableLookupObjectPath)" "PRINT($tableLookupListingPath)"
+& $C51Path $tableLookupSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($tableLookupObjectPath)" "PRINT($tableLookupListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 map lookup core ($LASTEXITCODE)."
 }
@@ -572,7 +573,7 @@ if (-not (Test-Path -LiteralPath $tableLookupObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $tableLookupObjectPath"
 }
 
-& $C51Path $byteInterpolationSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($byteInterpolationObjectPath)" "PRINT($byteInterpolationListingPath)"
+& $C51Path $byteInterpolationSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($byteInterpolationObjectPath)" "PRINT($byteInterpolationListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 byte interpolation core ($LASTEXITCODE)."
 }
@@ -580,7 +581,7 @@ if (-not (Test-Path -LiteralPath $byteInterpolationObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $byteInterpolationObjectPath"
 }
 
-& $C51Path $mathPrimitivesSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($mathPrimitivesObjectPath)" "PRINT($mathPrimitivesListingPath)"
+& $C51Path $mathPrimitivesSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($mathPrimitivesObjectPath)" "PRINT($mathPrimitivesListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 math primitive core ($LASTEXITCODE)."
 }
@@ -588,7 +589,7 @@ if (-not (Test-Path -LiteralPath $mathPrimitivesObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $mathPrimitivesObjectPath"
 }
 
-& $C51Path $eventPeriodSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($eventPeriodObjectPath)" "PRINT($eventPeriodListingPath)"
+& $C51Path $eventPeriodSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($eventPeriodObjectPath)" "PRINT($eventPeriodListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the event-period path ($LASTEXITCODE)."
 }
@@ -596,7 +597,7 @@ if (-not (Test-Path -LiteralPath $eventPeriodObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $eventPeriodObjectPath"
 }
 
-& $C51Path $idleIgnitionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($idleIgnitionObjectPath)" "PRINT($idleIgnitionListingPath)"
+& $C51Path $idleIgnitionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($idleIgnitionObjectPath)" "PRINT($idleIgnitionListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 idle-ignition model ($LASTEXITCODE)."
 }
@@ -604,7 +605,7 @@ if (-not (Test-Path -LiteralPath $idleIgnitionObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $idleIgnitionObjectPath"
 }
 
-& $C51Path $mapSensorDiagnosticSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($mapSensorDiagnosticObjectPath)" "PRINT($mapSensorDiagnosticListingPath)"
+& $C51Path $mapSensorDiagnosticSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($mapSensorDiagnosticObjectPath)" "PRINT($mapSensorDiagnosticListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 MAP diagnostic model ($LASTEXITCODE)."
 }
@@ -612,7 +613,7 @@ if (-not (Test-Path -LiteralPath $mapSensorDiagnosticObjectPath -PathType Leaf))
     throw "Keil C51 returned success but did not create: $mapSensorDiagnosticObjectPath"
 }
 
-& $C51Path $pressureAxisCoordinateSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($pressureAxisCoordinateObjectPath)" "PRINT($pressureAxisCoordinateListingPath)"
+& $C51Path $pressureAxisCoordinateSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($pressureAxisCoordinateObjectPath)" "PRINT($pressureAxisCoordinateListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 pressure-axis model ($LASTEXITCODE)."
 }
@@ -620,7 +621,7 @@ if (-not (Test-Path -LiteralPath $pressureAxisCoordinateObjectPath -PathType Lea
     throw "Keil C51 returned success but did not create: $pressureAxisCoordinateObjectPath"
 }
 
-& $C51Path $afrMapSelectionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($afrMapSelectionObjectPath)" "PRINT($afrMapSelectionListingPath)"
+& $C51Path $afrMapSelectionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($afrMapSelectionObjectPath)" "PRINT($afrMapSelectionListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 AFR map selector ($LASTEXITCODE)."
 }
@@ -628,7 +629,7 @@ if (-not (Test-Path -LiteralPath $afrMapSelectionObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $afrMapSelectionObjectPath"
 }
 
-& $C51Path $specialXdataSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($specialXdataObjectPath)" "PRINT($specialXdataListingPath)"
+& $C51Path $specialXdataSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($specialXdataObjectPath)" "PRINT($specialXdataListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 special-map XDATA reader ($LASTEXITCODE)."
 }
@@ -636,7 +637,7 @@ if (-not (Test-Path -LiteralPath $specialXdataObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $specialXdataObjectPath"
 }
 
-& $C51Path $ignitionMapSelectionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($ignitionMapSelectionObjectPath)" "PRINT($ignitionMapSelectionListingPath)"
+& $C51Path $ignitionMapSelectionSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($ignitionMapSelectionObjectPath)" "PRINT($ignitionMapSelectionListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 ignition map selector ($LASTEXITCODE)."
 }
@@ -644,7 +645,7 @@ if (-not (Test-Path -LiteralPath $ignitionMapSelectionObjectPath -PathType Leaf)
     throw "Keil C51 returned success but did not create: $ignitionMapSelectionObjectPath"
 }
 
-& $C51Path $sparkTrimSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($sparkTrimObjectPath)" "PRINT($sparkTrimListingPath)"
+& $C51Path $sparkTrimSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($sparkTrimObjectPath)" "PRINT($sparkTrimListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the spark-trim stage ($LASTEXITCODE)."
 }
@@ -652,7 +653,7 @@ if (-not (Test-Path -LiteralPath $sparkTrimObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $sparkTrimObjectPath"
 }
 
-& $C51Path $byteStepSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($byteStepObjectPath)" "PRINT($byteStepListingPath)"
+& $C51Path $byteStepSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($byteStepObjectPath)" "PRINT($byteStepListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the byte-state module ($LASTEXITCODE)."
 }
@@ -660,7 +661,7 @@ if (-not (Test-Path -LiteralPath $byteStepObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $byteStepObjectPath"
 }
 
-& $C51Path $cycleFillMapSumSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($cycleFillMapSumObjectPath)" "PRINT($cycleFillMapSumListingPath)"
+& $C51Path $cycleFillMapSumSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($cycleFillMapSumObjectPath)" "PRINT($cycleFillMapSumListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 cycle-fill map stage ($LASTEXITCODE)."
 }
@@ -668,7 +669,7 @@ if (-not (Test-Path -LiteralPath $cycleFillMapSumObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $cycleFillMapSumObjectPath"
 }
 
-& $C51Path $q8SetpointBlendSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($q8SetpointBlendObjectPath)" "PRINT($q8SetpointBlendListingPath)"
+& $C51Path $q8SetpointBlendSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($q8SetpointBlendObjectPath)" "PRINT($q8SetpointBlendListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 Q8 blend model ($LASTEXITCODE)."
 }
@@ -676,7 +677,7 @@ if (-not (Test-Path -LiteralPath $q8SetpointBlendObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $q8SetpointBlendObjectPath"
 }
 
-& $C51Path $addFuelStateSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($addFuelStateObjectPath)" "PRINT($addFuelStateListingPath)"
+& $C51Path $addFuelStateSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($addFuelStateObjectPath)" "PRINT($addFuelStateListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 additive-fuel reset model ($LASTEXITCODE)."
 }
@@ -684,7 +685,7 @@ if (-not (Test-Path -LiteralPath $addFuelStateObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $addFuelStateObjectPath"
 }
 
-& $C51Path $extendedDiagSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($extendedDiagObjectPath)" "PRINT($extendedDiagListingPath)"
+& $C51Path $extendedDiagSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($extendedDiagObjectPath)" "PRINT($extendedDiagListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 extended-diagnostics core ($LASTEXITCODE)."
 }
@@ -692,7 +693,7 @@ if (-not (Test-Path -LiteralPath $extendedDiagObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $extendedDiagObjectPath"
 }
 
-& $C51Path $transportSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($transportObjectPath)" "PRINT($transportListingPath)"
+& $C51Path $transportSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($transportObjectPath)" "PRINT($transportListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 serial-frame core ($LASTEXITCODE)."
 }
@@ -700,7 +701,7 @@ if (-not (Test-Path -LiteralPath $transportObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $transportObjectPath"
 }
 
-& $C51Path $uartSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($uartObjectPath)" "PRINT($uartListingPath)"
+& $C51Path $uartSourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($uartObjectPath)" "PRINT($uartListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the OpenJ7 baud calculator ($LASTEXITCODE)."
 }
@@ -708,7 +709,7 @@ if (-not (Test-Path -LiteralPath $uartObjectPath -PathType Leaf)) {
     throw "Keil C51 returned success but did not create: $uartObjectPath"
 }
 
-& $C51Path $uartC509SourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory)" "OBJECT($uartC509ObjectPath)" "PRINT($uartC509ListingPath)"
+& $C51Path $uartC509SourcePath "INCDIR($IncludeDirectory;$projectIncludeDirectory;$configurationIncludeDirectory)" "OBJECT($uartC509ObjectPath)" "PRINT($uartC509ListingPath)"
 if ($LASTEXITCODE -ne 0) {
     throw "Keil C51 failed to compile the C509 UART register driver ($LASTEXITCODE)."
 }

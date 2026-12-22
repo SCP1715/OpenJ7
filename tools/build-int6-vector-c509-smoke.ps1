@@ -21,6 +21,7 @@ foreach ($tool in @($assemblerPath, $simulatorPath)) {
 
 $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $includeDirectory = Join-Path $sourceRoot 'include'
+$configurationIncludeDirectory = Join-Path $sourceRoot 'cfg'
 $outputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 
@@ -71,7 +72,7 @@ foreach ($relativeSource in $sources) {
     $object = Join-Path $outputDirectory `
         (([System.IO.Path]::GetFileNameWithoutExtension($relativeSource)) + '.rel')
     & $SdccPath @compileOptions `
-        -I $includeDirectory -c -o $object $source
+        -I $includeDirectory -I $configurationIncludeDirectory -c -o $object $source
     if ($LASTEXITCODE -ne 0 -or
         -not (Test-Path -LiteralPath $object -PathType Leaf)) {
         throw "SDCC failed to compile the INT6 vector module: $relativeSource"

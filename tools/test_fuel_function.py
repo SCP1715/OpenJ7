@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools" / "spec-extract"))
 from _common import DEFAULT_BIN, sha256, write_json  # noqa: E402
 from emu import DEFAULT_HEADER, DEFAULT_UV4, execute, execute_batch  # noqa: E402
 from ihx_to_bin import convert  # noqa: E402
+from function_harness_build import build_function_harness  # noqa: E402
 
 VECTORS_PATH = ROOT / "docs/spec/load-fuel/vectors.json"
 WORK_DIR = Path(r"C:\OpenJ7RefSimProbe\iter7_6_fuel_function")
@@ -67,22 +68,28 @@ def seed_dict(vector: dict) -> tuple[dict[int, int], dict[int, int]]:
 
 def make_source_inputs(vector: dict, image: bytes) -> list[int]:
     direct, xdata = seed_dict(vector)
-    options = image[0x5F02]
+    # Эти raw-entry векторы проверяют MAP/GBC-ветку, а не режим из BIN.
+    options = image[0x5F02] | 0x01
+    rpm_coordinate = direct.get(0x57, 0)
+    air_temperature = xdata.get(0xF87B, 0)
+    coolant_temperature = direct.get(0x4E, 0)
+    crank_interval = direct.get(0x38, 0) | (direct.get(0x39, 0) << 8)
     return [
         options,
-        direct.get(0x57, 0),
+        rpm_coordinate,
         direct.get(0x55, 0),
         direct.get(0x65, 0),
-        direct.get(0x47, 0), direct.get(0x48, 0),
+        direct.get(0x47, 0), direct.get(0x48, 0), 0,
         xdata.get(0xF98C, 0), xdata.get(0xF89A, 0),
-        xdata.get(0xF87B, 0), xdata.get(0xF93B, 0),
-        xdata.get(0xF99B, 0),
-        xdata.get(0xF887, 0), xdata.get(0xF888, 0),
+        (rpm_coordinate + 4) >> 3,
+        air_temperature, xdata.get(0xF93B, 0),
+        xdata.get(0xF99B, 0), min(0x26, air_temperature), 1,
+        xdata.get(0xF887, 0), xdata.get(0xF888, 0), coolant_temperature,
         xdata.get(0xF82C, 0), xdata.get(0xF82D, 0),
         image[0x5F07], image[0x5F08], image[0x5F09],
         (direct.get(0x2B, 0) >> 1) & 1,
-        direct.get(0x38, 0), direct.get(0x39, 0),
-        xdata.get(0xF832, 0),
+        crank_interval & 0xFF, crank_interval >> 8,
+        xdata.get(0xF832, 0), 0, 0, 0,
     ]
 
 
@@ -148,18 +155,9 @@ def run_c(args: argparse.Namespace, vectors: list[dict]) -> dict[str, dict]:
     args.build_dir.mkdir(parents=True, exist_ok=True)
     ihx = args.build_dir / "fuel-function-test.ihx"
     image = args.build_dir / "fuel-function-test.bin"
-    flags = [str(args.sdcc), "-mmcs51", "--model-small", "--std-c99",
-             "--opt-code-size", "--code-size", "65536", "-Iinc", "-Icfg",
-             "-DOPENJ7_TEST_BENCH"]
-    objects = []
-    for source in ("tools/fuel_function_test_main.c", "src/fuel.c",
-                   "src/calibration.c", "src/calibration_data.c"):
-        obj = args.build_dir / (Path(source).stem + ".rel")
-        subprocess.run(flags + ["-c", "-o", str(obj), source],
-                       cwd=ROOT, check=True)
-        objects.append(obj)
-    subprocess.run(flags + ["-o", str(ihx), *(str(obj) for obj in objects)],
-                   cwd=ROOT, check=True)
+    build_function_harness(args.sdcc, args.build_dir,
+                           "tools/fuel_function_test_main.c", ihx,
+                           test_bench=False, reference_bin=args.bin)
     occupied, binary_hash = convert(ihx, image)
     inputs = [value for vector in vectors
               for value in make_source_inputs(vector, image_source)]
@@ -231,12 +229,16 @@ def main() -> int:
                "mdu_state_at_return": item["mdu_state_at_return"],
                "source_curve_coordinate": [curve_index, curve_fraction]}
         if not in_descriptor:
+            if c_values["valid"]:
+                raise AssertionError(f"{item['id']}: invalid coordinate accepted")
             row["status"] = "OUT_OF_DESCRIPTOR"
             excluded.append(item["id"])
             print(f"{item['id']} | source coordinate {curve_index}:{curve_fraction} "
                   "| n/a | n/a | n/a | OUT_OF_DESCRIPTOR")
             rows.append(row)
             continue
+        if not c_values["valid"]:
+            raise AssertionError(f"{item['id']}: calculation rejected")
         row["status"] = "PASS"
         for name, *_ in OUTPUT_FIELDS:
             expected = item["original"][name]

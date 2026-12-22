@@ -1,4 +1,9 @@
+#define OPENJ7_XRAM_BOOTLOADER
 #include "../src/xram_bootloader.c"
+
+/* Последний байт staging переживает повторный вход через вектор сброса.
+ * Сценарий uCsim обнуляет его только перед первым запуском. */
+static __xdata __at (OPENJ7_XRAM_STAGING_END - 1u) volatile uint8_t session;
 
 #define XRAM_BYTE(address) (*(volatile __xdata uint8_t *)(address))
 
@@ -34,6 +39,26 @@ int main(void)
     uint8_t checksum;
     uint8_t byte;
 
+    if (session != 0u) {
+        uint16_t expected_size = session == 1u
+            ? (OPENJ7_XRAM_BOOT_SIZE / XRAM_BOOT_WRITE_MAX_COUNT) * XRAM_BOOT_WRITE_MAX_COUNT
+            : OPENJ7_XRAM_BOOT_SIZE;
+
+        if (XramBootloader_Is_Receiving()
+                || XRAM_BOOT_STATE[BOOT_RX_STATE] != 0u
+                || xram_image_size() != expected_size
+                || XRAM_BYTE(OPENJ7_XRAM_BOOT_END) != 0xA1u
+                || XRAM_BYTE(OPENJ7_XRAM_OLT_RX_START) != 0xA2u
+                || XRAM_BYTE(OPENJ7_XRAM_OLT_TX_START - 1u) != 0xA3u
+                || XRAM_BYTE(OPENJ7_XRAM_OLT_TX_START) != 0xA4u
+                || XRAM_BYTE(OPENJ7_XRAM_OLT_END - 1u) != 0xA5u
+                || XRAM_BYTE(0xFE00u) != 0xA6u) {
+            return 5;
+        }
+        if (session == 2u) {
+            return 0;
+        }
+    }
     XRAM_BYTE(OPENJ7_XRAM_BOOT_STATE) = 0xFFu;
     XramBootloader_Init();
     if (XramBootloader_Is_Receiving() != 0u) {
@@ -61,8 +86,9 @@ int main(void)
         if (end >= OPENJ7_XRAM_BOOT_END) {
             end = OPENJ7_XRAM_BOOT_END;
             /* Начало последнего чанка допустимо, выход на один байт — нет. */
-            feed_write_header(address, (uint8_t)(end - address + 1u));
-            if (XRAM_BOOT_STATE[BOOT_RX_STATE] != 0u) {
+            if (session == 0u) {
+                session = 1u;
+                feed_write_header(address, (uint8_t)(end - address + 1u));
                 return 2;
             }
         }
@@ -85,16 +111,7 @@ int main(void)
             return 4;
         }
     }
+    session = 2u;
     feed_write_header(OPENJ7_XRAM_BOOT_END, 1u);
-    if (XRAM_BOOT_STATE[BOOT_RX_STATE] != 0u
-            || xram_image_size() != OPENJ7_XRAM_BOOT_SIZE
-            || XRAM_BYTE(OPENJ7_XRAM_BOOT_END) != 0xA1u
-            || XRAM_BYTE(OPENJ7_XRAM_OLT_RX_START) != 0xA2u
-            || XRAM_BYTE(OPENJ7_XRAM_OLT_TX_START - 1u) != 0xA3u
-            || XRAM_BYTE(OPENJ7_XRAM_OLT_TX_START) != 0xA4u
-            || XRAM_BYTE(OPENJ7_XRAM_OLT_END - 1u) != 0xA5u
-            || XRAM_BYTE(0xFE00u) != 0xA6u) {
-        return 5;
-    }
-    return 0;
+    return 7; /* Ошибочный кадр обязан дойти до WDT. */
 }

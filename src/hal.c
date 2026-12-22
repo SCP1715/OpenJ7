@@ -1396,6 +1396,7 @@ int16_t HAL_ADC_Read_Request(uint8_t request)
     /* В production каналы заданы константами и проверены в sensors_config.h. */
     if (request != 0x02u && request != 0x03u && request != 0x07u
             && !(high_byte_only != 0u && request <= 14u)
+            && !(high_byte_only != 0u && request == 0x59u)
             && !((request & 0xF0u) == 0x40u
             && (request & 0x0Fu) <= 14u)
             && request != 0x52u && request != 0x56u) {

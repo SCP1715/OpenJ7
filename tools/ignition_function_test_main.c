@@ -6,6 +6,8 @@
 __xdata __at (0xE000) volatile uint8_t ignition_test_inputs[IGNITION_TEST_INPUT_SIZE];
 __xdata __at (0xE100) volatile uint8_t ignition_test_outputs[13];
 
+extern __xdata uint8_t ignition_probe_d62;
+
 void main(void)
 {
     uint8_t i;
@@ -25,7 +27,7 @@ void main(void)
             ignition_test_inputs[offset + 10u]);
         Ignition_Calculate();
         ignition_test_outputs[i * 2u] = g_ignition_correction_f802;
-        ignition_test_outputs[i * 2u + 1u] = g_ignition_raw_map_value;
+        ignition_test_outputs[i * 2u + 1u] = ignition_probe_d62;
     }
 
     ignition_test_outputs[IGNITION_TEST_VECTOR_COUNT * 2u] = 0xA5u;

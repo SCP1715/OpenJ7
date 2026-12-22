@@ -8,8 +8,6 @@ uint16_t openj7_maf_fallback_fill(uint8_t surface,
         (uint16_t)surface * coolant_coefficient;
     uint16_t high_product;
     uint16_t low_product;
-    uint16_t remainder;
-    uint16_t result;
 
     if (idle_active == 0u) {
         return (uint16_t)(temperature_product >> 3);
@@ -18,9 +16,7 @@ uint16_t openj7_maf_fallback_fill(uint8_t surface,
     /* Разбиение сохраняет младшие биты и точный сдвиг на 10 без long. */
     high_product = (uint16_t)(temperature_product >> 8) * idle_coefficient;
     low_product = (uint16_t)(uint8_t)temperature_product * idle_coefficient;
-    remainder = (uint16_t)(((high_product & 0x03u) << 8)
-        + (low_product & 0x03FFu));
-    result = (uint16_t)((high_product >> 2) + (low_product >> 10)
-        + (remainder >> 10));
-    return result;
+    /* Старшее слово после >>8 не превышает 255³ / 256.
+     * Два последовательных сдвига сохраняют точное деление на 1024. */
+    return (uint16_t)((high_product + (low_product >> 8)) >> 2);
 }

@@ -28,6 +28,12 @@ RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
            ('liblong', '_divulong'), ('mcs51', 'crtstart'),
            ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
 PACKING_AREA_OVERRIDES = {
+    'fuel_sample_injector_pressure': 'J_ctp_reader_a071',
+    'idle_sample_regulator_stiffness': 'J_ctp_reader_idle_stiffness',
+    'Lambda_Calculate': 'J_ctp_reader_lambda_main',
+    'calculate_injector_pulse': 'J_fuel_010',
+    'Sensor_Read_Exhaust_Temp': 'J_ctp_reader_egt',
+    'Knock_Reset_Learning': 'J_ctp_reader_knock_learning',
     'Calibration_Multiply_U16_Q8': 'J_tiny_aux',
     'Gtc_Film_Calculation_Blocked': 'J_tiny_aux',
     'EEPROMStore_Commit_All': 'J_tiny_tail',
@@ -69,7 +75,6 @@ PACKING_AREA_OVERRIDES = {
     'Lambda_Reset_Learning': 'J_tiny_tail',
     'start_reset_timers': 'J_tiny_tail',
     'olt_hsp_reset_session': 'J_tiny_tail',
-    'Knock_Reset_Learning': 'J_tiny_tail',
     'Pump_Init': 'J_tiny_tail',
     'olt_flush_tx_before_jump': 'J_tiny_tail',
     'fuel_update_async_injection': 'J_tiny_tail',
@@ -85,7 +90,6 @@ PACKING_AREA_OVERRIDES = {
     'boost_knock_level': 'J_tiny_aux',
     'clamp_signed': 'J_tiny_aux',
     'Sensors_Take_DPKV_Update': 'J_tiny_aux',
-    'Sensor_Read_Exhaust_Temp': 'J_tiny_aux',
     'reset_decel_cut': 'J_micro_014',
     'dtc_slot_mask_enabled': 'J_tiny_aux',
     'Pump_Calculate': 'J_tiny_aux',
@@ -455,6 +459,38 @@ def repair_assignment(sizes: dict[str, int], windows: list[list[int]],
     return True
 
 
+def pack_small_windows(movable, windows, fixed):
+    # Fill narrow gaps first. Each set bit denotes a reachable byte count.
+    pending = dict(movable)
+    placement = fixed.copy()
+    gaps = []
+    for lo, hi in sorted(windows, key=lambda w: w[1] - w[0]):
+        capacity = hi - lo
+        reach = 1
+        limit = (1 << (capacity + 1)) - 1
+        steps = []
+        for name, size in sorted(pending.items(), key=lambda item: -item[1]):
+            if size > capacity:
+                continue
+            updated = (reach | (reach << size)) & limit
+            if updated != reach:
+                steps.append((reach, name, size))
+                reach = updated
+                if reach.bit_length() == capacity + 1:
+                    break
+        total = reach.bit_length() - 1
+        for mask, name, size in reversed(steps):
+            if not (mask >> total) & 1:
+                placement[name] = lo
+                lo += size
+                total -= size
+                del pending[name]
+        if lo < hi:
+            gaps.append([lo, hi])
+    if not pending:
+        return placement, sorted(gaps)
+
+
 def pack(sizes: dict[str, int], used: set[int],
          pinned: dict[str, int] | None = None,
          allow_cluster: bool = True,
@@ -480,6 +516,11 @@ def pack(sizes: dict[str, int], used: set[int],
     if needed > available:
         raise ValueError(f'CODE requires {needed} bytes, only {available} available '
                          f'(deficit {needed - available})')
+
+    if allow_cluster:
+        compact = pack_small_windows(movable, initial_windows, fixed)
+        if compact:
+            return compact
 
     if allow_cluster:
         # Сначала пробуем дешёвую прямую раскладку. Большой перебор

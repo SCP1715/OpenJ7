@@ -583,15 +583,140 @@ such as IDs 99/100 at `0xC900`/`0xC8D8`.
 
 The combined evidence points to a bounded or type-specific code-reference
 recognizer: the early direct reference at `0x2165` counts, while later native
-references do not always count. Do not infer the bounds of that use check from
-the axis resolver: in the active 26-KB CTPS DLL the `ResolveSpecial` axis
-signature windows are `0x1000..0x5000`, `0x0B00..0x1100`, and
-`0x0C00..0x2000`, while `ResolveAddress` has the separate DMRV marker scan.
-Expanding those resolver windows does not alter the “not used” check. Its full
-algorithm and 2D-specific recognition paths remain unproven. The full
-40-record reference-location audit is in
+references do not always count. The CTP folder contains two 26-KB DLLs with
+the same exports: `Ctps.dll` (SHA-256
+`45ABA069FA531D3082C9CDCE53038A4F510EBDF18E0DB627307AC51B4E6C03`) and the
+older `Ctps1.dll` (SHA-256
+`1480A1F7EB8DCE687FA709CEAC972348383AF0DE93547932F98F3F8A4801A308`). In
+both, `ResolveSpecial` is at RVA `0x4294` and calls the pattern-search helper
+at VA `0x40408C`. Its three lower bounds are `0x1000`, `0x0B00`, and `0x0C00`.
+The older `Ctps1.dll` upper bounds are respectively `0x5000`, `0x1100`, and
+`0x2000`; the installed `Ctps.dll` has these upper bounds widened to `0xFFF0`.
+The helper scans for the complete signature before the supplied upper bound.
+These are special-axis signature searches and do not reveal the full status
+check implementation. However, controlled CTPro checks reported by the user
+establish a practical correlation: a calibration is shown as unused when its
+reader falls outside the accepted code range. Reader placement within the
+known ranges is therefore treated as a compatibility constraint, while the
+exact status-check algorithm and 2D-specific recognition paths remain
+unresolved. `ResolveAddress` is a different resolver path.
+The full 40-record reference-location audit is in
 `build-v11-rc2-ctp-use40b-20261130/40-ctp-reader-locations.json`.
+
+For a direct low-address probe, the unchanged `Lambda_Calculate` function is
+placed at `0x1000..0x1645` in
+`OpenJ7-RC4-CTP-mixture-window-10k.bin`. Its actual pressure-map reference is
+at `0x112E` (`0x83BA`) and throttle-map reference at `0x1139` (`0x6953`). Both
+locations lie below `0x6000` and precede the tables; they also fit the
+previously hypothesized common window `0x1000..0x1C00`. The patched `Ctps.dll`
+searches the corresponding `ResolveSpecial` patterns up to `0xFFF0`, while
+the older `Ctps1.dll` has a `0x0B00..0x1100` search that ends before the
+pressure reference. The installed files alone do not prove which DLL was
+loaded by CTPro during the user's earlier check, nor that this resolver search
+controls the separate use-status label. The `.j7` records and map data
+addresses are unchanged. This is a test image; its status must be checked in
+CTPro.
 
 The latest release does not show a mixed-firmware warning; this probe concerns
 only individual calibration-use status. Exact global-use branches still need
 static confirmation in CTPro.
+
+### Проверка реальных читателей калибровок со скриншотов
+
+Надпись CTPro «не используется» нельзя переводить как «в OpenJ7 нет чтения».
+Для калибровок ниже проверены прямые обращения в исходном коде и условия, при
+которых они выполняются:
+
+В обоих профилях OJ7R указаны адреса инструкций `MOV DPTR` в BIN.
+Номера записей относятся к исходному дереву J7ESA.
+
+| ID | CODE карты | Инструкция | Читатель |
+|---|---|---|---|
+| 13 | 8C00 | 3880 | Start_Calculate, коррекция пуска (у ХХ одноимённая ID 48) |
+| 49 | 8A0C | 23EB | Idle_Calculate, фильтр РХХ |
+| 60 | 700B | 0D64 | idle_sample_regulator_stiffness |
+| 63 | 5F69 | 25EF | Idle_Calculate, порог отключения P/D по ASM A8A5 |
+| 99 | 6953 | 103A | Lambda_Calculate, дроссель |
+| 100 | 83BA | 1013 | Lambda_Calculate, давление |
+| 109 | A071 | 0D18 | fuel_sample_injector_pressure |
+| 116 | 6BC8 | 0B76 | Gtc_Update_GBC_State |
+| 176 | F900 | 1D0C | Knock_Reset_Learning |
+| 266 | 7BC7 | 3224 | Knock_Process |
+| 328 | 6104 | 3659 | Sensor_Get_Coolant_Temperature_Code |
+| 436 | 864F | 1BEC | Sensor_Update_Expected_Exhaust_Temp |
+| 444 | 98A7 | 1CD1 | Sensor_Read_Exhaust_Temp, 5F00.5 и успешное чтение АЦП 59h |
+| 489 | 5F30 | 3A02 | OLT_Init |
+| 499 | 7EF7 | 362F | Sensor_Get_Coolant_Temperature_Code при активной ошибке ДТОЖ |
+
+Для A071 сохраняются исходный байт и результат сдвига вправо на три бита.
+Связь с множителем A051 не установлена. Для этих результатов и ДТОГ используются
+переменные XSEG. Абсолютные адреса J7ESA FAB1/FAB2 и FF3F в OpenJ7 заняты
+окнами загрузки драйвера и записи OLT соответственно.
+
+Пользовательские проверки CTPro подтвердили практическую связь статуса
+«не используется» с диапазоном адреса читателя. В предыдущей пробе для шести записей
+фактические `MOV DPTR` проверены в обоих собранных профилях:
+
+| Запись J7 | Калибровка | Адрес данных | Адрес `MOV DPTR` | Окна Ctps1.dll |
+| ---: | --- | ---: | ---: | --- |
+| 32 | Состав смеси на ХХ | `0x87E4` | `0x0C49` | `0x0B00..0x1100`, `0x0C00..0x2000` |
+| 48 | Коррекция по температуре ОЖ | `0x75A2` | `0x1D4B` | `0x1000..0x5000`, `0x0C00..0x2000` |
+| 49 | Коэффициент фильтра | `0x8A0C` | `0x1D3B` | `0x1000..0x5000`, `0x0C00..0x2000` |
+| 95 | Коррекция базового состава смеси | `0x6A7A` | `0x0C82` | `0x0B00..0x1100`, `0x0C00..0x2000` |
+| 176 | Память обучения детонации | `0xF900` | `0x0EB4` | `0x0B00..0x1100`, `0x0C00..0x2000` |
+| 332 | Тарировка ДТВ | `0x6126` | `0x0E46`, `0x0E57` | `0x0B00..0x1100`, `0x0C00..0x2000` |
+
+Все указанные ссылки лежат ниже `0x2000` и попадают как минимум в два
+пересекающихся окна `Ctps1.dll`. У установленной `Ctps.dll` верхние границы
+этих окон расширены до `0xFFF0`. Таблица описывает размещение, а не заменяет
+повторную проверку статусов в CTPro на этих BIN.
+
+Сборщик RC5 запускает `tools/test_calibration_reader_ranges.py` на итоговом BIN.
+Проверяются все записи манифеста для профиля с учётом `fixed-layout.json`
+и `*.addresses.json`. Для 7470 и 10200 ожидаются 422 записи J7ESA и 3 OpenJ7.
+Учитывается хотя бы один достижимый MOV DPTR на физический адрес записи
+в разрешённой области. Повторы не увеличивают счётчик. Алиасы с одним
+адресом учитываются по ID. Непосредственный MOVX после загрузки DPTR
+относится к XDATA. Для виртуальной записи 452 используется адрес младшей
+плоскости ДМРВ. Полную сигнатуру ДМРВ дополнительно проверяет gen_j7_fixed.py.
+
+В `*.build.json` сохраняются ожидаемое количество, число записей с читателем
+и список адресов. Общие области OpenJ7 [0x0100, 0x5CAE) и [0x9394, 0xFFF0)
+выбраны по раскладке кода и проверены на рабочем OJ7C10k. Для шести ID из
+таблицы и 336, 434, 463, 464 действуют более узкие окна. На прежних BIN
+build-full6 проверка даёт 421/425 и выявляет именно четыре пропуска из CTP.
+В новых основных образах Sensors_Init читает 336 и 434 по 0x1586 и 0x15AB,
+Diagnostics_Update_Throttle_Monitor читает 463 и 464 по 0x1517 и 0x151D.
+
+Совпадение доступности в DLL и редакторе проверялось пользователем
+эмпирически. Полные границы поиска статуса в редакторе не установлены.
+Счётчик `ctps1_axis_window_count` отдельно показывает число записей с MOV DPTR
+в объединении трёх окон сигнатур осей оригинальной Ctps1.dll. В рабочей
+OJ7C10k это 241 из 425, поэтому для общего статуса проверяется покрытие
+в областях кода. Окончательное подтверждение требует открытия пары в CTP.
+
+```sh
+python tools/test_calibration_reader_ranges.py --expected-count 425 --bin build-ctpcount-10200/OpenJ7-RC5-10200.bin
+```
+
+В повторно собранных RC5 профилях 7470 и 10200 проверка нашла читателей по
+адресам `0x0D19` (32), `0x2223` (48), `0x23EB` (49), `0x0D52` (95),
+`0x0F0C` (176) и `0x0E23`/`0x0E34` (332). Все они находятся внутри
+соответствующих окон Ctps1.dll.
+
+### Повторная раскладка OJ7B
+
+В предыдущей таблице ошибочно учтены 48, 49 и 176. По двум сериям
+скриншотов проблемными были 11 разных записей. Пороги ДПДЗ повторялись.
+Возвращена исходная реализация ХХ. В обоих профилях OJ7B прямые обращения
+находятся по следующим смещениям в BIN.
+
+| ID | MOV DPTR |
+|---|---|
+| 32, 95, 218 | 0x0C49, 0x0C82, 0x0C97 |
+| 332 | 0x0E46, 0x0E57 |
+| 463, 464 | 0x1547, 0x154D |
+| 82, 407, 408 | 0x15BA, 0x1608, 0x160E |
+| 243, 215 | 0x1638, 0x16BF |
+
+Статус OJ7B в редакторе пока не подтверждён.

@@ -53,7 +53,7 @@ uint8_t Calibration_Mock_TemperatureIndex(uint8_t adc_code);
 #endif
 
 /* Возвращает 1 при допустимых координатах, 0 при ошибке границ. */
-uint8_t Calibration_Map16_Sample(Calibration_Map_Ptr cells, uint8_t x_q4,
+OPENJ7_BIT Calibration_Map16_Sample(Calibration_Map_Ptr cells, uint8_t x_q4,
     uint8_t y_q4, uint8_t OPENJ7_IDATA *result);
 #if defined(OPENJ7_LARGE_PCN_MAPS)
 uint8_t Calibration_Map32x16_Sample(Calibration_Map_Ptr cells,
@@ -64,7 +64,8 @@ uint8_t Calibration_Map32x32_Sample(Calibration_Map_Ptr cells,
 uint8_t Calibration_Linear_Sample(Calibration_Map_Ptr cells, uint8_t count,
     uint8_t index, uint8_t fraction, uint8_t OPENJ7_IDATA *result);
 #define Calibration_Read_U8(cells, index) ((cells)[index])
-#define Calibration_Read_U16(cells, index) ((cells)[index])
+uint16_t Calibration_Read_U16(Calibration_Map_U16_Ptr cells, uint8_t index);
+uint8_t Calibration_Read_Curve(Calibration_Map_Ptr cells, uint8_t index);
 #if defined(OPENJ7_FIXED_LAYOUT)
 /* В J7ESA два байта ДМРВ хранятся в отдельных физических плоскостях. */
 uint16_t Calibration_Fixed_MAF_Read(uint8_t index);
@@ -73,7 +74,7 @@ uint16_t Calibration_Fixed_MAF_Read(uint8_t index);
 #define Calibration_MAF_Read(index) \
     Calibration_Read_U16(Map_J7_452_tarirovka_dmrv, (index))
 #endif
-uint8_t Calibration_Throttle_Quantize(uint8_t raw,
+OPENJ7_BIT Calibration_Throttle_Quantize(uint8_t raw,
     uint8_t OPENJ7_IDATA *result);
 /* Масштаб порога 0x605C совпадает с соответствующим профилем J7ESA/сток. */
 #if defined(OPENJ7_MAP_7470_RPM)
