@@ -106,13 +106,13 @@ class CalibrationReaderRangeContractTests(unittest.TestCase):
             path = directory / "test.bin"
             path.write_bytes(image)
             counts = {}
-            reader_check.check_image(path, manifest_path, expected_count=425, counts=counts)
-            self.assertEqual(counts["calibration_reader_count"], 425)
-            self.assertEqual(counts["ctps1_axis_window_count"], 425)
+            reader_check.check_image(path, manifest_path, expected_count=426, counts=counts)
+            self.assertEqual(counts["calibration_reader_count"], 426)
+            self.assertEqual(counts["ctps1_axis_window_count"], 426)
             image[0x1000 + len(code) - 6] = 0x22
             path.write_bytes(image)
-            with self.assertRaisesRegex(ValueError, "424/425"):
-                reader_check.check_image(path, manifest_path, expected_count=425)
+            with self.assertRaisesRegex(ValueError, "425/426"):
+                reader_check.check_image(path, manifest_path, expected_count=426)
 
     def check_fixture(self, manifest, image):
         with tempfile.TemporaryDirectory() as tmp:

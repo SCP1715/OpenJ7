@@ -1804,10 +1804,11 @@ int main(void)
                 Sensors_Get_MAF_Airflow_Or(g_fuel_derived_fill),
                 g_fuel_cut_active);
             Ignition_Calculate();
-            /* Передача не имеет подтверждённого датчика в этой плате. */
+            /* При невалидном VSS датчик уже сбросил индекс передачи в ноль. */
             Boost_Set_Inputs(production_rpm_value,
                 production_rpm_coordinate, g_sensor_throttle_raw,
-                g_sensor_map_raw, production_air_temp_code, 0u);
+                g_sensor_map_raw, production_air_temp_code,
+                Sensors_Get_VSS_Speed_Index());
             Boost_Calculate();
 #if !defined(ROTARY_ENGINE)
             HAL_Schedule_Events();

@@ -3405,4 +3405,9 @@ OPENJ7_CALIBRATION_ROM const uint8_t Sync_Crank_TDC_Tooth[Sync_Crank_TDC_Tooth_C
 OPENJ7_CALIBRATION_ROM const uint8_t Sync_Cam_Marker_Tooth[Sync_Cam_Marker_Tooth_COUNT] = {
     0x01u,
 };
+
+/* Ignition correction by gear; архитектурная калибровка OpenJ7, не извлечена из J7ESA. */
+OPENJ7_CALIBRATION_ROM const int8_t Map_Ignition_Gear_Correction[Map_Ignition_Gear_Correction_COUNT] = {
+    0, 0, 0, 0, 0, 0,
+};
 #endif /* !OPENJ7_FIXED_LAYOUT */

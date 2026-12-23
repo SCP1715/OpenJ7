@@ -17,7 +17,8 @@ from gen_j7 import (CALIBRATION_DISPLAY_NAME_OVERRIDES,
                     XOR_KEY, append_openj7_map, append_openj7_scalar,
                     apply_calibration_address_aliases, get_records,
                     patch_configuration_flag_labels, remove_records,
-                    sensor_group_insertion_point, write_fixed_string)
+                    calibration_group_insertion_point,
+                    record_parent_folder, write_fixed_string)
 
 
 def linked_symbols(build: Path, placement: dict) -> dict[str, int]:
@@ -207,27 +208,57 @@ def main() -> None:
         raise ValueError('CTP не найдёт тарировку ДМРВ: в зоне поиска нет ASM-шаблона J7ESA')
 
     output, filtered, index_map = remove_records(bytes(output), report, excluded)
-    insert_offset, insert_index = sensor_group_insertion_point(filtered['records'], len(output))
-    additions = bytearray()
+    grouped_records = {}
     used_ids = {int(r['compare_id'], 16) for r in report['records'] if r.get('compare_id')}
-    custom_bindings = []
-    for calibration in manifest['openj7_calibrations']:
+    for item_index, calibration in enumerate(manifest['openj7_calibrations']):
         item = dict(calibration)
         values = item.get('values_by_cylinder_count', {}).get(str(layout['cylinder_count']), item['values'])
         if rotary and item['symbol'] == 'Map_Firing_Order':
             values = [1, 2, 3, 4]
-            item.update(display_name='Расположение каналов свечей',
-                        x_units='Канал катушки', value_units='Код свечи')
+            item.update(display_name='\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u043d\u0430\u043b\u043e\u0432 \u0441\u0432\u0435\u0447\u0435\u0439',
+                        x_units='\u041a\u0430\u043d\u0430\u043b \u043a\u0430\u0442\u0443\u0448\u043a\u0438', value_units='\u041a\u043e\u0434 \u0441\u0432\u0435\u0447\u0438')
         item.update(values=values, width=len(values), height=1, size_bytes=len(values))
         address = symbols[item['symbol']]
-        if bytes(memory[address + i] for i in range(len(values))) != bytes(values):
-            raise ValueError(f"Пользовательская карта не совпала: {item['symbol']}")
+        if bytes(value & 0xFF for value in values) != bytes(
+                memory[address + i] for i in range(len(values))):
+            raise ValueError('Байты пользовательской калибровки не совпали')
         append = append_openj7_scalar if item.get('kind') == 'scalar' else append_openj7_map
         appended, binding = append(output, template, report, item, address, used_ids)
-        additions.extend(appended[len(output):])
-        binding['record_index'] = insert_index + len(custom_bindings)
-        custom_bindings.append(binding)
-    output = output[:insert_offset] + additions + output[insert_offset:]
+        encoded_record = appended[len(output):]
+        folder_name = item.get('parent_folder',
+            '\u0414\u0430\u0442\u0447\u0438\u043a\u0438, \u043c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u044b')
+        insert_offset, insert_index = calibration_group_insertion_point(
+            filtered['records'], len(output), folder_name)
+        group = grouped_records.setdefault(insert_index,
+            {'offset': insert_offset, 'folder': folder_name, 'records': []})
+        if group['offset'] != insert_offset:
+            raise ValueError('Одна точка вставки .j7 имеет несколько смещений')
+        if group['folder'] != folder_name:
+            raise ValueError('Одна точка вставки .j7 относится к разным папкам')
+        group['records'].append((item_index, encoded_record, binding))
+
+    custom_bindings = [None] * len(manifest['openj7_calibrations'])
+    custom_insertion_groups = []
+    records_before = 0
+    for insert_index in sorted(grouped_records):
+        group = grouped_records[insert_index]
+        target_index = insert_index + records_before
+        for ordinal, (item_index, _encoded, binding) in enumerate(group['records']):
+            binding['record_index'] = target_index + ordinal
+            custom_bindings[item_index] = binding
+        custom_insertion_groups.append({
+            'source_record_index': insert_index,
+            'target_record_index': target_index,
+            'record_count': len(group['records']),
+            'parent_folder': group['folder'],
+        })
+        records_before += len(group['records'])
+    for group in sorted(grouped_records.values(),
+                        key=lambda value: value['offset'], reverse=True):
+        additions = b''.join(record for _item_index, record, _binding
+                             in group['records'])
+        offset = group['offset']
+        output = output[:offset] + additions + output[offset:]
     image = bytes(memory.get(address, 0xFF) for address in range(65536))
     if layout.get('identity_profile') == 'ctp-identity-v1':
         expected_identity = bytes(layout['expected_bytes'][str(address)]
@@ -241,6 +272,34 @@ def main() -> None:
     atomic_write(bin_path, image)
     atomic_write(j7_path, bytes(output))
     parsed, _ = get_records(j7_path)
+    for item, custom_binding in zip(manifest['openj7_calibrations'],
+                                    custom_bindings):
+        record_index = custom_binding['record_index']
+        record = parsed['records'][record_index]
+        parent_folder = item.get('parent_folder',
+            '\u0414\u0430\u0442\u0447\u0438\u043a\u0438, '
+            '\u043c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u044b')
+        expected_type = 3 if item.get('kind') == 'scalar' else 1
+        if (record.get('type') != expected_type
+                or record.get('name') != item['display_name']
+                or record.get('address_decoded')
+                != f"0x{symbols[item['symbol']]:08X}"
+                or record_parent_folder(parsed['records'], record_index)
+                != parent_folder):
+            raise ValueError('Неверная привязка пользовательской калибровки .j7')
+        if expected_type == 1:
+            expected_const_type = {'uint8_t': 0, 'int8_t': 1}[item['c_type']]
+            if (record.get('const_type') != expected_const_type
+                    or record.get('x_points') != len(item['values'])
+                    or record.get('x_start')
+                    != float(item.get('x_start', 1.0))
+                    or record.get('x_end')
+                    != float(item.get('x_end', len(item['values'])))
+                    or record.get('y_start')
+                    != float(item.get('lower_limit', 1.0))
+                    or record.get('y_end')
+                    != float(item.get('upper_limit', len(item['values'])))):
+                raise ValueError('Неверный дескриптор пользовательской карты .j7')
     if rotary:
         compare_id = report['records'][rotary_record_index]['compare_id']
         delay_record = next(r for r in parsed['records'] if r.get('compare_id') == compare_id)
@@ -276,6 +335,7 @@ def main() -> None:
                 unchanged += 1
     result = {'records': parsed['record_count'], 'parser_warnings': parsed['warnings'],
               'original_bindings': len(bindings), 'custom_bindings': custom_bindings,
+              'custom_insertion_groups': custom_insertion_groups,
               'original_addresses_unchanged': unchanged,
               'address_rebindings': address_rebindings,
               'calibration_aliases': calibration_aliases,

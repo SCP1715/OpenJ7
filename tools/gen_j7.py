@@ -96,21 +96,33 @@ def append_openj7_map(output: bytes, template: bytes,
                       address: int,
                       used_compare_ids: set[int] | None = None
                       ) -> tuple[bytes, dict[str, Any]]:
-    """Добавляет 1D-дескриптор для пользовательского массива в CTM/.j7."""
+    """Добавляет одномерный дескриптор калибровки OpenJ7."""
     values = item.get("values")
-    cylinder_count = len(values) if isinstance(values, list) else 0
-    if (item.get("symbol") != "Map_Firing_Order"
-            or cylinder_count not in (4, 8)
-            or int(item.get("size_bytes", 0)) != cylinder_count
-            or sorted(values) != list(range(1, cylinder_count + 1))):
-        raise ValueError("Неподдерживаемая дополнительная калибровка OpenJ7")
-    if address < 0 or address + cylinder_count > 0x10000:
-        raise ValueError("Адрес firing-order выходит за CODE C509")
+    value_count = len(values) if isinstance(values, list) else 0
+    c_type = item.get("c_type")
+    const_type = {"uint8_t": 0, "int8_t": 1}.get(c_type)
+    limits = {"uint8_t": (0, 0xFF), "int8_t": (-0x80, 0x7F)}
+    if (item.get("kind", "map") != "map" or const_type is None
+            or value_count <= 0 or int(item.get("size_bytes", 0)) != value_count
+            or int(item.get("height", 1)) != 1
+            or int(item.get("width", value_count)) != value_count):
+        raise ValueError("Некорректная дополнительная одномерная калибровка OpenJ7")
+    minimum, maximum = limits[c_type]
+    if any(not isinstance(value, int) or value < minimum or value > maximum
+           for value in values):
+        raise ValueError("Значения не помещаются в тип хранения калибровки")
+    if (item.get("symbol") == "Map_Firing_Order"
+            and (value_count not in (4, 8)
+                 or sorted(values) != list(range(1, value_count + 1)))):
+        raise ValueError("Некорректный порядок работы цилиндров")
+    if address < 0 or address + value_count > 0x10000:
+        raise ValueError("Адрес калибровки выходит за CODE C509")
 
     seed = next((record for record in report["records"]
-                 if record.get("type") == 1 and record.get("const_type") == 0), None)
+                 if record.get("type") == 1
+                 and record.get("const_type") == const_type), None)
     if seed is None:
-        raise ValueError("В .j7 нет 1D uint8-дескриптора для шаблона")
+        raise ValueError("В шаблоне .j7 нет подходящего 1D-дескриптора")
     record_start = int(seed["file_offset"], 16)
     payload_start = int(seed["payload_offset"], 16)
     record_end = payload_start + int(seed["record_length"])
@@ -139,15 +151,19 @@ def append_openj7_map(output: bytes, template: bytes,
                        item["value_units"])
     write_fixed_string(record_bytes, value_offset + 66, 255, "")
     axis_data_offset = value_offset + 322
-    struct.pack_into("<H", record_bytes, axis_data_offset, cylinder_count)
-    struct.pack_into("<d", record_bytes, axis_data_offset + 4, 1.0)
-    struct.pack_into("<d", record_bytes, axis_data_offset + 12,
-                     float(cylinder_count))
-    struct.pack_into("<d", record_bytes, axis_data_offset + 21, 1.0)
-    struct.pack_into("<d", record_bytes, axis_data_offset + 29,
-                     float(cylinder_count))
+    x_start = float(item.get("x_start", 1.0))
+    x_end = float(item.get("x_end", value_count))
+    value_start = float(item.get("lower_limit", 1.0))
+    value_end = float(item.get("upper_limit", value_count))
+    if x_end < x_start or value_end < value_start:
+        raise ValueError("Invalid calibration axis limits")
+    struct.pack_into("<H", record_bytes, axis_data_offset, value_count)
+    struct.pack_into("<d", record_bytes, axis_data_offset + 4, x_start)
+    struct.pack_into("<d", record_bytes, axis_data_offset + 12, x_end)
+    struct.pack_into("<d", record_bytes, axis_data_offset + 21, value_start)
+    struct.pack_into("<d", record_bytes, axis_data_offset + 29, value_end)
     struct.pack_into("<H", record_bytes, axis_data_offset + 2, 0)
-    record_bytes[local_payload + 376] = 0  # const_type 0: uint8 calibration
+    record_bytes[local_payload + 376] = const_type
     record_bytes[local_payload + 377] = 0
     write_identity_conversion(record_bytes, axis_data_offset + 42)
 
@@ -156,13 +172,12 @@ def append_openj7_map(output: bytes, template: bytes,
         "name": item["display_name"],
         "symbol": item["symbol"],
         "address": f"0x{address:04X}",
-        "size_bytes": cylinder_count,
+        "size_bytes": value_count,
         "values": item["values"],
         "record_index": len(report["records"]),
         "compare_id": f"0x{compare_id:08X}",
         "record_checksum": "copied opaque Cs tail; CTP validation remains required",
     }
-
 
 def append_openj7_scalar(output: bytes, template: bytes,
                          report: dict[str, Any], item: dict[str, Any],
@@ -390,14 +405,15 @@ def clear_large_pcn_flags(image: bytearray,
             "cleared_mask": f"0x{mask:02X}"}
 
 
-def sensor_group_insertion_point(records: list[dict[str, Any]],
-                                 template_size: int) -> tuple[int, int]:
+def calibration_group_insertion_point(
+        records: list[dict[str, Any]], template_size: int,
+        folder_name: str) -> tuple[int, int]:
     folders = [record for record in records
                if record.get("type") == 0
                and record.get("level") == 1
-               and record.get("name", "").strip() == "Датчики, механизмы"]
+               and record.get("name", "").strip() == folder_name]
     if len(folders) != 1:
-        raise ValueError("В шаблоне ожидается группа «Датчики, механизмы»")
+        raise ValueError("Expected exactly one matching .j7 folder")
     folder = folders[0]
     following_root = next((record for record in records
                            if int(record["index"]) > int(folder["index"])
@@ -407,6 +423,23 @@ def sensor_group_insertion_point(records: list[dict[str, Any]],
     return (int(following_root["file_offset"], 16),
             int(following_root["index"]))
 
+
+def sensor_group_insertion_point(records: list[dict[str, Any]],
+                                 template_size: int) -> tuple[int, int]:
+    return calibration_group_insertion_point(
+        records, template_size, "Датчики, механизмы")
+
+
+def record_parent_folder(records: list[dict[str, Any]],
+                         record_index: int) -> str | None:
+    """Возвращает корневую папку, внутри которой находится запись .j7."""
+    if not 0 <= record_index < len(records):
+        raise ValueError("Индекс записи .j7 находится вне списка")
+    parent = None
+    for record in records[:record_index]:
+        if record.get("type") == 0 and record.get("level") == 1:
+            parent = str(record.get("name", "")).strip()
+    return parent
 
 def rename_ecusystems_root_folder(
         output: bytes, report: dict[str, Any]
@@ -590,6 +623,32 @@ def shift_inserted_record_indices(value: Any, insert_index: int,
     if isinstance(value, list):
         return [shift_inserted_record_indices(
             child, insert_index, inserted_count) for child in value]
+    return value
+
+
+def shift_record_indices_for_insertions(value: Any,
+        insertions: list[tuple[int, int]]) -> Any:
+    """Сдвигает ссылки с учётом нескольких точек вставки записей."""
+    ordered = sorted(insertions)
+    if any(index < 0 or count <= 0 for index, count in ordered):
+        raise ValueError("Некорректная точка вставки пользовательской калибровки")
+
+    def shift(index: int) -> int:
+        return index + sum(count for insertion, count in ordered
+                           if index >= insertion)
+
+    if isinstance(value, dict):
+        result = {}
+        for key, child in value.items():
+            if key in ("record_index", "alias_of_record_index"):
+                result[key] = shift(int(child))
+            else:
+                result[key] = shift_record_indices_for_insertions(
+                    child, ordered)
+        return result
+    if isinstance(value, list):
+        return [shift_record_indices_for_insertions(child, ordered)
+                for child in value]
     return value
 
 
@@ -1108,7 +1167,8 @@ def main() -> int:
         item["alias_of_record_index"] = index_map[
             item["alias_of_record_index"]]
     binding["calibration_address_aliases"] = calibration_aliases
-    additional_bindings = []
+    additional_bindings: list[dict[str, Any] | None] = [
+        None for _ in openj7_calibrations]
     used_compare_ids = {
         int(record["compare_id"], 16)
         for record in report["records"] if record.get("compare_id")
@@ -1116,12 +1176,11 @@ def main() -> int:
     used_compare_ids.update(
         int(item["after"], 16)
         for item in binding.get("compare_id_rebindings", []))
-    insert_offset, insert_record_index = sensor_group_insertion_point(
-        filtered_report["records"], len(output))
-    if openj7_calibrations:
-        binding = shift_inserted_record_indices(
-            binding, insert_record_index, len(openj7_calibrations))
-    for item in openj7_calibrations:
+    grouped_insertions: dict[int, dict[str, Any]] = {}
+    for item_index, item in enumerate(openj7_calibrations):
+        folder_name = item.get("parent_folder", "Датчики, механизмы")
+        insert_offset, source_insert_index = calibration_group_insertion_point(
+            filtered_report["records"], len(output), folder_name)
         old_length = len(output)
         if item.get("kind") == "scalar":
             appended, custom_binding = append_openj7_scalar(
@@ -1132,13 +1191,47 @@ def main() -> int:
                 output, original, report, item, addresses[item["symbol"]],
                 used_compare_ids)
         encoded_record = appended[old_length:]
-        output = (output[:insert_offset] + encoded_record
-                  + output[insert_offset:])
-        insert_offset += len(encoded_record)
-        custom_binding["record_index"] = insert_record_index
-        insert_record_index += 1
-        additional_bindings.append(custom_binding)
+        group = grouped_insertions.setdefault(source_insert_index, {
+            "offset": insert_offset,
+            "folder": folder_name,
+            "records": [],
+        })
+        if group["offset"] != insert_offset or group["folder"] != folder_name:
+            raise ValueError("Неоднозначная точка вставки записей .j7")
+        group["records"].append((item_index, encoded_record, custom_binding))
+
+    insertion_shifts = [(index, len(group["records"]))
+                        for index, group in grouped_insertions.items()]
+    if insertion_shifts:
+        binding = shift_record_indices_for_insertions(binding, insertion_shifts)
+    records_before = 0
+    custom_insertion_groups = []
+    for source_insert_index in sorted(grouped_insertions):
+        group = grouped_insertions[source_insert_index]
+        target_insert_index = source_insert_index + records_before
+        for ordinal, (item_index, _encoded, custom_binding) in enumerate(
+                group["records"]):
+            custom_binding["record_index"] = target_insert_index + ordinal
+            additional_bindings[item_index] = custom_binding
+        custom_insertion_groups.append({
+            "source_record_index": source_insert_index,
+            "target_record_index": target_insert_index,
+            "record_count": len(group["records"]),
+            "parent_folder": group["folder"],
+        })
+        records_before += len(group["records"])
+
+    for group in sorted(grouped_insertions.values(),
+                        key=lambda item: item["offset"], reverse=True):
+        additions = b"".join(record for _index, record, _binding
+                             in group["records"])
+        insert_offset = group["offset"]
+        output = output[:insert_offset] + additions + output[insert_offset:]
+
+    if any(item is None for item in additional_bindings):
+        raise ValueError("Не удалось сформировать все пользовательские записи .j7")
     binding["openj7_calibration_bindings"] = additional_bindings
+    binding["custom_insertion_groups"] = custom_insertion_groups
     binding["record_count"] = (filtered_report["record_count"]
                                 + len(openj7_calibrations))
     export_bin, export_details = build_ctp_bin(
@@ -1178,9 +1271,16 @@ def main() -> int:
                                     binding["openj7_calibration_bindings"]):
         record = out_report["records"][custom_binding["record_index"]]
         address = addresses[item["symbol"]]
-        if export_bin[address:address + int(item["size_bytes"])] != bytes(
-                item["values"]):
-            raise ValueError("Значения firing-order в BIN не совпали с manifest")
+        expected_parent = item.get("parent_folder", "Датчики, механизмы")
+        if (record_parent_folder(out_report["records"],
+                                 custom_binding["record_index"])
+                != expected_parent):
+            raise ValueError(
+                f"Калибровка {item['symbol']} находится не в папке "
+                f"«{expected_parent}»")
+        expected_bytes = bytes(value & 0xFF for value in item["values"])
+        if export_bin[address:address + int(item["size_bytes"])] != expected_bytes:
+            raise ValueError("Пользовательская калибровка BIN не совпала с manifest")
         if item.get("kind") == "scalar":
             if (record.get("type") != 3
                     or record.get("name") != item["display_name"]
@@ -1192,20 +1292,26 @@ def main() -> int:
                     or record.get("upper_limit") != item["upper_limit"]):
                 raise ValueError(
                     f"Проверка скалярного дескриптора {item['symbol']} не пройдена")
-        elif (record.get("type") != 1
-                or record.get("name") != item["display_name"]
-                or record.get("address_decoded")
-                != f"0x{address:08X}"
-                or record.get("level") != item.get("level", 1)
-                or record.get("x_points") != len(item["values"])
-                or record.get("const_type") != 0
-                or record.get("x_units") != item["x_units"]
-                or record.get("y_units") != item["value_units"]
-                or record.get("x_start") != 1.0
-                or record.get("x_end") != float(len(item["values"]))
-                or record.get("y_start") != 1.0
-                or record.get("y_end") != float(len(item["values"]))):
-            raise ValueError("Проверка дескриптора firing-order не пройдена")
+        else:
+            expected_const_type = {"uint8_t": 0, "int8_t": 1}[item["c_type"]]
+            expected_x_start = float(item.get("x_start", 1.0))
+            expected_x_end = float(item.get("x_end", len(item["values"])))
+            expected_y_start = float(item.get("lower_limit", 1.0))
+            expected_y_end = float(item.get("upper_limit", len(item["values"])))
+            if (record.get("type") != 1
+                    or record.get("name") != item["display_name"]
+                    or record.get("address_decoded") != f"0x{address:08X}"
+                    or record.get("level") != item.get("level", 1)
+                    or record.get("x_points") != len(item["values"])
+                    or record.get("const_type") != expected_const_type
+                    or record.get("x_units") != item["x_units"]
+                    or record.get("y_units") != item["value_units"]
+                    or record.get("x_start") != expected_x_start
+                    or record.get("x_end") != expected_x_end
+                    or record.get("y_start") != expected_y_start
+                    or record.get("y_end") != expected_y_end):
+                raise ValueError(
+                    f"Проверка дескриптора {item['symbol']} не пройдена")
 
     details = {
         "schema": "openj7-compiler-bound-j7/v1",

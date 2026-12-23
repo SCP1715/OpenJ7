@@ -3,6 +3,7 @@ import json
 import struct
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -13,13 +14,18 @@ from gen_j7 import (  # noqa: E402
     append_openj7_map,
     append_openj7_scalar,
     apply_calibration_address_aliases,
+    calibration_group_insertion_point,
     clear_large_pcn_flags,
     export_excluded_record_indices,
     patch_configuration_flag_labels,
     remove_records,
+    record_parent_folder,
+    shift_record_indices_for_insertions,
     select_profile_items,
 )
+from gen_calibration import generate_header, generate_source  # noqa: E402
 from gen_a2l import (  # noqa: E402
+    generate_a2l,
     a2l_storage,
     raw_limits,
     select_a2l_items,
@@ -33,6 +39,52 @@ from calibration_export_common import (  # noqa: E402
 
 
 class GenJ7ProfileTest(unittest.TestCase):
+    def test_a2l_scalar_has_one_characteristic_and_one_measurement(self):
+        report = {
+            "records": [
+                {"index": 7, "type": 1},
+                {"index": 8, "type": 3},
+            ],
+        }
+        item_info = {
+            "conversion": (0.0, 0.0, 0.0, 0.0, 0.0),
+            "unit": "raw",
+            "lower": 0.0,
+            "upper": 255.0,
+            "axes": [{
+                "points": 2,
+                "start": 0.0,
+                "end": 100.0,
+                "unit": "rpm",
+                "descriptor": "",
+            }],
+        }
+        items = [
+            {"record_index": 7, "symbol": "curve", "name": "Curve",
+             "c_type": "uint8_t", "size_bytes": 2},
+            {"record_index": 8, "symbol": "scalar", "name": "Scalar",
+             "c_type": "uint8_t", "size_bytes": 1},
+        ]
+
+        with (
+            patch("gen_a2l.record_metadata", return_value=(report, b"")),
+            patch("gen_a2l.j7_parser.parse_file", return_value={"sha256": "0" * 64}),
+            patch("gen_a2l.decode_ctm_item", return_value=item_info),
+            patch("gen_a2l.A2L_CONFIGURATION_FLAGS", ()),
+        ):
+            text, counts = generate_a2l(
+                Path("fixture.j7"), {}, items,
+                {"curve": 0x100, "scalar": 0x200},
+                {"image_sha256": "0" * 64, "bin_sha256": "1" * 64,
+                 "export_bin_sha256": "2" * 64},
+            )
+
+        self.assertEqual(text.count("/begin CHARACTERISTIC"), 2)
+        self.assertEqual(text.count("/begin MEASUREMENT"), 1)
+        self.assertEqual(counts["maps"], 1)
+        self.assertEqual(counts["scalar_characteristics"], 1)
+        self.assertEqual(counts["scalar_measurements"], 1)
+
     def test_small_pcn_profile_clears_both_large_map_selectors(self):
         self.assertEqual(fixed_flag_value(0x5F02, 0x41, False, False),
                          0x41)
@@ -42,7 +94,7 @@ class GenJ7ProfileTest(unittest.TestCase):
                          0x59)
 
     @staticmethod
-    def _seed_template(record_type, payload_length):
+    def _seed_template(record_type, payload_length, const_type=0):
         data = bytearray(b"CTM\x03\x01\x00" + bytes(16))
         record_start = len(data)
         data.extend(bytes([0xA5]) * (69 + payload_length))
@@ -55,7 +107,7 @@ class GenJ7ProfileTest(unittest.TestCase):
             "records": [{
                 "index": 0,
                 "type": record_type,
-                "const_type": 0,
+                "const_type": const_type,
                 "file_offset": f"0x{record_start:08X}",
                 "payload_offset": f"0x{record_start + 69:08X}",
                 "record_length": payload_length,
@@ -66,8 +118,10 @@ class GenJ7ProfileTest(unittest.TestCase):
     def test_firing_order_custom_record_uses_identity_conversion(self):
         template, report = self._seed_template(1, 430)
         item = {
+            "kind": "map",
             "symbol": "Map_Firing_Order",
             "display_name": "Порядок работы цилиндров",
+            "c_type": "uint8_t",
             "values": [1, 3, 4, 2],
             "size_bytes": 4,
             "level": 1,
@@ -85,6 +139,98 @@ class GenJ7ProfileTest(unittest.TestCase):
                          bytes(8))
         self.assertEqual(struct.unpack_from("<H", output,
                                            payload_offset + 16 + 322 + 2)[0], 0)
+
+    def test_signed_gear_map_has_zero_to_five_axis_and_degree_limits(self):
+        template, report = self._seed_template(1, 430, const_type=1)
+        item = {
+            "kind": "map",
+            "symbol": "Map_Ignition_Gear_Correction",
+            "display_name": "Коррекция угла по передачам",
+            "c_type": "int8_t",
+            "values": [0, 0, 0, 0, 0, 0],
+            "size_bytes": 6,
+            "width": 6,
+            "height": 1,
+            "x_units": "Передача",
+            "x_start": 0,
+            "x_end": 5,
+            "value_units": "Коррекция УОЗ, град. ПКВ",
+            "lower_limit": -10,
+            "upper_limit": 10,
+            "level": 2,
+        }
+
+        output, binding = append_openj7_map(
+            b"", template, report, item, 0xF200)
+        axis_offset = 69 + 16 + 322
+
+        self.assertEqual(output[69 + 376], 1)
+        self.assertEqual(struct.unpack_from("<H", output, axis_offset)[0], 6)
+        self.assertEqual(struct.unpack_from("<d", output, axis_offset + 4)[0], 0.0)
+        self.assertEqual(struct.unpack_from("<d", output, axis_offset + 12)[0], 5.0)
+        self.assertEqual(struct.unpack_from("<d", output, axis_offset + 21)[0], -10.0)
+        self.assertEqual(struct.unpack_from("<d", output, axis_offset + 29)[0], 10.0)
+        self.assertEqual(binding["size_bytes"], 6)
+
+    def test_custom_map_targets_named_working_modes_folder(self):
+        records = [
+            {"type": 0, "level": 1, "name": "Рабочие режимы",
+             "index": 10, "file_offset": "0x0100"},
+            {"type": 1, "level": 2, "name": "Состав смеси",
+             "index": 11, "file_offset": "0x0200"},
+            {"type": 0, "level": 1, "name": "Launch-контроль",
+             "index": 12, "file_offset": "0x0500"},
+        ]
+
+        self.assertEqual(calibration_group_insertion_point(
+            records, 0x0600, "Рабочие режимы"), (0x0500, 12))
+
+    def test_multiple_custom_insertions_shift_indices_and_preserve_parent(self):
+        binding = {
+            "record_index": 198,
+            "aliases": [{"record_index": 451, "alias_of_record_index": 452}],
+        }
+        shifted = shift_record_indices_for_insertions(
+            binding, [(198, 1), (452, 3)])
+        self.assertEqual(shifted["record_index"], 199)
+        self.assertEqual(shifted["aliases"][0], {
+            "record_index": 452, "alias_of_record_index": 456,
+        })
+
+        records = [
+            {"type": 0, "level": 1, "name": "Рабочие режимы"},
+            {"type": 1, "level": 2, "name": "Карта"},
+            {"type": 0, "level": 1, "name": "Launch-контроль"},
+            {"type": 1, "level": 2, "name": "Параметр"},
+        ]
+        self.assertEqual(record_parent_folder(records, 1), "Рабочие режимы")
+        self.assertEqual(record_parent_folder(records, 3), "Launch-контроль")
+
+    def test_signed_custom_map_generates_signed_c_storage(self):
+        item = {
+            "kind": "map",
+            "name": "Ignition correction by gear",
+            "display_name": "Коррекция угла по передачам",
+            "symbol": "Map_Ignition_Gear_Correction",
+            "size_bytes": 3,
+            "width": 3,
+            "height": 1,
+            "c_type": "int8_t",
+            "values": [-10, 0, 10],
+        }
+        manifest = {
+            "reference_bin": {"sha256": "00" * 32},
+            "j7": {"sha256": "11" * 32},
+        }
+
+        header = generate_header([], [item])
+        source = generate_source([], manifest, [item])
+
+        self.assertIn("const int8_t Map_Ignition_Gear_Correction[",
+                      header)
+        self.assertIn("const int8_t Map_Ignition_Gear_Correction[",
+                      source)
+        self.assertIn("-10, 0, 10", source)
 
     def test_sync_tooth_custom_scalar_uses_identity_conversion(self):
         template, report = self._seed_template(3, 101)

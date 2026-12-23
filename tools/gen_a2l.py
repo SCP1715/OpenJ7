@@ -15,7 +15,7 @@ from typing import Any
 from calibration_export_common import (
     DEFAULT_IHX, DEFAULT_LINK_MAP, DEFAULT_MANIFEST, DEFAULT_REF,
     DEFAULT_SOURCE_BIN, DEFAULT_SYMBOLS, DMRV_CELL_COUNT,
-    DMRV_RECORD_INDEX, DMRV_SOURCE_HIGH_BYTE, FLAG_STORAGE_BASE,
+    DMRV_SOURCE_HIGH_BYTE, FLAG_STORAGE_BASE,
     DMRV_SOURCE_LOW_BYTE, atomic_write, collect_linked_image,
     parse_a2l_scopes, relocated_flag_addresses, sha256,
 )
@@ -270,7 +270,7 @@ def generate_a2l(template: Path, manifest: dict[str, Any],
         except ValueError as exc:
             raise ValueError(f"record_index={record_index}: {exc}") from exc
         address = addresses[item["symbol"]]
-        if record_index == DMRV_RECORD_INDEX:
+        if item["symbol"] == "Map_J7_452_tarirovka_dmrv":
             info["axes"][0].update({
                 "unit": "ADC",
                 "descriptor": "",
@@ -386,9 +386,7 @@ def generate_a2l(template: Path, manifest: dict[str, Any],
     output_lines.extend(["  /end MODULE", "/end PROJECT", ""])
     text = "\n".join(output_lines)
     parse_a2l_scopes(text)
-    expected_characteristics = sum(
-        2 if records[int(item["record_index"])].get("type") == 3 else 1
-        for item in export_items) + len(A2L_CONFIGURATION_FLAGS)
+    expected_characteristics = len(export_items) + len(A2L_CONFIGURATION_FLAGS)
     expected_measurements = sum(
         1 for item in export_items
         if records[int(item["record_index"])].get("type") == 3)

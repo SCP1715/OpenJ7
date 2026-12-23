@@ -10,6 +10,7 @@
 #include "idle.h"
 #include "knock.h"
 #include "openj7/ccu_event_value.h"
+#include "openj7/ignition_gear_correction.h"
 #include "sensors.h"
 #include "start.h"
 
@@ -1844,6 +1845,14 @@ void Ignition_Calculate(void)
         value = 0x80u;
     } else {
         value = (uint8_t)(int8_t)adjusted_value;
+    }
+
+    if (g_sensor_vss_valid != 0u) {
+        integral_index = Sensors_Get_VSS_Speed_Index();
+        integral_index = OPENJ7_IGNITION_GEAR_INDEX(
+            integral_index, Map_Ignition_Gear_Correction_COUNT);
+        OPENJ7_APPLY_IGNITION_GEAR_CORRECTION(value,
+            Map_Ignition_Gear_Correction[integral_index], value);
     }
 
     value = (uint8_t)ignition_apply_runtime_limits((int8_t)value);

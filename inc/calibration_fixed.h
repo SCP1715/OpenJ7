@@ -859,4 +859,6 @@ extern __code const uint8_t Map_Firing_Order[4];
 extern __code const uint8_t Sync_Crank_TDC_Tooth[1];
 #define Sync_Cam_Marker_Tooth_COUNT 1u
 extern __code const uint8_t Sync_Cam_Marker_Tooth[1];
+#define Map_Ignition_Gear_Correction_COUNT 6u
+extern __code const int8_t Map_Ignition_Gear_Correction[6];
 #endif

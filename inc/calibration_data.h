@@ -871,6 +871,8 @@ extern OPENJ7_CALIBRATION_ROM const uint8_t Map_Firing_Order[Map_Firing_Order_CO
 extern OPENJ7_CALIBRATION_ROM const uint8_t Sync_Crank_TDC_Tooth[Sync_Crank_TDC_Tooth_COUNT];
 #define Sync_Cam_Marker_Tooth_COUNT 1u
 extern OPENJ7_CALIBRATION_ROM const uint8_t Sync_Cam_Marker_Tooth[Sync_Cam_Marker_Tooth_COUNT];
+#define Map_Ignition_Gear_Correction_COUNT 6u
+extern OPENJ7_CALIBRATION_ROM const int8_t Map_Ignition_Gear_Correction[Map_Ignition_Gear_Correction_COUNT];
 
 #endif /* !OPENJ7_FIXED_LAYOUT */
 #endif /* OPENJ7_CALIBRATION_DATA_H */

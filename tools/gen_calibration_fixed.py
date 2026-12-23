@@ -11,7 +11,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from gen_calibration import load_arrays, read_manifest, write_atomic
+from gen_calibration import format_value, load_arrays, read_manifest, write_atomic
 from calibration_export_common import (
     DMRV_CELL_COUNT, EXCLUDED_CALIBRATION_RECORD_INDICES)
 from gen_j7 import get_records
@@ -350,10 +350,14 @@ def generate(args: argparse.Namespace) -> dict:
         values = item.get("values_by_cylinder_count", {}).get(str(args.cylinder_count), item["values"])
         if args.rotary_engine and item["symbol"] == "Map_Firing_Order":
             values = [1, 2, 3, 4]
+        c_type = item["c_type"]
+        value_text = [f"{value}u" if c_type == "uint8_t"
+                      else format_value(value, c_type) for value in values]
         header.extend([f"#define {item['symbol']}_COUNT {len(values)}u",
-                       f"extern __code const uint8_t {item['symbol']}[{len(values)}];"])
-        code.append(f"__code const uint8_t {item['symbol']}[{len(values)}] = {{"
-                    + ", ".join(f"{v}u" for v in values) + "};")
+                       f"extern __code const {c_type} {item['symbol']}[{len(values)}];"])
+        code.append(f"__code const {c_type} {item['symbol']}[{len(values)}] = {{"
+                    + ", ".join(value_text)
+                    + "};")
     header.extend(['#endif', ''])
     code.append('')
     write_atomic(ROOT / "inc/calibration_fixed.h", "\n".join(header))

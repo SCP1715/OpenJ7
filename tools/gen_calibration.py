@@ -42,16 +42,20 @@ def read_manifest(path: Path) -> dict[str, Any]:
     symbols = {item.get("symbol") for item in arrays}
     for item in custom_arrays:
         values = item.get("values")
-        if (item.get("c_type") != "uint8_t" or not isinstance(values, list)
+        c_type = item.get("c_type")
+        limits = {"uint8_t": (0, 0xFF), "int8_t": (-0x80, 0x7F)}
+        if (c_type not in limits or not isinstance(values, list)
                 or len(values) != int(item.get("size_bytes", 0))
                 or len(values) != int(item.get("width", 0))
                 * int(item.get("height", 0))):
             raise ValueError(f"Некорректная пользовательская калибровка: {item.get('name')}")
         if item.get("symbol") in symbols:
             raise ValueError(f"Повторяется символ калибровки: {item.get('symbol')}")
-        if any(not isinstance(value, int) or value < 0 or value > 0xFF
+        minimum, maximum = limits[c_type]
+        if any(not isinstance(value, int) or value < minimum or value > maximum
                for value in values):
-            raise ValueError(f"Значения {item.get('symbol')} должны быть uint8_t")
+            raise ValueError(
+                f"Значения {item.get('symbol')} не помещаются в {c_type}")
         symbols.add(item["symbol"])
     return manifest
 

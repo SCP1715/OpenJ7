@@ -175,6 +175,13 @@ if(BUILD_TESTING)
     add_test(NAME openj7_ignition_map_selection_test
         COMMAND openj7_ignition_map_selection_test)
 
+    add_executable(openj7_ignition_gear_correction_test
+        tests/ignition_gear_correction_test.c)
+    target_link_libraries(openj7_ignition_gear_correction_test
+        PRIVATE openj7_core)
+    add_test(NAME openj7_ignition_gear_correction_test
+        COMMAND openj7_ignition_gear_correction_test)
+
     add_executable(openj7_spark_trim_test tests/spark_trim_test.c)
     target_link_libraries(openj7_spark_trim_test PRIVATE openj7_core)
     add_test(NAME openj7_spark_trim_test COMMAND openj7_spark_trim_test)
