@@ -714,9 +714,14 @@ uint8_t Lambda_Get_Async_Injection_Factor(void)
 
 uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value)
 {
+    uint16_t result = Lambda_Apply_Fuel_Correction_U16(base_value);
+
+    return result > 0xFFu ? 0xFFu : (uint8_t)result;
+}
+
+uint16_t Lambda_Apply_Fuel_Correction_U16(uint16_t base_value)
+{
     int8_t correction;
-    uint8_t multiplier;
-    uint16_t result;
 
     if (Start_Is_Active() != 0u) {
         return base_value;
@@ -724,7 +729,5 @@ uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value)
 
     lambda_limit_alf1();
     correction = lambda_effective_correction();
-    multiplier = (uint16_t)(100 + correction);
-    result = (uint16_t)(((uint16_t)base_value * multiplier) / 100u);
-    return result > 0xFFu ? 0xFFu : (uint8_t)result;
+    return Calibration_MulDiv_U16(base_value, (uint16_t)(100 + correction), 100u);
 }

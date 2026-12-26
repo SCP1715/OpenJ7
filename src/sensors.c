@@ -80,8 +80,8 @@ sfr SENSOR_P1 = 0x90;
 #define SENSOR_PHASE_INITIAL_SECTOR 0x03u
 
 OPENJ7_XDATA volatile uint8_t g_phase_index;
-OPENJ7_XDATA volatile uint8_t g_phase_state;
-OPENJ7_XDATA volatile uint8_t g_teeth_counter;
+volatile uint8_t g_phase_state;
+volatile uint8_t g_teeth_counter;
 OPENJ7_BIT volatile g_cam_sync_valid;
 OPENJ7_XDATA uint8_t g_sensor_throttle_raw;
 OPENJ7_BIT g_sensor_throttle_valid;
@@ -405,6 +405,7 @@ static void sensor_process_crank_edge(uint16_t timer2_capture)
     }
 
     if (dpkv_gap_seen != 0u) {
+        Start_Notify_Crank_Event();
         position = (uint8_t)(g_teeth_counter - 1u);
 #if defined(TRIGGER_60_2) || defined(TRIGGER_60_PLUS_2)
         if (position >= 90u) {

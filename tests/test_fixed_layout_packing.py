@@ -3,10 +3,13 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from build_fixed_layout import pack
+from build_fixed_layout import RUNTIME, pack
 
 
 class FixedPlacementTest(unittest.TestCase):
+    def test_runtime_modulo_helper_is_included_in_rom_estimate(self):
+        self.assertIn(('libint', '_moduint'), RUNTIME)
+
     def test_small_segments_use_explicit_holes(self):
         used = set(range(65536)) - set(range(0x100, 0x10A)) - set(range(0x200, 0x205))
         original = set(used)

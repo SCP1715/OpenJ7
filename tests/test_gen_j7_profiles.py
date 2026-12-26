@@ -222,9 +222,18 @@ class GenJ7ProfileTest(unittest.TestCase):
             "reference_bin": {"sha256": "00" * 32},
             "j7": {"sha256": "11" * 32},
         }
+        rpm_quantizer = {
+            "symbol": "Map_Rpm_Quantizer_256",
+            "name": "RPM quantizer fixture",
+            "address": "0x613C",
+            "width": 256,
+            "height": 1,
+            "c_type": "uint8_t",
+            "values": list(range(256)),
+        }
 
         header = generate_header([], [item])
-        source = generate_source([], manifest, [item])
+        source = generate_source([rpm_quantizer], manifest, [item])
 
         self.assertIn("const int8_t Map_Ignition_Gear_Correction[",
                       header)
@@ -260,7 +269,8 @@ class GenJ7ProfileTest(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         scalar = next(item for item in manifest["parameters"]
                       if item.get("record_index") == 324)
-        fuel_source = (ROOT / "src/fuel.c").read_text(encoding="utf-8")
+        fuel_source = (ROOT / "src/fuel_injector_static_scale.inc").read_text(
+            encoding="utf-8")
 
         self.assertEqual(scalar["address"], "0x00005F24")
         self.assertEqual(scalar["size_bytes"], 2)

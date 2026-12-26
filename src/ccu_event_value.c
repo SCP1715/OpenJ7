@@ -27,6 +27,7 @@ uint16_t openj7_ccu_event_compare_value(uint16_t base_count,
         mov     a,r2
         mul     ab
         mov     r4,b
+        mov     b,@r0
         mov     a,r3
         mul     ab
         add     a,r4

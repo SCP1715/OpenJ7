@@ -77,11 +77,16 @@ uint16_t Calibration_Fixed_MAF_Read(uint8_t index);
 OPENJ7_BIT Calibration_Throttle_Quantize(uint8_t raw,
     uint8_t OPENJ7_IDATA *result);
 /* Масштаб порога 0x605C совпадает с соответствующим профилем J7ESA/сток. */
-#if defined(OPENJ7_MAP_7470_RPM)
+#if defined(OPENJ7_MAP_7650_RPM)
+#define OPENJ7_RPM_SCALE_MAX 7650UL
+#elif defined(OPENJ7_MAP_7470_RPM)
 #define OPENJ7_RPM_SCALE_MAX 7470UL
-#define OPENJ7_LIMIT_RPM_PER_COUNT 30u
 #else
 #define OPENJ7_RPM_SCALE_MAX 10200UL
+#endif
+#if defined(OPENJ7_MAP_7650_RPM) || defined(OPENJ7_MAP_7470_RPM)
+#define OPENJ7_LIMIT_RPM_PER_COUNT 30u
+#else
 #define OPENJ7_LIMIT_RPM_PER_COUNT 40u
 #endif
 uint8_t Calibration_Rpm_Runtime(uint16_t rpm);
@@ -93,6 +98,7 @@ uint8_t Calibration_Blend_Q8(uint8_t current, uint8_t target,
     uint8_t weight);
 int16_t Calibration_Signed_Q8_Step(int16_t difference,
     uint8_t coefficient);
+uint16_t Calibration_MulDiv_U16(uint16_t value, uint16_t factor, uint16_t divisor);
 uint16_t Calibration_Multiply_U16_Q8(uint16_t value, uint8_t factor);
 
 #if defined(OPENJ7_TEST_ALL) || defined(OPENJ7_SMOKE_TEST) \

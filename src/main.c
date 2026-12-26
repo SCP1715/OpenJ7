@@ -149,33 +149,63 @@ static OPENJ7_XDATA uint8_t phase_smoke_end;
 static OPENJ7_XDATA uint8_t phase_smoke_expected;
 static OPENJ7_XDATA uint8_t phase_smoke_shift;
 static OPENJ7_XDATA uint8_t phase_smoke_failure;
+static OPENJ7_XDATA uint16_t phase_smoke_rpm;
+static OPENJ7_XDATA uint16_t phase_smoke_ticks;
+static OPENJ7_CODE_CONST const uint8_t phase_smoke_vectors[] = {
+    0x03u, 0x52u, 0x01u, 0xA1u, 2u,
+    0x0Fu, 0xA0u, 0x00u, 0xFAu, 6u,
+    0x04u, 0xB0u, 0x05u, 0x36u, 9u,
+    0x17u, 0x70u, 0x06u, 0x83u, 60u,
+    0x17u, 0x70u, 0x1Au, 0x0Bu, 0u,
+    0u, 0u, 0xFFu, 0xFFu, 0u,
+    0xFFu, 0xFFu, 0u, 1u, 0u,
+    0xFFu, 0xFFu, 0u, 16u, 0u,
+    0xFFu, 0xFFu, 0xFFu, 0xFFu,
+#if defined(OPENJ7_MAP_7650_RPM) || defined(OPENJ7_MAP_7470_RPM)
+    8u,
+#else
+    50u,
+#endif
+};
+static uint8_t phase_smoke_check(void)
+{
+    g_injector_pulse_ticks = 0u;
+    Fuel_Update_Injection_Phase(phase_smoke_rpm);
+    phase_smoke_end = g_injection_phase_target;
+    g_injector_pulse_ticks = phase_smoke_ticks;
+    Fuel_Update_Injection_Phase(phase_smoke_rpm);
 #if defined(OPENJ7_INJECTION_CONVENTION_EOI)
-#define OPENJ7_PHASE_SMOKE_CASE(rpm_value, pulse_value, expected_shift) \
+    phase_smoke_expected = phase_smoke_end >= phase_smoke_shift
+        ? (uint8_t)(phase_smoke_end - phase_smoke_shift)
+        : (uint8_t)(phase_smoke_end + 120u - phase_smoke_shift);
+    if (g_injection_phase_target != phase_smoke_expected) {
+        phase_smoke_failure = 0x21u;
+        return 1u;
+    }
+#else
+    if (g_injection_phase_target != phase_smoke_end) {
+        phase_smoke_failure = 0x22u;
+        return 1u;
+    }
+#endif
+    return 0u;
+}
+#if defined(OPENJ7_INJECTION_CONVENTION_EOI)
+#define OPENJ7_PHASE_SMOKE_CASE(rpm_value, ticks_value, expected_shift) \
     do { \
-        g_injector_final_value = 0u; \
-        Fuel_Update_Injection_Phase(rpm_value); \
-        phase_smoke_end = g_injection_phase_target; \
-        g_injector_final_value = pulse_value; \
-        Fuel_Update_Injection_Phase(rpm_value); \
+        phase_smoke_rpm = rpm_value; \
+        phase_smoke_ticks = ticks_value; \
         phase_smoke_shift = expected_shift; \
-        phase_smoke_expected = phase_smoke_end >= phase_smoke_shift \
-            ? (uint8_t)(phase_smoke_end - phase_smoke_shift) \
-            : (uint8_t)(phase_smoke_end + 120u - phase_smoke_shift); \
-        if (g_injection_phase_target != phase_smoke_expected) { \
-            phase_smoke_failure = 0x21u; \
+        if (phase_smoke_check() != 0u) { \
             return 1; \
         } \
     } while (0)
 #else
-#define OPENJ7_PHASE_SMOKE_CASE(rpm_value, pulse_value, expected_shift) \
+#define OPENJ7_PHASE_SMOKE_CASE(rpm_value, ticks_value, expected_shift) \
     do { \
-        g_injector_final_value = 0u; \
-        Fuel_Update_Injection_Phase(rpm_value); \
-        phase_smoke_end = g_injection_phase_target; \
-        g_injector_final_value = pulse_value; \
-        Fuel_Update_Injection_Phase(rpm_value); \
-        if (g_injection_phase_target != phase_smoke_end) { \
-            phase_smoke_failure = 0x22u; \
+        phase_smoke_rpm = rpm_value; \
+        phase_smoke_ticks = ticks_value; \
+        if (phase_smoke_check() != 0u) { \
             return 1; \
         } \
     } while (0)
@@ -301,7 +331,7 @@ int main(void)
     g_knock_retard[1] = 0u;
     g_knock_retard[2] = 0u;
     g_knock_retard[3] = 0u;
-    Boost_Set_Inputs(7000u, 0xF0u, 178u, 0u, 0u, 0u);
+    Boost_Set_Inputs(0xF0u, 178u, 0u, 0u, 0u);
     Boost_Calculate();
     if (g_wgdc_duty == 0u || g_boost_target_raw == 0u) {
         while (1) {
@@ -310,7 +340,7 @@ int main(void)
     {
         uint8_t low_throttle_duty = g_wgdc_duty;
 
-        Boost_Set_Inputs(7000u, 0xF0u, 255u, 0u, 0u, 0u);
+        Boost_Set_Inputs(0xF0u, 255u, 0u, 0u, 0u);
         Boost_Calculate();
         if (g_wgdc_duty <= low_throttle_duty) {
             while (1) {
@@ -563,7 +593,9 @@ int main(void)
     smoke_fuel_inputs.normal_fill_filter_q8 = 0xE6u;
     smoke_fuel_inputs.idle_fill_filter_q8 = 0x40u;
     smoke_fuel_inputs.idle_filter_selected = 0u;
-    smoke_fuel_inputs.crank_interval = 0x0110u;
+    /* F82E=628 даёт MOD00 FF48=130 при интервале 2415; впрыск всё равно
+     * должен получать полный 16-битный F82E, а не нормализованный FF48. */
+    smoke_fuel_inputs.crank_interval = 0x096Fu;
     smoke_fuel_inputs.capture_mode = 0u;
     Fuel_Set_Source_Inputs(&smoke_fuel_inputs);
     smoke_injector_inputs.request_before_static_scale = 0x4000u;
@@ -576,8 +608,11 @@ int main(void)
     Fuel_Calculate();
     if (g_fuel_combined_fill != 0x02BBu
         || g_fuel_filtered_fill != 0x0274u
-        || g_injector_final_value == 0u
-        || g_injector_pulse_ticks == 0u
+        || g_fuel_derived_fill != 0x0104u
+        || g_fuel_test_base_request != 0x0274u
+        || g_injector_static_scaled_value != 226u
+        || g_injector_final_value != 313u
+        || g_injector_pulse_ticks != 417u
         || g_injector_deadline == 0u) {
         while (1) {
         }
@@ -626,7 +661,7 @@ int main(void)
     }
 
     Start_Init();
-    Start_Set_Inputs(50u, 10u, 12u);
+    Start_Set_Inputs(50u, 10u, 12u, 50u);
     Start_Update_Starter_State(50u, 0u);
     Start_Calculate();
     if (Start_Is_Active() == 0u || g_start_fuel_request == 0u
@@ -638,7 +673,7 @@ int main(void)
         uint16_t release_rpm = (uint16_t)
             Map_J7_447_oboroty_otklyucheniya_startera[10] * 10u;
 
-        Start_Set_Inputs(release_rpm, 10u, 12u);
+        Start_Set_Inputs(release_rpm, 10u, 12u, 50u);
         Start_Update_Starter_State(release_rpm, 0u);
         smoke_advance_starter_20ms(24u, release_rpm);
         if (g_start_starter_active == 0u) {
@@ -653,7 +688,7 @@ int main(void)
         }
     }
 
-    Start_Set_Inputs(50u, 10u, 12u);
+    Start_Set_Inputs(50u, 10u, 12u, 50u);
     Start_Update_Starter_State(50u, 0u);
     smoke_advance_starter_20ms(24u, 50u);
     if (g_start_starter_active != 0u) {
@@ -967,17 +1002,78 @@ int main(void)
             phase_smoke_failure = 0x13u;
             return 1;
         }
-        OPENJ7_PHASE_SMOKE_CASE(850u, 2500u, 2u);
-        OPENJ7_PHASE_SMOKE_CASE(4000u, 1500u, 6u);
-        OPENJ7_PHASE_SMOKE_CASE(1200u, 8000u, 9u);
-        OPENJ7_PHASE_SMOKE_CASE(6000u, 10000u, 60u);
-        OPENJ7_PHASE_SMOKE_CASE(6000u, 40000u, 0u);
-        /* Границы проверяют старшие разряды произведения и перенос через цикл. */
-        OPENJ7_PHASE_SMOKE_CASE(0u, 65535u, 0u);
-        OPENJ7_PHASE_SMOKE_CASE(65535u, 1u, 0u);
-        OPENJ7_PHASE_SMOKE_CASE(65535u, 16u, 1u);
-        OPENJ7_PHASE_SMOKE_CASE(65535u, 65535u, 94u);
+        for (phase_smoke_iteration = 0u;
+                phase_smoke_iteration < sizeof(phase_smoke_vectors);
+                phase_smoke_iteration =
+                    (uint8_t)(phase_smoke_iteration + 5u)) {
+            phase_smoke_rpm = (uint16_t)(
+                ((uint16_t)phase_smoke_vectors[phase_smoke_iteration] << 8)
+                | phase_smoke_vectors[phase_smoke_iteration + 1u]);
+            phase_smoke_ticks = (uint16_t)(
+                ((uint16_t)phase_smoke_vectors[phase_smoke_iteration + 2u] << 8)
+                | phase_smoke_vectors[phase_smoke_iteration + 3u]);
+            phase_smoke_shift =
+                phase_smoke_vectors[phase_smoke_iteration + 4u];
+            if (phase_smoke_check() != 0u) {
+                return 1;
+            }
+        }
+        /* Проверяем пусковые карты и общий injector-stage отдельно. */
+        Start_Init();
+        Start_Set_Inputs(200u, 0u, 0u, 0u);
+        g_start_throttle_raw = 0u;
+        Start_Update_Starter_State(200u, 0u);
+        if (Start_Is_Cranking() == 0u) {
+            phase_smoke_failure = 0x14u;
+            return 1;
+        }
+        Start_Notify_Crank_Event();
+        Start_Calculate();
+        if (g_start_fuel_request != 127u) {
+            phase_smoke_failure = 0x17u;
+            return 1;
+        }
+        g_fuel_test_request = g_start_fuel_request;
+        g_fuel_test_paired_mode = 0u;
+        g_fuel_test_rpm_q4 = 0u;
+        g_fuel_test_gbc_q4 = 0xEFu;
+        Fuel_Test_Calculate_Injector_Pulse();
+        if (g_injector_final_value != 160u
+                || g_injector_pulse_ticks != 213u) {
+            phase_smoke_failure = 0x18u;
+            return 1;
+        }
+        g_fuel_test_paired_mode = 1u;
+        Fuel_Test_Calculate_Injector_Pulse();
+        if (g_injector_final_value != 150u
+                || g_injector_pulse_ticks != 200u) {
+            phase_smoke_failure = 0x19u;
+            return 1;
+        }
+        OPENJ7_PHASE_SMOKE_CASE(200u, 200u, 0u);
+        OPENJ7_PHASE_SMOKE_CASE(200u, 834u, 1u);
+        Start_Init();
 
+        /* Штатный вектор 628 проверяет Compare в обоих режимах впрыска. */
+        injector_inputs.rpm_q4 = 0x50u;
+        injector_inputs.gbc_q4 = 0x80u;
+        g_fuel_test_request = 628u;
+        g_fuel_test_paired_mode = 0u;
+        g_fuel_test_rpm_q4 = 0x50u;
+        g_fuel_test_gbc_q4 = 0x80u;
+        Fuel_Test_Calculate_Injector_Pulse();
+        if (g_injector_final_value != 505u
+                || g_injector_pulse_ticks != 673u) {
+            phase_smoke_failure = 0x15u;
+            return 1;
+        }
+        g_fuel_test_paired_mode = 1u;
+        Fuel_Test_Calculate_Injector_Pulse();
+        if (g_injector_final_value != 312u
+                || g_injector_pulse_ticks != 416u) {
+            phase_smoke_failure = 0x16u;
+            return 1;
+        }
         Sensors_Init();
         Start_Init();
         Knock_Init();
@@ -1515,8 +1611,9 @@ int main(void)
         }
         Start_Set_Inputs(production_rpm_value,
             production_coolant_index,
-            (uint8_t)(production_rpm_coordinate >> 4));
-        g_start_throttle_raw = production_throttle_for_map;
+            production_rpm_index32, production_coolant_code);
+        g_start_throttle_raw = Map_Throttle_Quantizer_101[
+            production_throttle_for_map];
         production_20ms_tick = HAL_Take_20ms_Tick();
         if (production_20ms_tick != 0u) {
             uint8_t voltage_raw = Sensor_Read_Voltage();
@@ -1805,8 +1902,8 @@ int main(void)
                 g_fuel_cut_active);
             Ignition_Calculate();
             /* При невалидном VSS датчик уже сбросил индекс передачи в ноль. */
-            Boost_Set_Inputs(production_rpm_value,
-                production_rpm_coordinate, g_sensor_throttle_raw,
+            Boost_Set_Inputs(production_rpm_coordinate,
+                g_sensor_throttle_raw,
                 g_sensor_map_raw, production_air_temp_code,
                 Sensors_Get_VSS_Speed_Index());
             Boost_Calculate();

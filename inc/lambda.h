@@ -36,6 +36,7 @@ uint8_t Lambda_Get_Async_Injection_Factor(void);
 int8_t Lambda_Get_Correction(void);
 #endif
 uint8_t Lambda_Apply_Fuel_Correction(uint8_t base_value);
+uint16_t Lambda_Apply_Fuel_Correction_U16(uint16_t base_value);
 
 extern OPENJ7_XDATA uint8_t g_lambda_target_raw;
 extern OPENJ7_XDATA uint8_t g_lambda_measured_raw;

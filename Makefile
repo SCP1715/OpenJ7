@@ -1,6 +1,7 @@
 SDCC ?= C:/Program Files/SDCC/bin/sdcc.exe
 POWERSHELL ?= powershell
 PYTHON ?= python
+HOST_CC ?= gcc
 BUILD_DIR ?= build-stage3-calibration
 # ROM guard соответствует полному адресному пространству цели: 64 KiB.
 OPENJ7_ROM_BUDGET_BYTES ?= 65536
@@ -12,6 +13,7 @@ CCU_OUTPUTS ?= 1
 OPENJ7_8_CYLINDERS ?= 0
 ROTARY_ENGINE ?= 0
 OPENJ7_LARGE_PCN_MAPS ?= 0
+OPENJ7_MAP_7650_RPM ?= 0
 OPENJ7_MAP_7470_RPM ?= 0
 OPENJ7_SMOKE_TEST ?= 0
 OPENJ7_TEST_ALL ?= 0
@@ -20,6 +22,7 @@ OPENJ7_TEST_EEPROM ?= 0
 OPENJ7_TEST_BENCH ?= 0
 OPENJ7_TEST_CUTOFF ?= 0
 OPENJ7_TEST_PHASE ?= 0
+OPENJ7_TEST_PHASE_MINIMAL ?= 0
 OPENJ7_TEST_PUMP ?= 0
 OPENJ7_TEST_STACK_GUARD ?= 0
 OPENJ7_ALLOW_UNMASKED_DTC ?= 0
@@ -84,6 +87,12 @@ SOURCES := $(filter-out src/pump.c,$(SOURCES))
 endif
 endif
 OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.rel,$(SOURCES))
+
+ifeq ($(OPENJ7_TEST_PHASE_MINIMAL),1)
+SOURCES := src/calibration.c src/calibration_data.c
+OBJECTS := $(BUILD_DIR)/phase_pulse_smoke.rel \
+	$(BUILD_DIR)/calibration.rel $(BUILD_DIR)/calibration_data.rel
+endif
 
 # Stack-automatic locals are needed because the internal DATA area is full.
 ifeq ($(SDCC_MEMORY_MODEL),small)
@@ -166,10 +175,20 @@ else ifneq ($(OPENJ7_LARGE_PCN_MAPS),0)
 $(error OPENJ7_LARGE_PCN_MAPS must be 0 or 1)
 endif
 
+ifneq ($(filter-out 0 1,$(OPENJ7_MAP_7650_RPM)),)
+$(error OPENJ7_MAP_7650_RPM must be 0 or 1)
+endif
+ifneq ($(filter-out 0 1,$(OPENJ7_MAP_7470_RPM)),)
+$(error OPENJ7_MAP_7470_RPM must be 0 or 1)
+endif
+ifeq ($(OPENJ7_MAP_7650_RPM)$(OPENJ7_MAP_7470_RPM),11)
+$(error OPENJ7_MAP_7650_RPM and OPENJ7_MAP_7470_RPM are mutually exclusive)
+endif
+ifeq ($(OPENJ7_MAP_7650_RPM),1)
+SDCC_FLAGS += -DOPENJ7_MAP_7650_RPM
+endif
 ifeq ($(OPENJ7_MAP_7470_RPM),1)
 SDCC_FLAGS += -DOPENJ7_MAP_7470_RPM
-else ifneq ($(OPENJ7_MAP_7470_RPM),0)
-$(error OPENJ7_MAP_7470_RPM must be 0 or 1)
 endif
 
 ifeq ($(TRIGGER_PROFILE),60_2)
@@ -221,6 +240,9 @@ endif
 ifeq ($(OPENJ7_TEST_PHASE),1)
 SDCC_FLAGS += -DOPENJ7_TEST_PHASE
 endif
+ifeq ($(OPENJ7_TEST_PHASE_MINIMAL),1)
+SDCC_FLAGS += -DOPENJ7_INJECTION_PULSE_ONLY
+endif
 ifeq ($(OPENJ7_TEST_PUMP),1)
 SDCC_FLAGS += -DOPENJ7_TEST_PUMP
 endif
@@ -235,7 +257,8 @@ endif
 
 ifneq ($(filter-out 0 1,$(OPENJ7_TEST_ALL) $(OPENJ7_TEST_OLT) \
 	$(OPENJ7_TEST_EEPROM) $(OPENJ7_TEST_BENCH) \
-	$(OPENJ7_TEST_CUTOFF) $(OPENJ7_TEST_PHASE) $(OPENJ7_TEST_PUMP) \
+	$(OPENJ7_TEST_CUTOFF) $(OPENJ7_TEST_PHASE) \
+	$(OPENJ7_TEST_PHASE_MINIMAL) $(OPENJ7_TEST_PUMP) \
 	$(OPENJ7_TEST_STACK_GUARD) \
 	$(OPENJ7_INJECTION_CONVENTION_SOI) \
 	$(OPENJ7_INJECTION_CONVENTION_EOI) \
@@ -265,7 +288,8 @@ SDCC_FLAGS += $(EXTRA_SDCC_FLAGS)
 
 .DEFAULT_GOAL := all
 .PHONY: all size clean bench-smoke test-olt test-olt-ucsim test-eeprom test-bench \
-	test-cutoff test-phase test-pump test-stack-guard \
+	test-cutoff test-phase test-injector-pulse-full test-ignition-map-full \
+	test-pump test-stack-guard \
 	test-all print-sdcc-flags olt_driver
 
 all: $(TARGET) size
@@ -282,7 +306,15 @@ $(TARGET): $(OBJECTS) | $(BUILD_DIR)
 $(BUILD_DIR)/%.rel: src/%.c $(wildcard inc/*.h cfg/*.h) | $(BUILD_DIR)
 	"$(SDCC)" $(SDCC_FLAGS) -c -o $@ $<
 
-$(BUILD_DIR)/calibration_data.rel: calibration_data/rpm_quantizer_7470.inc
+$(BUILD_DIR)/fuel.rel: src/fuel_injection_phase.inc \
+	src/fuel_injector_pulse.inc src/fuel_injector_static_scale.inc
+
+$(BUILD_DIR)/phase_pulse_smoke.rel: tests/phase_pulse_smoke.c \
+		src/fuel_injection_phase.inc src/fuel_injector_pulse.inc \
+		src/fuel_injector_static_scale.inc $(wildcard inc/*.h cfg/*.h) | $(BUILD_DIR)
+	"$(SDCC)" $(SDCC_FLAGS) -c -o $@ $<
+
+$(BUILD_DIR)/calibration_data.rel: calibration_data/rpm_quantizer_7470.inc calibration_data/rpm_quantizer_7650.inc
 
 size: $(TARGET)
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File cfg/ihx_size.ps1 \
@@ -319,18 +351,40 @@ test-cutoff:
 		-Listing "build-test-cutoff/main.rst" -CheckName Cutoff_Smoke_Check
 
 test-phase:
+	$(PYTHON) tests/test_injection_phase_calibration.py
 	$(MAKE) -B BUILD_DIR=build-test-phase-soi OPENJ7_TEST_PHASE=1 \
 		OPENJ7_INJECTION_CONVENTION_SOI=1 OPENJ7_INJECTION_CONVENTION_EOI=0 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-phase-soi/openj7-stage3-calibration.ihx" \
 		-Listing "build-test-phase-soi/main.rst" -CheckName Phase_Smoke_SOI
-	$(MAKE) -B BUILD_DIR=build-test-phase-eoi OPENJ7_TEST_PHASE=1 \
+	$(MAKE) -B BUILD_DIR=build-test-phase-eoi \
+		OPENJ7_TEST_PHASE_MINIMAL=1 \
 		OPENJ7_INJECTION_CONVENTION_SOI=0 OPENJ7_INJECTION_CONVENTION_EOI=1 \
 		OPENJ7_ALLOW_UNMASKED_DTC=1 all
 	$(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File tools/run_olt_ucsim.ps1 \
 		-Image "build-test-phase-eoi/openj7-stage3-calibration.ihx" \
-		-Listing "build-test-phase-eoi/main.rst" -CheckName Phase_Smoke_EOI
+		-Listing "build-test-phase-eoi/phase_pulse_smoke.rst" \
+		-CheckName Phase_Smoke_EOI
+
+test-injector-pulse-full:
+	$(POWERSHELL) -NoProfile -Command "New-Item -ItemType Directory -Force -Path 'build-test-injector-pulse' | Out-Null"
+	$(HOST_CC) -std=c99 -O2 -ffunction-sections -fdata-sections \
+		-DTRIGGER_60_2 -DBOARD_J72_ES_R11_124 \
+		-DOPENJ7_INJECTION_CONVENTION_EOI -DOPENJ7_INJECTION_PULSE_ONLY \
+		-Iinc -Icfg -Iinclude tests/phase_pulse_smoke.c \
+		src/calibration.c src/calibration_data.c "-Wl,--gc-sections" \
+		-o build-test-injector-pulse/phase_pulse_host.exe
+	$(POWERSHELL) -NoProfile -Command "& './build-test-injector-pulse/phase_pulse_host.exe'"
+
+test-ignition-map-full:
+	$(POWERSHELL) -NoProfile -Command "New-Item -ItemType Directory -Force -Path 'build-test-ignition-map' | Out-Null"
+	$(HOST_CC) -std=c99 -O2 -ffunction-sections -fdata-sections \
+		-DTRIGGER_60_2 -Iinc -Icfg -Iinclude \
+		tests/ignition_map_full_domain_test.c src/calibration.c \
+		src/calibration_data.c "-Wl,--gc-sections" \
+		-o build-test-ignition-map/ignition_map_full_domain_test.exe
+	$(POWERSHELL) -NoProfile -Command "& './build-test-ignition-map/ignition_map_full_domain_test.exe'"
 
 test-pump:
 	$(MAKE) -B BUILD_DIR=build-test-pump OPENJ7_TEST_PUMP=1 \

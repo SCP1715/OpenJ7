@@ -24,7 +24,9 @@ MODULES = (
 
 def build_function_harness(sdcc: Path, build_dir: Path, main_source: str,
                            image_path: Path, test_bench: bool,
-                           reference_bin: Path) -> None:
+                           reference_bin: Path,
+                           modules: tuple[str, ...] | None = None,
+                           extra_sources: tuple[str, ...] = ()) -> None:
     """Собирает стенд с тем же ABI, что и production-модули SDCC."""
     make_args = [
         "make", "-s", "print-sdcc-flags",
@@ -45,11 +47,19 @@ def build_function_harness(sdcc: Path, build_dir: Path, main_source: str,
     calibration_source.write_text(
         calibration_source_for_bin(reference_bin), encoding="utf-8")
     objects = []
-    for module in MODULES:
+    selected_modules = MODULES if modules is None else modules
+    for module in selected_modules:
         obj = build_dir / f"{module}.rel"
         source = ROOT / "src" / f"{module}.c"
         if module == "calibration_data":
             source = calibration_source
+        subprocess.run([str(sdcc), *flags, "-c", "-o", str(obj), str(source)],
+                       cwd=ROOT, check=True)
+        objects.append(obj)
+
+    for source_name in extra_sources:
+        source = ROOT / source_name
+        obj = build_dir / f"{source.stem}.rel"
         subprocess.run([str(sdcc), *flags, "-c", "-o", str(obj), str(source)],
                        cwd=ROOT, check=True)
         objects.append(obj)

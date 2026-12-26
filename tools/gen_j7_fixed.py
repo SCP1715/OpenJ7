@@ -53,8 +53,9 @@ def linked_symbols(build: Path, placement: dict) -> dict[str, int]:
 def patch_rpm_profile(output: bytearray, records: list[dict], maximum: int) -> int:
     if maximum == 10200:
         return 0
-    if maximum != 7470:
+    if maximum not in (7470, 7650):
         raise ValueError(f"Неизвестный профиль RPM: {maximum}")
+    limit_per_count = 30.0
 
     def replace_double(record: dict, offset: int, expected: float, new: float) -> None:
         position = int(record["payload_offset"], 16) + offset
@@ -76,10 +77,10 @@ def patch_rpm_profile(output: bytearray, records: list[dict], maximum: int) -> i
         if index == 454:  # Максимум шкалы прямого графика квантователя.
             replace_double(record, 350, 10200.0, float(maximum))
         elif index == 201:  # Предел и коэффициент кривой Launch.
-            replace_double(record, 367, 10200.0, 7650.0)
-            replace_double(record, 404, 40.0, 30.0)
+            replace_double(record, 367, 10200.0, float(maximum))
+            replace_double(record, 404, 40.0, limit_per_count)
         elif index in (203, 208, 302, 303, 304):
-            replace_double(record, 75, 40.0, 30.0)
+            replace_double(record, 75, 40.0, limit_per_count)
     return axis_count
 
 
@@ -160,9 +161,17 @@ def main() -> None:
             start = int(item['source_ranges'][0]['address'], 16)
             logical = bytes(memory[start + i] for i in range(item['size_bytes']))
         expected_hash = item['sha256']
-        if rpm_maximum == 7470 and item['symbol'] == 'Map_Rpm_Quantizer_256':
-            profile_data = (ROOT / 'calibration_data/rpm_quantizer_7470.inc').read_text(encoding='ascii')
+        if rpm_maximum in (7470, 7650) and item['symbol'] == 'Map_Rpm_Quantizer_256':
+            profile = '7650' if rpm_maximum == 7650 else '7470'
+            profile_data = (ROOT / f'calibration_data/rpm_quantizer_{profile}.inc').read_text(encoding='ascii')
             expected_hash = sha256(bytes(int(value) for value in profile_data.strip().rstrip(',').split(',')))
+        if (item['symbol'] == 'Map_J7_195_faza_vpryska'
+                and layout.get('injection_phase_convention') == 'EOI'):
+            phase_start = int(layout['bindings'][item['symbol']]['address'])
+            phase_data = bytes(
+                int(layout['expected_bytes'][str(phase_start + index)])
+                for index in range(item['size_bytes']))
+            expected_hash = sha256(phase_data)
         if rotary and item['symbol'] == 'Map_Ignition_Dwell_Paired_16x16':
             profile_data = (ROOT / 'calibration_data/rpd_trailing_delay.inc').read_text(encoding='ascii')
             expected_hash = sha256(bytes(int(value) for value in profile_data.strip().rstrip(',').split(',')))
@@ -303,7 +312,7 @@ def main() -> None:
     if rotary:
         compare_id = report['records'][rotary_record_index]['compare_id']
         delay_record = next(r for r in parsed['records'] if r.get('compare_id') == compare_id)
-        rpm_axis = '!002-613C-30' if rpm_maximum == 7470 else '!002-613C-40'
+        rpm_axis = '!002-613C-30' if rpm_maximum in (7470, 7650) else '!002-613C-40'
         if (delay_record['x_points'], delay_record['z_points'],
                 delay_record['x_axis_table'], delay_record['z_axis_table']) != (
                 16, 16, rpm_axis, '!004-6064-6066'):

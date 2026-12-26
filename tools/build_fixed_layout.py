@@ -23,7 +23,7 @@ AREA_RE = re.compile(r"^A (\S+) size ([0-9A-F]+) flags ([0-9A-F]+) addr ([0-9A-F
 MAP_RE = re.compile(r"^(\S+)\s+([0-9A-F]{8})\s+([0-9A-F]{8})\s+=.*\(.*CODE", re.M)
 XDATA_MAP_RE = re.compile(r"^(\S+)\s+([0-9A-F]{8})\s+([0-9A-F]{8})\s+=.*\(.*XDATA", re.M)
 STARTUP = ['HOME', 'GSINIT0', 'GSINIT1', 'GSINIT2', 'GSINIT3', 'GSINIT4', 'GSINIT5', 'GSINIT', 'GSFINAL']
-RUNTIME = [('libint', '_divuint'), ('mcs51', 'crtclear'),
+RUNTIME = [('libint', '_divuint'), ('libint', '_moduint'), ('mcs51', 'crtclear'),
            ('mcs51', '__sdcc_atomic_maybe_rollback'), ('libint', '_mulint'),
            ('liblong', '_divulong'), ('mcs51', 'crtstart'),
            ('liblong', '_mullong'), ('libint', '_divsint'), ('libsdcc', '_startup')]
@@ -37,7 +37,7 @@ PACKING_AREA_OVERRIDES = {
     'Calibration_Multiply_U16_Q8': 'J_tiny_aux',
     'Gtc_Film_Calculation_Blocked': 'J_tiny_aux',
     'EEPROMStore_Commit_All': 'J_tiny_tail',
-    'Calibration_Fixed_MAF_Read': 'J_tiny_tail',
+    'Calibration_Fixed_MAF_Read': 'J_ctp_reader_maf',
     'EEPROM24_Write_Full_Page': 'J_tiny_tail',
     'EEPROMStore_Is_Busy': 'J_tiny_tail',
     'store_advance_page': 'J_tiny_tail',
@@ -752,8 +752,14 @@ def main() -> None:
         generator.extend(['--cylinder-count', '8'])
     if '-DOPENJ7_LARGE_PCN_MAPS' in flags:
         generator.append('--large-pcn-maps')
-    if '-DOPENJ7_MAP_7470_RPM' in flags:
+    if '-DOPENJ7_MAP_7650_RPM' in flags:
+        generator.append('--map-7650-rpm')
+    elif '-DOPENJ7_MAP_7470_RPM' in flags:
         generator.append('--map-7470-rpm')
+    if '-DOPENJ7_INJECTION_CONVENTION_SOI' in flags:
+        generator.extend(['--injection-convention', 'soi'])
+    else:
+        generator.extend(['--injection-convention', 'eoi'])
     if '-DROTARY_ENGINE' in flags:
         generator.append('--rotary-engine')
     if '-DTRIGGER_60_2' in flags:
@@ -814,9 +820,13 @@ def main() -> None:
                 vector_end = max(vector_end, address + size)
             if flags_value & 0x20 and not flags_value & 0x08:
                 totals[name] = totals.get(name, 0) + size
-    # Используются те же девять объектов runtime, что и в production .map.
+    # SDCC подключает остаток от деления только при наличии ссылки в .rel.
+    needs_moduint = any(re.search(r'^S __moduint Ref', obj.read_text(encoding='ascii'), re.M)
+                        for obj in objects)
     libdir = args.sdcc.parent.parent / 'lib/small-stack-auto'
     for lib, member in RUNTIME:
+        if member == '_moduint' and not needs_moduint:
+            continue
         content = run([str(args.sdcc.with_name('sdar.exe')), '-p', str(libdir / (lib + '.lib')), member + '.rel'])
         for name, size, flags_value, address in areas(content):
             if flags_value & 0x20 and not flags_value & 0x08:

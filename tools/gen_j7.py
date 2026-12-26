@@ -339,6 +339,7 @@ def patch_configuration_flag_labels(output: bytearray,
         patched.append({"slot": slot, "bit": bit, "label": label})
     implemented_flag_labels = {
         0x5F01: {
+            0: "Включать основной вентилятор при включении кондиционера",
             4: "Непрерывное самообучение по ДК",
             5: "Таблица самообучения по давлению",
         },

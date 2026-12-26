@@ -13,13 +13,14 @@ typedef enum {
 
 void Start_Init(void);
 void Start_Set_Inputs(uint16_t rpm,
-    uint8_t coolant_index, uint8_t rpm_index);
+    uint8_t coolant_index, uint8_t rpm_index, uint8_t coolant_code);
 extern OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
 extern OPENJ7_XDATA uint8_t g_start_run_elapsed_seconds;
 extern OPENJ7_XDATA volatile uint16_t g_start_starter_on_ticks;
 extern OPENJ7_XDATA volatile uint8_t g_start_rpm_dwell_ticks;
 extern OPENJ7_XDATA volatile uint8_t g_state_2a3;
 void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms);
+void Start_Notify_Crank_Event(void);
 #if defined(__SDCC) && defined(OPENJ7_FIXED_LAYOUT)
 /* Счётчик уже обновляется в автомате стартера; чтение не требует обёртки. */
 #define Start_Crank_DPKV_Qualified() (g_start_starter_on_ticks >= 50u)

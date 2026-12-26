@@ -80,7 +80,11 @@ def run_c(args: argparse.Namespace) -> list[dict]:
     image = args.build_dir / "ignition-function-test.bin"
     build_function_harness(args.sdcc, args.build_dir,
                            "tools/ignition_function_test_main.c", ihx,
-                           test_bench=False, reference_bin=args.bin)
+                           test_bench=False, reference_bin=args.bin,
+                           modules=("calibration", "calibration_data",
+                                    "ccu_event_value", "ignition"),
+                           extra_sources=(
+                               "tools/ignition_function_test_stubs.c",))
     occupied, binary_hash = convert(ihx, image)
     inputs = [value for vector in VECTORS for value in vector["values"]]
     scenario = {

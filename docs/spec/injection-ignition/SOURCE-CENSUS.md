@@ -19,7 +19,7 @@
 
 | Адрес источника | Следующая публикация | Отличие маршрута |
 |---|---|---|
-| `source/j7es.asm:3968..4044` | raw pair `FF51..FF52`, correction lookups, final `F841..F842`, then selector route | Основной fuel-duration candidate; `A071` публикуется отдельно, фактический `A051` lookup использует оставшийся RPM fraction в `R2`; далее addend/mode addition, lower bound и injector-disable gate |
+| `source/j7es.asm:3968..4044` | raw pair `FF51..FF52`, correction lookups, final `F841..F842`, then selector route | Основной fuel-duration candidate; полный raw-результат `A071` записывается в `R2` и задаёт координату 32-точечного `A051`; далее addend/mode addition, lower bound и injector-disable gate |
 | `source/j7es.asm:4350..4390` | pair `F993..F994`, затем отдельный compare continuation | Guarded selective pair path; own branch, zero clear, state gate и channel visitation order |
 | `source/j7es.asm:8482..8535` | common target into `CM0..CM3` | Startup/common rearm branch; one target copied to all four normal-bank compare pairs |
 
@@ -34,10 +34,11 @@
   ordered transient additions/subtraction, borrow-to-zero, and the
   `IDATA[0x2A].0` mode/half-scale decision.
 - `source/j7es.asm:3967..4018`: static 16×16 multiplier, lookup at `A071`
-  using `RPM_RT` and `GBC_RT`, three-bit coordinate reduction saved to
-  `FAB1/FAB2`, then `A051` lookup using the `R2` remainder left by the first
-  lookup (not the saved/reduced `A071` result), pair publication at
-  `F987..F988`, and ordered addends.
+  using `RPM_RT` and `GBC_RT`, raw result saved to `FAB1`, reduced diagnostic
+  coordinate saved to `FAB2`, then raw result copied into bank-1 `R2` for the
+  `A051` lookup. `A051` uses `index = A071 >> 3` and the low three bits as a
+  Q8 interpolation fraction. Pair publication is at `F987..F988`, followed by
+  ordered addends.
 - `source/j7es.asm:4020..4044`: lower-bound selection, final disable override
   from `CODE[0x5F03].2`, and publication at `F841..F842`.
 - `source/j7es_macros.asm:38..53`: MDU operand order and result extraction

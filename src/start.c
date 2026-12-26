@@ -19,8 +19,11 @@ OPENJ7_XDATA volatile uint8_t g_state_2a3;
 static OPENJ7_XDATA volatile uint16_t start_rpm;
 static volatile uint8_t start_coolant_index;
 static OPENJ7_XDATA volatile uint8_t start_rpm_index;
+static OPENJ7_XDATA volatile uint8_t start_coolant_curve_index;
+static OPENJ7_XDATA volatile uint8_t start_coolant_curve_fraction;
 OPENJ7_XDATA volatile uint8_t g_start_throttle_raw;
 static OPENJ7_XDATA volatile uint8_t start_counter;
+static OPENJ7_XDATA volatile uint8_t start_crank_event_counter;
 static OPENJ7_XDATA uint8_t start_repeat_fuel_pending;
 static OPENJ7_XDATA volatile uint8_t start_idle_ramp_counter;
 static OPENJ7_XDATA volatile uint16_t start_crank_elapsed_ticks;
@@ -38,9 +41,9 @@ static OPENJ7_BIT volatile start_starter_cooldown_active;
 OPENJ7_BIT volatile g_start_drt_warmup_expired;
 static OPENJ7_BIT volatile start_f890_initialized;
 OpenJ7_Start_State start_state;
+static OPENJ7_BIT volatile start_cranking_active;
 static OPENJ7_XDATA volatile uint8_t start_poststart_remaining;
 static OPENJ7_XDATA volatile uint8_t start_poststart_last_phase;
-static OPENJ7_BIT volatile start_poststart_phase_valid;
 
 static uint8_t clamp_index(uint8_t index, uint8_t count)
 {
@@ -52,6 +55,11 @@ static uint8_t apply_q7(uint8_t value, uint8_t factor)
     uint16_t product = (uint16_t)value * factor;
     product = (uint16_t)((product + 0x40u) >> 7);
     return product > 0xFFu ? 0xFFu : (uint8_t)product;
+}
+
+static uint8_t apply_start_q8(uint8_t value, uint8_t factor)
+{
+    return (uint8_t)(((uint16_t)value * factor) >> 8);
 }
 
 static void start_reset_timers(void)
@@ -91,12 +99,14 @@ static void start_enter_cranking(void)
     Fuel_Publish_Combined_Fill(initial_fill);
     g_fuel_filtered_fill = initial_fill;
     start_state = OPENJ7_START_CRANKING;
+    start_cranking_active = 1u;
     start_crank_elapsed_ticks = 0u;
     start_sync_elapsed_ticks = 0u;
     g_start_starter_on_ticks = 0u;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
     start_counter = 0u;
+    start_crank_event_counter = 0u;
     g_start_starter_active = 1u;
     g_state_2a3 = 1u;
 }
@@ -105,12 +115,12 @@ static void start_enter_run(void)
 {
     start_repeat_fuel_pending = 0u;
     start_state = OPENJ7_START_RUN;
+    start_cranking_active = 0u;
     g_start_run_elapsed_seconds = 0u;
     start_run_elapsed_subticks = 0u;
     start_idle_ramp_counter = 0u;
     start_poststart_remaining = 4u;
     start_poststart_last_phase = (uint8_t)(g_phase_index & 0x03u);
-    start_poststart_phase_valid = 1u;
 }
 
 #if !defined(__SDCC) || !defined(OPENJ7_FIXED_LAYOUT)
@@ -135,23 +145,32 @@ void Start_Init(void)
     start_rpm_index = 0u;
     g_start_throttle_raw = 0u;
     start_counter = 0u;
+    start_crank_event_counter = 0u;
     start_repeat_fuel_pending = 0u;
     start_poststart_remaining = 0u;
     start_poststart_last_phase = 0u;
-    start_poststart_phase_valid = 0u;
 #endif
     start_state = OPENJ7_START_OFF;
+    start_cranking_active = 0u;
     start_reset_timers();
 }
 
 void Start_Set_Inputs(uint16_t rpm,
-    uint8_t coolant_index, uint8_t rpm_index)
+    uint8_t coolant_index, uint8_t rpm_index, uint8_t coolant_code)
 {
+    uint8_t curve_index = (uint8_t)(coolant_code / 5u);
+
     start_rpm = rpm;
     start_coolant_index = clamp_index(coolant_index,
         Map_J7_023_oboroty_polnogo_vykhoda_iz_rezhima_puska_COUNT);
     start_rpm_index = clamp_index(rpm_index,
-        Map_J7_019_uoz_na_puske_COUNT);
+        Map_J7_011_korrektsiya_po_rpm_COUNT);
+    if (curve_index > 0x24u) {
+        curve_index = 0x24u;
+    }
+    start_coolant_curve_index = curve_index;
+    start_coolant_curve_fraction =
+        (uint8_t)((coolant_code % 5u) * 0x33u);
     if (start_f890_initialized == 0u) {
         /* code_43FE loads CODE[0x8FBF] to F890 once after reset. */
         start_f890_remaining =
@@ -160,6 +179,23 @@ void Start_Set_Inputs(uint16_t rpm,
         g_start_drt_warmup_expired = start_f890_remaining == 0u ? 1u : 0u;
         start_f890_initialized = 1u;
     }
+}
+
+void Start_Notify_Crank_Event(void)
+{
+    uint8_t period;
+
+    if (start_cranking_active == 0u) {
+        return;
+    }
+    if (start_crank_event_counter != 0xFFu) {
+        ++start_crank_event_counter;
+    }
+    period = Calibration_Scalar_J7_015_puskovoy_period[0];
+    if (period == 0u || start_counter >= period) {
+        start_counter = 0u;
+    }
+    ++start_counter;
 }
 
 void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
@@ -322,15 +358,21 @@ void Start_Update_Starter_State(uint16_t rpm, uint8_t tick_20ms)
     }
 }
 
+static uint8_t start_sample_fuel(Calibration_Map_Ptr curve)
+{
+    uint8_t value;
+    return Calibration_Linear_Sample(curve,
+        Map_J7_010_bolshaya_tsiklovaya_podacha_COUNT,
+        start_coolant_curve_index, start_coolant_curve_fraction, &value)
+        ? value : 0u;
+}
+
 void Start_Calculate(void)
 {
-    uint8_t period;
-    uint8_t large_fuel_count;
     uint8_t use_large_fuel;
     uint8_t base_fuel;
     uint8_t async_fuel;
     uint8_t correction;
-    uint8_t rpm_correction;
     uint8_t throttle_index;
     uint8_t time_index;
     uint16_t combined;
@@ -353,46 +395,38 @@ void Start_Calculate(void)
         return;
     }
 
-    period = Calibration_Scalar_J7_015_puskovoy_period[0];
-    large_fuel_count =
-        Calibration_Scalar_J7_016_chislo_taktov_s_bolshey_podachey[0];
-    if (period == 0u || start_counter >= period) {
-        start_counter = 0u;
-    }
-    use_large_fuel = start_counter < large_fuel_count ? 1u : 0u;
-    ++start_counter;
-
+    use_large_fuel = start_counter != 0u
+        && (uint8_t)(start_counter - 1u)
+            < Calibration_Scalar_J7_016_chislo_taktov_s_bolshey_podachey[0]
+        ? 1u : 0u;
     base_fuel = use_large_fuel != 0u
-        ? Map_J7_010_bolshaya_tsiklovaya_podacha[start_coolant_index]
-        : Map_J7_009_malaya_tsiklovaya_podacha[start_coolant_index];
-    correction = Calibration_Read_Curve(
-        Map_J7_013_korrektsiya_po_temperature_ozh,
-        start_coolant_index);
-    base_fuel = apply_q7(base_fuel, correction);
-
-    rpm_correction = Map_J7_011_korrektsiya_po_rpm[
-        clamp_index(start_rpm_index, Map_J7_011_korrektsiya_po_rpm_COUNT)];
-    if (rpm_correction > 0x80u) {
-        rpm_correction = 0x80u;
+        ? start_sample_fuel(Map_J7_010_bolshaya_tsiklovaya_podacha)
+        : start_sample_fuel(Map_J7_009_malaya_tsiklovaya_podacha);
+    if (use_large_fuel == 0u) {
+        correction = Map_J7_011_korrektsiya_po_rpm[
+            clamp_index(start_rpm_index,
+                Map_J7_011_korrektsiya_po_rpm_COUNT)];
+        base_fuel = apply_start_q8(base_fuel, correction);
     }
-    base_fuel = apply_q7(base_fuel, rpm_correction);
 
-    throttle_index = (uint8_t)(g_start_throttle_raw / 17u);
+    throttle_index = (uint8_t)(((g_start_throttle_raw + 8u) & 0xF0u) >> 4);
     correction = Map_J7_012_korrektsiya_po_drosselyu[throttle_index];
-    if (correction > 0x80u) {
-        correction = 0x80u;
-    }
-    base_fuel = apply_q7(base_fuel, correction);
+    base_fuel = apply_start_q8(base_fuel, correction);
 
-    time_index = (uint8_t)(start_crank_elapsed_ticks
-        / START_TICKS_PER_SECOND);
+    if (use_large_fuel == 0u) {
+        /* J7ESA code_1E05 multiplies the small-feed route by ID 13.
+         * The separate large-feed route at code_1F56 does not read this map. */
+        correction = Calibration_Read_Curve(
+            Map_J7_013_korrektsiya_po_temperature_ozh,
+            start_coolant_index);
+        base_fuel = apply_start_q8(base_fuel, correction);
+    }
+
+    time_index = start_crank_event_counter;
     time_index = clamp_index(time_index,
         Map_J7_014_korrektsiya_po_vremeni_prokrutki_COUNT);
     correction = Map_J7_014_korrektsiya_po_vremeni_prokrutki[time_index];
-    if (correction > 0x80u) {
-        correction = 0x80u;
-    }
-    base_fuel = apply_q7(base_fuel, correction);
+    base_fuel = apply_start_q8(base_fuel, correction);
 
     async_fuel = 0u;
     if (start_repeat_fuel_pending != 0u) {
@@ -422,11 +456,6 @@ uint8_t Start_Get_Poststart_Fuel_Addition(uint8_t gbc_coordinate)
         return 0u;
     }
     phase = (uint8_t)(g_phase_index & 0x03u);
-    if (start_poststart_phase_valid == 0u) {
-        start_poststart_last_phase = phase;
-        start_poststart_phase_valid = 1u;
-        return 0u;
-    }
     if (phase == start_poststart_last_phase) {
         return 0u;
     }
@@ -449,7 +478,7 @@ OPENJ7_BIT Start_Is_Active(void)
 
 OPENJ7_BIT Start_Is_Cranking(void)
 {
-    return start_state == OPENJ7_START_CRANKING;
+    return start_cranking_active;
 }
 
 OPENJ7_BIT Start_Is_Idle_Override(void)

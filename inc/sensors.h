@@ -137,8 +137,8 @@ void Sensors_Set_Idle_Active(uint8_t idle_active,
 #define OPENJ7_BENCH_INPUT_THROTTLE 1u
 #define OPENJ7_BENCH_INPUT_COOLANT 2u
 extern OPENJ7_XDATA volatile uint8_t g_phase_index;
-extern OPENJ7_XDATA volatile uint8_t g_phase_state;
-extern OPENJ7_XDATA volatile uint8_t g_teeth_counter;
+extern volatile uint8_t g_phase_state;
+extern volatile uint8_t g_teeth_counter;
 extern OPENJ7_BIT volatile g_cam_sync_valid;
 uint16_t Sensors_Get_DPKV_Interval(void);
 uint8_t Sensors_Take_DPKV_Update(void);

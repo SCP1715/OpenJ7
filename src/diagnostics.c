@@ -199,18 +199,12 @@ static OPENJ7_XDATA uint8_t maf_crank_threshold;
 static OPENJ7_XDATA uint8_t maf_crank_filtered;
 static OPENJ7_XDATA uint8_t maf_crank_baseline_initialized;
 static OPENJ7_BIT maf_crank_fault_active;
-OPENJ7_XDATA uint8_t g_diagnostic_actuator_flags;
+uint8_t g_diagnostic_actuator_flags;
 /* Мониторы заполняют снимок, затем единый обход применяет маску и возраст DTC.
  * XDATA исключает сохранение живых локальных значений перед каждым вызовом. */
 static OPENJ7_XDATA uint8_t dtc_conditions[DTC_EEPROM_CODE_COUNT];
 /* Обработчик DTC вызывается из главного цикла; временные значения не нужны ISR. */
-static OPENJ7_XDATA uint16_t dtc_update_code;
-static OPENJ7_XDATA uint8_t dtc_update_old_status;
 static OPENJ7_XDATA uint8_t dtc_age_this_call;
-static OPENJ7_XDATA uint8_t dtc_throttle_low_fault;
-static OPENJ7_XDATA uint8_t dtc_throttle_high_fault;
-static OPENJ7_XDATA uint8_t dtc_coolant_high_fault;
-static OPENJ7_XDATA uint8_t dtc_crank_fault;
 static OPENJ7_XDATA uint8_t dtc_injector_status;
 static OPENJ7_XDATA uint8_t knock_diagnostic_pending;
 static OPENJ7_XDATA uint8_t vss_diagnostic_seconds;
@@ -287,6 +281,8 @@ static uint8_t dtc_slot_mask_enabled(uint8_t slot)
 
 static void update_dtc(uint8_t slot)
 {
+    uint16_t dtc_update_code;
+    uint8_t dtc_update_old_status;
     uint8_t active = dtc_conditions[slot];
     OpenJ7_DTC_Entry OPENJ7_XDATA *entry;
 
@@ -449,7 +445,6 @@ void Diagnostics_Process(void)
     uint8_t map_monitor_enabled;
     uint8_t throttle_period =
         Calibration_Scalar_J7_465_period_dlya_diagnostiki_dpdz[0];
-    uint8_t map_fault;
     uint8_t coolant_min =
         Calibration_Scalar_J7_459_min_napryazhenie_atsp_dtozh_dlya_diagnostiki[0];
     uint8_t coolant_monitor_enabled = (uint8_t)(g_start_run_elapsed_seconds
@@ -464,24 +459,23 @@ void Diagnostics_Process(void)
     uint8_t air_sensor_enabled = (uint8_t)(
         g_sensor_air_temp_selector_configured != 0u
         && Sensors_CTP_Has_Air_Temp_Sensor() != 0u);
-    uint8_t air_invalid_fault = 0u;
-    uint8_t cam_fault = (g_sensor_cam_input_configured != 0u
+    dtc_conditions[DTC_SLOT_CAM] = (g_sensor_cam_input_configured != 0u
         && Calibration_Rpm_Runtime(g_sensor_rpm_raw)
             >= Calibration_Scalar_J7_486_porog_zapreta_diagnostiki_datchika_faz[0]
         && g_sensor_cam_input_valid == 0u) ? 1u : 0u;
 
     dtc_age_this_call = 0u;
-    dtc_throttle_low_fault = (uint8_t)(g_sensor_throttle_valid != 0u
+    dtc_conditions[DTC_SLOT_THROTTLE_LOW] = (uint8_t)(g_sensor_throttle_valid != 0u
         && throttle_low_ticks > throttle_period);
-    dtc_throttle_high_fault = (uint8_t)(g_sensor_throttle_valid != 0u
+    dtc_conditions[DTC_SLOT_THROTTLE_HIGH] = (uint8_t)(g_sensor_throttle_valid != 0u
         && throttle_high_ticks > throttle_period);
-    dtc_coolant_high_fault = (uint8_t)(g_sensor_coolant_valid != 0u
+    dtc_conditions[DTC_SLOT_COOLANT_HIGH] = (uint8_t)(g_sensor_coolant_valid != 0u
         && coolant_monitor_enabled != 0u
         && g_sensor_coolant_raw
             >= Calibration_Scalar_J7_460_maks_napryazhenie_atsp_dtozh_dlya_diagnostiki[0]);
-    dtc_crank_fault = (g_start_starter_active != 0u
+    dtc_conditions[DTC_SLOT_CRANK] = (uint8_t)((g_start_starter_active != 0u
         && Start_Crank_DPKV_Qualified() != 0u
-        && Sensors_DPKV_Signal_Present() == 0u) ? 1u : 0u;
+        && Sensors_DPKV_Signal_Present() == 0u) || maf_crank_fault_active != 0u);
 
     if (g_diagnostic_second_tick == 1u) {
         /* 2 означает, что секундное событие уже обработано. Остальные
@@ -501,7 +495,7 @@ void Diagnostics_Process(void)
     map_monitor_enabled =
         (uint8_t)((Sensors_Get_Options_5F02() & 0x01u) != 0u);
 #endif
-    map_fault = (uint8_t)(map_monitor_enabled != 0u
+    dtc_conditions[DTC_SLOT_MAP] = (uint8_t)(map_monitor_enabled != 0u
         && (g_sensor_map_valid == 0u
         || g_sensor_map_raw
             <= Calibration_Scalar_J7_351_min_napryazhenie_atsp_dad_dlya_diagnostiki[0]
@@ -509,19 +503,12 @@ void Diagnostics_Process(void)
             > Calibration_Scalar_J7_352_maks_napryazhenie_atsp_dad_dlya_diagnostiki[0]));
 
     /* Возраст DTC уменьшается один раз за секундный импульс. */
-    dtc_conditions[DTC_SLOT_MAP] = map_fault;
     dtc_conditions[DTC_SLOT_THROTTLE] = (uint8_t)(
         throttle_fault_active != 0u || g_sensor_throttle_valid == 0u);
     dtc_conditions[DTC_SLOT_COOLANT] =
         (uint8_t)(coolant_signal_fault | coolant_low_fault
-            | dtc_coolant_high_fault);
-    dtc_conditions[DTC_SLOT_THROTTLE_LOW] = dtc_throttle_low_fault;
-    dtc_conditions[DTC_SLOT_THROTTLE_HIGH] = dtc_throttle_high_fault;
+            | dtc_conditions[DTC_SLOT_COOLANT_HIGH]);
     dtc_conditions[DTC_SLOT_COOLANT_LOW] = coolant_low_fault;
-    dtc_conditions[DTC_SLOT_COOLANT_HIGH] = dtc_coolant_high_fault;
-    dtc_conditions[DTC_SLOT_CRANK] =
-        (uint8_t)(dtc_crank_fault != 0u || maf_crank_fault_active != 0u);
-    dtc_conditions[DTC_SLOT_CAM] = cam_fault;
     dtc_conditions[DTC_SLOT_OXYGEN_LOW] =
         lambda_diagnostic_state == 0x81u;
     dtc_conditions[DTC_SLOT_OXYGEN_HIGH] = lambda_diagnostic_state == 0x82u;
@@ -554,27 +541,27 @@ void Diagnostics_Process(void)
         Knock_Update_Sensor_Diagnostic((uint8_t)(maf_low_fault | maf_high_fault));
     }
     dtc_conditions[DTC_SLOT_KNOCK_SENSOR] = g_knock_sensor_error;
-    if (g_sensor_air_temp_valid != 0u) {
+    {
         uint8_t air_min =
             Calibration_Scalar_J7_461_min_napryazhenie_atsp_dtv_dlya_diagnostiki[0];
         uint8_t air_max =
             Calibration_Scalar_J7_462_maks_napryazhenie_atsp_dtv_dlya_diagnostiki[0];
         uint8_t air_monitor_enabled = (uint8_t)(g_start_run_elapsed_seconds
             >= Calibration_Scalar_J7_333_zaderzhka_kontrolya_temperatury_vozdukha_posle_puska[0]);
-        uint8_t air_low_fault = (uint8_t)(air_sensor_enabled != 0u
-            && g_sensor_air_temp_valid != 0u
-            && air_monitor_enabled != 0u
-            && g_sensor_air_temp_raw < air_min);
-        uint8_t air_high_fault = (uint8_t)(air_sensor_enabled != 0u
-            && g_sensor_air_temp_valid != 0u
-            && air_monitor_enabled != 0u
-            && g_sensor_air_temp_raw >= air_max);
-        air_invalid_fault = (uint8_t)(air_sensor_enabled != 0u
+        uint8_t air_low_fault = 0u;
+        uint8_t air_high_fault = 0u;
+        uint8_t air_invalid_fault = (uint8_t)(air_sensor_enabled != 0u
             && g_sensor_air_temp_valid == 0u
             && air_monitor_enabled != 0u);
-        uint8_t air_fault = (uint8_t)(air_invalid_fault
-            | air_low_fault | air_high_fault);
+        uint8_t air_fault;
 
+        if (air_sensor_enabled != 0u && g_sensor_air_temp_valid != 0u
+                && air_monitor_enabled != 0u) {
+            air_low_fault = g_sensor_air_temp_raw < air_min;
+            air_high_fault = g_sensor_air_temp_raw >= air_max;
+        }
+        air_fault = (uint8_t)(air_invalid_fault
+            | air_low_fault | air_high_fault);
         if (air_fault != 0u) {
             g_sensor_air_temp_code =
                 Calibration_Scalar_J7_500_raschetnaya_temperatura_pri_avarii_dtv[0];

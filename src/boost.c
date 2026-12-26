@@ -5,11 +5,6 @@
 #include "knock.h"
 #include "sensors.h"
 
-#define BOOST_RPM_AXIS_MAX ((uint16_t)OPENJ7_RPM_SCALE_MAX)
-#define BOOST_RPM_AXIS_FLOOR ((uint16_t)(OPENJ7_RPM_SCALE_MAX / 31UL))
-#define BOOST_RPM_AXIS_BIAS ((uint16_t)(OPENJ7_RPM_SCALE_MAX % 31UL == 1UL))
-#define BOOST_RPM_AXIS_DIVISOR ((uint16_t)(BOOST_RPM_AXIS_FLOOR \
-    + (BOOST_RPM_AXIS_BIAS == 0u ? 1u : 0u)))
 #define BOOST_TD_ERROR_MIN (-40)
 #define BOOST_TD_ERROR_MAX 42
 #define BOOST_Q7_ONE 0x80u
@@ -20,7 +15,6 @@ OPENJ7_XDATA uint8_t g_boost_target_raw;
 OPENJ7_XDATA volatile int16_t g_boost_error_raw;
 #endif
 
-static OPENJ7_XDATA uint16_t boost_rpm;
 static OPENJ7_XDATA uint8_t boost_rpm_q4;
 static OPENJ7_XDATA uint8_t boost_throttle_raw;
 static OPENJ7_XDATA uint8_t boost_pressure_raw;
@@ -41,18 +35,10 @@ static uint8_t boost_divide_by_255(uint16_t value)
     return high;
 }
 
-static uint8_t boost_rpm_index(uint16_t rpm)
+static uint8_t boost_rpm_index(uint8_t rpm_q4)
 {
-    if (rpm >= BOOST_RPM_AXIS_MAX) {
-        return 31u;
-    }
-    if (rpm == 0u) {
-        return 0u;
-    }
-    /* Для 10200 используются (RPM-1)/329, для 7470 — RPM/241;
-     * обе формы дают floor(RPM*31/MAX), кроме верхней точки. */
-    return (uint8_t)((rpm - BOOST_RPM_AXIS_BIAS)
-        / BOOST_RPM_AXIS_DIVISOR);
+    /* В J7ESA q4 округляется до шага 8 перед чтением 32-точечной оси. */
+    return Calibration_Rpm_Q4_To_Runtime32(rpm_q4);
 }
 
 static uint8_t boost_apply_transition_zone(uint8_t duty)
@@ -116,7 +102,6 @@ static int16_t clamp_signed(int16_t value, int16_t low, int16_t high)
 void Boost_Init(void)
 {
 #ifndef OPENJ7_COLD_START
-    boost_rpm = 0u;
     boost_rpm_q4 = 0u;
     boost_throttle_raw = 0u;
     boost_pressure_raw = 0u;
@@ -132,11 +117,10 @@ void Boost_Init(void)
 #endif
 }
 
-void Boost_Set_Inputs(uint16_t rpm, uint8_t rpm_q4,
+void Boost_Set_Inputs(uint8_t rpm_q4,
     uint8_t throttle_raw, uint8_t pressure_raw, uint8_t air_temp_raw,
     uint8_t gear_index)
 {
-    boost_rpm = rpm;
     boost_rpm_q4 = rpm_q4;
     boost_throttle_raw = throttle_raw;
     boost_pressure_raw = pressure_raw;
@@ -184,8 +168,8 @@ void Boost_Calculate(void)
         boost_previous_error = 0;
         return;
     }
-    throttle_q4 = Map_Throttle_Quantizer_101[
-        boost_divide_by_255((uint16_t)boost_throttle_raw * 100u)];
+    throttle_percent = boost_divide_by_255((uint16_t)boost_throttle_raw * 100u);
+    throttle_q4 = Map_Throttle_Quantizer_101[throttle_percent];
     if (Calibration_Map16_Sample(
                 Map_J7_224_zhelaemoe_davlenie_nadduva,
                 boost_rpm_q4, throttle_q4, &target) == 0u) {
@@ -200,9 +184,10 @@ void Boost_Calculate(void)
         return;
     }
 
-    rpm_index = boost_rpm_index(boost_rpm);
+    rpm_index = boost_rpm_index(boost_rpm_q4);
     base_raw = Map_J7_225_bazovyy_duty_wgdc[rpm_index];
-    gear_factor = Map_J7_226_korrektsiya_wgdc_po_peredache[boost_gear_index];
+    gear_factor = Calibration_Read_Curve(
+        Map_J7_226_korrektsiya_wgdc_po_peredache, boost_gear_index);
     if (g_sensor_air_temp_valid != 0u) {
         duty = (int16_t)((uint16_t)boost_air_temp_raw * 38u);
         temp_index = boost_divide_by_255((uint16_t)duty);
@@ -244,39 +229,33 @@ void Boost_Calculate(void)
         td_min, td_max);
 
     /* Базовая таблица — byte full-scale; коэффициенты передачи/температуры Q7. */
-    duty = boost_divide_by_255((uint16_t)base_raw * 100u + 127u);
+    base_raw = boost_divide_by_255((uint16_t)base_raw * 100u + 127u);
     /* До обеих операций duty неотрицателен; промежуточные максимумы
      * 25500 и 50809 помещаются в uint16_t.
      */
-    duty = (int16_t)(((uint16_t)duty * gear_factor + 0x40u) >> 7);
-    duty = (int16_t)(((uint16_t)duty * air_factor + 0x40u) >> 7);
+    base_raw = (uint8_t)(((uint16_t)base_raw * gear_factor + 0x40u) >> 7);
+    duty = (int16_t)(((uint16_t)base_raw * air_factor + 0x40u) >> 7);
     duty = (int16_t)(duty + td_correction);
     if (duty < 0) {
         duty = 0;
     } else if (duty > 100) {
         duty = 100;
     }
-    duty = boost_apply_transition_zone((uint8_t)duty);
+    base_raw = boost_apply_transition_zone((uint8_t)duty);
 
     /* MOD00_FNE5B9: THR_CODE -> 0x8D75, затем минимум четырёх уровней
      * knock -> 0x7FDE; исходный порядок — умножение, затем вычитание. */
-    throttle_percent = boost_divide_by_255(
-        (uint16_t)boost_throttle_raw * 100u);
     throttle_factor = Map_J7_235_korrektsiya_wgdt_po_drosselyu[
         throttle_percent];
-    duty = boost_divide_by_255(
-        (uint16_t)duty * throttle_factor + 127u);
+    base_raw = boost_divide_by_255(
+        (uint16_t)base_raw * throttle_factor + 127u);
     knock_level = boost_knock_level();
     knock_correction = Map_J7_236_korrektsiya_wgdc_pri_detonatsii[
         knock_level];
     knock_correction = boost_divide_by_255(
         (uint16_t)knock_correction * 100u + 127u);
-    if (duty < (int16_t)knock_correction) {
-        duty = 0;
-    } else {
-        duty = (int16_t)(duty - knock_correction);
-    }
-    g_wgdc_duty = (uint8_t)duty;
+    g_wgdc_duty = base_raw < knock_correction
+        ? 0u : (uint8_t)(base_raw - knock_correction);
 
     /* TODO: Stage 4 — подтвердить шкалы MAP→кПа и частоту/полярность PWM. */
 }

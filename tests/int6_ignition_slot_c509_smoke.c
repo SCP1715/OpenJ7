@@ -11,7 +11,7 @@ __xdata __at (0xF980) openj7_int6_event_runtime_input scheduler_input;
 __xdata __at (0xF9C0) openj7_ccu_event_plan scheduler_plan;
 __idata __at (0x10) volatile uint8_t test_ignition_output[8];
 __idata __at (0x27) volatile uint8_t test_flags_27;
-__idata __at (0x28) volatile uint8_t test_flags_28;
+__idata __at (0x28) volatile uint8_t OPENJ7_INT6_FLAGS_BYTE;
 __idata __at (0x2A) volatile uint8_t test_flags_2A;
 __idata __at (0x40) volatile uint8_t test_rotation_counter;
 __idata __at (0x42) volatile uint8_t test_previous_event;
@@ -31,7 +31,7 @@ void main(void)
         test_stack_guard[index] = 0xA5U;
     }
     test_flags_27 = 0x60U;
-    test_flags_28 = 0x20U;
+    OPENJ7_INT6_FLAGS_BYTE = 0x20U;
     test_flags_2A = 0xA1U;
     test_rotation_counter = 1U;
     test_previous_event = 3U;
@@ -47,7 +47,7 @@ void main(void)
         openj7_int6_ignition_slot_apply_c509(8U) != 0U
         && test_previous_event == 0x13U
         && test_flags_2A == 0xA5U
-        && test_flags_28 == 0x24U
+        && OPENJ7_INT6_FLAGS_BYTE == 0x24U
         && TEST_TCON == 0x42U
         && test_ignition_output[0] == 0x14U
         && test_ignition_output[1] == 0x11U
@@ -66,7 +66,7 @@ void main(void)
         }
     }
     test_result[2] = (uint8_t)(stack_guard_ok != 0U
-        && TEST_SP >= 0xC0U && TEST_SP <= 0xEFU);
+        && TEST_SP >= 0x90U && TEST_SP <= 0xEFU);
 
     ((test_idata_ptr)0U)[0x10U] = 1U;
     ((test_idata_ptr)0U)[0x11U] = 0x20U;
@@ -91,7 +91,7 @@ void main(void)
     test_rotation_counter = 1U;
     test_previous_event = 3U;
     test_flags_27 = 0x60U;
-    test_flags_28 = 0x20U;
+    OPENJ7_INT6_FLAGS_BYTE = 0x20U;
     test_flags_2A = 0xA1U;
     TEST_TCON = 0x40U;
     test_result[4] = (uint8_t)(

@@ -196,6 +196,10 @@ def main() -> int:
         placements.update(placement)
         if "ROTARY_ENGINE=1" in args.make_arg:
             placements.update(placement_data.get("rotary_placement", {}))
+        elif not {"OPENJ7_INJECTION_CONVENTION_SOI=1", "OPENJ7_8_CYLINDERS=1",
+                  "OPENJ7_LARGE_PCN_MAPS=1", "OPENJ7_XRAM_BOOTLOADER=1"}.intersection(args.make_arg):
+            # Окна вне поиска CTP занимают функции без читателей калибровок.
+            placements.update(placement_data.get("production_placement", {}))
     # Это короткое чтение CTP-флага закреплено в исходном 16-байтовом окне.
     # Без закрепления жадная упаковка оставляет только фрагменты меньше 7 байт.
     for segment, address in placements.items():

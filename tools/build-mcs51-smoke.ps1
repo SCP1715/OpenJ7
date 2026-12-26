@@ -562,7 +562,8 @@ if ($LASTEXITCODE -ne 0) {
 
 & $SdccPath -mmcs51 --model-large --stack-auto --std-c11 `
     --xram-loc 0xF800 --xram-size 0x0800 `
-    -o $c509RamSmokeImagePath $c509StartupObjectPath $c509RamSmokeObjectPath `
+    -o $c509RamSmokeImagePath $c509StartupObjectPath `
+    $c509RamSmokeObjectPath `
     $ramObjectPath $ramGridObjectPath $ramC509ObjectPath $codeReadObjectPath `
     $coreObjectPath `
     $map16ObjectPath $byteInterpolationObjectPath $mathPrimitivesObjectPath `
@@ -809,14 +810,15 @@ $slotScheduleObjectPaths = @()
 foreach ($slotScheduleObject in $slotScheduleSmokeObjects) {
     $slotScheduleObjectPath = Join-Path $outputDirectory `
         ($slotScheduleObject.Name + '.rel')
-    & $SdccPath -mmcs51 --model-large --std-c11 -I $includeDirectory -I $configurationIncludeDirectory `
+    & $SdccPath -mmcs51 --model-large --stack-auto --std-c11 `
+        -I $includeDirectory -I $configurationIncludeDirectory `
         -c -o $slotScheduleObjectPath $slotScheduleObject.Source
     if ($LASTEXITCODE -ne 0) {
         throw "SDCC failed to compile $($slotScheduleObject.Name) ($LASTEXITCODE)."
     }
     $slotScheduleObjectPaths += $slotScheduleObjectPath
 }
-& $SdccPath -mmcs51 --model-large --std-c11 `
+& $SdccPath -mmcs51 --model-large --stack-auto --std-c11 `
     --xram-loc 0xF800 --xram-size 0x0800 `
     -o $slotScheduleSmokeImagePath $c509CrtStartObjectPath `
     $slotScheduleObjectPaths[0] $slotScheduleObjectPaths[1] `
@@ -929,7 +931,7 @@ finally {
 if ($knockWindowSimulatorExitCode -ne 0) {
     throw "C509 knock-window simulation failed ($knockWindowSimulatorExitCode):`n$knockWindowSimulatorOutput"
 }
-if ($knockWindowSimulatorOutput -notmatch '(?im)^0xf8fc\s+1f\s+c5\s+\.\.') {
+if ($knockWindowSimulatorOutput -notmatch '(?im)^0xf8fc\s+1f\s+92\s+\.\.') {
     throw "C509 knock-window value transform or Timer0 publication checks failed:`n$knockWindowSimulatorOutput"
 }
 if ($knockWindowSimulatorOutput -notmatch '(?im)^0x81 SP:.*0x90\b') {

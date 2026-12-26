@@ -140,6 +140,6 @@ extern OPENJ7_XDATA uint8_t g_cam_fault_active;
 extern OPENJ7_XDATA uint8_t g_stack_overflow;
 extern OPENJ7_XDATA uint8_t g_voltage_monitor_expired;
 extern OPENJ7_XDATA uint8_t g_diagnostic_second_tick;
-extern OPENJ7_XDATA uint8_t g_diagnostic_actuator_flags;
+extern uint8_t g_diagnostic_actuator_flags;
 
 #endif /* OPENJ7_DIAGNOSTICS_H */

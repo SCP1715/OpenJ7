@@ -11,6 +11,12 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from injection_phase_calibration import (
+    convert_start_soi_to_eoi,
+    convert_soi_map_to_eoi,
+    read_byte_include,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -236,6 +242,20 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
         f" * J7ESA .j7 SHA-256: {j7_sha}.",
         " */",
     ]
+    rpm_quantizer_10200 = next(
+        item["values"] for item in arrays
+        if item["symbol"] == "Map_Rpm_Quantizer_256")
+    rpm_quantizer_7650 = read_byte_include(
+        ROOT / "calibration_data/rpm_quantizer_7650.inc")
+    rpm_quantizer_7470 = read_byte_include(
+        ROOT / "calibration_data/rpm_quantizer_7470.inc")
+    calibrations = {item["symbol"]: item["values"] for item in arrays}
+
+    def append_values(values: list[int], c_type: str) -> None:
+        formatted = [format_value(value, c_type) for value in values]
+        for offset in range(0, len(formatted), 12):
+            lines.append("    " + ", ".join(formatted[offset:offset + 12]) + ",")
+
     for item in arrays:
         if item.get("alias_of"):
             continue
@@ -261,10 +281,60 @@ def generate_source(arrays: list[dict[str, Any]], manifest: dict[str, Any],
                 '#include "../calibration_data/rpd_trailing_delay.inc"',
                 "#else",
             ])
+        if item["symbol"] == "Calibration_Scalar_J7_020_faza_vpryska_na_puske":
+            values = item["values"]
+            start_7650, _ = convert_start_soi_to_eoi(
+                values[0], 7650, rpm_quantizer_7650, calibrations)
+            start_7470, _ = convert_start_soi_to_eoi(
+                values[0], 7470, rpm_quantizer_7470, calibrations)
+            start_10200, _ = convert_start_soi_to_eoi(
+                values[0], 10200, rpm_quantizer_10200, calibrations)
+            lines.extend([
+                "#if defined(OPENJ7_INJECTION_CONVENTION_EOI)",
+                "/* Пусковая фаза EOI: холодный первый такт, 200 RPM, 14 В. */",
+                "#if defined(OPENJ7_MAP_7650_RPM)",
+            ])
+            append_values([start_7650], item["c_type"])
+            lines.append("#elif defined(OPENJ7_MAP_7470_RPM)")
+            append_values([start_7470], item["c_type"])
+            lines.append("#else")
+            append_values([start_10200], item["c_type"])
+            lines.extend(["#endif", "#else"])
+            append_values(values, item["c_type"])
+            lines.extend(["#endif", "};"])
+            if compile_flag:
+                lines.append("#endif")
+            continue
+        if item["symbol"] == "Map_J7_195_faza_vpryska":
+            values = item["values"]
+            eoi_7650, _ = convert_soi_map_to_eoi(
+                values, 7650, rpm_quantizer_7650, calibrations)
+            eoi_7470, _ = convert_soi_map_to_eoi(
+                values, 7470, rpm_quantizer_7470, calibrations)
+            eoi_10200, _ = convert_soi_map_to_eoi(
+                values, 10200, rpm_quantizer_10200, calibrations)
+            lines.extend([
+                "#if defined(OPENJ7_INJECTION_CONVENTION_EOI)",
+                "/* EOI-карта рассчитана по RPM, GBC и калибровкам форсунки. */",
+                "#if defined(OPENJ7_MAP_7650_RPM)",
+            ])
+            append_values(eoi_7650, item["c_type"])
+            lines.extend(["#elif defined(OPENJ7_MAP_7470_RPM)"])
+            append_values(eoi_7470, item["c_type"])
+            lines.append("#else")
+            append_values(eoi_10200, item["c_type"])
+            lines.extend(["#endif", "#else"])
+            append_values(values, item["c_type"])
+            lines.extend(["#endif", "};"])
+            if compile_flag:
+                lines.append("#endif")
+            continue
         values = [format_value(value, item["c_type"])
                   for value in item["values"]]
         if item["symbol"] == "Map_Rpm_Quantizer_256":
-            lines.extend(['#if defined(OPENJ7_MAP_7470_RPM)',
+            lines.extend(['#if defined(OPENJ7_MAP_7650_RPM)',
+                          '#include "../calibration_data/rpm_quantizer_7650.inc"',
+                          '#elif defined(OPENJ7_MAP_7470_RPM)',
                           '#include "../calibration_data/rpm_quantizer_7470.inc"',
                           '#else'])
         for offset in range(0, len(values), 12):

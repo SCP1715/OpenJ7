@@ -555,3 +555,9 @@ uint8_t Calibration_Read_Curve(Calibration_Map_Ptr cells, uint8_t index)
 {
     return cells[index];
 }
+
+uint16_t Calibration_MulDiv_U16(uint16_t value, uint16_t factor, uint16_t divisor)
+{
+    uint32_t result = ((uint32_t)value * factor) / divisor;
+    return result > 0xFFFFUL ? 0xFFFFu : (uint16_t)result;
+}

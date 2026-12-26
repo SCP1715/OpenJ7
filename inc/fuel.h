@@ -13,12 +13,11 @@ void Fuel_Update_Injection_Phase(uint16_t f94a_rpm);
 void Fuel_Calculate(void);
 void Fuel_Publish_Combined_Fill(uint16_t value);
 void Fuel_Set_Start_Request(uint8_t request);
+#if defined(OPENJ7_TEST_PHASE)
+void Fuel_Test_Calculate_Injector_Pulse(void);
+#endif
 extern OPENJ7_XDATA uint8_t g_fuel_warmup_factor_q7;
 extern OPENJ7_XDATA uint8_t g_fuel_warmup_correction_active;
-
-#if defined(OPENJ7_TEST_PHASE)
-uint8_t Fuel_Phase_Smoke_Check(void);
-#endif
 
 /* Вход на границе CALC_INJ_STAT: пара P после подготовки IE0_0,
  * но до коэффициента CODE[0x5F24]. Это не сырой выход MOD05. */
@@ -91,6 +90,13 @@ extern OPENJ7_XDATA volatile uint16_t g_injector_static_scaled_value;
 extern OPENJ7_XDATA volatile uint16_t g_fuel_combined_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_filtered_fill;
 extern OPENJ7_XDATA uint16_t g_fuel_derived_fill;
+#if defined(OPENJ7_TEST_PHASE)
+extern OPENJ7_XDATA uint16_t g_fuel_test_base_request;
+extern OPENJ7_XDATA uint16_t g_fuel_test_request;
+extern OPENJ7_XDATA uint8_t g_fuel_test_paired_mode;
+extern OPENJ7_XDATA uint8_t g_fuel_test_rpm_q4;
+extern OPENJ7_XDATA uint8_t g_fuel_test_gbc_q4;
+#endif
 extern OPENJ7_XDATA volatile uint16_t g_fuel_hsp_additional_raw;
 extern uint8_t g_fuel_output_byte;
 extern OPENJ7_XDATA uint8_t g_fuel_temperature_state;

@@ -187,15 +187,17 @@ __xdata __at (0xF9DD) volatile uint8_t OPENJ7_TEST_CC1_XRAM_RING[14];
 __xdata __at (0xF9EB) volatile uint8_t OPENJ7_TEST_CC1_XRAM_POINTER;
 __xdata __at (0xF9EC) volatile uint8_t openj7_cycle_fill_sp_before;
 __xdata __at (0xF9ED) volatile uint8_t openj7_cycle_fill_sp_after;
+/* Значение SP должно пережить вызовы функций, использующих R7. */
+__xdata __at (0xF9EF) static volatile uint8_t openj7_test_saved_sp;
+static __xdata volatile uint8_t openj7_int6_probe_saved_r7;
 static __xdata volatile uint8_t initialized_xdata_probe = 0xA5U;
 
 static void openj7_c509_int6_probe_step(void) __using(3)
 {
     uint8_t phase_ok;
 
-    __asm
-        push 0x1f
-    __endasm;
+    /* Сохраняем регистр через XDATA, чтобы тест не расходовал стек ISR. */
+    openj7_int6_probe_saved_r7 = OPENJ7_TEST_BANK3_R7;
     ++openj7_c509_int6_probe_count;
     phase_ok = (uint8_t)(
         openj7_int6_phase_step(&phase_entry, 100U, 0U, 0U,
@@ -431,6 +433,9 @@ static void openj7_c509_int6_probe_step(void) __using(3)
             openj7_int6_runtime_test_stage = 0x12U;
             if (openj7_int6_runtime_context_configure_knock_adc(
                     &int6_runtime_context, 1U) != 0U) {
+                /* Копирование common-состояния использует банк 0, где
+                 * IDATA 0x05 совпадает с R5; задаём фазу после настройки. */
+                OPENJ7_TEST_PHASE = 0U;
                 openj7_int6_runtime_test_stage = 0x13U;
                 if (openj7_int6_runtime_context_service_c509(
                         &int6_runtime_context) != 0U) {
@@ -471,22 +476,13 @@ static void openj7_c509_int6_probe_step(void) __using(3)
         openj7_int6_runtime_test_stage = 0x15U;
     }
 
-    __asm
-        pop 0x1f
-        inc r7
-    __endasm;
+    OPENJ7_TEST_BANK3_R7 = openj7_int6_probe_saved_r7;
+    ++OPENJ7_TEST_BANK3_R7;
 }
 
 void openj7_c509_int6_probe(void) OPENJ7_INT6_ISR
 {
     openj7_c509_int6_probe_step();
-}
-
-static void invoke_int6_vector(void)
-{
-    __asm
-        lcall 0x006b
-    __endasm;
 }
 
 int main(void)
@@ -497,7 +493,6 @@ int main(void)
     uint8_t start_output;
     uint8_t idata_index;
     uint8_t cycle_fill_direct_ok;
-    uint8_t route_saved_sp;
 
     openj7_main_stack_mark = 0xFFU;
     openj7_cycle_fill_coordinates_stack_mark = 0xFFU;
@@ -982,7 +977,7 @@ int main(void)
         && OPENJ7_TEST_ADCON1 == 0x07U
         && OPENJ7_TEST_ADDATL == 0U
         && knock_sample_result.knock_low == 0xA5U);
-    route_saved_sp = OPENJ7_TEST_SP;
+    openj7_test_saved_sp = OPENJ7_TEST_SP;
     /* Match the OpenJ7 stack boundary for this isolated route-state fixture. */
     OPENJ7_TEST_SP = 0x90U;
     OPENJ7_TEST_FLAGS_28 = 0x80U;
@@ -1029,7 +1024,7 @@ int main(void)
         && OPENJ7_TEST_TR0 == 0U
         && OPENJ7_TEST_P1_5 != 0U
         && generation == 0x5678U);
-    OPENJ7_TEST_SP = route_saved_sp;
+    OPENJ7_TEST_SP = openj7_test_saved_sp;
     OPENJ7_TEST_P4 = 0xFFU;
     OPENJ7_TEST_SYSCON = 0U;
     OPENJ7_TEST_EAL = 1;
@@ -1103,7 +1098,13 @@ int main(void)
     OPENJ7_TEST_BANK3_R7 = 0x55U;
     openj7_c509_int6_probe_count = 0U;
     openj7_int6_vector_smoke_result = 0U;
-    invoke_int6_vector();
+    openj7_test_saved_sp = OPENJ7_TEST_SP;
+    /* Стек ISR должен начинаться выше фиксированных тестовых регистров IDATA. */
+    OPENJ7_TEST_SP = 0x90U;
+    __asm
+        lcall 0x006b
+    __endasm;
+    OPENJ7_TEST_SP = openj7_test_saved_sp;
     openj7_int6_vector_smoke_result = (uint8_t)(
         openj7_c509_int6_probe_count == 1U
         && openj7_int6_vector_smoke_result != 0U

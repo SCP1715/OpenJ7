@@ -12,6 +12,11 @@ from datetime import datetime
 from pathlib import Path
 
 from gen_calibration import format_value, load_arrays, read_manifest, write_atomic
+from injection_phase_calibration import (
+    convert_start_soi_to_eoi,
+    convert_soi_map_to_eoi,
+    read_byte_include,
+)
 from calibration_export_common import (
     DMRV_CELL_COUNT, EXCLUDED_CALIBRATION_RECORD_INDICES)
 from gen_j7 import get_records
@@ -141,15 +146,63 @@ def generate(args: argparse.Namespace) -> dict:
     items = load_arrays(manifest, args.data_dir)
     audits = resolve_audits([args.audit, args.recovered], tree, items)
     active = [item for item in items if not item.get("compile_flag") or args.large_pcn_maps]
-    rpm_axis_7470 = []
-    if args.map_7470_rpm:
-        axis_source = ROOT / "calibration_data/rpm_quantizer_7470.inc"
-        rpm_axis_7470 = [int(value) for value in axis_source.read_text(
-            encoding="ascii").strip().rstrip(",").split(",")]
-        if (len(rpm_axis_7470) != 256 or rpm_axis_7470 != sorted(rpm_axis_7470)
-                or rpm_axis_7470[0] != 0 or rpm_axis_7470[-2] >= 240
-                or rpm_axis_7470[-1] != 240):
-            raise ValueError("Некорректный квантователь RPM профиля 7470")
+    if args.map_7650_rpm and args.map_7470_rpm:
+        raise ValueError("Профили RPM 7650 и 7470 взаимоисключающие")
+    rpm_quantizer_7650 = read_byte_include(
+        ROOT / "calibration_data/rpm_quantizer_7650.inc")
+    rpm_quantizer_7470 = read_byte_include(
+        ROOT / "calibration_data/rpm_quantizer_7470.inc")
+    for profile, quantizer in (("7650", rpm_quantizer_7650),
+                               ("7470", rpm_quantizer_7470)):
+        if (len(quantizer) != 256 or quantizer != sorted(quantizer)
+                or quantizer[0] != 0 or max(quantizer) != 240):
+            raise ValueError(f"Некорректный квантователь RPM профиля {profile}")
+    rpm_quantizer_10200 = next(
+        item["values"] for item in items
+        if item["symbol"] == "Map_Rpm_Quantizer_256")
+    rpm_maximum = (7650 if args.map_7650_rpm else
+                   7470 if args.map_7470_rpm else 10200)
+    rpm_quantizer = (rpm_quantizer_7650 if args.map_7650_rpm else
+                     rpm_quantizer_7470 if args.map_7470_rpm else
+                     rpm_quantizer_10200)
+    phase_map_values = next(
+        item["values"] for item in active
+        if item["symbol"] == "Map_J7_195_faza_vpryska")
+    start_phase_conversions = {
+        7650: convert_start_soi_to_eoi(
+            next(item["values"][0] for item in active
+                 if item["symbol"] ==
+                    "Calibration_Scalar_J7_020_faza_vpryska_na_puske"),
+            7650, rpm_quantizer_7650,
+            {item["symbol"]: item["values"] for item in active}),
+        7470: convert_start_soi_to_eoi(
+            next(item["values"][0] for item in active
+                 if item["symbol"] ==
+                    "Calibration_Scalar_J7_020_faza_vpryska_na_puske"),
+            7470, rpm_quantizer_7470,
+            {item["symbol"]: item["values"] for item in active}),
+        10200: convert_start_soi_to_eoi(
+            next(item["values"][0] for item in active
+                 if item["symbol"] ==
+                    "Calibration_Scalar_J7_020_faza_vpryska_na_puske"),
+            10200, rpm_quantizer_10200,
+            {item["symbol"]: item["values"] for item in active}),
+    }
+    start_phase_values = {
+        profile: converted[0]
+        for profile, converted in start_phase_conversions.items()
+    }
+    start_phase_details = start_phase_conversions[rpm_maximum][1]
+    start_phase_source_value = next(
+        item["values"][0] for item in active
+        if item["symbol"] ==
+            "Calibration_Scalar_J7_020_faza_vpryska_na_puske")
+    injection_phase_details = None
+    if args.injection_convention == "eoi":
+        phase_map_values, injection_phase_details = convert_soi_map_to_eoi(
+            phase_map_values, rpm_maximum, rpm_quantizer,
+            {item["symbol"]: item["values"] for item in active})
+    phase_map_bytes = bytes(value & 0xFF for value in phase_map_values)
     cells: dict[int, int] = {}
     physical = []
     for item in active:
@@ -235,19 +288,70 @@ def generate(args: argparse.Namespace) -> dict:
                         for i in range(group["start"], group["end"], size)])
         code.append(declaration + " = {")
         if symbol == "Map_Rpm_Quantizer_256":
-            code.extend(['#if defined(OPENJ7_MAP_7470_RPM)',
+            code.extend(['#if defined(OPENJ7_MAP_7650_RPM)',
+                         '#include "../calibration_data/rpm_quantizer_7650.inc"',
+                         '#elif defined(OPENJ7_MAP_7470_RPM)',
                          '#include "../calibration_data/rpm_quantizer_7470.inc"',
                          '#else'])
-            if rpm_axis_7470:
-                cells.update(enumerate(rpm_axis_7470, start=group["start"]))
+            if args.map_7650_rpm:
+                cells.update(enumerate(rpm_quantizer_7650, start=group["start"]))
+            elif args.map_7470_rpm:
+                cells.update(enumerate(rpm_quantizer_7470, start=group["start"]))
         if symbol == "Map_Ignition_Dwell_Paired_16x16" and args.rotary_engine:
             values = [int(value) for value in (ROOT / "calibration_data/rpd_trailing_delay.inc")
                       .read_text(encoding="ascii").strip().rstrip(",").split(",")]
             if len(values) != count:
                 raise ValueError("Карта запаздывания РПД должна содержать 256 значений")
             cells.update(enumerate(values, start=group["start"]))
-        for offset in range(0, len(values), 12):
-            code.append("    " + ", ".join(str(v) for v in values[offset:offset + 12]) + ",")
+        if symbol == "Map_J7_195_faza_vpryska":
+            phase_quantizers = (
+                ("OPENJ7_MAP_7650_RPM", 7650, rpm_quantizer_7650),
+                ("OPENJ7_MAP_7470_RPM", 7470, rpm_quantizer_7470),
+                (None, 10200, rpm_quantizer_10200),
+            )
+            code.append("#if defined(OPENJ7_INJECTION_CONVENTION_EOI)")
+            calibrations = {item["symbol"]: item["values"] for item in active}
+            for index, (macro, maximum, quantizer) in enumerate(phase_quantizers):
+                directive = "#if" if index == 0 else "#elif"
+                if macro is None:
+                    code.append("#else")
+                else:
+                    code.append(f"{directive} defined({macro})")
+                converted, _ = convert_soi_map_to_eoi(
+                    next(item["values"] for item in active
+                         if item["symbol"] == symbol),
+                    maximum, quantizer, calibrations)
+                for offset in range(0, len(converted), 12):
+                    code.append("    " + ", ".join(
+                        str(v) for v in converted[offset:offset + 12]) + ",")
+            code.append("#endif")
+            code.append("#else")
+            for offset in range(0, len(values), 12):
+                code.append("    " + ", ".join(
+                    str(v) for v in values[offset:offset + 12]) + ",")
+            code.append("#endif")
+            if args.injection_convention == "eoi":
+                cells.update({group["start"] + index: value & 0xFF
+                              for index, value in enumerate(phase_map_values)})
+        elif symbol == "Calibration_Scalar_J7_020_faza_vpryska_na_puske":
+            code.append("#if defined(OPENJ7_INJECTION_CONVENTION_EOI)")
+            code.extend([
+                "#if defined(OPENJ7_MAP_7650_RPM)",
+                f"    {start_phase_values[7650]},",
+                "#elif defined(OPENJ7_MAP_7470_RPM)",
+                f"    {start_phase_values[7470]},",
+                "#else",
+                f"    {start_phase_values[10200]},",
+                "#endif",
+                "#else",
+                f"    {start_phase_source_value},",
+                "#endif",
+            ])
+            if args.injection_convention == "eoi":
+                cells[group["start"]] = start_phase_values[rpm_maximum] & 0xFF
+        else:
+            for offset in range(0, len(values), 12):
+                code.append("    " + ", ".join(str(v) for v in values[offset:offset + 12]) + ",")
         if symbol == "Map_Rpm_Quantizer_256":
             code.append("#endif")
         code.append("};")
@@ -371,7 +475,13 @@ def generate(args: argparse.Namespace) -> dict:
               "expected_bytes": {str(k): v for k, v in sorted(cells.items())},
               "cylinder_count": args.cylinder_count, "large_pcn_maps": args.large_pcn_maps,
               "rotary_engine": args.rotary_engine,
-              "rpm_map_input_max": 7470 if args.map_7470_rpm else 10200}
+              "rpm_map_input_max": rpm_maximum}
+    report["injection_phase_convention"] = args.injection_convention.upper()
+    report["injection_phase_map_sha256"] = hashlib.sha256(
+        phase_map_bytes).hexdigest().upper()
+    report["injection_phase_conversion"] = injection_phase_details
+    report["injection_start_phase_conversion"] = (
+        start_phase_details if args.injection_convention == "eoi" else None)
     args.output.mkdir(parents=True, exist_ok=True)
     write_atomic(args.output / "fixed-layout.json", json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     write_atomic(args.output / f"{len(audits)}-address-audit.csv", csv_text(audits))
@@ -392,7 +502,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=ROOT / "build-fixed-rc2")
     parser.add_argument("--cylinder-count", type=int, choices=(4, 8), default=4)
     parser.add_argument("--large-pcn-maps", action="store_true")
+    parser.add_argument("--map-7650-rpm", action="store_true")
     parser.add_argument("--map-7470-rpm", action="store_true")
+    parser.add_argument("--injection-convention", choices=("soi", "eoi"),
+                        default="eoi")
     parser.add_argument("--rotary-engine", action="store_true")
     parser.add_argument("--crank-interval-dtc", action="store_true",
                         help="Включить монитор 3999 для декодера 60-2")

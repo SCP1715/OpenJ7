@@ -41,6 +41,10 @@ void Fan_Calculate(uint8_t coolant_temperature_code)
     uint8_t off_threshold =
         Calibration_Scalar_J7_371_temperatura_vyklyucheniya_ventilyatora[0];
     uint8_t output_flags = ((Calibration_Map_Ptr)0x5EF9u)[0];
+    uint8_t ac_requests_main_fan = (uint8_t)(
+        ((((Calibration_Map_Ptr)OPENJ7_CTP_FLAG_5F01_CODE_ADDRESS)[0]
+            & OPENJ7_CTP_AC_MAIN_FAN_MASK) != 0u)
+        && g_idle_ac_active != 0u);
 
     if ((output_flags & 0x01u) == 0u) {
         fan_aux_request = 0u;
@@ -118,7 +122,8 @@ void Fan_Calculate(uint8_t coolant_temperature_code)
     }
 
     /* Таймер вызова — 20 мс; карта задержки трактуется в секундах. */
-    HAL_DA10_Set_LowBank_Mask(FAN_MAIN_OUTPUT_MASK, g_fan_request);
+    HAL_DA10_Set_LowBank_Mask(FAN_MAIN_OUTPUT_MASK,
+        (uint8_t)(g_fan_request != 0u || ac_requests_main_fan != 0u));
     HAL_DA10_Set_HighBank_Mask(FAN_AUX_OUTPUT_MASK, fan_aux_request);
     HAL_DA10_Set_LowBank_Mask(FAN_AC_OUTPUT_MASK, fan_ac_request);
 }
